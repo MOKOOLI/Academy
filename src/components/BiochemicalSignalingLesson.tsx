@@ -1,0 +1,31 @@
+import {useMemo,useState} from "react";
+import {useI18n} from "../i18n";
+import {biochemicalSignalingLesson,simulateSignaling,type SignalingReceptor} from "../lessons/biochemicalSignaling";
+export function BiochemicalSignalingLesson(){
+ const {locale}=useI18n();const en=locale==="en";const pack=biochemicalSignalingLesson;
+ const [receptor,setReceptor]=useState<SignalingReceptor>("Gs"),[ligand,setLigand]=useState(65),[abundance,setAbundance]=useState(70),[amplification,setAmplification]=useState(65),[termination,setTermination]=useState(20);
+ const [answers,setAnswers]=useState<Record<string,number>>({}),[graded,setGraded]=useState(false);
+ const model=useMemo(()=>simulateSignaling({receptor,ligand,receptorAbundance:abundance,amplification,termination}),[receptor,ligand,abundance,amplification,termination]);
+ const score=pack.questions.reduce((n,q)=>n+(answers[q.id]===q.answer?1:0),0);
+ const receptorNames:Record<SignalingReceptor,[string,string]>={Gs:["Gs · cAMP / PKA","Gs · cAMP / PKA"],Gi:["Gi · کاهش cAMP","Gi · reduced cAMP"],Gq:["Gq · IP₃ / DAG / Ca²⁺","Gq · IP₃ / DAG / Ca²⁺"],RTK:["RTK · Ras / MAPK و PI3K / Akt","RTK · Ras / MAPK and PI3K / Akt"]};
+ const bar=(label:string,value:number)=><div className="signal-output" key={label}><div><span>{label}</span><b>{Math.round(value)}%</b></div><i><em style={{width:Math.max(0,Math.min(100,value))+"%"}}/></i></div>;
+ return <section className="protein-lesson metabolic-lesson signaling-lesson" dir={en?"ltr":"rtl"}>
+ <header className="protein-lesson-head"><div><small>BIOCHEMICAL SIGNALING · ORIGINAL BILINGUAL DRAFT</small><h5>{en?pack.titleEn:pack.titleFa}</h5><p>{en?"Original educational synthesis; independent expert review pending.":"جمع‌بندی آموزشی تألیفی؛ بازبینی مستقل متخصص هنوز انجام نشده است."}</p></div><span>{en?"Lesson draft":"پیش‌نویس درس"}</span></header>
+ <section className="protein-objectives"><b>{en?"Measurable learning objectives":"اهداف قابل سنجش یادگیری"}</b><ul>{(en?pack.objectivesEn:pack.objectivesFa).map(x=><li key={x}>{x}</li>)}</ul></section>
+ <div className="protein-sections">{pack.sections.map((s,i)=><article key={s.id}><small>{String(i+1).padStart(2,"0")}</small><div><h6>{en?s.titleEn:s.titleFa}</h6><p>{en?s.bodyEn:s.bodyFa}</p><ul><li>{en?s.takeawayEn:s.takeawayFa}</li></ul></div></article>)}</div>
+ <section className="protein-charge-lab"><small>INTERACTIVE PATHWAY EXPLORER · CONCEPTUAL MODEL</small><h6>{en?"Receptor-to-response signaling explorer":"کاوشگر پیام‌رسانی از گیرنده تا پاسخ"}</h6>
+ <label>{en?"Pathway / receptor family":"خانواده گیرنده و مسیر"}<select value={receptor} onChange={e=>setReceptor(e.target.value as SignalingReceptor)}>{(["Gs","Gi","Gq","RTK"] as SignalingReceptor[]).map(x=><option key={x} value={x}>{receptorNames[x][en?1:0]}</option>)}</select></label>
+ <label>{en?"Relative ligand availability":"دسترسی نسبی لیگاند"} · {ligand}%<input type="range" min="0" max="100" value={ligand} onChange={e=>setLigand(Number(e.target.value))}/></label>
+ <label>{en?"Relative receptor abundance":"فراوانی نسبی گیرنده"} · {abundance}%<input type="range" min="0" max="100" value={abundance} onChange={e=>setAbundance(Number(e.target.value))}/></label>
+ <label>{en?"Illustrative amplification":"تقویت نمایشی پیام"} · {amplification}%<input type="range" min="0" max="100" value={amplification} onChange={e=>setAmplification(Number(e.target.value))}/></label>
+ <label>{en?"Signal termination / negative feedback":"خاموش‌سازی پیام و بازخورد منفی"} · {termination}%<input type="range" min="0" max="100" value={termination} onChange={e=>setTermination(Number(e.target.value))}/></label>
+ <div className="protein-charge-result"><strong>{en?"Dominant route":"مسیر غالب"}: {model.dominant}</strong><span>{en?"Illustrative cellular response index":"شاخص نمایشی پاسخ سلولی"}: {Math.round(model.response)}/100</span></div>
+ <div className="signal-output-list">{bar(en?"Receptor occupancy":"اشغال گیرنده",model.occupancy*100)}{bar(en?"Upstream activation":"فعال‌سازی بالادست",model.primary*100)}{bar("cAMP",model.camp)}{bar("IP₃ / DAG",model.ip3Dag)}{bar(en?"Ca²⁺ signal":"پیام Ca²⁺",model.calcium)}{bar(en?"Kinase activity":"فعالیت کینازی",model.kinase)}</div>
+ <small className="protein-caveat">{en?"A deliberately abstract teaching model for comparing pathway logic, not measured cell data, kinetic simulation, dose-response fitting, or a prediction of clinical response. The numeric indices are not biological units.":"مدلی انتزاعی برای مقایسه منطق مسیرهاست؛ داده اندازه‌گیری‌شده سلولی، شبیه‌سازی سینتیکی، برازش دوز-پاسخ یا پیش‌بینی پاسخ بالینی نیست. اعداد، واحد زیستی واقعی ندارند."}</small>
+ <button type="button" className="secondary" onClick={()=>{setReceptor("Gs");setLigand(65);setAbundance(70);setAmplification(65);setTermination(20);}}>{en?"Reset model":"بازنشانی مدل"}</button>
+ </section>
+ <section className="protein-quiz"><h6>{en?"Retrieval and corrective feedback":"بازیابی و بازخورد اصلاحی"}</h6>{pack.questions.map((q,i)=><article key={q.id}><b>{i+1}. {en?q.promptEn:q.promptFa}</b>{(en?q.optionsEn:q.optionsFa).map((o,j)=><label key={j} className={graded&&j===q.answer?"correct":graded&&answers[q.id]===j?"incorrect":""}><input type="radio" name={q.id} checked={answers[q.id]===j} disabled={graded} onChange={()=>setAnswers(old=>({...old,[q.id]:j}))}/>{o}</label>)}{graded&&<p className={answers[q.id]===q.answer?"feedback-correct":"feedback-repair"}>{answers[q.id]===q.answer?(en?"Correct. ":"درست است. "):(en?"Reconstruct the pathway. ":"مسیر را دوباره بازسازی کن. ")}{en?q.feedbackEn:q.feedbackFa}</p>}</article>)}<div className="protein-quiz-actions"><button type="button" disabled={Object.keys(answers).length!==pack.questions.length} onClick={()=>setGraded(true)}>{en?"Check answers":"بررسی پاسخ‌ها"}</button><button type="button" className="secondary" onClick={()=>{setAnswers({});setGraded(false);}}>{en?"Try again":"تلاش دوباره"}</button>{graded&&<strong>{score}/4 · {Math.round(score/4*100)}%</strong>}</div></section>
+ <section className="protein-case"><b>{en?"Transfer case":"سناریوی انتقال"}</b><p>{en?pack.caseEn:pack.caseFa}</p><small>{en?"Simulated teaching case; not experimental or clinical evidence.":"سناریوی شبیه‌سازی‌شده آموزشی؛ شواهد آزمایشگاهی یا بالینی واقعی نیست."}</small></section>
+ <small>{en?"References: ":"منابع: "}{pack.references.join(" · ")}</small>
+ </section>;
+}
