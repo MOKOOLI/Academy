@@ -62,15 +62,20 @@
       "title": "Biochemistry",
       "authors": [
         "Jeremy M. Berg",
+        "Gregory J. Gatto Jr.",
+        "Justin K. Hines",
         "John L. Tymoczko",
-        "Gregory J. Gatto Jr."
+        "Lubert Stryer"
       ],
-      "edition": "9th (verify)",
+      "edition": "10th",
       "publisher": "Macmillan",
       "domains": [
         "biochemistry"
       ],
-      "status": "edition-needs-verification"
+      "status": "publisher-verified",
+      "year": 2023,
+      "isbn": "9781319486785",
+      "url": "https://www.macmillanlearning.com/college/us/product/Biochemistry/p/1319333621"
     },
     {
       "id": "voet",

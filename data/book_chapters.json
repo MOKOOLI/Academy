@@ -597,20 +597,245 @@
         "John L. Tymoczko",
         "Gregory J. Gatto Jr."
       ],
-      "edition": "9th (verify)",
-      "year": null,
-      "isbn": null,
+      "edition": "10th",
+      "year": 2023,
+      "isbn": "9781319486785",
       "domains": [
         "biochemistry"
       ],
-      "status": "toc-pending-verification",
-      "source": null,
-      "sourceType": "pending-official-toc",
-      "tocEdition": "9th (verify)",
-      "chapterCount": 0,
+      "status": "chapter-list-verified",
+      "source": "https://www.macmillanlearning.com/college/us/product/Biochemistry/p/1319333621",
+      "sourceType": "publisher-official",
+      "tocEdition": "10th",
+      "chapterCount": 32,
       "sections": [],
-      "chapters": [],
-      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+      "chapters": [
+        {
+          "id": "berg-stryer-01",
+          "number": 1,
+          "title": "Biochemistry in Space and Time",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-02",
+          "number": 2,
+          "title": "Protein Composition and Structure",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-03",
+          "number": 3,
+          "title": "Binding and Molecular Recognition",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-04",
+          "number": 4,
+          "title": "Protein Methods",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-05",
+          "number": 5,
+          "title": "Enzymes: Core Concepts and Kinetics",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-06",
+          "number": 6,
+          "title": "Enzyme Catalytic Strategies",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-07",
+          "number": 7,
+          "title": "Enzyme Regulatory Strategies",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-08",
+          "number": 8,
+          "title": "DNA, RNA, and the Flow of Genetic Information",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-09",
+          "number": 9,
+          "title": "Nucleic Acid Methods",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-10",
+          "number": 10,
+          "title": "Exploring Evolution and Bioinformatics",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-11",
+          "number": 11,
+          "title": "Carbohydrates and Glycoproteins",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-12",
+          "number": 12,
+          "title": "Lipids and Biological Membranes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-13",
+          "number": 13,
+          "title": "Membrane Channels and Pumps",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-14",
+          "number": 14,
+          "title": "Signal-Transduction Pathways",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-15",
+          "number": 15,
+          "title": "Metabolism: Basic Concepts and Themes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-16",
+          "number": 16,
+          "title": "Glycolysis and Gluconeogenesis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-17",
+          "number": 17,
+          "title": "Pyruvate Dehydrogenase and the Citric Acid Cycle",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-18",
+          "number": 18,
+          "title": "Oxidative Phosphorylation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-19",
+          "number": 19,
+          "title": "Phototrophy and the Light Reactions of Photosynthesis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-20",
+          "number": 20,
+          "title": "The Calvin–Benson Cycle and the Pentose Phosphate Pathway",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-21",
+          "number": 21,
+          "title": "Glycogen Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-22",
+          "number": 22,
+          "title": "Fatty Acid and Triacylglycerol Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-23",
+          "number": 23,
+          "title": "Protein Turnover and Amino Acid Catabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-24",
+          "number": 24,
+          "title": "Integration of Energy Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-25",
+          "number": 25,
+          "title": "Biosynthesis of Amino Acids",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-26",
+          "number": 26,
+          "title": "Nucleotide Biosynthesis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-27",
+          "number": 27,
+          "title": "Biosynthesis of Membrane Lipids and Steroids",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-28",
+          "number": 28,
+          "title": "DNA Replication, Repair, and Recombination",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-29",
+          "number": 29,
+          "title": "RNA Functions, Biosynthesis, and Processing",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-30",
+          "number": 30,
+          "title": "Protein Biosynthesis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-31",
+          "number": 31,
+          "title": "Control of Gene Expression",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "berg-stryer-32",
+          "number": 32,
+          "title": "Principles of Drug Discovery and Development",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
     },
     {
       "id": "voet",
