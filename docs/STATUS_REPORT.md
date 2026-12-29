@@ -49,3 +49,12 @@
 - داده‌ها فقط در مرورگر فعلی ذخیره می‌شوند و همگام‌سازی بین دستگاه‌ها ندارند.
 - تألیف محتوای علمی اصیل فصل‌به‌فصل، شکل‌ها و انیمیشن‌های اختصاصی، بانک پرسش معتبر، بازبینی متخصص و تکمیل فهرست‌های ناقص ادامه دارد.
 - فایل قفل npm در مخزن موجود نیست؛ تثبیت کامل درخت وابستگی با افزودن و نگهداری `package-lock.json` هنوز یک کار باز است.
+
+
+## Batch 08 — زیرساخت دوزبانه / Bilingual foundation
+- Added a persistent Persian/English locale provider, visible language switch, and automatic document language plus RTL/LTR direction updates.
+- Localized the application shell, primary navigation, search placeholder, welcome area, course cards, and key dashboard headings.
+- Added a complete English counterpart for the original enzyme lesson: objectives, scientific explanations, equations, mechanism stages, worked example, misconceptions, laboratory case, quiz prompts/options/feedback, and references.
+- Preserved question IDs and answer keys across languages; scoring and attempt history remain shared and language-independent.
+- Added a dedicated parity test for translated lesson blocks and quiz answer-key alignment.
+- Scope note: this is the first bilingual delivery slice, not yet a claim that every legacy screen, the lipid lesson, chapter explorer, review dashboard, and research catalog are fully translated. Those areas remain in the next localization pass.
