@@ -25,3 +25,17 @@ export const masteryStatusEnglish: Record<string, string> = {
   developing: "Developing",
   provisional: "Promising performance; mastery is not yet confirmed"
 };
+
+export const remediationEnglish: Record<string, { label: string; task: string }> = {
+  accuracy: { label: "Scientific accuracy", task: "Write a short explanation of the core concept. Match each term with a precise definition and a valid example." },
+  causal: { label: "Causal reasoning", task: "Write the chain “factor → change → outcome” and provide a scientific reason for every link." },
+  mechanism: { label: "Mechanism reconstruction", task: "Divide the process into numbered steps. Identify the input, output, location, and regulator for each step." },
+  transfer: { label: "Transfer to a new problem", task: "Create a new scenario, predict the effect of changing one factor, and propose a test that could falsify the prediction." },
+  explanation: { label: "Explanation clarity", task: "Rewrite the concept in three sentences: definition, why it occurs, and one consequence or application." },
+  confidence: { label: "Confidence calibration", task: "Before viewing a reference answer, mark the three least certain parts of your response and check each against scientific evidence." }
+};
+export const masteryPriorityEnglish: Record<string, string> = {
+  repair: "Complete targeted remediation before moving to the next chapter.",
+  developing: "Complete one additional practice cycle and retrieve the concept again.",
+  provisional: "Practise independent transfer; this is not final confirmation of mastery."
+};
