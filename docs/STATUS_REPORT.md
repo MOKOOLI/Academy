@@ -32,10 +32,10 @@
 - این شمارش به معنی تکمیل ۱۰۰۰ درس یا تألیف همه فصل‌ها نیست.
 
 ## آزمون و CI
-- GitHub Actions شماره ۱۰۵ روی commit `ec976ade4b6f3c7097f6aa923b6445fb9d2e842f` موفق: TypeScript typecheck، ۱۱ فایل آزمون، ۱۰۸ تست و production build.
+- GitHub Actions شماره ۱۱۱ روی commit `f20744fc8faaa06572742c223b3ba5e11de68c02` موفق: Node.js 24.24.0، npm 11.21.3، TypeScript typecheck، ۱۱ فایل آزمون، ۱۰۸ تست و production build.
 - ممیزی خودکار npm در CI فعال است. پس از ارتقای کنترل‌شده Vite به ۶.۴.۶ و Vitest به ۴.۱.۱۲، خروجی ممیزی: صفر آسیب‌پذیری.
 - اجراهای میانی ۹۵ و ۹۶ به‌دلیل ترتیب انتشار تغییرات رابط کاربری با امضای قدیمی callback شکست خوردند؛ اصلاح شد و snapshotهای نهایی ۹۸ و ۱۰۵ موفق شدند.
-- هشدار مهاجرت GitHub Actions از Node.js 20 به 24 برای actionهای checkout/setup-node هنوز در runner نمایش داده می‌شود و در صف به‌روزرسانی workflow است.
+- workflow به actions/checkout@v5 و actions/setup-node@v6 منتقل شد؛ اجرای شماره ۱۱۱ بدون هشدار deprecation مربوط به Node.js 20 موفق شد.
 
 ## محدودیت‌ها و کارهای باز
 - روبریک تسلط فعلاً خودارزیابی یادگیرنده است؛ ارزیابی معنایی خودکار یا داوری متخصص روی متن آزاد هنوز وجود ندارد.
