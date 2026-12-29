@@ -2,6 +2,18 @@ export type MasteryDimension="accuracy"|"causal"|"mechanism"|"transfer"|"explana
 export type MasteryScores=Record<MasteryDimension,number>;
 export type MisconceptionCode="accuracy-gap"|"causal-gap"|"sequence-gap"|"transfer-gap"|"explanation-gap"|"confidence-overreach";
 export type MasteryAttempt={chapterId:string;answer:string;scores:MasteryScores;confidence:number;createdAt:string;score:number;misconceptions:MisconceptionCode[];status:"repair"|"developing"|"provisional"};
+export function isMasteryAttempt(value:unknown,expectedChapterId?:string):value is MasteryAttempt{
+ if(!value||typeof value!=="object")return false;
+ const a=value as Record<string,unknown>,s=a.scores as Record<string,unknown>|undefined;
+ return typeof a.chapterId==="string"&&a.chapterId.trim().length>0&&(!expectedChapterId||a.chapterId===expectedChapterId)
+  &&typeof a.answer==="string"&&a.answer.trim().length>=30
+  &&!!s&&["accuracy","causal","mechanism","transfer","explanation"].every(k=>Number.isInteger(s[k])&&Number(s[k])>=0&&Number(s[k])<=4)
+  &&Number.isInteger(a.confidence)&&Number(a.confidence)>=1&&Number(a.confidence)<=5
+  &&typeof a.createdAt==="string"&&Number.isFinite(Date.parse(a.createdAt))
+  &&Number.isFinite(a.score)&&Number(a.score)>=0&&Number(a.score)<=100
+  &&Array.isArray(a.misconceptions)&&a.misconceptions.every(x=>typeof x==="string")
+  &&["repair","developing","provisional"].includes(String(a.status));
+}
 export const masteryDimensions:{key:MasteryDimension;label:string;question:string;weight:number;repair:string}[]=[
  {key:"accuracy",label:"دقت علمی",question:"آیا اصطلاحات، واقعیت‌ها و روابط علمی درست‌اند؟",weight:3,repair:"یک توضیح کوتاه از مفهوم اصلی بنویس و هر اصطلاح را با تعریف دقیق و یک مثال معتبر تطبیق بده."},
  {key:"causal",label:"استدلال علّی",question:"آیا چرایی و رابطه علت و معلولی را توضیح می‌دهی؟",weight:3,repair:"زنجیره «عامل ← تغییر ← پیامد» را بنویس و برای هر پیکان دلیل علمی ذکر کن."},
@@ -36,7 +48,7 @@ export function remediationForAttempt(attempt:MasteryAttempt){
 export function masteryHistoryKey(chapterId:string){return "bioacademy.mastery.v1:"+chapterId;}
 export function appendMasteryAttempt(store:{getItem(key:string):string|null;setItem(key:string,value:string):void},attempt:MasteryAttempt):MasteryAttempt[]{
  const key=masteryHistoryKey(attempt.chapterId);let history:MasteryAttempt[]=[];
- try{const parsed=JSON.parse(store.getItem(key)||"[]");if(Array.isArray(parsed))history=parsed.filter(x=>x&&x.chapterId===attempt.chapterId&&Number.isFinite(x.score));}catch{}
+ try{const parsed=JSON.parse(store.getItem(key)||"[]");if(Array.isArray(parsed))history=parsed.filter(x=>isMasteryAttempt(x,attempt.chapterId));}catch{}
  history.push(attempt);history=history.slice(-20);store.setItem(key,JSON.stringify(history));return history;
 }
 export function masteryTrend(history:MasteryAttempt[]){if(history.length<2)return "insufficient-data";const delta=history[history.length-1].score-history[history.length-2].score;return delta>=5?"improving":delta<=-5?"declining":"stable";}
