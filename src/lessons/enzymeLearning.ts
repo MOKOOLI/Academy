@@ -9,7 +9,7 @@ export function classifyInhibition(kmChange:"up"|"same"|"down",vmaxChange:"up"|"
  if(kmChange==="up"&&vmaxChange==="same")return "competitive";
  if(kmChange==="same"&&vmaxChange==="down")return "pure-noncompetitive";
  if(kmChange==="down"&&vmaxChange==="down")return "uncompetitive";
- if(kmChange!=="same"||vmaxChange!=="same")return "mixed";
+ if(vmaxChange==="down"&&(kmChange==="up"||kmChange==="down"))return "mixed";
  return "unclassified";
 }
 export function gradeEnzymeQuiz(lesson:EnzymeLessonPack,answers:Record<string,number>):EnzymeQuizResult{
