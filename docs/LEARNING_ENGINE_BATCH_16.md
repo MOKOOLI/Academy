@@ -8,7 +8,7 @@
 - Each lesson includes four measurable objectives, four substantial explanatory sections, bilingual takeaways, four four-option retrieval questions with corrective feedback, a transfer case, and references.
 - Integrated all three drafts into the chapter learning-plan renderer and updated only the matching registry entries.
 - Added a photosynthesis limiting-factor explorer with light, CO₂, and temperature controls. Its intentionally simplified multiplicative assumptions and omissions are disclosed in the UI.
-- Expanded cumulative interleaved retrieval from 20 questions across 10 chapters to 26 questions across 13 chapters, retaining two questions per chapter and chapter-level diagnostics.
+- Expanded cumulative interleaved retrieval from 20 questions across 10 chapters to 32 questions across 16 chapters, retaining two questions per chapter and chapter-level diagnostics.
 - Added automated checks for bilingual alignment, section structure, answer keys, registry consistency, and cumulative coverage.
 
 ## Scientific scope and limitations
