@@ -1,4 +1,4 @@
-import {useMemo,useState} from "react";
+import {useState} from "react";
 import registry from "../../data/book_chapters.json";
 import {buildLearningDashboard,readDashboardStorage,type DashboardChapter} from "../learningDashboard";
 const chapters:DashboardChapter[]=(registry as {books:{id:string;title:string;chapters:{id:string;title:string}[]}[]}).books.flatMap(b=>b.chapters.map(c=>({id:c.id,title:c.title,bookId:b.id,bookTitle:b.title,steps:["retrieval","explain","visual","mechanism","worked","interleave","transfer","teachback"]})));
