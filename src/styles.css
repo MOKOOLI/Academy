@@ -144,3 +144,5 @@
 .assessment-history-summary small{color:#8294a3;line-height:1.8}
 .cumulative-review .cumulative-diagnostics{max-height:460px;overflow:auto}
 @media(max-width:760px){.assessment-history-summary>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.module-loading{margin:24px auto;padding:18px 22px;max-width:520px;border:1px solid var(--line);border-radius:12px;background:#102330;color:#a9d8cb;text-align:center;font-size:12px}
