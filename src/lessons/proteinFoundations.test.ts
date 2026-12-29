@@ -1,13 +1,14 @@
 import {describe,it,expect} from "vitest";
-import {aminoAcidLesson,proteinStructureLesson,countIonizableResidues,estimateProteinNetCharge,gradeProteinQuiz,validateProteinLesson,appendProteinQuizAttempt,readProteinQuizHistory,proteinQuizHistoryKey,isProteinQuizAttempt,scheduleProteinQuizReview} from "./proteinFoundations";
+import {aminoAcidLesson,proteinStructureLesson,proteinFunctionLesson,countIonizableResidues,estimateProteinNetCharge,singleSiteBindingFraction,hillBindingFraction,gradeProteinQuiz,validateProteinLesson,appendProteinQuizAttempt,readProteinQuizHistory,proteinQuizHistoryKey,isProteinQuizAttempt,scheduleProteinQuizReview} from "./proteinFoundations";
 
 describe("bilingual original protein learning units",()=>{
-  it("validates both authored lesson packs",()=>{
+  it("validates all three authored lesson packs",()=>{
     expect(validateProteinLesson(aminoAcidLesson)).toBe(true);
     expect(validateProteinLesson(proteinStructureLesson)).toBe(true);
+    expect(validateProteinLesson(proteinFunctionLesson)).toBe(true);
   });
   it("keeps objectives, section identifiers, and quiz answer keys aligned across languages",()=>{
-    for(const pack of [aminoAcidLesson,proteinStructureLesson]){
+    for(const pack of [aminoAcidLesson,proteinStructureLesson,proteinFunctionLesson]){
       expect(pack.objectivesEn).toHaveLength(pack.objectivesFa.length);
       expect(new Set(pack.sections.map(x=>x.id)).size).toBe(pack.sections.length);
       expect(pack.questionsEn.map(x=>x.id)).toEqual(pack.questionsFa.map(x=>x.id));
@@ -83,5 +84,22 @@ describe("protein quiz to spaced-review integration",()=>{
     expect(()=>scheduleProteinQuizReview(store,proteinStructureLesson,101,3)).toThrow("percentage");
     expect(()=>scheduleProteinQuizReview({getItem:()=>null,setItem:()=>{}},proteinStructureLesson,80,0)).toThrow("Confidence");
     expect(()=>scheduleProteinQuizReview(store,proteinStructureLesson,80,3)).toThrow("spaced-review schedule");
+  });
+});
+
+describe("protein ligand-binding models",()=>{
+  it("calculates single-site fractional saturation",()=>{
+    expect(singleSiteBindingFraction(2,2)).toBe(0.5);
+    expect(singleSiteBindingFraction(0,2)).toBe(0);
+    expect(singleSiteBindingFraction(200,2)).toBeCloseTo(0.9901,3);
+    expect(()=>singleSiteBindingFraction(-1,2)).toThrow();
+    expect(()=>singleSiteBindingFraction(1,0)).toThrow();
+  });
+  it("models Hill-curve steepness without claiming a site count",()=>{
+    expect(hillBindingFraction(2,2,1)).toBe(0.5);
+    expect(hillBindingFraction(0,2,2)).toBe(0);
+    expect(hillBindingFraction(1,2,2)).toBeLessThan(singleSiteBindingFraction(1,2));
+    expect(hillBindingFraction(4,2,2)).toBeGreaterThan(singleSiteBindingFraction(4,2));
+    expect(()=>hillBindingFraction(1,2,0)).toThrow();
   });
 });
