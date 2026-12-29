@@ -163,3 +163,7 @@
 .daily-study-plan li>strong{white-space:nowrap;color:#f0d18b;font-size:10px}
 .daily-plan-empty{margin:0;padding:12px;border-radius:9px;background:#0d202a;color:#b6cbd0;font-size:10px;line-height:1.8}
 @media(max-width:620px){.daily-study-plan{padding:13px}.daily-study-plan>header{flex-direction:column}.daily-study-plan>header>strong{align-self:flex-start}.daily-study-plan li{align-items:flex-start}}
+
+.skip-link{position:fixed;z-index:1000;top:8px;inset-inline-start:8px;padding:10px 14px;border-radius:8px;background:#f0d18b;color:#102a32;font-weight:700;transform:translateY(-160%);transition:transform .15s ease}
+.skip-link:focus{transform:translateY(0);outline:3px solid #77d9bb;outline-offset:3px}
+.notification-indicator{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;color:var(--muted);border:1px solid var(--line);border-radius:10px}
