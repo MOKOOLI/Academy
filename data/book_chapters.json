@@ -137,7 +137,7 @@
           "id": "lehninger-13",
           "number": 13,
           "title": "Introduction to Metabolism",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
@@ -151,21 +151,21 @@
           "id": "lehninger-15",
           "number": 15,
           "title": "The Metabolism of Glycogen in Animals",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
           "id": "lehninger-16",
           "number": 16,
           "title": "The Citric Acid Cycle",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
           "id": "lehninger-17",
           "number": 17,
           "title": "Fatty Acid Catabolism",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
