@@ -5,7 +5,7 @@ const due=(id:string,date:string):DueChapter=>({chapterId:id,chapterTitle:"Chapt
 const weak=(id:string,score:number):WeakChapter=>({chapterId:id,chapterTitle:"Chapter "+id,bookTitle:"Biochemistry",score,status:"repair",weakDimensions:["causal"],trend:"stable"});
 describe("explainable daily study plan",()=>{
  it("prioritizes due reviews before remediation and stays within the time budget",()=>{
-  const p=buildDailyStudyPlan({due:[due("later","2027-01-03T00:00:00Z"),due("earlier","2026-01-01T00:00:00Z")],needsWork:[weak("weak",20),weak("less-weak",60)],availableMinutes:16});
+  const p=buildDailyStudyPlan({due:[due("later","2027-01-03T00:00:00Z"),due("earlier","2026-01-01T00:00:00Z")],needsWork:[weak("weak",20),weak("less-weak",60)],availableMinutes:16,now:new Date("2026-12-29T00:00:00Z")});
   expect(p.tasks.map(x=>x.id)).toEqual(["review:earlier","review:later","repair:weak"]);
   expect(p).toMatchObject({availableMinutes:16,plannedMinutes:16,remainingMinutes:0,reviewCount:2,remediationCount:1});
  });
