@@ -6,7 +6,10 @@ export function EnzymeLesson(){
  const [submitted,setSubmitted]=useState(false);
  const result=useMemo(()=>submitted?gradeEnzymeQuiz(enzymeLesson,answers):null,[submitted,answers]);
  const [vmax,setVmax]=useState(120),[km,setKm]=useState(2),[substrate,setSubstrate]=useState(2),[kmChange,setKmChange]=useState<"up"|"same"|"down">("up"),[vmaxChange,setVmaxChange]=useState<"up"|"same"|"down">("same");
- const rate=michaelisMentenRate(vmax,km,substrate);\n const curve=sampleMichaelisMentenCurve(vmax,km);\n const curvePoints=curve.map(p=>`${p.substrate/30*300},${120-p.rate/vmax*100}`).join(" ");\n const markerX=substrate/30*300,markerY=120-rate/vmax*100,kmX=km/30*300;
+ const rate=michaelisMentenRate(vmax,km,substrate);
+ const curve=sampleMichaelisMentenCurve(vmax,km);
+ const curvePoints=curve.map(p=>`${p.substrate/30*300},${108-p.rate/vmax*96}`).join(" ");
+ const markerX=substrate/30*300,markerY=108-rate/vmax*96,kmX=km/30*300;
  const inhibition=classifyInhibition(kmChange,vmaxChange);
  const inhibitionLabels={competitive:"مهار رقابتی", "pure-noncompetitive":"مهار نارقابتی خالص",uncompetitive:"مهار uncompetitive",mixed:"مهار مختلط",unclassified:"الگوی مشخصی از این چهار حالت نیست"};
  const setAnswer=(id:string,index:number)=>{setAnswers(old=>({...old,[id]:index}));setSubmitted(false);};
