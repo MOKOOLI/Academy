@@ -214,35 +214,35 @@
           "id": "lehninger-24",
           "number": 24,
           "title": "Genes and Chromosomes",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
           "id": "lehninger-25",
           "number": 25,
           "title": "DNA Metabolism",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
           "id": "lehninger-26",
           "number": 26,
           "title": "RNA Metabolism",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
           "id": "lehninger-27",
           "number": 27,
           "title": "Protein Metabolism",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
           "id": "lehninger-28",
           "number": 28,
           "title": "Regulation of Gene Expression",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         }
       ],
