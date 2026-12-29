@@ -5,8 +5,9 @@ import {advancedMetabolismLessons} from "./advancedMetabolism";
 import {synthesisAndIntegrationLessons} from "./synthesisAndIntegration";
 import {molecularInformationLessons} from "./molecularInformation";
 import {biochemicalSignalingLesson} from "./biochemicalSignaling";
+import {foundationalLessons} from "./foundations";
 export type InterleavedItem={id:string;chapterId:string;chapterTitleFa:string;chapterTitleEn:string;question:MetabolicQuestion;sourceIndex:number};
-const packs:MetabolicLesson[]=[...metabolicLessons,...macromoleculeLessons,...integratedMetabolismLessons,...advancedMetabolismLessons,...synthesisAndIntegrationLessons,...molecularInformationLessons,biochemicalSignalingLesson];
+const packs:MetabolicLesson[]=[...foundationalLessons,...metabolicLessons,...macromoleculeLessons,...integratedMetabolismLessons,...advancedMetabolismLessons,...synthesisAndIntegrationLessons,...molecularInformationLessons,biochemicalSignalingLesson];
 export type AdaptiveSetOptions={seed?:number;perChapter?:number;focusChapterIds?:string[];extraFocusedQuestions?:number};
 export function buildAdaptiveInterleavedSet({seed=0,perChapter=2,focusChapterIds=[],extraFocusedQuestions=1}:AdaptiveSetOptions={}):InterleavedItem[]{
  if(!Number.isInteger(seed)||seed<0||!Number.isInteger(perChapter)||perChapter<1||perChapter>4||!Number.isInteger(extraFocusedQuestions)||extraFocusedQuestions<0||extraFocusedQuestions>2)throw new Error("Invalid adaptive-set parameters.");
