@@ -1,7 +1,8 @@
 import {metabolicLessons,type MetabolicLesson,type MetabolicQuestion} from "./metabolicFoundations";
 import {macromoleculeLessons} from "./macromoleculeFoundations";
+import {integratedMetabolismLessons} from "./integratedMetabolism";
 export type InterleavedItem={id:string;chapterId:string;chapterTitleFa:string;chapterTitleEn:string;question:MetabolicQuestion;sourceIndex:number};
-const packs:MetabolicLesson[]=[...metabolicLessons,...macromoleculeLessons];
+const packs:MetabolicLesson[]=[...metabolicLessons,...macromoleculeLessons,...integratedMetabolismLessons];
 export function buildInterleavedSet(seed=0,perChapter=2):InterleavedItem[]{
  if(!Number.isInteger(seed)||seed<0||!Number.isInteger(perChapter)||perChapter<1||perChapter>4)throw new Error("Invalid interleaved-set parameters.");
  return packs.flatMap(pack=>{const offset=seed%pack.questions.length;return Array.from({length:perChapter},(_,i)=>{const sourceIndex=(offset+i)%pack.questions.length;const question=pack.questions[sourceIndex];return {id:pack.chapterId+":"+question.id,chapterId:pack.chapterId,chapterTitleFa:pack.titleFa,chapterTitleEn:pack.titleEn,question,sourceIndex};});});
