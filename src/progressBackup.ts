@@ -8,10 +8,10 @@ const exactKeys=["bioacademy.chapter-learning.v1","bioacademy.chapter-reviews.v1
 const prefixes=["bioacademy.mastery.v1:","bioacademy.mechanism-map.v1:","bioacademy.protein-quiz.v1:","bioacademy.enzyme-quiz.v1:"];
 export function isExportableProgressKey(key:string):boolean{return exactKeys.includes(key)||prefixes.some(prefix=>key.startsWith(prefix)&&key.length>prefix.length);}
 function validateValue(key:string,value:unknown):boolean{
- if(typeof value!=="string")return false;let parsed:unknown;try{parsed=JSON.parse(value);}catch{return false;}
+ if(typeof value!=="string")return false;if(key==="bioacademy.locale.v1")return value==="fa"||value==="en";let parsed:unknown;try{parsed=JSON.parse(value);}catch{return false;}
  if(key==="bioacademy.chapter-learning.v1"){const p=parsed as {completed?:unknown};return !!p&&typeof p==="object"&&Array.isArray(p.completed)&&p.completed.every(x=>typeof x==="string");}
  if(key==="bioacademy.chapter-reviews.v1")return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&typeof x.chapterId==="string"&&Number.isInteger(x.lastGrade)&&x.lastGrade>=0&&x.lastGrade<=4&&Number.isFinite(Date.parse(x.dueAt)));
- if(key==="bioacademy.locale.v1")return parsed==="fa"||parsed==="en";
+
  if(key.startsWith("bioacademy.mastery.v1:"))return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&x.chapterId===key.slice("bioacademy.mastery.v1:".length)&&typeof x.answer==="string"&&Number.isFinite(x.score));
  if(key.startsWith("bioacademy.mechanism-map.v1:")){if(!parsed||typeof parsed!=="object")return false;const map=parsed as Record<string,unknown>;return map.chapterId===key.slice("bioacademy.mechanism-map.v1:".length)&&Array.isArray(map.nodes)&&Array.isArray(map.edges);}
  if(key.startsWith("bioacademy.protein-quiz.v1:")||key.startsWith("bioacademy.enzyme-quiz.v1:"))return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&typeof x.chapterId==="string"&&Number.isFinite(x.percent));
