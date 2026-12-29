@@ -53,14 +53,14 @@
           "id": "lehninger-01",
           "number": 1,
           "title": "The Foundations of Biochemistry",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
           "id": "lehninger-02",
           "number": 2,
           "title": "Water, the Solvent of Life",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
