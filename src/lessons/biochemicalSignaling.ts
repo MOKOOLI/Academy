@@ -32,7 +32,7 @@ export function simulateSignaling(x:SignalingInputs):SignalingOutputs{
  const primary=occupancy*x.receptorAbundance/100;
  const signal=primary*x.amplification/50;
  const terminationIndex=x.termination/100;
- const retained=signal*(1-terminationIndex*0.85);
+ const retained=Math.max(0,Math.min(1,signal*(1-terminationIndex*0.85)));
  const camp=x.receptor==="Gs"?retained*100:x.receptor==="Gi"?retained*15:0;
  const ip3Dag=x.receptor==="Gq"?retained*100:0;
  const calcium=x.receptor==="Gq"?Math.min(100,ip3Dag*0.8):x.receptor==="RTK"?retained*15:0;
