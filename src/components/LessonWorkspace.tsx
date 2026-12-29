@@ -8,7 +8,7 @@ import {StudyCoach} from "./StudyCoach";
 import {useI18n} from "../i18n";
 type Props={onBack:()=>void};
 export function LessonWorkspace({onBack}:Props){
- const {locale}=useI18n();const en=locale==="en";const content=en?lipidLessonEnglish:lipidLesson;const activeQuestions=en?questionsEn:questions;
+ const {locale}=useI18n();const en=locale==="en";const content=en?lipidLessonEnglish:{title:lipidLesson.titleFa,objectives:lipidLesson.objectives,sections:lipidLesson.sections.map(s=>({id:s.id,title:s.titleFa,body:s.body,takeaways:s.takeaways}))};const activeQuestions=en?questionsEn:questions;
  const [section,setSection]=useState<string>(lipidLesson.sections[0].id),[answers,setAnswers]=useState<Record<string,number>>({}),[revealed,setRevealed]=useState<Record<string,boolean>>({}),[confidence,setConfidence]=useState(3),[completed,setCompleted]=useState(()=>loadProgress().completed);
  const current=useMemo(()=>content.sections.find(s=>s.id===section)??content.sections[0],[section,content]);
  const score=activeQuestions.reduce((n,q)=>n+(answers[q.id]===q.answer?1:0),0);
