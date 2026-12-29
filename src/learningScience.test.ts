@@ -18,3 +18,10 @@ describe("learning science engine",()=>{
  it("rejects invalid confidence",()=>expect(()=>confidenceCalibration(true,6)).toThrow());
  it("selects only due records",()=>expect(dueReviewRecords([base,{...base,topic:"later",dueAt:"2099-01-01T00:00:00.000Z"}],new Date("2026-01-03")).map(x=>x.topic)).toEqual(["beta"]));
 });
+
+import {rubricToRetrievalGrade} from "./learningScience";
+describe("accuracy-gated retrieval grading",()=>{
+ it("does not count a response as successful when scientific accuracy is zero",()=>expect(rubricToRetrievalGrade({accuracy:0,causalReasoning:2,mechanismSequence:2,transfer:2})).toBe(0));
+ it("caps partially accurate explanations at partial retrieval",()=>expect(rubricToRetrievalGrade({accuracy:1,causalReasoning:2,mechanismSequence:2,transfer:2})).toBe(2));
+ it("allows a fully accurate and complete explanation to reach the top grade",()=>expect(rubricToRetrievalGrade({accuracy:2,causalReasoning:2,mechanismSequence:2,transfer:2})).toBe(4));
+});
