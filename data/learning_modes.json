@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "modes": [
+    {
+      "id": "rapid",
+      "title": {
+        "fa": "یادگیری سریع",
+        "en": "Rapid learning"
+      },
+      "goal": "فشرده‌سازی زمان بدون حذف پیش‌نیازهای ضروری",
+      "required": [
+        "objectives",
+        "concept-map",
+        "annotated-visual",
+        "worked-example",
+        "retrieval-check"
+      ]
+    },
+    {
+      "id": "deep",
+      "title": {
+        "fa": "یادگیری عمیق",
+        "en": "Deep learning"
+      },
+      "goal": "ساخت مدل ذهنی علّی و توانایی انتقال",
+      "required": [
+        "full-explanation",
+        "mechanism",
+        "comparison",
+        "misconception-check",
+        "cumulative-practice"
+      ]
+    },
+    {
+      "id": "research",
+      "title": {
+        "fa": "تسلط پژوهشی",
+        "en": "Research mastery"
+      },
+      "goal": "ارزیابی انتقادی شواهد و اتصال مکانیسم به پژوهش",
+      "required": [
+        "primary-literature",
+        "study-design",
+        "bias-and-limitations",
+        "evidence-appraisal",
+        "research-question"
+      ]
+    }
+  ]
+}
