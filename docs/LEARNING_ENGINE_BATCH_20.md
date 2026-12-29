@@ -21,5 +21,6 @@
 - Roadmap counts are unchanged until task-level audit evidence supports new completion claims.
 
 ## Verification
-- Pull-request CI must pass TypeScript, all Vitest tests, production build, and dependency audit before merge.
-- Main-branch CI must also pass before the batch is described as fully verified.
+- PR CI run `52513547780` passed on commit `2cc170dcca72bab3111e65ee5f25d7e983be4be5`: TypeScript, 28 test files / 245 tests, production build, and dependency audit (0 vulnerabilities).
+- The minified initial entry chunk is 173.39 KB (57.00 KB gzip), down from 582.34 KB (168.70 KB gzip) before lazy-loading; the prior >500 KB chunk warning is no longer emitted.
+- Main-branch CI remains required after merge.
