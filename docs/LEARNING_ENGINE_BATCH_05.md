@@ -23,10 +23,10 @@ This batch closes a gap between the chapter-level review scheduler, the dashboar
 
 ## Verification
 
-- GitHub Actions run 105 passed: TypeScript typecheck, 11 test files, 108 tests, production build and dependency audit.
+- GitHub Actions run 111 passed on Node.js 24.24.0 / npm 11.21.3: TypeScript typecheck, 11 test files, 108 tests, production build and dependency audit.
 - The npm audit step reports **0 vulnerabilities** after the compatible Vite/Vitest security upgrade.
 - Intermediate UI runs 95–96 failed because the App callback had not yet been updated to the new chapter-specific queue contract; the subsequent integration snapshots passed.
-- The CI runner still emits a Node.js 20 deprecation warning for actions/checkout@v4 and actions/setup-node@v4; this is tracked separately.
+- Updated actions/checkout to v5 and actions/setup-node to v6 (both run on Node 24); the final CI run no longer emits the Node.js 20 action-runtime deprecation warning.\n- Two intermediate attempts on Node 22 failed during npm dependency resolution with an npm Arborist `edgesOut` error; switching CI to Node 24/npm 11 resolved it, and the full pipeline passed.
 
 ## Scope honesty
 
