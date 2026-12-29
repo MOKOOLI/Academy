@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
+      - name: Pin stable npm client for dependency resolution
+        run: npm install --global npm@10.8.2
       - run: npm install
       - name: Summarize dependency audit
         run: |
