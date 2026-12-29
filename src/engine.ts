@@ -9,12 +9,18 @@ export const questions:Question[]=[
 {id:"lipid-q7",topic:"ketone",prompt:"چرا کبد اجسام کتونی تولید می‌کند اما مصرف نمی‌کند؟",choices:["فاقد میتوکندری است","آنزیم thiophorase/SCOT را ندارد","فاقد acetyl-CoA است","اجسام کتونی از غشا عبور نمی‌کنند"],answer:1,why:"کبد آنزیم succinyl-CoA:3-oxoacid CoA transferase (SCOT) را ندارد."},
 {id:"lipid-q8",topic:"synthesis",prompt:"کدام کوفاکتور کاهنده برای سنتز اسید چرب لازم است؟",choices:["FADH₂","NADH","NADPH","FMN"],answer:2,why:"Fatty acid synthase از NADPH به‌عنوان دهنده قدرت کاهندگی استفاده می‌کند."}
 ];
+export const questionsEn:Question[]=[
+{id:"lipid-q1",topic:"digestion",prompt:"What is the main role of bile salts in fat digestion?",choices:["Direct hydrolysis of ester bonds","Emulsification and increased surface area","ATP production for lipase","Conversion of fatty acids to acyl-CoA"],answer:1,why:"Bile salts emulsify fat and increase surface area; hydrolysis is performed mainly by lipases."},
+{id:"lipid-q2",topic:"transport",prompt:"Which particle mainly transports dietary triacylglycerol from the intestine?",choices:["LDL","HDL","Chylomicron","VLDL"],answer:2,why:"Chylomicrons are assembled in enterocytes and transport dietary lipids through lymph and then blood."},
+{id:"lipid-q3",topic:"mobilization",prompt:"During fasting, which signal generally stimulates adipose lipolysis?",choices:["Increased insulin","Decreased cAMP","Catecholamine/cAMP/PKA pathway activation","Inhibition of HSL and ATGL"],answer:2,why:"Catecholamine signaling through cAMP/PKA promotes lipolysis; insulin is inhibitory."},
+{id:"lipid-q4",topic:"activation",prompt:"Which step is inhibited by malonyl-CoA?",choices:["CPT-I","Pancreatic lipase","ACC","Thiolase"],answer:0,why:"Malonyl-CoA inhibits CPT-I and limits entry of long-chain acyl groups into mitochondria."},
+{id:"lipid-q5",topic:"beta",prompt:"During each typical beta-oxidation cycle, by how many carbons is the acyl chain shortened?",choices:["One","Two","Three","Four"],answer:1,why:"Each cycle releases one two-carbon unit as acetyl-CoA."},
+{id:"lipid-q6",topic:"beta",prompt:"How many beta-oxidation cycles are required for palmitoyl-CoA?",choices:["6","7","8","16"],answer:1,why:"For saturated even-chain C16, cycles = n/2 − 1 = 7."},
+{id:"lipid-q7",topic:"ketone",prompt:"Why does the liver produce ketone bodies but not consume them?",choices:["It lacks mitochondria","It lacks thiophorase/SCOT","It lacks acetyl-CoA","Ketone bodies cannot cross membranes"],answer:1,why:"The liver lacks succinyl-CoA:3-oxoacid CoA transferase (SCOT), required for ketone-body utilization."},
+{id:"lipid-q8",topic:"synthesis",prompt:"Which reducing cofactor is required for fatty-acid synthesis?",choices:["FADH2","NADH","NADPH","FMN"],answer:2,why:"Fatty-acid synthase uses NADPH as a source of reducing equivalents."}
+];
 export function gradeQuestion(q:Question,selected:number){const correct=selected===q.answer;return {correct,explanation:q.why,earned:correct?1:0};}
 export function betaOxidationSummary(carbonCount:number){if(!Number.isInteger(carbonCount)||carbonCount<4||carbonCount%2!==0)throw new Error("Only even-chain saturated fatty acids (C4+) are supported in this model.");return {cycles:carbonCount/2-1,acetylCoA:carbonCount/2,nadh:carbonCount/2-1,fadh2:carbonCount/2-1};}
 export type MasteryRecord={topic:string;attempts:number;correct:number;confidence:number;lastSeen:string;dueAt:string;intervalDays:number};
-export function nextReview(record:MasteryRecord,wasCorrect:boolean,confidence:number,now=new Date()):MasteryRecord{
- const intervalDays=wasCorrect?Math.min(30,Math.max(1,Math.round(record.intervalDays*(confidence>=4?2.2:1.25)))):1;
- const due=new Date(now);due.setDate(due.getDate()+intervalDays);
- return {...record,attempts:record.attempts+1,correct:record.correct+(wasCorrect?1:0),confidence,lastSeen:now.toISOString(),dueAt:due.toISOString(),intervalDays};
-}
+export function nextReview(record:MasteryRecord,wasCorrect:boolean,confidence:number,now=new Date()):MasteryRecord{const intervalDays=wasCorrect?Math.min(30,Math.max(1,Math.round(record.intervalDays*(confidence>=4?2.2:1.25)))):1;const due=new Date(now);due.setDate(due.getDate()+intervalDays);return {...record,attempts:record.attempts+1,correct:record.correct+(wasCorrect?1:0),confidence,lastSeen:now.toISOString(),dueAt:due.toISOString(),intervalDays};}
 export function masteryPercent(records:MasteryRecord[]){if(!records.length)return 0;return Math.round(records.reduce((s,r)=>s+(r.attempts?100*r.correct/r.attempts:0),0)/records.length);}
