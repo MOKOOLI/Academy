@@ -30,5 +30,5 @@
 
 ## Verification
 
-- GitHub Actions verification is being run against the latest main commit after this batch. Earlier CI runs do not verify subsequent commits.
+- GitHub Actions run #228 passed on final commit `cffdf9370558d96faae34bab1b1f5a09abcbb6bb`: 16 test files, 158 tests, TypeScript typecheck, production build, and npm audit with zero vulnerabilities.
 - Two intermediate CI failures were caused by stale registry assertions and a literal newline typo in the quiz component; both were corrected. The final report will use only the run on the final commit.
