@@ -6,8 +6,11 @@ export function readChapterReviewQueue(store:{getItem(key:string):string|null},c
  let records:ChapterReviewRecord[]=[];
  try{const parsed=JSON.parse(store.getItem("bioacademy.chapter-reviews.v1")||"[]");if(Array.isArray(parsed))records=parsed.filter(isChapterReviewRecord);}catch{}
  const byId=new Map(chapters.map(c=>[c.id,c]));
+ const latestByChapter=new Map<string,ChapterReviewRecord>();
+ for(const record of records){if(!byId.has(record.chapterId))continue;const old=latestByChapter.get(record.chapterId);if(!old||Date.parse(record.lastReviewedAt||record.dueAt)>=Date.parse(old.lastReviewedAt||old.dueAt))latestByChapter.set(record.chapterId,record);}
+ const known=[...latestByChapter.values()];
  const decorate=(items:ChapterReviewRecord[])=>items.flatMap(r=>{const chapter=byId.get(r.chapterId);return chapter?[{...r,chapterTitle:chapter.title,bookTitle:chapter.bookTitle}]:[];});
- const due=decorate(dueChapterReviews(records,now));
- const upcoming=decorate(records.filter(r=>Date.parse(r.dueAt)>now.getTime()).sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt)));
- return {due,upcoming,total:records.length};
+ const due=decorate(dueChapterReviews(known,now));
+ const upcoming=decorate(known.filter(r=>Date.parse(r.dueAt)>now.getTime()).sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt)));
+ return {due,upcoming,total:known.length};
 }
