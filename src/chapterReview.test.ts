@@ -17,6 +17,6 @@ describe("chapter spaced-retrieval scheduler",()=>{
  it("rejects a review record belonging to another chapter",()=>expect(()=>scheduleChapterReview(prior,"c2",3,3,false)).toThrow("another chapter"));
  it("rejects malformed prior review state instead of propagating it",()=>expect(()=>scheduleChapterReview({...prior,repetitions:-1},"c1",3,3,false)).toThrow("invalid"));
  it("rejects invalid grade, chapter id and clock values",()=>{expect(()=>scheduleChapterReview(prior,"c1",5 as any,3,false)).toThrow();expect(()=>scheduleChapterReview(undefined," ",3,3,false)).toThrow();expect(()=>scheduleChapterReview(undefined,"c1",3,3,false,new Date("invalid"))).toThrow();});
- it("validates persisted records before exposing them as due",()=>expect(dueChapterReviews([{...prior,confidence:8} as any,new Date("2026-01-02")).map(x=>x.chapterId)).toEqual([]));
+ it("validates persisted records before exposing them as due",()=>expect(dueChapterReviews([{...prior,confidence:8} as any],new Date("2026-01-02")).map(x=>x.chapterId)).toEqual([]));
  it("keeps UTC day boundaries deterministic",()=>expect(scheduleChapterReview(undefined,"c1",0,3,false,new Date("2026-01-01T23:30:00.000Z")).dueAt).toBe("2026-01-02T23:30:00.000Z"));
 });
