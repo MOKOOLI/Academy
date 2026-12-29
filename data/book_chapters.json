@@ -95,14 +95,14 @@
           "id": "lehninger-07",
           "number": 7,
           "title": "Carbohydrates and Glycobiology",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
           "id": "lehninger-08",
           "number": 8,
           "title": "Nucleotides and Nucleic Acids",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
@@ -144,7 +144,7 @@
           "id": "lehninger-14",
           "number": 14,
           "title": "Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
