@@ -3,7 +3,7 @@ import registry from "../data/book_chapters.json";
 describe("complete textbook chapter registry",()=>{
  it("keeps all 19 reference books represented",()=>expect(registry.books).toHaveLength(19));
  it("has unique stable book and chapter identifiers",()=>{const ids=registry.books.map(b=>b.id);expect(new Set(ids).size).toBe(ids.length);const ch=registry.books.flatMap(b=>b.chapters.map(c=>c.id));expect(new Set(ch).size).toBe(ch.length);});
- it("indexes chapter lists verified in this batch",()=>{const counts={lehninger:28,lodish:25,alberts:24,tietz:50,baynes:43,karp:18,devlin:27,voet:26,essential-cell:20,janeway:16};for(const [id,count] of Object.entries(counts))expect(registry.books.find(b=>b.id===id)?.chapterCount).toBe(count);});
+ it("indexes chapter lists verified in this batch",()=>{const counts={lehninger:28,lodish:25,alberts:24,tietz:50,baynes:43,karp:18,devlin:27,voet:26,"essential-cell":20,janeway:16};for(const [id,count] of Object.entries(counts))expect(registry.books.find(b=>b.id===id)?.chapterCount).toBe(count);});
  it("keeps aggregate chapter count aligned with indexed records",()=>expect(registry.books.reduce((sum,b)=>sum+b.chapterCount,0)).toBe(351));
  it("marks Harper's partial chapter list without pretending it is complete",()=>{const b=registry.books.find(x=>x.id==="harper");expect(b?.status).toBe("partial-chapter-list-verified");expect(b?.chapters.map(x=>x.number)).toEqual([1,2,3,4,5,8,9]);});
  it("does not invent chapters for books whose edition TOC is pending",()=>expect(registry.books.filter(b=>b.status==="toc-pending-verification").every(b=>b.chapters.length===0)).toBe(true));
