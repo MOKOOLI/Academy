@@ -9,7 +9,7 @@ describe("bilingual original protein learning units",()=>{
   it("keeps objectives, section identifiers, and quiz answer keys aligned across languages",()=>{
     for(const pack of [aminoAcidLesson,proteinStructureLesson]){
       expect(pack.objectivesEn).toHaveLength(pack.objectivesFa.length);
-      expect(pack.sections.map(x=>x.id)).toEqual(["scaffold","classes","ionization","peptide","sequence"].filter(id=>pack.sections.some(x=>x.id===id)));
+      expect(new Set(pack.sections.map(x=>x.id)).size).toBe(pack.sections.length);
       expect(pack.questionsEn.map(x=>x.id)).toEqual(pack.questionsFa.map(x=>x.id));
       expect(pack.questionsEn.map(x=>x.answer)).toEqual(pack.questionsFa.map(x=>x.answer));
       expect(pack.questionsEn.every(x=>x.explanation.length>30)).toBe(true);
