@@ -1,11 +1,11 @@
 import {useMemo,useState} from "react";
 import {buildChapterLearningPlan,planProgress,readCompletion,setStepDone} from "../chapterLearning";
-import {chapterReviewReadiness,dueChapterReviews,scheduleChapterReview,type ChapterReviewRecord,type RecallGrade} from "../chapterReview";
+import {chapterReviewReadiness,dueChapterReviews,isChapterReviewRecord,scheduleChapterReview,type ChapterReviewRecord,type RecallGrade} from "../chapterReview";
 import {appendMasteryAttempt,emptyMasteryScores,evaluateChapterMastery,masteryDimensions,remediationForAttempt,type MasteryAttempt,type MasteryScores} from "../chapterMastery";
 import {MechanismMapBuilder} from "./MechanismMapBuilder";
 type Props={bookId:string;bookTitle:string;domain:string;chapter:{id:string;number:number;title:string;learningStatus:string}};
 const REVIEW_KEY="bioacademy.chapter-reviews.v1";
-function readReviews():ChapterReviewRecord[]{try{const value=JSON.parse(localStorage.getItem(REVIEW_KEY)||"[]");return Array.isArray(value)?value.filter((x:any)=>x&&typeof x.chapterId==="string"&&Number.isFinite(Date.parse(x.dueAt))):[];}catch{return [];}}
+function readReviews():ChapterReviewRecord[]{try{const value=JSON.parse(localStorage.getItem(REVIEW_KEY)||"[]");return Array.isArray(value)?value.filter(isChapterReviewRecord):[];}catch{return [];}}
 export function ChapterLearningPlan({bookId,bookTitle,domain,chapter}:Props){
  const plan=useMemo(()=>buildChapterLearningPlan({bookId,bookTitle,domain,chapter}),[bookId,bookTitle,domain,chapter.id]);
  const [tick,setTick]=useState(0),[confidence,setConfidence]=useState(3),[hintUsed,setHintUsed]=useState(false);
