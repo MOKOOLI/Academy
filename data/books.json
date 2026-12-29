@@ -73,16 +73,21 @@
       "id": "voet",
       "title": "Fundamentals of Biochemistry: Life at the Molecular Level",
       "authors": [
+        "Destin Heilman",
+        "Stephen Woski",
         "Donald Voet",
         "Judith G. Voet",
         "Charlotte W. Pratt"
       ],
-      "edition": "6th (verify)",
+      "edition": "6th",
       "publisher": "Wiley",
       "domains": [
         "biochemistry"
       ],
-      "status": "edition-needs-verification"
+      "status": "publisher-verified",
+      "year": 2024,
+      "isbn": "9781119903482",
+      "url": "https://www.wiley.com/en-us/shop/general-chemistry/fundamentals-of-biochemistry-6th-edition-p-9781119903482"
     },
     {
       "id": "baynes",
@@ -91,13 +96,16 @@
         "John W. Baynes",
         "Marek H. Dominiczak"
       ],
-      "edition": "6th (verify)",
+      "edition": "6th",
       "publisher": "Elsevier",
       "domains": [
         "biochemistry",
         "clinical-biochemistry"
       ],
-      "status": "edition-needs-verification"
+      "status": "publisher-verified",
+      "year": 2022,
+      "isbn": "9780323834506",
+      "url": "https://www.uk.elsevierhealth.com/medical-biochemistry-9780323834506.html"
     },
     {
       "id": "marks",
@@ -113,8 +121,8 @@
       ],
       "status": "publisher-verified",
       "year": 2022,
-      "isbn": "9781975150174",
-      "url": "https://shop.lww.com/Marks--Basic-Medical-Biochemistry/p/9781975150174"
+      "isbn": "9781975150143",
+      "url": "https://shop.lww.com/Marks--Basic-Medical-Biochemistry/p/9781975150143"
     },
     {
       "id": "lippincott",
@@ -230,12 +238,15 @@
         "Janet Iwasa",
         "Wallace Marshall"
       ],
-      "edition": "9th (verify)",
+      "edition": "9th",
       "publisher": "Wiley",
       "domains": [
         "cell-biology"
       ],
-      "status": "edition-needs-verification"
+      "status": "publisher-verified",
+      "year": 2021,
+      "isbn": "9781119598169",
+      "url": "https://www.wiley.com/en-us/shop/general-introductory-life-sciences/karp%27s-cell-and-molecular-biology-9th-edition-p-9781119598169"
     },
     {
       "id": "gene",

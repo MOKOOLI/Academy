@@ -401,14 +401,316 @@
         "biochemistry",
         "clinical-biochemistry"
       ],
-      "status": "toc-pending-verification",
+      "status": "chapter-list-verified",
       "source": null,
-      "sourceType": "pending-official-toc",
+      "sourceType": "publisher-official",
       "tocEdition": "6th (verify)",
-      "chapterCount": 0,
+      "chapterCount": 43,
       "sections": [],
-      "chapters": [],
-      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+      "chapters": [
+        {
+          "id": "baynes-01",
+          "number": 1,
+          "title": "Biochemistry and Clinical Medicine: Introduction and Overview",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-02",
+          "number": 2,
+          "title": "Amino Acids and Proteins",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-03",
+          "number": 3,
+          "title": "Carbohydrates and Lipids",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-04",
+          "number": 4,
+          "title": "Membranes and Transport",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-05",
+          "number": 5,
+          "title": "Oxygen Transport",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-06",
+          "number": 6,
+          "title": "Catalytic Proteins - Enzymes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-07",
+          "number": 7,
+          "title": "Vitamins and Minerals",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-08",
+          "number": 8,
+          "title": "Bioenergetics and Oxidative Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-09",
+          "number": 9,
+          "title": "Glycolysis and the Pentose Phosphate Pathway",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-10",
+          "number": 10,
+          "title": "The Tricarboxylic Acid Cycle",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-11",
+          "number": 11,
+          "title": "Fatty Acid and Triglyceride Catabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-12",
+          "number": 12,
+          "title": "Biosynthesis and Storage of Carbohydrate",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-13",
+          "number": 13,
+          "title": "Biosynthesis and Storage of Fatty Acids",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-14",
+          "number": 14,
+          "title": "Biosynthesis of Cholesterol and Steroids",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-15",
+          "number": 15,
+          "title": "Biosynthesis and Degradation of Amino Acids",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-16",
+          "number": 16,
+          "title": "Biosynthesis and Degradation of Nucleotides",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-17",
+          "number": 17,
+          "title": "Complex Carbohydrates: Glycoproteins",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-18",
+          "number": 18,
+          "title": "Complex Lipids",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-19",
+          "number": 19,
+          "title": "The Extracellular Matrix",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-20",
+          "number": 20,
+          "title": "Deoxyribonucleic Acid",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-21",
+          "number": 21,
+          "title": "Ribonucleic Acid",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-22",
+          "number": 22,
+          "title": "Protein Synthesis and Turnover",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-23",
+          "number": 23,
+          "title": "Regulation of Gene Expression: Basic Mechanisms",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-24",
+          "number": 24,
+          "title": "Genomics, Proteomics and Metabolomics",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-25",
+          "number": 25,
+          "title": "Membrane Receptors and Signal Transduction",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-26",
+          "number": 26,
+          "title": "Neurotransmitters",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-27",
+          "number": 27,
+          "title": "Biochemical Endocrinology",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-28",
+          "number": 28,
+          "title": "Cellular Homeostasis: Cell Growth and Cancer",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-29",
+          "number": 29,
+          "title": "Aging",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-30",
+          "number": 30,
+          "title": "Digestion and Absorption of Nutrients: The Gastrointestinal Tract",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-31",
+          "number": 31,
+          "title": "Glucose Homeostasis and Fuel Metabolism: Diabetes Mellitus",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-32",
+          "number": 32,
+          "title": "Nutrients and Diets",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-33",
+          "number": 33,
+          "title": "Lipoprotein Metabolism and Atherogenesis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-34",
+          "number": 34,
+          "title": "Role of Liver in Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-35",
+          "number": 35,
+          "title": "Water and Electrolytes Homeostasis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-36",
+          "number": 36,
+          "title": "The Lung and the Regulation of Hydrogen Ion Concentration (Acid-Base Balance)",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-37",
+          "number": 37,
+          "title": "Muscle: Energy Metabolism, Contraction, and Exercise",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-38",
+          "number": 38,
+          "title": "Bone Metabolism and Calcium Homeostasis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-39",
+          "number": 39,
+          "title": "Neurochemistry",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-40",
+          "number": 40,
+          "title": "Blood and Plasma Proteins",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-41",
+          "number": 41,
+          "title": "Hemostasis and Thrombosis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-42",
+          "number": 42,
+          "title": "Oxidative Stress and Inflammation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "baynes-43",
+          "number": 43,
+          "title": "The Immune Response: Innate and Adaptive Immunity",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
     },
     {
       "id": "marks",
@@ -1275,14 +1577,141 @@
       "domains": [
         "cell-biology"
       ],
-      "status": "toc-pending-verification",
+      "status": "chapter-list-verified",
       "source": null,
-      "sourceType": "pending-official-toc",
+      "sourceType": "publisher-official",
       "tocEdition": "9th (verify)",
-      "chapterCount": 0,
+      "chapterCount": 18,
       "sections": [],
-      "chapters": [],
-      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+      "chapters": [
+        {
+          "id": "karp-01",
+          "number": 1,
+          "title": "Introduction to the Study of Cell and Molecular Biology",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-02",
+          "number": 2,
+          "title": "The Chemical Basis of Life",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-03",
+          "number": 3,
+          "title": "Bioenergetics, Enzymes and Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-04",
+          "number": 4,
+          "title": "The Structure and Function of the Plasma Membrane",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-05",
+          "number": 5,
+          "title": "Aerobic Respiration and the Mitochondrion",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-06",
+          "number": 6,
+          "title": "Photosynthesis and the Chloroplast",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-07",
+          "number": 7,
+          "title": "Interactions Between Cells and Their Environment",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-08",
+          "number": 8,
+          "title": "Cytoplasmic Membrane Systems: Structure, Function, and Membrane Trafficking",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-09",
+          "number": 9,
+          "title": "The Cytoskeleton and Cell Motility",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-10",
+          "number": 10,
+          "title": "The Nature of the Gene and the Genome",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-11",
+          "number": 11,
+          "title": "Gene Expression: From Transcription to Translation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-12",
+          "number": 12,
+          "title": "Control of Gene Expression",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-13",
+          "number": 13,
+          "title": "DNA Replication and Repair",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-14",
+          "number": 14,
+          "title": "Cellular Reproduction",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-15",
+          "number": 15,
+          "title": "Cell Signaling and Signal Transduction: Communication between Cells",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-16",
+          "number": 16,
+          "title": "Cancer",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-17",
+          "number": 17,
+          "title": "The Immune Response",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "karp-18",
+          "number": 18,
+          "title": "Techniques in Cell and Molecular Biology",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
     },
     {
       "id": "gene",
