@@ -4,19 +4,27 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: bioacademy-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: npm install
-      - name: Summarize dependency audit
-        run: |
-          npm audit --json > npm-audit.json || true
-          node -e "const a=require('./npm-audit.json'); for (const [name,v] of Object.entries(a.vulnerabilities||{})) console.log(name+' | '+v.severity+' | '+JSON.stringify(v.range)+' | fix='+JSON.stringify(v.fixAvailable))"
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Enforce dependency security audit
+        run: npm audit --audit-level=high
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Unit and regression tests
+        run: npm test
+      - name: Production build
+        run: npm run build
