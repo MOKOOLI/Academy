@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {enzymeLesson} from "./enzymeLesson";
-import {classifyInhibition,gradeEnzymeQuiz,michaelisMentenRate,sampleMichaelisMentenCurve,validateEnzymeLesson} from "./enzymeLearning";
+import {appendEnzymeQuizAttempt,classifyInhibition,enzymeQuizHistoryKey,gradeEnzymeQuiz,isEnzymeQuizAttempt,michaelisMentenRate,readEnzymeQuizHistory,sampleMichaelisMentenCurve,validateEnzymeLesson} from "./enzymeLearning";
 describe("original enzyme chapter lesson",()=>{
  it("has a structurally complete lesson pack",()=>expect(validateEnzymeLesson(enzymeLesson)).toBe(true));
  it("calculates the half-saturation point",()=>expect(michaelisMentenRate(120,2,2)).toBe(60));
