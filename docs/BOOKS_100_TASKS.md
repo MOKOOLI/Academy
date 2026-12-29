@@ -35,7 +35,7 @@ These implementation and acceptance items describe the delivered chapter-coverag
 - [x] BOOK-028 Index Tietz chapters 8–17
 - [x] BOOK-029 Index Tietz chapters 18–32
 - [x] BOOK-030 Index Tietz chapters 33–46
-- [x] BOOK-031 Index Tietz chapters 47–51
+- [x] BOOK-031 Index Tietz chapters 47–50
 
 ## Verified cell biology books
 - [x] BOOK-032 Index Lodish chapter 1
