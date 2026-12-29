@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {aminoAcidLesson,proteinStructureLesson,countIonizableResidues,estimateProteinNetCharge,gradeProteinQuiz,validateProteinLesson,appendProteinQuizAttempt,readProteinQuizHistory,proteinQuizHistoryKey,isProteinQuizAttempt} from "./proteinFoundations";
+import {aminoAcidLesson,proteinStructureLesson,countIonizableResidues,estimateProteinNetCharge,gradeProteinQuiz,validateProteinLesson,appendProteinQuizAttempt,readProteinQuizHistory,proteinQuizHistoryKey,isProteinQuizAttempt,scheduleProteinQuizReview} from "./proteinFoundations";
 
 describe("bilingual original protein learning units",()=>{
   it("validates both authored lesson packs",()=>{
@@ -66,5 +66,22 @@ describe("protein quiz history",()=>{
   it("surfaces browser storage failures instead of claiming persistence",()=>{
     const answers=Object.fromEntries(proteinStructureLesson.questionsEn.map(q=>[q.id,q.answer]));
     expect(()=>appendProteinQuizAttempt({getItem:()=>null,setItem:()=>{throw new Error("quota");}},proteinStructureLesson,answers)).toThrow("could not be saved");
+  });
+});
+
+describe("protein quiz to spaced-review integration",()=>{
+  it("maps quiz performance and confidence to the shared chapter review queue",()=>{
+    const data=new Map<string,string>();const store={getItem:(k:string)=>data.get(k)||null,setItem:(k:string,v:string)=>data.set(k,v)};
+    const due=scheduleProteinQuizReview(store,aminoAcidLesson,100,5,new Date("2026-01-01T00:00:00.000Z"));
+    expect(due).toMatchObject({chapterId:"lehninger-03",lastGrade:4,confidence:5,intervalDays:3});
+    expect(JSON.parse(data.get("bioacademy.chapter-reviews.v1")||"[]")).toHaveLength(1);
+    const repair=scheduleProteinQuizReview(store,aminoAcidLesson,20,2,new Date("2026-01-02T00:00:00.000Z"));
+    expect(repair).toMatchObject({lastGrade:0,intervalDays:1,lapses:1});
+  });
+  it("rejects invalid score/confidence and reports review-storage failure",()=>{
+    const store={getItem:()=>null,setItem:()=>{throw new Error("quota");}};
+    expect(()=>scheduleProteinQuizReview(store,proteinStructureLesson,101,3)).toThrow("percentage");
+    expect(()=>scheduleProteinQuizReview({getItem:()=>null,setItem:()=>{}},proteinStructureLesson,80,0)).toThrow("Confidence");
+    expect(()=>scheduleProteinQuizReview(store,proteinStructureLesson,80,3)).toThrow("spaced-review schedule");
   });
 });
