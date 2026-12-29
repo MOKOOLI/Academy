@@ -2,7 +2,7 @@
 
 ## Scope
 
-This batch closes a gap between the chapter-level review scheduler, the dashboard and the home-screen review queue. It also hardens local learning records and backup imports.
+This batch closes a gap between the chapter-level review scheduler, the dashboard and the home-screen review queue. It also hardens local learning records, backup imports and the development dependency tree.
 
 ## Implemented
 
@@ -15,18 +15,22 @@ This batch closes a gap between the chapter-level review scheduler, the dashboar
 - Deduplicated duplicate records for a chapter by retaining the latest review event.
 - Rewired the home-screen queue: opening a due item now navigates to the matching book and chapter, not the unrelated lipid demo lesson.
 - Reused chapter-review validation in the chapter plan and learning dashboard.
+- Added guarded review writes with visible quota/storage failure feedback instead of silently claiming success.
 - Added strict runtime validation for mastery history before it is retained or aggregated.
 - Normalized imported/exported progress, deduplicated completion IDs, and filtered malformed mastery/confidence fields.
-- Added regression tests for invalid records, cross-chapter contamination, duplicate records, queue ordering, malformed JSON, backup versions and date boundaries.
+- Added regression tests for invalid records, cross-chapter contamination, duplicate records, queue ordering, malformed JSON, backup versions, safe persistence, write failures and date boundaries.
+- Added an npm audit summary to CI, upgraded Vite to 6.4.6 and Vitest to 4.1.12, and removed the six reported dependency vulnerabilities.
 
 ## Verification
 
-- GitHub Actions runs 90–94 passed for the scheduler, queue, storage and mastery-history changes.
-- UI integration changes were pushed afterward; the latest runs for those commits must pass before this batch is considered fully CI-verified.
-- CI dependency installation continues to report 6 audit findings (3 moderate, 3 critical); no blind dependency upgrades were made.
+- GitHub Actions run 105 passed: TypeScript typecheck, 11 test files, 108 tests, production build and dependency audit.
+- The npm audit step reports **0 vulnerabilities** after the compatible Vite/Vitest security upgrade.
+- Intermediate UI runs 95–96 failed because the App callback had not yet been updated to the new chapter-specific queue contract; the subsequent integration snapshots passed.
+- The CI runner still emits a Node.js 20 deprecation warning for actions/checkout@v4 and actions/setup-node@v4; this is tracked separately.
 
 ## Scope honesty
 
 - The 1,000-item roadmap remains at 54 completed and 946 pending. This batch does not mark unrelated pre-existing roadmap entries complete merely to inflate the count.
 - Review scheduling remains heuristic and local-first; it is not a clinically validated learning-science model.
 - Data remains in the current browser profile. No cloud sync, telemetry, paid API or external service was added.
+- A committed npm lockfile is still missing, so exact transitive dependency reproducibility remains open.
