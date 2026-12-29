@@ -12,3 +12,7 @@
 
 ## Scientific integrity
 The editor validates graph structure, not biochemical correctness. Learners must verify every node and relationship against a trusted source or an expert-reviewed lesson. It does not fabricate chapter-specific pathways from chapter titles.
+
+## CI verification
+- GitHub Actions run #75 passed on the implementation snapshot: TypeScript typecheck, all 10 test files / 90 tests, and production build.
+- The follow-up run for the final documentation-only commit is also being checked.
