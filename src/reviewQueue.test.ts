@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {readChapterReviewQueue} from "./reviewQueue";
+import {readChapterReviewQueue,saveChapterReview} from "./reviewQueue";
 const record=(chapterId:string,dueAt:string)=>({chapterId,repetitions:2,intervalDays:7,dueAt,lastReviewedAt:"2026-01-01T00:00:00.000Z",lastGrade:3 as const,confidence:4,lapses:0});
 const chapters=[{id:"c1",title:"Enzymes",bookTitle:"Biochemistry"},{id:"c2",title:"Membranes",bookTitle:"Cell Biology"}];
 describe("chapter review queue storage adapter",()=>{
@@ -7,5 +7,8 @@ describe("chapter review queue storage adapter",()=>{
  it("orders due and upcoming reviews separately",()=>{const store={getItem:()=>JSON.stringify([record("c2","2026-01-04T00:00:00.000Z"),record("c1","2026-01-02T00:00:00.000Z")])};const q=readChapterReviewQueue(store,chapters,new Date("2026-01-03"));expect(q.due.map(x=>x.chapterId)).toEqual(["c1"]);expect(q.upcoming.map(x=>x.chapterId)).toEqual(["c2"]);});
  it("ignores malformed records, invalid dates and unknown chapter ids",()=>{const store={getItem:()=>JSON.stringify([record("c1","not-a-date"),record("missing","2026-01-01T00:00:00.000Z"),{chapterId:"c2",dueAt:"2026-01-01"}])};const q=readChapterReviewQueue(store,chapters,new Date("2026-01-02"));expect(q.due).toEqual([]);expect(q.upcoming).toEqual([]);expect(q.total).toBe(0);});
  it("keeps only the latest valid record per chapter",()=>{const older={...record("c1","2026-01-03T00:00:00.000Z"),lastReviewedAt:"2026-01-01T00:00:00.000Z"};const newer={...record("c1","2026-01-04T00:00:00.000Z"),lastReviewedAt:"2026-01-02T00:00:00.000Z"};const q=readChapterReviewQueue({getItem:()=>JSON.stringify([older,newer])},chapters,new Date("2026-01-03"));expect(q.total).toBe(1);expect(q.upcoming[0].dueAt).toBe(newer.dueAt);});
+ it("saves a chapter review without overwriting other chapters",()=>{const data=new Map<string,string>([["bioacademy.chapter-reviews.v1",JSON.stringify([record("c1","2026-01-03T00:00:00.000Z"),record("c2","2026-01-04T00:00:00.000Z")])]]);const store={getItem:(k:string)=>data.get(k)||null,setItem:(k:string,v:string)=>data.set(k,v)};const next={...record("c1","2026-01-05T00:00:00.000Z"),repetitions:3};expect(saveChapterReview(store,next)).toBe(true);const q=readChapterReviewQueue(store,chapters,new Date("2026-01-04"));expect(q.total).toBe(2);expect(q.upcoming.find(x=>x.chapterId==="c1")?.dueAt).toBe(next.dueAt);});
+ it("recovers from corrupt storage when saving a valid record",()=>{let value="{bad";const store={getItem:()=>value,setItem:(_k:string,v:string)=>{value=v;}};expect(saveChapterReview(store,record("c1","2026-01-05T00:00:00.000Z"))).toBe(true);expect(JSON.parse(value)).toHaveLength(1);});
+ it("returns false for invalid records or storage write failures",()=>{const bad={...record("c1","2026-01-05T00:00:00.000Z"),confidence:9} as any;expect(saveChapterReview({getItem:()=>null,setItem:()=>{}},bad)).toBe(false);expect(saveChapterReview({getItem:()=>null,setItem:()=>{throw new Error("quota");}},record("c1","2026-01-05T00:00:00.000Z"))).toBe(false);});
  it("recovers from corrupt JSON",()=>expect(readChapterReviewQueue({getItem:()=>"{bad"},chapters).total).toBe(0));
 });
