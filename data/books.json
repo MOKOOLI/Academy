@@ -106,25 +106,34 @@
         "Michael A. Lieberman",
         "Alisa Peet"
       ],
-      "edition": "6th (verify)",
+      "edition": "6th",
       "publisher": "Wolters Kluwer",
       "domains": [
         "biochemistry"
       ],
-      "status": "edition-needs-verification"
+      "status": "publisher-verified",
+      "year": 2022,
+      "isbn": "9781975150174",
+      "url": "https://shop.lww.com/Marks--Basic-Medical-Biochemistry/p/9781975150174"
     },
     {
       "id": "lippincott",
       "title": "Lippincott Illustrated Reviews: Biochemistry",
       "authors": [
-        "Denise R. Ferrier"
+        "Emine Ercikan Abali",
+        "Susan D. Cline",
+        "David S. Franklin",
+        "Susan M. Viselli"
       ],
-      "edition": "8th (verify)",
+      "edition": "9th",
       "publisher": "Wolters Kluwer",
       "domains": [
         "biochemistry"
       ],
-      "status": "edition-needs-verification"
+      "status": "publisher-verified",
+      "year": 2025,
+      "isbn": "9781975220495",
+      "url": "https://shop.lww.com/Lippincott--Illustrated-Reviews--Biochemistry/p/9781975220495"
     },
     {
       "id": "tietz",
@@ -134,13 +143,16 @@
         "Andrea Rita Horvath",
         "Carl T. Wittwer"
       ],
-      "edition": "8th (verify)",
+      "edition": "9th",
       "publisher": "Elsevier",
       "domains": [
         "clinical-biochemistry",
         "laboratory-medicine"
       ],
-      "status": "edition-needs-verification"
+      "status": "publisher-verified",
+      "year": 2023,
+      "isbn": "9780323935838",
+      "url": "https://shop.elsevier.com/books/tietz-fundamentals-of-clinical-chemistry-and-molecular-diagnostics/rifai/978-0-323-93583-8"
     },
     {
       "id": "alberts",

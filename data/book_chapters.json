@@ -1,0 +1,1421 @@
+{
+  "schemaVersion": 2,
+  "policy": "Bibliographic metadata and chapter titles only. No copyrighted textbook prose, figures, scans, tables or test-bank content is reproduced.",
+  "coverageRule": "A book is chapter-complete only when its exact edition TOC has been verified and every chapter is indexed. Indexed chapters are not falsely labelled as authored lessons.",
+  "chapterLearningBlueprint": {
+    "requiredBlocks": [
+      "measurable_objectives",
+      "prerequisite_check",
+      "original_explanation_fa",
+      "scientific_terms_en_fa",
+      "mechanism_or_process_map",
+      "original_diagram_or_animation_spec",
+      "worked_example_or_case",
+      "active_recall",
+      "chapter_assessment",
+      "misconception_checks",
+      "references_and_provenance",
+      "spaced_review"
+    ],
+    "deliveryStates": [
+      "toc-verified",
+      "outline-mapped",
+      "lesson-draft",
+      "peer-reviewed",
+      "published"
+    ],
+    "initialState": "toc-verified",
+    "note": "TOC verification does not imply original lesson content has already been written."
+  },
+  "books": [
+    {
+      "id": "lehninger",
+      "title": "Lehninger Principles of Biochemistry",
+      "authors": [
+        "David L. Nelson",
+        "Michael M. Cox",
+        "Aaron A. Hoskins"
+      ],
+      "edition": "8th",
+      "year": 2021,
+      "isbn": "9781319228002",
+      "domains": [
+        "biochemistry"
+      ],
+      "status": "chapter-list-verified",
+      "source": "https://www.macmillanlearning.com/college/us/product/Lehninger-Principles-of-Biochemistry/p/1319228003",
+      "sourceType": "publisher-official",
+      "tocEdition": "8th",
+      "chapterCount": 28,
+      "sections": [],
+      "chapters": [
+        {
+          "id": "lehninger-01",
+          "number": 1,
+          "title": "The Foundations of Biochemistry",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-02",
+          "number": 2,
+          "title": "Water, the Solvent of Life",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-03",
+          "number": 3,
+          "title": "Amino Acids, Peptides, and Proteins",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-04",
+          "number": 4,
+          "title": "The Three-Dimensional Structure of Proteins",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-05",
+          "number": 5,
+          "title": "Protein Function",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-06",
+          "number": 6,
+          "title": "Enzymes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-07",
+          "number": 7,
+          "title": "Carbohydrates and Glycobiology",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-08",
+          "number": 8,
+          "title": "Nucleotides and Nucleic Acids",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-09",
+          "number": 9,
+          "title": "DNA-Based Information Technologies",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-10",
+          "number": 10,
+          "title": "Lipids",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-11",
+          "number": 11,
+          "title": "Biological Membranes and Transport",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-12",
+          "number": 12,
+          "title": "Biochemical Signaling",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-13",
+          "number": 13,
+          "title": "Introduction to Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-14",
+          "number": 14,
+          "title": "Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-15",
+          "number": 15,
+          "title": "The Metabolism of Glycogen in Animals",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-16",
+          "number": 16,
+          "title": "The Citric Acid Cycle",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-17",
+          "number": 17,
+          "title": "Fatty Acid Catabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-18",
+          "number": 18,
+          "title": "Amino Acid Oxidation and the Production of Urea",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-19",
+          "number": 19,
+          "title": "Oxidative Phosphorylation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-20",
+          "number": 20,
+          "title": "Photosynthesis and Carbohydrate Synthesis in Plants",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-21",
+          "number": 21,
+          "title": "Lipid Biosynthesis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-22",
+          "number": 22,
+          "title": "Biosynthesis of Amino Acids, Nucleotides, and Related Molecules",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-23",
+          "number": 23,
+          "title": "Hormonal Regulation and Integration of Mammalian Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-24",
+          "number": 24,
+          "title": "Genes and Chromosomes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-25",
+          "number": 25,
+          "title": "DNA Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-26",
+          "number": 26,
+          "title": "RNA Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-27",
+          "number": 27,
+          "title": "Protein Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lehninger-28",
+          "number": 28,
+          "title": "Regulation of Gene Expression",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
+    },
+    {
+      "id": "harper",
+      "title": "Harper's Illustrated Biochemistry",
+      "authors": [
+        "Peter J. Kennelly",
+        "Kathleen M. Botham",
+        "Owen P. McGuinness",
+        "P. Anthony Weil"
+      ],
+      "edition": "33rd",
+      "year": 2026,
+      "isbn": "9781266095177",
+      "domains": [
+        "biochemistry",
+        "clinical-biochemistry"
+      ],
+      "status": "section-map-verified",
+      "source": "https://www.mheducation.com/highered/mhp/product/harper-s-illustrated-biochemistry.html",
+      "sourceType": "pending-official-toc",
+      "tocEdition": "33rd",
+      "chapterCount": 0,
+      "sections": [
+        {
+          "id": "harper-section-1",
+          "number": 1,
+          "title": "Structures & Functions of Proteins & Enzymes"
+        },
+        {
+          "id": "harper-section-2",
+          "number": 2,
+          "title": "Enzymes: Kinetics, Mechanism, Regulation, & Role of Transition Metals"
+        },
+        {
+          "id": "harper-section-3",
+          "number": 3,
+          "title": "Bioenergetics"
+        },
+        {
+          "id": "harper-section-4",
+          "number": 4,
+          "title": "Metabolism of Carbohydrates"
+        },
+        {
+          "id": "harper-section-5",
+          "number": 5,
+          "title": "Metabolism of Lipids"
+        },
+        {
+          "id": "harper-section-6",
+          "number": 6,
+          "title": "Metabolism of Proteins & Amino Acids"
+        },
+        {
+          "id": "harper-section-7",
+          "number": 7,
+          "title": "Structure, Function, & Replication of Informational Macromolecules"
+        },
+        {
+          "id": "harper-section-8",
+          "number": 8,
+          "title": "Biochemistry of Extracellular & Intracellular Communication"
+        },
+        {
+          "id": "harper-section-9",
+          "number": 9,
+          "title": "Special Topics"
+        }
+      ],
+      "chapters": [],
+      "missingReason": "Publisher page exposes nine section headings, but chapter-level TOC extraction is still required."
+    },
+    {
+      "id": "devlin",
+      "title": "Textbook of Biochemistry with Clinical Correlations",
+      "authors": [
+        "Thomas M. Devlin"
+      ],
+      "edition": "8th (verify)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "biochemistry",
+        "clinical-biochemistry"
+      ],
+      "status": "toc-pending-verification",
+      "source": null,
+      "sourceType": "pending-official-toc",
+      "tocEdition": "8th (verify)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "berg-stryer",
+      "title": "Biochemistry",
+      "authors": [
+        "Jeremy M. Berg",
+        "John L. Tymoczko",
+        "Gregory J. Gatto Jr."
+      ],
+      "edition": "9th (verify)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "biochemistry"
+      ],
+      "status": "toc-pending-verification",
+      "source": null,
+      "sourceType": "pending-official-toc",
+      "tocEdition": "9th (verify)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "voet",
+      "title": "Fundamentals of Biochemistry: Life at the Molecular Level",
+      "authors": [
+        "Donald Voet",
+        "Judith G. Voet",
+        "Charlotte W. Pratt"
+      ],
+      "edition": "6th (verify)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "biochemistry"
+      ],
+      "status": "toc-pending-verification",
+      "source": null,
+      "sourceType": "pending-official-toc",
+      "tocEdition": "6th (verify)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "baynes",
+      "title": "Medical Biochemistry",
+      "authors": [
+        "John W. Baynes",
+        "Marek H. Dominiczak"
+      ],
+      "edition": "6th (verify)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "biochemistry",
+        "clinical-biochemistry"
+      ],
+      "status": "toc-pending-verification",
+      "source": null,
+      "sourceType": "pending-official-toc",
+      "tocEdition": "6th (verify)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "marks",
+      "title": "Marks' Basic Medical Biochemistry: A Clinical Approach",
+      "authors": [
+        "Michael A. Lieberman",
+        "Alisa Peet"
+      ],
+      "edition": "6th",
+      "year": 2022,
+      "isbn": "9781975150174",
+      "domains": [
+        "biochemistry"
+      ],
+      "status": "toc-pending-verification",
+      "source": "https://shop.lww.com/Marks--Basic-Medical-Biochemistry/p/9781975150174",
+      "sourceType": "pending-official-toc",
+      "tocEdition": "6th",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "lippincott",
+      "title": "Lippincott Illustrated Reviews: Biochemistry",
+      "authors": [
+        "Emine Ercikan Abali",
+        "Susan D. Cline",
+        "David S. Franklin",
+        "Susan M. Viselli"
+      ],
+      "edition": "9th",
+      "year": 2025,
+      "isbn": "9781975220495",
+      "domains": [
+        "biochemistry"
+      ],
+      "status": "toc-pending-verification",
+      "source": "https://shop.lww.com/Lippincott--Illustrated-Reviews--Biochemistry/p/9781975220495",
+      "sourceType": "pending-official-toc",
+      "tocEdition": "9th",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "tietz",
+      "title": "Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics",
+      "authors": [
+        "Nader Rifai",
+        "Andrea Rita Horvath",
+        "Carl T. Wittwer"
+      ],
+      "edition": "9th",
+      "year": 2023,
+      "isbn": "9780323935838",
+      "domains": [
+        "clinical-biochemistry",
+        "laboratory-medicine"
+      ],
+      "status": "chapter-list-verified",
+      "source": "https://shop.elsevier.com/books/tietz-fundamentals-of-clinical-chemistry-and-molecular-diagnostics/rifai/978-0-323-93583-8",
+      "sourceType": "publisher-official",
+      "tocEdition": "9th",
+      "chapterCount": 50,
+      "sections": [],
+      "chapters": [
+        {
+          "id": "tietz-01",
+          "number": 1,
+          "title": "Clinical Chemistry and Molecular Diagnostics",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-02",
+          "number": 2,
+          "title": "Analytical and Clinical Evaluation of Methods",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-03",
+          "number": 3,
+          "title": "Preanalytical Variation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-04",
+          "number": 4,
+          "title": "Biological Variation and Analytical Performance Specifications",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-05",
+          "number": 5,
+          "title": "Establishment and Use of Reference Intervals",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-06",
+          "number": 6,
+          "title": "Specimen Collection, Processing, and Other Preanalytical Variables",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-07",
+          "number": 7,
+          "title": "Quality Control of the Analytical Examination Process",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-08",
+          "number": 8,
+          "title": "Principles of Basic Techniques and Laboratory Safety",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-09",
+          "number": 9,
+          "title": "Optical Techniques",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-10",
+          "number": 10,
+          "title": "Electrochemistry and Chemical Sensors",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-11",
+          "number": 11,
+          "title": "Electrophoresis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-12",
+          "number": 12,
+          "title": "Chromatography",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-13",
+          "number": 13,
+          "title": "Mass Spectrometry",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-14",
+          "number": 14,
+          "title": "Enzyme and Rate Analyses",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-15",
+          "number": 15,
+          "title": "Immunochemical Techniques",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-16",
+          "number": 16,
+          "title": "Automation in the Clinical Laboratory",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-17",
+          "number": 17,
+          "title": "Point-of-Care Testing",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-18",
+          "number": 18,
+          "title": "Amino Acids, Peptides, and Proteins",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-19",
+          "number": 19,
+          "title": "Serum Enzymes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-20",
+          "number": 20,
+          "title": "Tumor Markers",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-21",
+          "number": 21,
+          "title": "Kidney Function Tests",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-22",
+          "number": 22,
+          "title": "Carbohydrates",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-23",
+          "number": 23,
+          "title": "Lipids and Lipoproteins",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-24",
+          "number": 24,
+          "title": "Electrolytes and Blood Gases",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-25",
+          "number": 25,
+          "title": "Hormones",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-26",
+          "number": 26,
+          "title": "Catecholamines and Serotonin",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-27",
+          "number": 27,
+          "title": "Vitamins and Trace Elements",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-28",
+          "number": 28,
+          "title": "Hemoglobin and Iron",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-29",
+          "number": 29,
+          "title": "Porphyrins and Porphyrias",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-30",
+          "number": 30,
+          "title": "Therapeutic Drug Monitoring",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-31",
+          "number": 31,
+          "title": "Clinical Toxicology",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-32",
+          "number": 32,
+          "title": "Toxic elements",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-33",
+          "number": 33,
+          "title": "Diabetes Mellitus",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-34",
+          "number": 34,
+          "title": "Cardiac Function",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-35",
+          "number": 35,
+          "title": "Kidney Disease",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-36",
+          "number": 36,
+          "title": "Physiology and Disorders of Water, Electrolyte, and Acid-Base Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-37",
+          "number": 37,
+          "title": "Liver Disease",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-38",
+          "number": 38,
+          "title": "Gastric, Intestinal and Pancreatic Function",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-39",
+          "number": 39,
+          "title": "Bone and Mineral Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-40",
+          "number": 40,
+          "title": "Disorders of the Pituitary Gland",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-41",
+          "number": 41,
+          "title": "Adrenal Cortex",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-42",
+          "number": 42,
+          "title": "Thyroid Disorders",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-43",
+          "number": 43,
+          "title": "Reproductive Endocrinology and Related Disorders",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-44",
+          "number": 44,
+          "title": "Pregnancy and Prenatal Testing",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-45",
+          "number": 45,
+          "title": "Newborn Screening and Inborn Errors of Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-46",
+          "number": 46,
+          "title": "Pharmacogenetics",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-47",
+          "number": 47,
+          "title": "Principles of Molecular Biology",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-48",
+          "number": 48,
+          "title": "Genomes, Variants, and Massively Paralleled Methods",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-49",
+          "number": 49,
+          "title": "Molecular Microbiology",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "tietz-50",
+          "number": 50,
+          "title": "Appendix: Reference Information for the Clinical Laboratory",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
+    },
+    {
+      "id": "alberts",
+      "title": "Molecular Biology of the Cell",
+      "authors": [
+        "Bruce Alberts",
+        "Rebecca Heald",
+        "Alexander Johnson",
+        "David Morgan",
+        "Martin Raff",
+        "Keith Roberts",
+        "Peter Walter"
+      ],
+      "edition": "7th",
+      "year": 2022,
+      "isbn": "9780393884852",
+      "domains": [
+        "cell-biology",
+        "molecular-biology"
+      ],
+      "status": "chapter-list-verified",
+      "source": "https://library.cutn.ac.in/bib/45189",
+      "sourceType": "library-catalog-full-contents",
+      "tocEdition": "7th",
+      "chapterCount": 24,
+      "sections": [],
+      "chapters": [
+        {
+          "id": "alberts-01",
+          "number": 1,
+          "title": "Cells, Genomes, and the Diversity of Life",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-02",
+          "number": 2,
+          "title": "Cell Chemistry and Bioenergetics",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-03",
+          "number": 3,
+          "title": "Proteins",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-04",
+          "number": 4,
+          "title": "DNA, Chromosomes, and Genomes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-05",
+          "number": 5,
+          "title": "DNA Replication, Repair, and Recombination",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-06",
+          "number": 6,
+          "title": "How Cells Read the Genome: From DNA to Protein",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-07",
+          "number": 7,
+          "title": "Control of Gene Expression",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-08",
+          "number": 8,
+          "title": "Analyzing Cells, Molecules, and Systems",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-09",
+          "number": 9,
+          "title": "Visualizing Cells and Their Molecules",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-10",
+          "number": 10,
+          "title": "Membrane Structure",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-11",
+          "number": 11,
+          "title": "Small-Molecule Transport and Electrical Properties of Membranes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-12",
+          "number": 12,
+          "title": "Intracellular Organization and Protein Sorting",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-13",
+          "number": 13,
+          "title": "Intracellular Membrane Traffic",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-14",
+          "number": 14,
+          "title": "Energy Conversion and Metabolic Compartmentation: Mitochondria and Chloroplasts",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-15",
+          "number": 15,
+          "title": "Cell Signaling",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-16",
+          "number": 16,
+          "title": "The Cytoskeleton",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-17",
+          "number": 17,
+          "title": "The Cell Cycle",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-18",
+          "number": 18,
+          "title": "Cell Death",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-19",
+          "number": 19,
+          "title": "Cell Junctions and the Extracellular Matrix",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-20",
+          "number": 20,
+          "title": "Cancer",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-21",
+          "number": 21,
+          "title": "Development of Multicellular Organisms",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-22",
+          "number": 22,
+          "title": "Stem Cells in Tissue Homeostasis and Regeneration",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-23",
+          "number": 23,
+          "title": "Pathogens and Infection",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "alberts-24",
+          "number": 24,
+          "title": "The Innate and Adaptive Immune Systems",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
+    },
+    {
+      "id": "essential-cell",
+      "title": "Essential Cell Biology",
+      "authors": [
+        "Bruce Alberts",
+        "Karen Hopkin",
+        "Alexander Johnson",
+        "David Morgan",
+        "Martin Raff",
+        "Keith Roberts",
+        "Peter Walter"
+      ],
+      "edition": "6th (confirm ISBN)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "cell-biology"
+      ],
+      "status": "toc-pending-verification",
+      "source": "https://brucealberts.org/most-recent-work/molecular-biology-of-the-cell/",
+      "sourceType": "pending-official-toc",
+      "tocEdition": "6th (confirm ISBN)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "lodish",
+      "title": "Molecular Cell Biology",
+      "authors": [
+        "Harvey Lodish",
+        "Arnold Berk",
+        "Chris A. Kaiser",
+        "Monty Krieger",
+        "Anthony Bretscher",
+        "Hidde Ploegh",
+        "Kelsey C. Martin",
+        "Michael Yaffe",
+        "Angelika Amon"
+      ],
+      "edition": "9th",
+      "year": 2021,
+      "isbn": "9781319208523",
+      "domains": [
+        "cell-biology",
+        "molecular-biology"
+      ],
+      "status": "chapter-list-verified",
+      "source": "https://www.macmillanlearning.com/college/us/product/Molecular-Cell-Biology/p/1319208525",
+      "sourceType": "publisher-official",
+      "tocEdition": "9th",
+      "chapterCount": 25,
+      "sections": [],
+      "chapters": [
+        {
+          "id": "lodish-01",
+          "number": 1,
+          "title": "Molecules, Cells, and Model Organisms",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-02",
+          "number": 2,
+          "title": "Chemical Foundations",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-03",
+          "number": 3,
+          "title": "Protein Structure and Function",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-04",
+          "number": 4,
+          "title": "Culturing and Visualizing Cells",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-05",
+          "number": 5,
+          "title": "Fundamental Molecular Genetic Mechanisms",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-06",
+          "number": 6,
+          "title": "Molecular Genetic Techniques",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-07",
+          "number": 7,
+          "title": "Genes and Genomics",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-08",
+          "number": 8,
+          "title": "Transcriptional Control of Gene Expression",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-09",
+          "number": 9,
+          "title": "Post-Transcriptional Gene Control",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-10",
+          "number": 10,
+          "title": "Biomembrane Structure",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-11",
+          "number": 11,
+          "title": "Transmembrane Transport of Ions and Small Molecules",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-12",
+          "number": 12,
+          "title": "Cellular Energetics",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-13",
+          "number": 13,
+          "title": "Moving Proteins into Membranes and Organelles",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-14",
+          "number": 14,
+          "title": "Vesicular Traffic, Secretion, and Endocytosis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-15",
+          "number": 15,
+          "title": "Cell Signaling I",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-16",
+          "number": 16,
+          "title": "Growth Factor and Cytokine Signaling",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-17",
+          "number": 17,
+          "title": "Cell Organization and Movement I",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-18",
+          "number": 18,
+          "title": "Cell Organization and Movement II",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-19",
+          "number": 19,
+          "title": "The Eukaryotic Cell Cycle",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-20",
+          "number": 20,
+          "title": "Integrating Cells into Tissues",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-21",
+          "number": 21,
+          "title": "Responding to the Cellular Environment",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-22",
+          "number": 22,
+          "title": "Stem Cells, Cell Asymmetry, and Cell Death",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-23",
+          "number": 23,
+          "title": "Nerve Cells",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-24",
+          "number": 24,
+          "title": "Immunology",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lodish-25",
+          "number": 25,
+          "title": "Cancer",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
+    },
+    {
+      "id": "karp",
+      "title": "Karp's Cell and Molecular Biology: Concepts and Experiments",
+      "authors": [
+        "Gerald Karp",
+        "Janet Iwasa",
+        "Wallace Marshall"
+      ],
+      "edition": "9th (verify)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "cell-biology"
+      ],
+      "status": "toc-pending-verification",
+      "source": null,
+      "sourceType": "pending-official-toc",
+      "tocEdition": "9th (verify)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "gene",
+      "title": "Molecular Biology of the Gene",
+      "authors": [
+        "James D. Watson et al."
+      ],
+      "edition": "8th (verify)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "molecular-biology",
+        "genetics"
+      ],
+      "status": "toc-pending-verification",
+      "source": null,
+      "sourceType": "pending-official-toc",
+      "tocEdition": "8th (verify)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "lewins",
+      "title": "Lewin's GENES",
+      "authors": [
+        "Jocelyn E. Krebs",
+        "Elliott S. Goldstein",
+        "Stephen T. Kilpatrick"
+      ],
+      "edition": "13th (verify)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "molecular-biology",
+        "genetics"
+      ],
+      "status": "toc-pending-verification",
+      "source": null,
+      "sourceType": "pending-official-toc",
+      "tocEdition": "13th (verify)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "genomes",
+      "title": "Genomes",
+      "authors": [
+        "T. A. Brown"
+      ],
+      "edition": "5th (verify)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "genomics"
+      ],
+      "status": "toc-pending-verification",
+      "source": null,
+      "sourceType": "pending-official-toc",
+      "tocEdition": "5th (verify)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "griffiths",
+      "title": "Introduction to Genetic Analysis",
+      "authors": [
+        "Anthony J. F. Griffiths et al."
+      ],
+      "edition": "12th (verify)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "genetics"
+      ],
+      "status": "toc-pending-verification",
+      "source": null,
+      "sourceType": "pending-official-toc",
+      "tocEdition": "12th (verify)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "janeway",
+      "title": "Janeway's Immunobiology",
+      "authors": [
+        "Kenneth Murphy",
+        "Casey Weaver"
+      ],
+      "edition": "10th (verify)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "immunology"
+      ],
+      "status": "toc-pending-verification",
+      "source": null,
+      "sourceType": "pending-official-toc",
+      "tocEdition": "10th (verify)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    },
+    {
+      "id": "robbins",
+      "title": "Robbins & Cotran Pathologic Basis of Disease",
+      "authors": [
+        "Vinay Kumar",
+        "Abul K. Abbas",
+        "Jon C. Aster"
+      ],
+      "edition": "11th (verify)",
+      "year": null,
+      "isbn": null,
+      "domains": [
+        "pathology"
+      ],
+      "status": "toc-pending-verification",
+      "source": null,
+      "sourceType": "pending-official-toc",
+      "tocEdition": "11th (verify)",
+      "chapterCount": 0,
+      "sections": [],
+      "chapters": [],
+      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+    }
+  ]
+}
