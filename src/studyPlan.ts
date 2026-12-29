@@ -22,8 +22,12 @@ export function buildDailyStudyPlan(input:{
  const now=input.now??new Date();
  if(!Number.isFinite(now.getTime()))throw new Error("A valid planning date is required.");
  const tasks:StudyPlanTask[]=[];
- const due=[...input.due].filter(x=>Number.isFinite(Date.parse(x.dueAt))).sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt));
- const weak=[...input.needsWork].filter(x=>Number.isFinite(x.score)&&x.score>=0&&x.score<=100).sort((a,b)=>a.score-b.score||a.chapterId.localeCompare(b.chapterId));
+ const dueByChapter=new Map<string,DueChapter>();
+ for(const item of input.due){if(!item.chapterId?.trim()||!item.chapterTitle?.trim()||!item.bookTitle?.trim()||!Number.isFinite(Date.parse(item.dueAt)))continue;const previous=dueByChapter.get(item.chapterId);if(!previous||Date.parse(item.dueAt)<Date.parse(previous.dueAt))dueByChapter.set(item.chapterId,item);}
+ const due=[...dueByChapter.values()].sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt));
+ const weakByChapter=new Map<string,WeakChapter>();
+ for(const item of input.needsWork){if(!item.chapterId?.trim()||!item.chapterTitle?.trim()||!item.bookTitle?.trim()||!Number.isFinite(item.score)||item.score<0||item.score>100)continue;const previous=weakByChapter.get(item.chapterId);if(!previous||item.score<previous.score)weakByChapter.set(item.chapterId,item);}
+ const weak=[...weakByChapter.values()].sort((a,b)=>a.score-b.score||a.chapterId.localeCompare(b.chapterId));
  let remaining=budget;
  for(const item of due){
   if(remaining<REVIEW_MINUTES)break;

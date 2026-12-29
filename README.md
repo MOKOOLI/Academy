@@ -1,42 +1,51 @@
 # BioAcademy
 
-A desktop-first, bilingual digital learning environment for life sciences and medicine.
+A Persian-first, bilingual (Persian/English) learning environment for life sciences and medicine, currently focused on an original biochemistry learning pathway.
 
-## Product direction
-- Start with a complete biochemistry learning pathway.
-- Keep the underlying taxonomy extensible to cell biology, molecular biology, genetics, physiology, immunology, microbiology, pathology, pharmacology and clinical laboratory sciences.
-- Combine text, annotated diagrams, simulations, retrieval practice, spaced review, case-based learning and research discovery.
-- Keep core learning usable offline after content is installed.
-- No paid APIs, subscriptions, telemetry or cloud dependencies by default.
+## Current verified product scope
 
-## Copyright and source policy
-BioAcademy stores bibliographic metadata, topic mappings, learning objectives, original explanations, original assessments and links to lawful sources. It does **not** redistribute copyrighted textbook chapters, figures, test banks or scans without permission. Full-text ingestion is permitted only for public-domain, openly licensed, or user-provided materials for which the user has confirmed the necessary rights.
+- React 18 + TypeScript + Vite; browser-local progress and no account/backend requirement.
+- 19 bibliographic reference records and a 413-chapter registry. Chapter records and activity scaffolds are not full authored lessons.
+- 28 Lehninger 8th-edition chapter lesson drafts, in Persian and English. They are original educational drafts, not peer-reviewed or publication-approved content.
+- Cumulative retrieval assessment: 56 questions across 28 Lehninger chapters.
+- Spaced review, learner self-assessment rubric, chapter dashboard, explainable daily study plan, mechanism-map workspace, and validated local progress backup/restore.
+- Research Radar currently documents candidate sources; live literature retrieval, caching and scheduling are not implemented.
+- No paid APIs, subscriptions, telemetry, cloud sync or external account infrastructure by default.
+
+## Product boundaries
+
+The 28 chapter lesson drafts do not mean all 28 chapters have passed expert review. The 413 chapter records and 3,304 activity prompts are catalogue/scaffold coverage, not 413 completed courses. Free-text mastery scoring is learner self-assessment, not automated semantic grading or scientific fact-checking. Progress is stored in the current browser and does not sync across devices.
+
+The app does not redistribute copyrighted textbook chapters, figures, scans, instructor materials or commercial question banks. Bibliographic metadata and links do not grant reproduction rights. Source edition and table-of-contents records marked for verification remain provisional.
 
 ## Development
-The initial application is a desktop-first React + TypeScript + Vite workspace. See:
-- [Product brief](docs/PRODUCT_BRIEF.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Learning design](docs/LEARNING_ENGINE.md)
-- [Book catalogue](data/books.json)
-- [200-task implementation register](docs/IMPLEMENTATION_200.md)
-- [Implementation status report](docs/STATUS_REPORT.md)
-- [Reference sources](docs/REFERENCE_SOURCES.md)
-- [Copyright policy](docs/COPYRIGHT_POLICY.md)
 
-## Local development
 Requires Node.js 20+ and npm.
 
 ```bash
 npm install
 npm run dev
 npm run typecheck
-npm run build
 npm test
+npm run build
+npm audit
 ```
 
-## Status
-Foundational scaffold and first desktop learning workspace. Content depth, scientific review, accessibility validation and end-to-end testing remain ongoing work; the task register reports status honestly.
+CI runs typecheck, tests, production build and a high/critical dependency-audit gate. The repository currently does not include a committed `package-lock.json`; dependency-tree reproducibility remains an open release-hardening item.
 
+## Project documentation
 
-## Initial implementation status
-The first desktop UI scaffold, 19-title bibliographic catalogue, curriculum seed, learning-mode and assessment schemas, research-source adapter specifications, copyright policy, and CI workflow are committed. Research API calls and full course content are not yet implemented. See the 200-task register for outstanding work.
+- [Product brief](docs/PRODUCT_BRIEF.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Learning design](docs/LEARNING_ENGINE.md)
+- [Book catalogue](data/books.json)
+- [Chapter registry](data/book_chapters.json)
+- [1,000-task roadmap](docs/ROADMAP_1000.md)
+- [Implementation status](docs/STATUS_REPORT.md)
+- [Comprehensive audit](docs/COMPREHENSIVE_AUDIT_2026-12-29.md)
+- [Reference sources](docs/REFERENCE_SOURCES.md)
+- [Copyright policy](docs/COPYRIGHT_POLICY.md)
+
+## Current verification snapshot
+
+The latest verified main-branch CI run before the comprehensive audit is recorded in the GitHub Actions history. Audit branch changes must pass their own PR CI and a separate main-branch CI after merge before being considered delivered.

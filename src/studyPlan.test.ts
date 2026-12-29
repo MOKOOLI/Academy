@@ -18,6 +18,18 @@ describe("explainable daily study plan",()=>{
   expect(new Set(p.tasks.map(x=>x.id)).size).toBe(p.tasks.length);
   expect(p.tasks.map(x=>x.type)).toEqual(["review","remediation"]);
  });
+ it("deduplicates repeated chapter records, keeping the earliest review and weakest score",()=>{
+  const p=buildDailyStudyPlan({due:[due("dup","2027-01-03T00:00:00Z"),due("dup","2027-01-01T00:00:00Z")],needsWork:[weak("dup",80),weak("dup",25)],availableMinutes:20,now:new Date("2026-12-29T00:00:00Z")});
+  expect(p.tasks.filter(x=>x.type==="review")).toHaveLength(1);
+  expect(p.tasks.filter(x=>x.type==="remediation")).toHaveLength(1);
+  expect(p.tasks.find(x=>x.type==="review")?.dueAt).toBe("2027-01-01T00:00:00Z");
+  expect(p.tasks.find(x=>x.type==="remediation")?.score).toBe(25);
+ });
+ it("ignores empty identifiers and missing display metadata",()=>{
+  const invalid=due("","2026-01-01T00:00:00Z");
+  const p=buildDailyStudyPlan({due:[invalid,{...due("x","2026-01-01T00:00:00Z"),chapterTitle:""}],needsWork:[weak("",20)],availableMinutes:20});
+  expect(p.tasks).toEqual([]);
+ });
  it("ignores malformed due dates and impossible assessment scores",()=>{
   const p=buildDailyStudyPlan({due:[due("bad","not-a-date")],needsWork:[weak("bad-score",101)],availableMinutes:20});
   expect(p.tasks).toEqual([]);
