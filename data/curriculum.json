@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "domains": [
+    {
+      "id": "biochemistry",
+      "title": {
+        "fa": "بیوشیمی",
+        "en": "Biochemistry"
+      },
+      "status": "active",
+      "modules": [
+        {
+          "id": "foundations",
+          "title": {
+            "fa": "مبانی شیمیایی حیات",
+            "en": "Chemical foundations of life"
+          },
+          "topics": [
+            "water-ph",
+            "amino-acids",
+            "protein-structure",
+            "protein-folding",
+            "enzymes",
+            "enzyme-kinetics",
+            "bioenergetics"
+          ]
+        },
+        {
+          "id": "carbohydrates",
+          "title": {
+            "fa": "متابولیسم کربوهیدرات‌ها",
+            "en": "Carbohydrate metabolism"
+          },
+          "topics": [
+            "glycolysis",
+            "gluconeogenesis",
+            "glycogen-metabolism",
+            "pentose-phosphate-pathway"
+          ]
+        },
+        {
+          "id": "lipids",
+          "title": {
+            "fa": "متابولیسم لیپیدها",
+            "en": "Lipid metabolism"
+          },
+          "topics": [
+            "lipid-structure",
+            "digestion-absorption",
+            "lipoproteins",
+            "lipolysis",
+            "beta-oxidation",
+            "ketone-bodies",
+            "fatty-acid-synthesis",
+            "cholesterol-metabolism"
+          ]
+        },
+        {
+          "id": "energy",
+          "title": {
+            "fa": "تولید انرژی",
+            "en": "Energy metabolism"
+          },
+          "topics": [
+            "citric-acid-cycle",
+            "electron-transport",
+            "oxidative-phosphorylation"
+          ]
+        },
+        {
+          "id": "nitrogen",
+          "title": {
+            "fa": "متابولیسم نیتروژن",
+            "en": "Nitrogen metabolism"
+          },
+          "topics": [
+            "amino-acid-catabolism",
+            "urea-cycle",
+            "nucleotide-metabolism",
+            "heme-metabolism"
+          ]
+        },
+        {
+          "id": "integration",
+          "title": {
+            "fa": "یکپارچگی متابولیسم",
+            "en": "Metabolic integration"
+          },
+          "topics": [
+            "fed-fasting",
+            "hormonal-regulation",
+            "metabolic-disease",
+            "nutrition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cell-biology",
+      "title": {
+        "fa": "زیست‌شناسی سلولی",
+        "en": "Cell Biology"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "molecular-biology",
+      "title": {
+        "fa": "زیست‌شناسی مولکولی",
+        "en": "Molecular Biology"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "genetics",
+      "title": {
+        "fa": "ژنتیک و ژنومیک",
+        "en": "Genetics & Genomics"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "physiology",
+      "title": {
+        "fa": "فیزیولوژی",
+        "en": "Physiology"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "immunology",
+      "title": {
+        "fa": "ایمنی‌شناسی",
+        "en": "Immunology"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "microbiology",
+      "title": {
+        "fa": "میکروب‌شناسی",
+        "en": "Microbiology"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "pathology",
+      "title": {
+        "fa": "پاتولوژی",
+        "en": "Pathology"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "pharmacology",
+      "title": {
+        "fa": "فارماکولوژی",
+        "en": "Pharmacology"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "laboratory-medicine",
+      "title": {
+        "fa": "علوم آزمایشگاهی پزشکی",
+        "en": "Laboratory Medicine"
+      },
+      "status": "planned"
+    }
+  ]
+}
