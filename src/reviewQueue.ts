@@ -14,3 +14,12 @@ export function readChapterReviewQueue(store:{getItem(key:string):string|null},c
  const upcoming=decorate(known.filter(r=>Date.parse(r.dueAt)>now.getTime()).sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt)));
  return {due,upcoming,total:known.length};
 }
+
+export function saveChapterReview(store:{getItem(key:string):string|null;setItem(key:string,value:string):void},record:ChapterReviewRecord):boolean{
+ if(!isChapterReviewRecord(record))return false;
+ let existing:ChapterReviewRecord[]=[];
+ try{const parsed=JSON.parse(store.getItem("bioacademy.chapter-reviews.v1")||"[]");if(Array.isArray(parsed))existing=parsed.filter(isChapterReviewRecord);}catch{}
+ const next=existing.filter(item=>item.chapterId!==record.chapterId);
+ next.push(record);
+ try{store.setItem("bioacademy.chapter-reviews.v1",JSON.stringify(next));return true;}catch{return false;}
+}
