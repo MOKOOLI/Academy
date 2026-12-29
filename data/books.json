@@ -319,15 +319,19 @@
       "id": "janeway",
       "title": "Janeway's Immunobiology",
       "authors": [
-        "Kenneth Murphy",
-        "Casey Weaver"
+        "Kenneth M. Murphy",
+        "Casey Weaver",
+        "Leslie J. Berg"
       ],
-      "edition": "10th (verify)",
+      "edition": "10th",
       "publisher": "W. W. Norton",
       "domains": [
         "immunology"
       ],
-      "status": "edition-needs-verification"
+      "status": "publisher-verified",
+      "year": 2022,
+      "isbn": "9780393884913",
+      "url": "https://wwnorton.co.uk/books/9780393884913-janeway-s-immunobiology-57434628-f17f-4be3-9caa-6ebfab055715"
     },
     {
       "id": "robbins",

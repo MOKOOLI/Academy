@@ -2648,20 +2648,133 @@
         "Kenneth Murphy",
         "Casey Weaver"
       ],
-      "edition": "10th (verify)",
-      "year": null,
-      "isbn": null,
+      "edition": "10th International Student Edition",
+      "year": 2022,
+      "isbn": "9780393884913",
       "domains": [
         "immunology"
       ],
-      "status": "toc-pending-verification",
-      "source": null,
-      "sourceType": "pending-official-toc",
-      "tocEdition": "10th (verify)",
-      "chapterCount": 0,
+      "status": "chapter-list-verified",
+      "source": "https://wwnorton.co.uk/books/9780393884913-janeway-s-immunobiology-57434628-f17f-4be3-9caa-6ebfab055715",
+      "sourceType": "publisher-edition-and-publisher-linked-toc",
+      "tocEdition": "10th",
+      "chapterCount": 16,
       "sections": [],
-      "chapters": [],
-      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+      "chapters": [
+        {
+          "id": "janeway-01",
+          "number": 1,
+          "title": "Basic Concepts in Immunology",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-02",
+          "number": 2,
+          "title": "Innate Immunity: The First Lines of Defense",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-03",
+          "number": 3,
+          "title": "Cellular Mechanisms of Innate Immunity",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-04",
+          "number": 4,
+          "title": "Antigen Recognition by B-cell and T-cell Receptors",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-05",
+          "number": 5,
+          "title": "The Generation of Lymphocyte Antigen Receptors",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-06",
+          "number": 6,
+          "title": "Antigen Presentation to T Lymphocytes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-07",
+          "number": 7,
+          "title": "Lymphocyte Receptor Signaling",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-08",
+          "number": 8,
+          "title": "The Development of B and T Lymphocytes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-09",
+          "number": 9,
+          "title": "T Cell-Mediated Immunity",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-10",
+          "number": 10,
+          "title": "The Humoral Immune Response",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-11",
+          "number": 11,
+          "title": "Integrated Dynamics of Innate and Adaptive Immunity",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-12",
+          "number": 12,
+          "title": "The Barrier Immune System",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-13",
+          "number": 13,
+          "title": "Failures of Host Defense Mechanisms",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-14",
+          "number": 14,
+          "title": "Allergic Diseases and Hypersensitivity Reactions",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-15",
+          "number": 15,
+          "title": "Autoimmunity and Transplantation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "janeway-16",
+          "number": 16,
+          "title": "Manipulation of the Immune Response",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
     },
     {
       "id": "robbins",
