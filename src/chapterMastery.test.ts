@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {appendMasteryAttempt,emptyMasteryScores,evaluateChapterMastery,masteryHistoryKey,masteryTrend,remediationForAttempt,type MasteryScores} from "./chapterMastery";
+import {appendMasteryAttempt,emptyMasteryScores,evaluateChapterMastery,isMasteryAttempt,masteryHistoryKey,masteryTrend,remediationForAttempt,type MasteryScores} from "./chapterMastery";
 const answer="The process begins with a regulated input, changes the pathway state, and produces a measurable output through linked causal steps.";
 const high:MasteryScores={accuracy:4,causal:4,mechanism:4,transfer:4,explanation:4};
 const memory=()=>{const data=new Map<string,string>();return {getItem:(k:string)=>data.get(k)||null,setItem:(k:string,v:string)=>data.set(k,v)}};
@@ -15,5 +15,7 @@ describe("chapter mastery evidence and remediation",()=>{
  it("stores bounded per-chapter history",()=>{const store=memory();for(let i=0;i<23;i++)appendMasteryAttempt(store,evaluateChapterMastery("c1",answer,high,3,new Date(2026,0,i+1)));expect(JSON.parse(store.getItem(masteryHistoryKey("c1"))||"[]")).toHaveLength(20);});
  it("detects improving, declining and stable trends",()=>{const a=evaluateChapterMastery("c1",answer,high,3);expect(masteryTrend([{...a,score:40},{...a,score:60}])).toBe("improving");expect(masteryTrend([{...a,score:80},{...a,score:60}])).toBe("declining");expect(masteryTrend([{...a,score:60},{...a,score:62}])).toBe("stable");});
  it("returns insufficient data for one attempt",()=>expect(masteryTrend([evaluateChapterMastery("c1",answer,high,3)])).toBe("insufficient-data"));
+ it("rejects malformed or cross-chapter persisted attempts",()=>{const valid=evaluateChapterMastery("c1",answer,high,3);expect(isMasteryAttempt(valid,"c1")).toBe(true);expect(isMasteryAttempt({...valid,score:140},"c1")).toBe(false);expect(isMasteryAttempt(valid,"c2")).toBe(false);});
+ it("does not preserve malformed attempts when appending history",()=>{const store=memory();store.setItem(masteryHistoryKey("c1"),JSON.stringify([{chapterId:"c1",score:99}]));const valid=evaluateChapterMastery("c1",answer,high,3);expect(appendMasteryAttempt(store,valid)).toHaveLength(1);});
  it("exposes the five core dimensions",()=>expect(Object.keys(emptyMasteryScores())).toHaveLength(5));
 });
