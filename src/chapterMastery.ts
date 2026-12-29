@@ -27,7 +27,7 @@ export function validateMasteryScores(scores:MasteryScores):boolean{return keys.
 export function evaluateChapterMastery(chapterId:string,answer:string,scores:MasteryScores,confidence:number,now=new Date()):MasteryAttempt{
  if(!validateMasteryScores(scores))throw new Error("Each rubric score must be an integer from 0 to 4.");
  if(!Number.isInteger(confidence)||confidence<1||confidence>5)throw new Error("Confidence must be an integer from 1 to 5.");
- const trimmed=answer.trim();if(trimmed.length<30)throw new Error("Write at least 30 characters before evaluating your explanation.");
+ if(!chapterId.trim())throw new Error("Chapter ID is required.");\n if(Number.isNaN(now.getTime()))throw new Error("Assessment date must be valid.");\n const trimmed=answer.trim();if(trimmed.length<30)throw new Error("Write at least 30 characters before evaluating your explanation.");
  const weighted=masteryDimensions.reduce((sum,d)=>sum+scores[d.key]*d.weight,0);
  const max=masteryDimensions.reduce((sum,d)=>sum+4*d.weight,0);
  const score=Math.round(weighted/max*100),misconceptions:MisconceptionCode[]=[];
@@ -47,7 +47,7 @@ export function remediationForAttempt(attempt:MasteryAttempt){
 }
 export function masteryHistoryKey(chapterId:string){return "bioacademy.mastery.v1:"+chapterId;}
 export function appendMasteryAttempt(store:{getItem(key:string):string|null;setItem(key:string,value:string):void},attempt:MasteryAttempt):MasteryAttempt[]{
- const key=masteryHistoryKey(attempt.chapterId);let history:MasteryAttempt[]=[];
+ if(!isMasteryAttempt(attempt,attempt.chapterId))throw new Error("Cannot append an invalid or cross-chapter mastery attempt.");\n const key=masteryHistoryKey(attempt.chapterId);let history:MasteryAttempt[]=[];
  try{const parsed=JSON.parse(store.getItem(key)||"[]");if(Array.isArray(parsed))history=parsed.filter(x=>isMasteryAttempt(x,attempt.chapterId));}catch{}
  history.push(attempt);history=history.slice(-20);store.setItem(key,JSON.stringify(history));return history;
 }
