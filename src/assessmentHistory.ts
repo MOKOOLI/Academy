@@ -1,0 +1,43 @@
+import type {InterleavedItem,InterleavedResult} from "./lessons/cumulativeRetrieval";
+export const CUMULATIVE_ASSESSMENT_KEY="bioacademy.cumulative-assessments.v1";
+export const MAX_CUMULATIVE_ATTEMPTS=50;
+export type CumulativeAssessmentAttempt={
+ id:string;createdAt:string;seed:number;total:number;correct:number;percent:number;
+ byChapter:InterleavedResult["byChapter"];missedQuestionIds:string[];weakChapterIds:string[];
+};
+export interface AssessmentStorage{getItem(key:string):string|null;setItem(key:string,value:string):void;}
+export function isCumulativeAssessmentAttempt(value:unknown):value is CumulativeAssessmentAttempt{
+ if(!value||typeof value!=="object")return false;
+ const a=value as Record<string,unknown>;
+ if(typeof a.id!=="string"||!a.id.trim()||typeof a.createdAt!=="string"||!Number.isFinite(Date.parse(a.createdAt))||!Number.isInteger(a.seed)||Number(a.seed)<0)return false;
+ if(!Number.isInteger(a.total)||Number(a.total)<=0||!Number.isInteger(a.correct)||Number(a.correct)<0||Number(a.correct)>Number(a.total)||!Number.isInteger(a.percent)||Number(a.percent)<0||Number(a.percent)>100)return false;
+ if(!Array.isArray(a.byChapter)||!Array.isArray(a.missedQuestionIds)||!Array.isArray(a.weakChapterIds))return false;
+ if(!a.byChapter.every(raw=>{if(!raw||typeof raw!=="object")return false;const c=raw as Record<string,unknown>;return typeof c.chapterId==="string"&&typeof c.chapterTitleFa==="string"&&typeof c.chapterTitleEn==="string"&&Number.isInteger(c.correct)&&Number(c.correct)>=0&&Number.isInteger(c.total)&&Number(c.total)>0&&Number(c.correct)<=Number(c.total)&&Number.isInteger(c.percent)&&Number(c.percent)>=0&&Number(c.percent)<=100;}))return false;
+ return a.missedQuestionIds.every(x=>typeof x==="string")&&a.weakChapterIds.every(x=>typeof x==="string");
+}
+export function readCumulativeAssessmentHistory(store:AssessmentStorage):CumulativeAssessmentAttempt[]{
+ try{const raw=store.getItem(CUMULATIVE_ASSESSMENT_KEY);if(!raw)return [];const parsed:unknown=JSON.parse(raw);return Array.isArray(parsed)?parsed.filter(isCumulativeAssessmentAttempt).slice(-MAX_CUMULATIVE_ATTEMPTS):[];}catch{return [];}
+}
+export function createCumulativeAssessmentAttempt(items:InterleavedItem[],result:InterleavedResult,seed:number,now=new Date()):CumulativeAssessmentAttempt{
+ if(!Number.isInteger(seed)||seed<0||!Number.isFinite(now.getTime())||!items.length||result.total!==items.length)throw new Error("Assessment attempt metadata is invalid.");
+ const missedQuestionIds=items.filter(item=>item.question.answer<0).map(item=>item.id);
+ const missed=new Set(result.missed);
+ return {id:now.getTime().toString(36)+"-"+seed.toString(36),createdAt:now.toISOString(),seed,total:result.total,correct:result.correct,percent:result.percent,byChapter:result.byChapter.map(x=>({...x})),missedQuestionIds,weakChapterIds:result.byChapter.filter(x=>x.percent<80||missed.has(x.chapterId)).map(x=>x.chapterId)};
+}
+export function saveCumulativeAssessmentAttempt(store:AssessmentStorage,attempt:CumulativeAssessmentAttempt):boolean{
+ if(!isCumulativeAssessmentAttempt(attempt))return false;
+ const history=readCumulativeAssessmentHistory(store);
+ if(history.some(x=>x.id===attempt.id))return true;
+ try{store.setItem(CUMULATIVE_ASSESSMENT_KEY,JSON.stringify([...history,attempt].slice(-MAX_CUMULATIVE_ATTEMPTS)));return true;}catch{return false;}
+}
+export function adaptiveFocusChapters(history:CumulativeAssessmentAttempt[],windowSize=5):string[]{
+ if(!Number.isInteger(windowSize)||windowSize<1||windowSize>MAX_CUMULATIVE_ATTEMPTS)throw new Error("Invalid adaptive history window.");
+ const recent=history.slice(-windowSize),weights=new Map<string,number>();
+ recent.forEach((attempt,index)=>{const recency=index+1;for(const chapter of attempt.weakChapterIds)weights.set(chapter,(weights.get(chapter)||0)+recency);});
+ return [...weights.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([id])=>id);
+}
+export function assessmentTrend(history:CumulativeAssessmentAttempt[]):"insufficient-data"|"improving"|"declining"|"stable"{
+ if(history.length<2)return "insufficient-data";
+ const delta=history[history.length-1].percent-history[history.length-2].percent;
+ return delta>=5?"improving":delta<=-5?"declining":"stable";
+}
