@@ -8,15 +8,6 @@
 
 ## 1. یادگیری مبتنی بر شواهد
 
-### Batch 02 — مرور تطبیقی فصل‌به‌فصل (۶ تسک جدید)
-- [x] BA1K-0021 — زمان‌بندی مرور فصل با امتیاز بازیابی ۰ تا ۴
-- [x] BA1K-0022 — کالیبراسیون اطمینان ۱ تا ۵ در ثبت مرور
-- [x] BA1K-0023 — اعمال جریمه فاصله مرور در صورت استفاده از راهنما
-- [x] BA1K-0024 — ثبت فراموشی و بازنشانی فاصله به مرور روز بعد
-- [x] BA1K-0025 — محدودسازی فاصله مرور و استخراج فهرست مرورهای سررسیدشده
-- [x] BA1K-0026 — اتصال مرور تطبیقی به رابط برنامه یادگیری هر فصل و آزمون خودکار
-
-
 - [x] BA1K-0001 — طراحی و تعریف بازیابی فعال — The Foundations of Biochemistry (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
 - [x] BA1K-0002 — طراحی و تعریف مرور فاصله‌دار — Water, the Solvent of Life (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
 - [x] BA1K-0003 — طراحی و تعریف درهم‌آمیزی — Amino Acids, Peptides, and Proteins (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
@@ -37,12 +28,12 @@
 - [x] BA1K-0018 — طراحی و تعریف مقایسه مفاهیم — Amino Acid Oxidation and the Production of Urea (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
 - [x] BA1K-0019 — طراحی و تعریف تفسیر داده — Oxidative Phosphorylation (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
 - [x] BA1K-0020 — طراحی و تعریف خودتوضیحی — Photosynthesis and Carbohydrate Synthesis in Plants (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [ ] BA1K-0027 — پیاده‌سازی بازیابی فعال — Lipid Biosynthesis (Lehninger Principles of Biochemistry)
-- [ ] BA1K-0022 — پیاده‌سازی مرور فاصله‌دار — Biosynthesis of Amino Acids, Nucleotides, and Related Molecules (Lehninger Principles of Biochemistry)
-- [ ] BA1K-0023 — پیاده‌سازی درهم‌آمیزی — Hormonal Regulation and Integration of Mammalian Metabolism (Lehninger Principles of Biochemistry)
-- [ ] BA1K-0024 — پیاده‌سازی توضیح مولد — Genes and Chromosomes (Lehninger Principles of Biochemistry)
-- [ ] BA1K-0025 — پیاده‌سازی کدگذاری دوگانه — DNA Metabolism (Lehninger Principles of Biochemistry)
-- [ ] BA1K-0026 — پیاده‌سازی مثال حل‌شده — RNA Metabolism (Lehninger Principles of Biochemistry)
+- [x] BA1K-0021 — زمان‌بندی مرور فصل با امتیاز بازیابی ۰ تا ۴
+- [x] BA1K-0022 — کالیبراسیون اطمینان ۱ تا ۵ در ثبت مرور
+- [x] BA1K-0023 — اعمال جریمه فاصله مرور در صورت استفاده از راهنما
+- [x] BA1K-0024 — ثبت فراموشی و بازنشانی فاصله به مرور روز بعد
+- [x] BA1K-0025 — محدودسازی فاصله مرور و استخراج فهرست مرورهای سررسیدشده
+- [x] BA1K-0026 — اتصال مرور تطبیقی به رابط برنامه یادگیری هر فصل و آزمون خودکار
 - [ ] BA1K-0027 — پیاده‌سازی بازخورد اصلاحی — Protein Metabolism (Lehninger Principles of Biochemistry)
 - [ ] BA1K-0028 — پیاده‌سازی فراشناخت — Regulation of Gene Expression (Lehninger Principles of Biochemistry)
 - [ ] BA1K-0029 — پیاده‌سازی انتقال — Biochemistry & Medicine (Harper's Illustrated Biochemistry)
