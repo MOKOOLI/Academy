@@ -1,0 +1,209 @@
+# BioAcademy — 200-task implementation register
+
+**Scoped tasks:** 205. The checklist distinguishes specifications/scaffold from shipped functionality. Items are not marked complete merely because they appear here.
+
+- [ ] BA-001 **Product & governance:** Define mission and target learners
+- [ ] BA-002 **Product & governance:** Lock desktop-first v1 scope
+- [ ] BA-003 **Product & governance:** Define Persian-first bilingual content policy
+- [ ] BA-004 **Product & governance:** Keep BioAcademy brand independent
+- [ ] BA-005 **Product & governance:** Set zero-cost infrastructure default
+- [ ] BA-006 **Product & governance:** Set privacy and telemetry defaults
+- [ ] BA-007 **Product & governance:** Define editorial governance
+- [ ] BA-008 **Product & governance:** Define content provenance schema
+- [ ] BA-009 **Product & governance:** Define copyright policy
+- [ ] BA-010 **Product & governance:** Set accessibility acceptance criteria
+- [ ] BA-011 **Product & governance:** Define supported desktop browsers
+- [ ] BA-012 **Product & governance:** Define release principles
+- [ ] BA-013 **Product & governance:** Define clinical-safety boundaries
+- [ ] BA-014 **Product & governance:** Define contribution workflow
+- [ ] BA-015 **Product & governance:** Define versioning policy
+- [ ] BA-016 **Knowledge architecture:** Create life-science taxonomy
+- [ ] BA-017 **Knowledge architecture:** Create biochemistry domain
+- [ ] BA-018 **Knowledge architecture:** Create cell-biology domain
+- [ ] BA-019 **Knowledge architecture:** Create molecular-biology domain
+- [ ] BA-020 **Knowledge architecture:** Create genetics domain
+- [ ] BA-021 **Knowledge architecture:** Create genomics domain
+- [ ] BA-022 **Knowledge architecture:** Create physiology domain
+- [ ] BA-023 **Knowledge architecture:** Create immunology domain
+- [ ] BA-024 **Knowledge architecture:** Create microbiology domain
+- [ ] BA-025 **Knowledge architecture:** Create pathology domain
+- [ ] BA-026 **Knowledge architecture:** Create pharmacology domain
+- [ ] BA-027 **Knowledge architecture:** Create laboratory-medicine domain
+- [ ] BA-028 **Knowledge architecture:** Define course hierarchy
+- [ ] BA-029 **Knowledge architecture:** Define prerequisite graph
+- [ ] BA-030 **Knowledge architecture:** Define learning-objective schema
+- [ ] BA-031 **Knowledge architecture:** Define glossary schema
+- [ ] BA-032 **Knowledge architecture:** Define bilingual term mapping
+- [ ] BA-033 **Knowledge architecture:** Define topic status lifecycle
+- [ ] BA-034 **Knowledge architecture:** Define source citation schema
+- [ ] BA-035 **Knowledge architecture:** Define content review status
+- [ ] BA-036 **Textbook catalogue:** Add Lehninger Principles of Biochemistry
+- [ ] BA-037 **Textbook catalogue:** Add Harper's Illustrated Biochemistry
+- [ ] BA-038 **Textbook catalogue:** Add Devlin Textbook of Biochemistry
+- [ ] BA-039 **Textbook catalogue:** Add Berg/Stryer Biochemistry
+- [ ] BA-040 **Textbook catalogue:** Add Voet Fundamentals of Biochemistry
+- [ ] BA-041 **Textbook catalogue:** Add Baynes Medical Biochemistry
+- [ ] BA-042 **Textbook catalogue:** Add Marks' Basic Medical Biochemistry
+- [ ] BA-043 **Textbook catalogue:** Add Lippincott Illustrated Reviews Biochemistry
+- [ ] BA-044 **Textbook catalogue:** Add Tietz Fundamentals of Clinical Chemistry
+- [ ] BA-045 **Textbook catalogue:** Add Molecular Biology of the Cell
+- [ ] BA-046 **Textbook catalogue:** Add Essential Cell Biology
+- [ ] BA-047 **Textbook catalogue:** Add Lodish Molecular Cell Biology
+- [ ] BA-048 **Textbook catalogue:** Add Karp Cell and Molecular Biology
+- [ ] BA-049 **Textbook catalogue:** Add Molecular Biology of the Gene
+- [ ] BA-050 **Textbook catalogue:** Add Lewin's GENES
+- [ ] BA-051 **Textbook catalogue:** Add Genomes by T. A. Brown
+- [ ] BA-052 **Textbook catalogue:** Add Introduction to Genetic Analysis
+- [ ] BA-053 **Textbook catalogue:** Add Janeway's Immunobiology
+- [ ] BA-054 **Textbook catalogue:** Add Robbins & Cotran Pathologic Basis
+- [ ] BA-055 **Textbook catalogue:** Add clinical chemistry reference catalogue
+- [ ] BA-056 **Desktop UX:** Design desktop application shell
+- [ ] BA-057 **Desktop UX:** Build persistent right-to-left navigation
+- [ ] BA-058 **Desktop UX:** Build global search control
+- [ ] BA-059 **Desktop UX:** Build course dashboard
+- [ ] BA-060 **Desktop UX:** Build pathway recommendation card
+- [ ] BA-061 **Desktop UX:** Build topic catalogue list
+- [ ] BA-062 **Desktop UX:** Build course domain cards
+- [ ] BA-063 **Desktop UX:** Build lesson workspace specification
+- [ ] BA-064 **Desktop UX:** Build contextual side panel specification
+- [ ] BA-065 **Desktop UX:** Define typography scale
+- [ ] BA-066 **Desktop UX:** Define spacing tokens
+- [ ] BA-067 **Desktop UX:** Define semantic color tokens
+- [ ] BA-068 **Desktop UX:** Define keyboard focus states
+- [ ] BA-069 **Desktop UX:** Define reduced-motion support
+- [ ] BA-070 **Desktop UX:** Define desktop breakpoint behavior
+- [ ] BA-071 **Pedagogy:** Define rapid-learning mode
+- [ ] BA-072 **Pedagogy:** Define deep-learning mode
+- [ ] BA-073 **Pedagogy:** Define research-mastery mode
+- [ ] BA-074 **Pedagogy:** Define retrieval-practice pattern
+- [ ] BA-075 **Pedagogy:** Define spaced-review model
+- [ ] BA-076 **Pedagogy:** Define single-answer MCQ schema
+- [ ] BA-077 **Pedagogy:** Define multiple-select schema
+- [ ] BA-078 **Pedagogy:** Define short-answer rubric
+- [ ] BA-079 **Pedagogy:** Define mechanism-reconstruction exercise
+- [ ] BA-080 **Pedagogy:** Define diagram-labeling exercise
+- [ ] BA-081 **Pedagogy:** Define graph-interpretation exercise
+- [ ] BA-082 **Pedagogy:** Define clinical-case exercise
+- [ ] BA-083 **Pedagogy:** Define calculation exercise
+- [ ] BA-084 **Pedagogy:** Define confidence rating
+- [ ] BA-085 **Pedagogy:** Define misconception tags
+- [ ] BA-086 **Pedagogy:** Define mastery threshold
+- [ ] BA-087 **Pedagogy:** Define adaptive review rules
+- [ ] BA-088 **Pedagogy:** Define interleaving practice
+- [ ] BA-089 **Pedagogy:** Define self-explanation prompts
+- [ ] BA-090 **Pedagogy:** Define teach-back prompts
+- [ ] BA-091 **Visual & simulation:** Define dual-coding lesson template
+- [ ] BA-092 **Visual & simulation:** Define original diagram policy
+- [ ] BA-093 **Visual & simulation:** Define animation component contract
+- [ ] BA-094 **Visual & simulation:** Define molecule color semantics
+- [ ] BA-095 **Visual & simulation:** Define product color semantics
+- [ ] BA-096 **Visual & simulation:** Define energy/cofactor semantics
+- [ ] BA-097 **Visual & simulation:** Define regulation semantics
+- [ ] BA-098 **Visual & simulation:** Define inhibition semantics
+- [ ] BA-099 **Visual & simulation:** Define enzyme reaction model
+- [ ] BA-100 **Visual & simulation:** Define substrate/product fields
+- [ ] BA-101 **Visual & simulation:** Define cofactor fields
+- [ ] BA-102 **Visual & simulation:** Define pathway state transitions
+- [ ] BA-103 **Visual & simulation:** Define pathway perturbation interface
+- [ ] BA-104 **Visual & simulation:** Define concept-map schema
+- [ ] BA-105 **Visual & simulation:** Define knowledge-graph schema
+- [ ] BA-106 **Visual & simulation:** Define 3D viewer boundary
+- [ ] BA-107 **Visual & simulation:** Define accessible diagram labels
+- [ ] BA-108 **Visual & simulation:** Define motion preference behavior
+- [ ] BA-109 **Visual & simulation:** Define pathway export format
+- [ ] BA-110 **Visual & simulation:** Define simulation validation rules
+- [ ] BA-111 **Research Radar:** Define research item schema
+- [ ] BA-112 **Research Radar:** Store DOI identifiers
+- [ ] BA-113 **Research Radar:** Store PMID identifiers
+- [ ] BA-114 **Research Radar:** Store publication date
+- [ ] BA-115 **Research Radar:** Store retrieval timestamp
+- [ ] BA-116 **Research Radar:** Classify study design
+- [ ] BA-117 **Research Radar:** Store evidence level
+- [ ] BA-118 **Research Radar:** Store limitations
+- [ ] BA-119 **Research Radar:** Map papers to lesson topics
+- [ ] BA-120 **Research Radar:** Define duplicate detection
+- [ ] BA-121 **Research Radar:** Define caching strategy
+- [ ] BA-122 **Research Radar:** Define refresh schedule
+- [ ] BA-123 **Research Radar:** Define PubMed adapter boundary
+- [ ] BA-124 **Research Radar:** Define Europe PMC adapter boundary
+- [ ] BA-125 **Research Radar:** Define Crossref adapter boundary
+- [ ] BA-126 **Research Radar:** Define OpenAlex adapter boundary
+- [ ] BA-127 **Research Radar:** Define ClinicalTrials.gov adapter boundary
+- [ ] BA-128 **Research Radar:** Define rate-limit handling
+- [ ] BA-129 **Research Radar:** Define offline research state
+- [ ] BA-130 **Research Radar:** Define source attribution UI
+- [ ] BA-131 **Engineering:** Initialize React
+- [ ] BA-132 **Engineering:** Initialize TypeScript strict mode
+- [ ] BA-133 **Engineering:** Configure Vite
+- [ ] BA-134 **Engineering:** Configure npm scripts
+- [ ] BA-135 **Engineering:** Configure production build
+- [ ] BA-136 **Engineering:** Configure typecheck
+- [ ] BA-137 **Engineering:** Configure unit tests
+- [ ] BA-138 **Engineering:** Define content repository interface
+- [ ] BA-139 **Engineering:** Define local persistence interface
+- [ ] BA-140 **Engineering:** Define offline-ready architecture
+- [ ] BA-141 **Engineering:** Define import/export boundary
+- [ ] BA-142 **Engineering:** Define error handling
+- [ ] BA-143 **Engineering:** Define navigation state
+- [ ] BA-144 **Engineering:** Define environment variable policy
+- [ ] BA-145 **Engineering:** Define dependency update policy
+- [ ] BA-146 **Security & privacy:** Document secret handling
+- [ ] BA-147 **Security & privacy:** Disable telemetry by default
+- [ ] BA-148 **Security & privacy:** Minimize learner data
+- [ ] BA-149 **Security & privacy:** Define safe external links
+- [ ] BA-150 **Security & privacy:** Define dependency audit
+- [ ] BA-151 **Security & privacy:** Define imported content sanitization
+- [ ] BA-152 **Security & privacy:** Define backup threat model
+- [ ] BA-153 **Security & privacy:** Require consent for external lookups
+- [ ] BA-154 **Security & privacy:** Keep licensed files out of public repo
+- [ ] BA-155 **Security & privacy:** Define security issue reporting
+- [ ] BA-156 **Biochemistry curriculum:** Map water and pH
+- [ ] BA-157 **Biochemistry curriculum:** Map amino acids
+- [ ] BA-158 **Biochemistry curriculum:** Map peptide bonds
+- [ ] BA-159 **Biochemistry curriculum:** Map protein structure
+- [ ] BA-160 **Biochemistry curriculum:** Map protein folding
+- [ ] BA-161 **Biochemistry curriculum:** Map enzyme classification
+- [ ] BA-162 **Biochemistry curriculum:** Map enzyme kinetics
+- [ ] BA-163 **Biochemistry curriculum:** Map inhibition mechanisms
+- [ ] BA-164 **Biochemistry curriculum:** Map bioenergetics
+- [ ] BA-165 **Biochemistry curriculum:** Map carbohydrate structure
+- [ ] BA-166 **Biochemistry curriculum:** Map glycolysis
+- [ ] BA-167 **Biochemistry curriculum:** Map gluconeogenesis
+- [ ] BA-168 **Biochemistry curriculum:** Map glycogen metabolism
+- [ ] BA-169 **Biochemistry curriculum:** Map pentose phosphate pathway
+- [ ] BA-170 **Biochemistry curriculum:** Map citric acid cycle
+- [ ] BA-171 **Biochemistry curriculum:** Map electron transport chain
+- [ ] BA-172 **Biochemistry curriculum:** Map oxidative phosphorylation
+- [ ] BA-173 **Biochemistry curriculum:** Map lipid structure
+- [ ] BA-174 **Biochemistry curriculum:** Map lipid digestion
+- [ ] BA-175 **Biochemistry curriculum:** Map lipid absorption
+- [ ] BA-176 **Biochemistry curriculum:** Map lipoprotein metabolism
+- [ ] BA-177 **Biochemistry curriculum:** Map lipolysis
+- [ ] BA-178 **Biochemistry curriculum:** Map beta oxidation
+- [ ] BA-179 **Biochemistry curriculum:** Map ketone bodies
+- [ ] BA-180 **Biochemistry curriculum:** Map fatty-acid synthesis
+- [ ] BA-181 **Biochemistry curriculum:** Map cholesterol metabolism
+- [ ] BA-182 **Biochemistry curriculum:** Map amino-acid catabolism
+- [ ] BA-183 **Biochemistry curriculum:** Map urea cycle
+- [ ] BA-184 **Biochemistry curriculum:** Map nucleotide metabolism
+- [ ] BA-185 **Biochemistry curriculum:** Map heme metabolism
+- [ ] BA-186 **Quality & release:** Define unit-test targets
+- [ ] BA-187 **Quality & release:** Define component test plan
+- [ ] BA-188 **Quality & release:** Define keyboard QA plan
+- [ ] BA-189 **Quality & release:** Define screen-reader QA plan
+- [ ] BA-190 **Quality & release:** Define browser matrix
+- [ ] BA-191 **Quality & release:** Define scientific fact-check workflow
+- [ ] BA-192 **Quality & release:** Define citation verification workflow
+- [ ] BA-193 **Quality & release:** Define release checklist
+- [ ] BA-194 **Quality & release:** Define changelog convention
+- [ ] BA-195 **Quality & release:** Define issue triage
+- [ ] BA-196 **Quality & release:** Create first course outline
+- [ ] BA-197 **Quality & release:** Create starter learning objectives
+- [ ] BA-198 **Quality & release:** Create starter quiz samples
+- [ ] BA-199 **Quality & release:** Validate book metadata
+- [ ] BA-200 **Quality & release:** Flag unverified editions
+- [ ] BA-201 **Quality & release:** Separate open and licensed content
+- [ ] BA-202 **Quality & release:** Run typecheck
+- [ ] BA-203 **Quality & release:** Run unit tests
+- [ ] BA-204 **Quality & release:** Run production build
+- [ ] BA-205 **Quality & release:** Review desktop visual hierarchy
