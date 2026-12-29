@@ -5,8 +5,8 @@ export function EnzymeLesson(){
  const [answers,setAnswers]=useState<Record<string,number>>({});
  const [submitted,setSubmitted]=useState(false);
  const result=useMemo(()=>submitted?gradeEnzymeQuiz(enzymeLesson,answers):null,[submitted,answers]);
- const [vmax,setVmax]=useState(120),[km,setKm]=useState(2),[substrate,setSubstrate]=useState(2);
- const rate=michaelisMentenRate(vmax,km,substrate);
+ const [vmax,setVmax]=useState(120),[km,setKm]=useState(2),[substrate,setSubstrate]=useState(2),[kmChange,setKmChange]=useState<"up"|"same"|"down">("up"),[vmaxChange,setVmaxChange]=useState<"up"|"same"|"down">("same");
+ const rate=michaelisMentenRate(vmax,km,substrate);\n const inhibition=classifyInhibition(kmChange,vmaxChange);\n const inhibitionLabels={competitive:"مهار رقابتی", "pure-noncompetitive":"مهار نارقابتی خالص",uncompetitive:"مهار uncompetitive",mixed:"مهار مختلط",unclassified:"الگوی مشخصی از این چهار حالت نیست"};
  const setAnswer=(id:string,index:number)=>{setAnswers(old=>({...old,[id]:index}));setSubmitted(false);};
  return <section className="enzyme-lesson" aria-label="درس اصیل آنزیم‌ها و سینتیک"><header><div><small>ORIGINAL LESSON · DRAFT FOR EXPERT REVIEW</small><h5>{enzymeLesson.title}</h5><p>محتوای آموزشی تألیفی؛ مستقل از متن و شکل‌های ناشر</p></div><span className="lesson-state">پیش‌نویس علمی</span></header>
  <section className="enzyme-objectives"><b>در پایان این درس باید بتوانی:</b><ul>{enzymeLesson.objectives.map((x,i)=><li key={i}>{x}</li>)}</ul></section>
