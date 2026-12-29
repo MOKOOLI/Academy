@@ -7,7 +7,7 @@ describe("complete textbook chapter registry",()=>{
  it("keeps aggregate chapter count aligned with indexed records",()=>expect(registry.books.reduce((sum,b)=>sum+b.chapterCount,0)).toBe(registry.books.reduce((sum,b)=>sum+b.chapters.length,0)));
  it("marks Harper's partial chapter list without pretending it is complete",()=>{const b=registry.books.find(x=>x.id==="harper");expect(b?.status).toBe("partial-chapter-list-verified");expect(b?.chapters.map(x=>x.number)).toEqual([1,2,3,4,5,8,9]);});
  it("does not invent chapters for books whose edition TOC is pending",()=>expect(registry.books.filter(b=>b.status==="toc-pending-verification").every(b=>b.chapters.length===0)).toBe(true));
- it("marks indexed titles as not-yet-authored rather than claiming complete lessons",()=>expect(registry.books.flatMap(b=>b.chapters).every(c=>c.learningStatus==="not-yet-authored")).toBe(true));
+ it("marks only the authored enzyme chapter as a draft and does not overclaim other lessons",()=>{const all=registry.books.flatMap(b=>b.chapters);expect(all.filter(c=>c.learningStatus==="lesson-draft").map(c=>c.id)).toEqual(["lehninger-06"]);expect(all.filter(c=>c.id!=="lehninger-06").every(c=>c.learningStatus==="not-yet-authored")).toBe(true);});
  it("requires original educational content and retrieval for each chapter",()=>{expect(registry.chapterLearningBlueprint.requiredBlocks).toContain("original_explanation_fa");expect(registry.chapterLearningBlueprint.requiredBlocks).toContain("active_recall");expect(registry.chapterLearningBlueprint.requiredBlocks).toContain("spaced_review");});
  it("has fourteen fully chapter-list verified book TOCs",()=>expect(registry.books.filter(b=>b.status==="chapter-list-verified")).toHaveLength(15));
 });
