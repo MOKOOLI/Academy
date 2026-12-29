@@ -18,9 +18,9 @@ export function isCumulativeAssessmentAttempt(value:unknown):value is Cumulative
 export function readCumulativeAssessmentHistory(store:AssessmentStorage):CumulativeAssessmentAttempt[]{
  try{const raw=store.getItem(CUMULATIVE_ASSESSMENT_KEY);if(!raw)return [];const parsed:unknown=JSON.parse(raw);return Array.isArray(parsed)?parsed.filter(isCumulativeAssessmentAttempt).slice(-MAX_CUMULATIVE_ATTEMPTS):[];}catch{return [];}
 }
-export function createCumulativeAssessmentAttempt(items:InterleavedItem[],result:InterleavedResult,seed:number,now=new Date()):CumulativeAssessmentAttempt{
+export function createCumulativeAssessmentAttempt(items:InterleavedItem[],result:InterleavedResult,seed:number,answers:Record<string,number>,now=new Date()):CumulativeAssessmentAttempt{
  if(!Number.isInteger(seed)||seed<0||!Number.isFinite(now.getTime())||!items.length||result.total!==items.length)throw new Error("Assessment attempt metadata is invalid.");
- const missedQuestionIds=items.filter(item=>item.question.answer<0).map(item=>item.id);
+ const missedQuestionIds=items.filter(item=>answers[item.id]!==item.question.answer).map(item=>item.id);
  const missed=new Set(result.missed);
  return {id:now.getTime().toString(36)+"-"+seed.toString(36),createdAt:now.toISOString(),seed,total:result.total,correct:result.correct,percent:result.percent,byChapter:result.byChapter.map(x=>({...x})),missedQuestionIds,weakChapterIds:result.byChapter.filter(x=>x.percent<80||missed.has(x.chapterId)).map(x=>x.chapterId)};
 }
