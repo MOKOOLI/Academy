@@ -146,3 +146,20 @@
 @media(max-width:760px){.assessment-history-summary>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .module-loading{margin:24px auto;padding:18px 22px;max-width:520px;border:1px solid var(--line);border-radius:12px;background:#102330;color:#a9d8cb;text-align:center;font-size:12px}
+
+.daily-study-plan{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#102a32,#12212d);color:#e2edef;display:grid;gap:12px}
+.daily-study-plan>header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.daily-study-plan>header small{font-size:9px;letter-spacing:.08em;color:#78d9bd}
+.daily-study-plan h3{margin:5px 0;color:#a8e8d4;font-size:14px}
+.daily-study-plan>header p{margin:5px 0;color:#b6cbd0;font-size:10px;line-height:1.8}
+.daily-study-plan>header>strong{white-space:nowrap;color:#f0d18b;font-size:13px}
+.daily-plan-progress{height:7px;border-radius:9px;background:#29424c;overflow:hidden}
+.daily-plan-progress span{display:block;height:100%;border-radius:9px;background:#77d9bb;transition:width .2s ease}
+.daily-study-plan ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.daily-study-plan li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid rgba(127,185,180,.15);border-radius:9px;background:#132d38}
+.daily-study-plan li span{display:grid;gap:4px;min-width:0}
+.daily-study-plan li b{font-size:11px;color:#dce9ec}
+.daily-study-plan li small,.daily-plan-note{font-size:9px;color:#91aeb6;line-height:1.8}
+.daily-study-plan li>strong{white-space:nowrap;color:#f0d18b;font-size:10px}
+.daily-plan-empty{margin:0;padding:12px;border-radius:9px;background:#0d202a;color:#b6cbd0;font-size:10px;line-height:1.8}
+@media(max-width:620px){.daily-study-plan{padding:13px}.daily-study-plan>header{flex-direction:column}.daily-study-plan>header>strong{align-self:flex-start}.daily-study-plan li{align-items:flex-start}}
