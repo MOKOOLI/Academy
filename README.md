@@ -19,6 +19,8 @@ The initial application is a desktop-first React + TypeScript + Vite workspace. 
 - [Learning design](docs/LEARNING_ENGINE.md)
 - [Book catalogue](data/books.json)
 - [200-task implementation register](docs/IMPLEMENTATION_200.md)
+- [Implementation status report](docs/STATUS_REPORT.md)
+- [Reference sources](docs/REFERENCE_SOURCES.md)
 - [Copyright policy](docs/COPYRIGHT_POLICY.md)
 
 ## Local development
