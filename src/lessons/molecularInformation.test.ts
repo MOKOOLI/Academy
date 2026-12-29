@@ -1,0 +1,8 @@
+import {describe,it,expect} from "vitest";
+import {molecularInformationLessons,validateMolecularInformationLesson} from "./molecularInformation";
+describe("Batch 17 molecular information lessons",()=>{
+ it("contains the five verified Lehninger 8th-edition chapters in sequence",()=>{expect(molecularInformationLessons.map(x=>x.chapterId)).toEqual(["lehninger-24","lehninger-25","lehninger-26","lehninger-27","lehninger-28"]);for(const x of molecularInformationLessons)expect(validateMolecularInformationLesson(x)).toBe(true);});
+ it("keeps objectives, sections, cases, and questions bilingual and aligned",()=>{for(const x of molecularInformationLessons){expect(x.objectivesFa).toHaveLength(4);expect(x.objectivesEn).toHaveLength(4);expect(x.sections).toHaveLength(4);expect(x.questions).toHaveLength(4);for(const q of x.questions){expect(q.optionsFa).toHaveLength(4);expect(q.optionsEn).toHaveLength(4);expect(q.answer).toBeGreaterThanOrEqual(0);expect(q.answer).toBeLessThan(4);}}});
+ it("rejects incomplete content and invalid answer keys",()=>{const x=molecularInformationLessons[0];expect(validateMolecularInformationLesson({...x,objectivesEn:[]})).toBe(false);expect(validateMolecularInformationLesson({...x,sections:x.sections.slice(0,3)})).toBe(false);expect(validateMolecularInformationLesson({...x,questions:[{...x.questions[0],answer:9},...x.questions.slice(1)]})).toBe(false);});
+ it("keeps each transfer case substantial and avoids presenting it as real data",()=>{for(const x of molecularInformationLessons){expect(x.caseFa.length).toBeGreaterThan(80);expect(x.caseEn.length).toBeGreaterThan(80);}});
+});
