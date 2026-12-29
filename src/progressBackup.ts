@@ -13,7 +13,7 @@ function validateValue(key:string,value:unknown):boolean{
  if(key==="bioacademy.chapter-reviews.v1")return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&typeof x.chapterId==="string"&&Number.isInteger(x.lastGrade)&&x.lastGrade>=0&&x.lastGrade<=4&&Number.isFinite(Date.parse(x.dueAt)));
  if(key==="bioacademy.locale.v1")return parsed==="fa"||parsed==="en";
  if(key.startsWith("bioacademy.mastery.v1:"))return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&x.chapterId===key.slice("bioacademy.mastery.v1:".length)&&typeof x.answer==="string"&&Number.isFinite(x.score));
- if(key.startsWith("bioacademy.mechanism-map.v1:"))return !!parsed&&typeof parsed==="object"&&parsed.chapterId===key.slice("bioacademy.mechanism-map.v1:".length)&&Array.isArray(parsed.nodes)&&Array.isArray(parsed.edges);
+ if(key.startsWith("bioacademy.mechanism-map.v1:")){if(!parsed||typeof parsed!=="object")return false;const map=parsed as Record<string,unknown>;return map.chapterId===key.slice("bioacademy.mechanism-map.v1:".length)&&Array.isArray(map.nodes)&&Array.isArray(map.edges);}
  if(key.startsWith("bioacademy.protein-quiz.v1:")||key.startsWith("bioacademy.enzyme-quiz.v1:"))return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&typeof x.chapterId==="string"&&Number.isFinite(x.percent));
  return false;
 }
