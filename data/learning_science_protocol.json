@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "nonNegotiablePrinciple": "Teach for durable understanding, retrieval, explanation, mechanism reconstruction and transfer—not rote memorization.",
   "methods": [
     {
@@ -73,6 +73,42 @@
       "fa": "دروازه تسلط",
       "operational": "Do not equate page completion or self-reported confidence with mastery; require accuracy, causal reasoning, mechanism and transfer.",
       "measure": "rubric threshold plus delayed review"
+    },
+    {
+      "id": "self-explanation",
+      "fa": "خودتوضیحی",
+      "operational": "Learner explains why each step follows from the previous one before seeing model reasoning.",
+      "measure": "causal links correctly explained"
+    },
+    {
+      "id": "concept-mapping",
+      "fa": "نقشه‌سازی مفهومی",
+      "operational": "Learner draws labeled relationships and supplies a text alternative; colors are redundant cues only.",
+      "measure": "valid nodes and labeled edges"
+    },
+    {
+      "id": "mechanism-reconstruction",
+      "fa": "بازسازی مکانیسم",
+      "operational": "Learner reconstructs sequence, inputs, outputs, locations, cofactors and regulation from memory.",
+      "measure": "sequence and causal completeness"
+    },
+    {
+      "id": "fading-scaffolds",
+      "fa": "محو تدریجی راهنما",
+      "operational": "Move from worked example to completion problem to independent novel problem.",
+      "measure": "independent problem success"
+    },
+    {
+      "id": "diagnostic-error-repair",
+      "fa": "تشخیص و ترمیم خطا",
+      "operational": "Name the misconception, contrast it with the correct causal model, then require a fresh retrieval.",
+      "measure": "successful delayed repair"
+    },
+    {
+      "id": "cumulative-interleaving",
+      "fa": "درهم‌آمیزی تجمعی بین فصل‌ها",
+      "operational": "Mix prior and current chapters so learners choose the relevant principle rather than follow a chapter cue.",
+      "measure": "cross-chapter transfer accuracy"
     }
   ],
   "masteryRubric": {
@@ -93,5 +129,6 @@
     30
   ],
   "hintPolicy": "Using a hint limits interval growth; a wrong or very weak answer returns within one day.",
-  "contentRule": "Every lesson chapter must include unaided retrieval, explanatory feedback, at least one transfer task, a visual representation with accessible text, and a spaced-review hook."
+  "contentRule": "Every chapter learning plan includes independent retrieval, explanation, a visual-text pair, a mechanism/process reconstruction, a worked example with fading scaffolds, a comparison, a novel transfer problem, confidence calibration and spaced review.",
+  "assessmentPrinciple": "Completion and isolated fact recall never equal mastery; assess scientific accuracy, causal explanation, mechanism reconstruction and transfer, then verify after delay."
 }
