@@ -1,6 +1,6 @@
 import {useMemo,useState} from "react";
 import {useI18n} from "../i18n";
-import {advancedMetabolismLessons,validateAdvancedMetabolismLesson} from "../lessons/advancedMetabolism";
+import {advancedMetabolismLessons} from "../lessons/advancedMetabolism";
 import type {MetabolicLesson} from "../lessons/metabolicFoundations";
 type Props={chapterId:"lehninger-18"|"lehninger-19"|"lehninger-21"};
 export function AdvancedMetabolismLesson({chapterId}:Props){
