@@ -4,7 +4,8 @@ export function michaelisMentenRate(vmax:number,km:number,substrate:number):numb
  if(![vmax,km,substrate].every(Number.isFinite)||vmax<0||km<=0||substrate<0)throw new Error("Vmax and concentrations must be finite; Km must be positive.");
  return vmax*substrate/(km+substrate);
 }
-export function sampleMichaelisMentenCurve(vmax:number,km:number,maxSubstrate=30,points=31):{substrate:number;rate:number}[]{if(![vmax,km,maxSubstrate].every(Number.isFinite)||vmax<0||km<=0||maxSubstrate<=0||!Number.isInteger(points)||points<2||points>501)throw new Error("Curve parameters are outside supported limits.");return Array.from({length:points},(_,i)=>{const substrate=maxSubstrate*i/(points-1);return {substrate,rate:michaelisMentenRate(vmax,km,substrate)};});}\nexport function classifyInhibition(kmChange:"up"|"same"|"down",vmaxChange:"up"|"same"|"down"):"competitive"|"pure-noncompetitive"|"uncompetitive"|"mixed"|"unclassified"{
+export function sampleMichaelisMentenCurve(vmax:number,km:number,maxSubstrate=30,points=31):{substrate:number;rate:number}[]{if(![vmax,km,maxSubstrate].every(Number.isFinite)||vmax<0||km<=0||maxSubstrate<=0||!Number.isInteger(points)||points<2||points>501)throw new Error("Curve parameters are outside supported limits.");return Array.from({length:points},(_,i)=>{const substrate=maxSubstrate*i/(points-1);return {substrate,rate:michaelisMentenRate(vmax,km,substrate)};});}
+export function classifyInhibition(kmChange:"up"|"same"|"down",vmaxChange:"up"|"same"|"down"):"competitive"|"pure-noncompetitive"|"uncompetitive"|"mixed"|"unclassified"{
  if(kmChange==="up"&&vmaxChange==="same")return "competitive";
  if(kmChange==="same"&&vmaxChange==="down")return "pure-noncompetitive";
  if(kmChange==="down"&&vmaxChange==="down")return "uncompetitive";
