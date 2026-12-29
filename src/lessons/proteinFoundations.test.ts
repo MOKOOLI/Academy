@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {aminoAcidLesson,proteinStructureLesson,countIonizableResidues,estimateProteinNetCharge,gradeProteinQuiz,validateProteinLesson} from "./proteinFoundations";
+import {aminoAcidLesson,proteinStructureLesson,countIonizableResidues,estimateProteinNetCharge,gradeProteinQuiz,validateProteinLesson,appendProteinQuizAttempt,readProteinQuizHistory,proteinQuizHistoryKey,isProteinQuizAttempt} from "./proteinFoundations";
 
 describe("bilingual original protein learning units",()=>{
   it("validates both authored lesson packs",()=>{
@@ -43,5 +43,28 @@ describe("bilingual original protein learning units",()=>{
     expect(validateProteinLesson({...aminoAcidLesson,sections:[]})).toBe(false);
     const broken={...proteinStructureLesson,questionsEn:proteinStructureLesson.questionsEn.map((q,i)=>i===0?{...q,answer:4}:q)};
     expect(validateProteinLesson(broken)).toBe(false);
+  });
+});
+
+describe("protein quiz history",()=>{
+  it("persists valid attempts per chapter and keeps only the latest twenty",()=>{
+    const data=new Map<string,string>();const store={getItem:(k:string)=>data.get(k)||null,setItem:(k:string,v:string)=>data.set(k,v)};
+    const answers=Object.fromEntries(aminoAcidLesson.questionsEn.map(q=>[q.id,q.answer]));
+    for(let i=0;i<23;i++)appendProteinQuizAttempt(store,aminoAcidLesson,answers,new Date(2026,0,i+1));
+    const history=readProteinQuizHistory(store,aminoAcidLesson);
+    expect(history).toHaveLength(20);expect(history[19].percent).toBe(100);
+    expect(isProteinQuizAttempt(history[0],proteinStructureLesson)).toBe(false);
+    expect(proteinQuizHistoryKey("lehninger-03")).toContain("lehninger-03");
+  });
+  it("rejects malformed, cross-chapter, and invalid answer records",()=>{
+    const valid={chapterId:aminoAcidLesson.chapterId,lessonId:aminoAcidLesson.id,createdAt:"2026-01-01T00:00:00.000Z",correct:5,total:5,percent:100,passed:true,answers:Object.fromEntries(aminoAcidLesson.questionsEn.map(q=>[q.id,q.answer]))};
+    expect(isProteinQuizAttempt(valid,aminoAcidLesson)).toBe(true);
+    expect(isProteinQuizAttempt({...valid,chapterId:"other"},aminoAcidLesson)).toBe(false);
+    expect(isProteinQuizAttempt({...valid,answers:{bad:9}},aminoAcidLesson)).toBe(false);
+    expect(readProteinQuizHistory({getItem:()=>"{bad json"},aminoAcidLesson)).toEqual([]);
+  });
+  it("surfaces browser storage failures instead of claiming persistence",()=>{
+    const answers=Object.fromEntries(proteinStructureLesson.questionsEn.map(q=>[q.id,q.answer]));
+    expect(()=>appendProteinQuizAttempt({getItem:()=>null,setItem:()=>{throw new Error("quota");}},proteinStructureLesson,answers)).toThrow("could not be saved");
   });
 });
