@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "policy": "Bibliographic metadata and topic mappings only. No copyrighted full text, figures, scans, test banks or publisher assets without documented permission.",
+  "books": [
+    {
+      "id": "lehninger",
+      "title": "Lehninger Principles of Biochemistry",
+      "authors": [
+        "David L. Nelson",
+        "Michael M. Cox",
+        "Aaron A. Hoskins"
+      ],
+      "edition": "8th",
+      "year": 2021,
+      "publisher": "Macmillan Learning",
+      "isbn": "9781319228002",
+      "domains": [
+        "biochemistry"
+      ],
+      "status": "publisher-verified",
+      "url": "https://www.macmillanlearning.com/college/us/product/Lehninger-Principles-of-Biochemistry/p/1319228003"
+    },
+    {
+      "id": "harper",
+      "title": "Harper's Illustrated Biochemistry",
+      "authors": [
+        "Peter J. Kennelly",
+        "Kathleen M. Botham",
+        "Owen P. McGuinness",
+        "P. Anthony Weil"
+      ],
+      "edition": "33rd",
+      "year": 2026,
+      "publisher": "McGraw Hill",
+      "isbn": "9781266095177",
+      "domains": [
+        "biochemistry",
+        "clinical-biochemistry"
+      ],
+      "status": "publisher-verified",
+      "url": "https://www.mheducation.com/highered/mhp/product/harper-s-illustrated-biochemistry.html"
+    },
+    {
+      "id": "devlin",
+      "title": "Textbook of Biochemistry with Clinical Correlations",
+      "authors": [
+        "Thomas M. Devlin"
+      ],
+      "edition": "8th (verify)",
+      "publisher": "Wiley",
+      "domains": [
+        "biochemistry",
+        "clinical-biochemistry"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "berg-stryer",
+      "title": "Biochemistry",
+      "authors": [
+        "Jeremy M. Berg",
+        "John L. Tymoczko",
+        "Gregory J. Gatto Jr."
+      ],
+      "edition": "9th (verify)",
+      "publisher": "Macmillan",
+      "domains": [
+        "biochemistry"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "voet",
+      "title": "Fundamentals of Biochemistry: Life at the Molecular Level",
+      "authors": [
+        "Donald Voet",
+        "Judith G. Voet",
+        "Charlotte W. Pratt"
+      ],
+      "edition": "6th (verify)",
+      "publisher": "Wiley",
+      "domains": [
+        "biochemistry"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "baynes",
+      "title": "Medical Biochemistry",
+      "authors": [
+        "John W. Baynes",
+        "Marek H. Dominiczak"
+      ],
+      "edition": "6th (verify)",
+      "publisher": "Elsevier",
+      "domains": [
+        "biochemistry",
+        "clinical-biochemistry"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "marks",
+      "title": "Marks' Basic Medical Biochemistry: A Clinical Approach",
+      "authors": [
+        "Michael A. Lieberman",
+        "Alisa Peet"
+      ],
+      "edition": "6th (verify)",
+      "publisher": "Wolters Kluwer",
+      "domains": [
+        "biochemistry"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "lippincott",
+      "title": "Lippincott Illustrated Reviews: Biochemistry",
+      "authors": [
+        "Denise R. Ferrier"
+      ],
+      "edition": "8th (verify)",
+      "publisher": "Wolters Kluwer",
+      "domains": [
+        "biochemistry"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "tietz",
+      "title": "Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics",
+      "authors": [
+        "Nader Rifai",
+        "Andrea Rita Horvath",
+        "Carl T. Wittwer"
+      ],
+      "edition": "8th (verify)",
+      "publisher": "Elsevier",
+      "domains": [
+        "clinical-biochemistry",
+        "laboratory-medicine"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "alberts",
+      "title": "Molecular Biology of the Cell",
+      "authors": [
+        "Bruce Alberts",
+        "Rebecca Heald",
+        "Alexander Johnson",
+        "David Morgan",
+        "Martin Raff",
+        "Keith Roberts",
+        "Peter Walter"
+      ],
+      "edition": "7th",
+      "year": 2022,
+      "publisher": "W. W. Norton / Garland Science",
+      "isbn": "9780393884852",
+      "domains": [
+        "cell-biology",
+        "molecular-biology"
+      ],
+      "status": "publisher-verified",
+      "url": "https://wwnorton.co.uk/books/9780393884852-molecular-biology-of-the-cell"
+    },
+    {
+      "id": "essential-cell",
+      "title": "Essential Cell Biology",
+      "authors": [
+        "Bruce Alberts",
+        "Karen Hopkin",
+        "Alexander Johnson",
+        "David Morgan",
+        "Martin Raff",
+        "Keith Roberts",
+        "Peter Walter"
+      ],
+      "edition": "6th (confirm ISBN)",
+      "publisher": "W. W. Norton",
+      "domains": [
+        "cell-biology"
+      ],
+      "status": "author-site-edition-needs-isbn-verification",
+      "url": "https://brucealberts.org/most-recent-work/molecular-biology-of-the-cell/"
+    },
+    {
+      "id": "lodish",
+      "title": "Molecular Cell Biology",
+      "authors": [
+        "Harvey Lodish",
+        "Arnold Berk",
+        "Chris A. Kaiser",
+        "Monty Krieger",
+        "Anthony Bretscher",
+        "Hidde Ploegh",
+        "Kelsey C. Martin",
+        "Michael Yaffe",
+        "Angelika Amon"
+      ],
+      "edition": "9th",
+      "year": 2021,
+      "publisher": "Macmillan Learning",
+      "isbn": "9781319208523",
+      "domains": [
+        "cell-biology",
+        "molecular-biology"
+      ],
+      "status": "publisher-verified",
+      "url": "https://www.macmillanlearning.com/college/us/product/Molecular-Cell-Biology/p/1319208525"
+    },
+    {
+      "id": "karp",
+      "title": "Karp's Cell and Molecular Biology: Concepts and Experiments",
+      "authors": [
+        "Gerald Karp",
+        "Janet Iwasa",
+        "Wallace Marshall"
+      ],
+      "edition": "9th (verify)",
+      "publisher": "Wiley",
+      "domains": [
+        "cell-biology"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "gene",
+      "title": "Molecular Biology of the Gene",
+      "authors": [
+        "James D. Watson et al."
+      ],
+      "edition": "8th (verify)",
+      "publisher": "Pearson",
+      "domains": [
+        "molecular-biology",
+        "genetics"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "lewins",
+      "title": "Lewin's GENES",
+      "authors": [
+        "Jocelyn E. Krebs",
+        "Elliott S. Goldstein",
+        "Stephen T. Kilpatrick"
+      ],
+      "edition": "13th (verify)",
+      "publisher": "Jones & Bartlett Learning",
+      "domains": [
+        "molecular-biology",
+        "genetics"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "genomes",
+      "title": "Genomes",
+      "authors": [
+        "T. A. Brown"
+      ],
+      "edition": "5th (verify)",
+      "publisher": "Garland Science",
+      "domains": [
+        "genomics"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "griffiths",
+      "title": "Introduction to Genetic Analysis",
+      "authors": [
+        "Anthony J. F. Griffiths et al."
+      ],
+      "edition": "12th (verify)",
+      "publisher": "W. H. Freeman",
+      "domains": [
+        "genetics"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "janeway",
+      "title": "Janeway's Immunobiology",
+      "authors": [
+        "Kenneth Murphy",
+        "Casey Weaver"
+      ],
+      "edition": "10th (verify)",
+      "publisher": "W. W. Norton",
+      "domains": [
+        "immunology"
+      ],
+      "status": "edition-needs-verification"
+    },
+    {
+      "id": "robbins",
+      "title": "Robbins & Cotran Pathologic Basis of Disease",
+      "authors": [
+        "Vinay Kumar",
+        "Abul K. Abbas",
+        "Jon C. Aster"
+      ],
+      "edition": "11th (verify)",
+      "publisher": "Elsevier",
+      "domains": [
+        "pathology"
+      ],
+      "status": "edition-needs-verification"
+    }
+  ]
+}
