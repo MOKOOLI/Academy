@@ -4,8 +4,9 @@ import {ChapterLearningPlan} from "./ChapterLearningPlan";
 type Chapter={id:string;number:number;title:string;learningStatus:string;blueprint:string};
 type Book={id:string;title:string;authors:string[];edition:string;year:number|null;isbn:string|null;domains:string[];status:string;source:string|null;chapterCount:number;sections:{id:string;number:number;title:string}[];chapters:Chapter[];missingReason:string|null};
 const books=registry.books as Book[];
-export function BookChapterExplorer(){
- const [active,setActive]=useState("lehninger"),[query,setQuery]=useState(""),[activeChapter,setActiveChapter]=useState("");
+export function BookChapterExplorer({initialChapterId=""}:{initialChapterId?:string}){
+ const initialBook=books.find(book=>book.chapters.some(ch=>ch.id===initialChapterId));
+ const [active,setActive]=useState(initialBook?.id||"lehninger"),[query,setQuery]=useState(""),[activeChapter,setActiveChapter]=useState(initialChapterId);
  const selected=books.find(b=>b.id===active)||books[0];
  const filtered=useMemo(()=>books.filter(b=>(b.title+" "+b.domains.join(" ")).toLowerCase().includes(query.toLowerCase())),[query]);
  const total=books.reduce((n,b)=>n+b.chapterCount,0),verified=books.filter(b=>b.status==="chapter-list-verified").length;
