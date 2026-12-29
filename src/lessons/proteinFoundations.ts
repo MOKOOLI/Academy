@@ -1,3 +1,5 @@
+import {isChapterReviewRecord,scheduleChapterReview,type ChapterReviewRecord} from "../chapterReview";
+import {saveChapterReview} from "../reviewQueue";
 export type ProteinQuestion={id:string;prompt:string;options:string[];answer:number;explanation:string};
 export type ProteinSection={id:string;titleFa:string;titleEn:string;bodyFa:string;bodyEn:string;takeawaysFa:string[];takeawaysEn:string[]};
 export type ProteinLessonPack={id:string;chapterId:string;titleFa:string;titleEn:string;objectivesFa:string[];objectivesEn:string[];sections:ProteinSection[];questionsFa:ProteinQuestion[];questionsEn:ProteinQuestion[];misconceptions:{claimFa:string;claimEn:string;correctionFa:string;correctionEn:string}[];caseFa:string;caseEn:string;references:string[]};
@@ -93,4 +95,14 @@ export function appendProteinQuizAttempt(store:{getItem(key:string):string|null;
  const history=readProteinQuizHistory(store,lesson);history.push(attempt);
  try{store.setItem(proteinQuizHistoryKey(lesson.chapterId),JSON.stringify(history.slice(-20)));}catch{throw new Error("The score was calculated, but quiz history could not be saved in this browser.");}
  return history.slice(-20);
+}
+
+export function scheduleProteinQuizReview(store:{getItem(key:string):string|null;setItem(key:string,value:string):void},lesson:ProteinLessonPack,percent:number,confidence:number,now=new Date()):ChapterReviewRecord{
+ if(!Number.isInteger(percent)||percent<0||percent>100)throw new Error("Quiz percentage must be an integer from 0 to 100.");
+ let records:ChapterReviewRecord[]=[];try{const parsed=JSON.parse(store.getItem("bioacademy.chapter-reviews.v1")||"[]");if(Array.isArray(parsed))records=parsed.filter(isChapterReviewRecord);}catch{}
+ const previous=records.filter(r=>r.chapterId===lesson.chapterId).sort((a,b)=>Date.parse(b.lastReviewedAt||b.dueAt)-Date.parse(a.lastReviewedAt||a.dueAt))[0];
+ const grade=(percent>=90?4:percent>=80?3:percent>=60?2:percent>=40?1:0) as 0|1|2|3|4;
+ const next=scheduleChapterReview(previous,lesson.chapterId,grade,confidence,false,now);
+ if(!saveChapterReview(store,next))throw new Error("Quiz history was saved, but the spaced-review schedule could not be saved.");
+ return next;
 }
