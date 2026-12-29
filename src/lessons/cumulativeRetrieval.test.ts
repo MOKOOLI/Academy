@@ -1,0 +1,8 @@
+import {describe,it,expect} from "vitest";
+import {buildInterleavedSet,gradeInterleavedSet} from "./cumulativeRetrieval";
+describe("cumulative interleaved retrieval",()=>{
+ it("interleaves all six authored carbohydrate, nucleotide, metabolism, DNA, lipid, and membrane chapters",()=>{const set=buildInterleavedSet();expect(set).toHaveLength(12);expect(new Set(set.map(x=>x.chapterId)).size).toBe(6);expect(set.reduce((m,x)=>(m[x.chapterId]=(m[x.chapterId]||0)+1,m),{} as Record<string,number>)).toEqual({"lehninger-07":2,"lehninger-08":2,"lehninger-14":2,"lehninger-09":2,"lehninger-10":2,"lehninger-11":2});});
+ it("rotates question selection reproducibly without duplicate IDs",()=>{const a=buildInterleavedSet(1),b=buildInterleavedSet(1),c=buildInterleavedSet(2);expect(a.map(x=>x.id)).toEqual(b.map(x=>x.id));expect(a.map(x=>x.id)).not.toEqual(c.map(x=>x.id));expect(new Set(a.map(x=>x.id)).size).toBe(a.length);});
+ it("grades total and chapter-level performance and identifies weak chapters",()=>{const set=buildInterleavedSet();const answers=Object.fromEntries(set.map((x,i)=>[x.id,i%2===0?x.question.answer:-1]));const result=gradeInterleavedSet(set,answers);expect(result.total).toBe(12);expect(result.correct).toBe(6);expect(result.byChapter).toHaveLength(6);expect(result.missed).toHaveLength(6);});
+ it("rejects duplicate, empty, and invalid selection requests",()=>{expect(()=>buildInterleavedSet(-1)).toThrow();expect(()=>buildInterleavedSet(0,5)).toThrow();expect(()=>gradeInterleavedSet([],{})).toThrow();const set=buildInterleavedSet();expect(()=>gradeInterleavedSet([set[0],set[0]],{})).toThrow();});
+});
