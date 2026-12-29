@@ -264,11 +264,11 @@
         "biochemistry",
         "clinical-biochemistry"
       ],
-      "status": "section-map-verified",
+      "status": "partial-chapter-list-verified",
       "source": "https://www.mheducation.com/highered/mhp/product/harper-s-illustrated-biochemistry.html",
-      "sourceType": "pending-official-toc",
+      "sourceType": "publisher-hosted-chapter-pages",
       "tocEdition": "33rd",
-      "chapterCount": 0,
+      "chapterCount": 7,
       "sections": [
         {
           "id": "harper-section-1",
@@ -316,8 +316,65 @@
           "title": "Special Topics"
         }
       ],
-      "chapters": [],
-      "missingReason": "Publisher page exposes nine section headings, but chapter-level TOC extraction is still required."
+      "chapters": [
+        {
+          "id": "harper-01",
+          "number": 1,
+          "title": "Biochemistry & Medicine",
+          "source": "https://accessmedicine.mhmedical.com/content.aspx?bookid=3634&sectionid=304624821",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "harper-02",
+          "number": 2,
+          "title": "Water & pH",
+          "source": "https://accessmedicine.mhmedical.com/content.aspx?bookid=3634&sectionid=304624872",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "harper-03",
+          "number": 3,
+          "title": "Amino Acids & Peptides",
+          "source": "https://accessmedicine.mhmedical.com/content.aspx?bookid=3634&sectionid=304625017",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "harper-04",
+          "number": 4,
+          "title": "Proteins: Determination of Primary Structure",
+          "source": "https://accessmedicine.mhmedical.com/content.aspx?bookid=3634&sectionid=304625096",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "harper-05",
+          "number": 5,
+          "title": "Proteins: Higher Orders of Structure",
+          "source": "https://accessmedicine.mhmedical.com/content.aspx?bookid=3634&sectionid=304625163",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "harper-08",
+          "number": 8,
+          "title": "Enzymes: Kinetics",
+          "source": "https://accessmedicine.mhmedical.com/content.aspx?bookid=3634&sectionid=304625713",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "harper-09",
+          "number": 9,
+          "title": "Enzymes: Regulation of Activities",
+          "source": "https://accessmedicine.mhmedical.com/content.aspx?bookid=3634&sectionid=304625920",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": "Seven individual chapter pages are verified; full 33rd-edition chapter list is not yet complete. Chapter numbering is intentionally non-contiguous."
     },
     {
       "id": "devlin",
@@ -569,14 +626,197 @@
       "domains": [
         "biochemistry"
       ],
-      "status": "toc-pending-verification",
-      "source": null,
-      "sourceType": "pending-official-toc",
-      "tocEdition": "6th (verify)",
-      "chapterCount": 0,
+      "status": "chapter-list-verified",
+      "source": "https://www.wiley.com/en-us/shop/general-chemistry/fundamentals-of-biochemistry-6th-edition-p-9781119903482",
+      "sourceType": "publisher-official",
+      "tocEdition": "6th",
+      "chapterCount": 26,
       "sections": [],
-      "chapters": [],
-      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+      "chapters": [
+        {
+          "id": "voet-01",
+          "number": 1,
+          "title": "Introduction to the Chemistry of Life",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-02",
+          "number": 2,
+          "title": "Water",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-03",
+          "number": 3,
+          "title": "Amino Acids",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-04",
+          "number": 4,
+          "title": "Proteins: Three-Dimensional Structure",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-05",
+          "number": 5,
+          "title": "Carbohydrates",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-06",
+          "number": 6,
+          "title": "Nucleotides, Nucleic Acids, and Genetic Information",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-07",
+          "number": 7,
+          "title": "Lipids and Biological Membranes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-08",
+          "number": 8,
+          "title": "Membrane Transport",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-09",
+          "number": 9,
+          "title": "Enzymatic Catalysis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-10",
+          "number": 10,
+          "title": "Enzyme Kinetics, Inhibition, and Control",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-11",
+          "number": 11,
+          "title": "Biochemical Signaling",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-12",
+          "number": 12,
+          "title": "Introduction to Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-13",
+          "number": 13,
+          "title": "Glucose Catabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-14",
+          "number": 14,
+          "title": "Glycogen Metabolism and Gluconeogenesis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-15",
+          "number": 15,
+          "title": "Citric Acid Cycle",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-16",
+          "number": 16,
+          "title": "Electron Transport and Oxidative Phosphorylation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-17",
+          "number": 17,
+          "title": "Photosynthesis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-18",
+          "number": 18,
+          "title": "Lipid Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-19",
+          "number": 19,
+          "title": "Amino Acid Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-20",
+          "number": 20,
+          "title": "Mammalian Fuel Metabolism: Integration & Regulation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-21",
+          "number": 21,
+          "title": "Nucleotide Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-22",
+          "number": 22,
+          "title": "DNA Replication",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-23",
+          "number": 23,
+          "title": "DNA Repair and Recombination",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-24",
+          "number": 24,
+          "title": "Transcription and RNA Processing",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-25",
+          "number": 25,
+          "title": "Protein Synthesis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "voet-26",
+          "number": 26,
+          "title": "Regulation of Gene Expression",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
     },
     {
       "id": "baynes",
