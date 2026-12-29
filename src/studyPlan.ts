@@ -15,17 +15,19 @@ const REMEDIATION_MINUTES=8;
 
 /** Builds a bounded, explainable daily plan from local review and self-assessment data. */
 export function buildDailyStudyPlan(input:{
- due:DueChapter[];needsWork:WeakChapter[];availableMinutes?:number;
+ due:DueChapter[];needsWork:WeakChapter[];availableMinutes?:number;now?:Date;
 }):DailyStudyPlan{
  const budget=input.availableMinutes??25;
  if(!Number.isInteger(budget)||budget<5||budget>180)throw new Error("Study time must be an integer between 5 and 180 minutes.");
+ const now=input.now??new Date();
+ if(!Number.isFinite(now.getTime()))throw new Error("A valid planning date is required.");
  const tasks:StudyPlanTask[]=[];
  const due=[...input.due].filter(x=>Number.isFinite(Date.parse(x.dueAt))).sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt));
  const weak=[...input.needsWork].filter(x=>Number.isFinite(x.score)&&x.score>=0&&x.score<=100).sort((a,b)=>a.score-b.score||a.chapterId.localeCompare(b.chapterId));
  let remaining=budget;
  for(const item of due){
   if(remaining<REVIEW_MINUTES)break;
-  const overdue=Date.parse(item.dueAt)<Date.now();
+  const overdue=Date.parse(item.dueAt)<now.getTime();
   tasks.push({id:"review:"+item.chapterId,chapterId:item.chapterId,chapterTitle:item.chapterTitle,bookTitle:item.bookTitle,type:"review",minutes:REVIEW_MINUTES,reason:overdue?"overdue":"due",dueAt:item.dueAt});
   remaining-=REVIEW_MINUTES;
  }
