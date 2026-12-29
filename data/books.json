@@ -46,13 +46,16 @@
       "authors": [
         "Thomas M. Devlin"
       ],
-      "edition": "8th (verify)",
+      "edition": "7th",
       "publisher": "Wiley",
       "domains": [
         "biochemistry",
         "clinical-biochemistry"
       ],
-      "status": "edition-needs-verification"
+      "status": "publisher-verified",
+      "year": 2010,
+      "isbn": "9780470281734",
+      "url": "https://www.wiley.com/en-us/shop/general-chemistry/textbook-of-biochemistry-with-clinical-correlations-7th-edition-p-9780470281734"
     },
     {
       "id": "berg-stryer",

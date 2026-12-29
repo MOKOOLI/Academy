@@ -325,21 +325,212 @@
       "authors": [
         "Thomas M. Devlin"
       ],
-      "edition": "8th (verify)",
-      "year": null,
-      "isbn": null,
+      "edition": "7th",
+      "year": 2010,
+      "isbn": "9780470281734",
       "domains": [
         "biochemistry",
         "clinical-biochemistry"
       ],
-      "status": "toc-pending-verification",
-      "source": null,
-      "sourceType": "pending-official-toc",
-      "tocEdition": "8th (verify)",
-      "chapterCount": 0,
+      "status": "chapter-list-verified",
+      "source": "https://media.matthewsbooks.com.s3.amazonaws.com/documents/tocwork/047/9780470281734.pdf",
+      "sourceType": "publisher-edition-and-toc-pdf",
+      "tocEdition": "7th",
+      "chapterCount": 27,
       "sections": [],
-      "chapters": [],
-      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+      "chapters": [
+        {
+          "id": "devlin-01",
+          "number": 1,
+          "title": "Eukaryotic Cell Structure",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-02",
+          "number": 2,
+          "title": "DNA and RNA: Composition and Structure",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-03",
+          "number": 3,
+          "title": "Proteins I: Composition and Structure",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-04",
+          "number": 4,
+          "title": "DNA Replication, Recombination, and Repair",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-05",
+          "number": 5,
+          "title": "RNA: Transcription and RNA Processing",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-06",
+          "number": 6,
+          "title": "Protein Synthesis: Translation and Posttranslational Modifications",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-07",
+          "number": 7,
+          "title": "Recombinant DNA and Biotechnology",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-08",
+          "number": 8,
+          "title": "Regulation of Gene Expression",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-09",
+          "number": 9,
+          "title": "Proteins II: Structure-Function Relationships in Protein Families",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-10",
+          "number": 10,
+          "title": "Enzymes: Classification, Kinetics, and Control",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-11",
+          "number": 11,
+          "title": "The Cytochromes P450 and Nitric Oxide Synthases",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-12",
+          "number": 12,
+          "title": "Biological Membranes: Structure, Receptors, and Solute Transport",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-13",
+          "number": 13,
+          "title": "Fundamentals of Signal Transduction",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-14",
+          "number": 14,
+          "title": "Bioenergetics, Mitochondria, and Oxidative Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-15",
+          "number": 15,
+          "title": "Carbohydrate Metabolism I: Major Metabolic Pathways and Their Control",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-16",
+          "number": 16,
+          "title": "Carbohydrate Metabolism II: Special Pathways and Glycoconjugates",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-17",
+          "number": 17,
+          "title": "Lipid Metabolism I: Synthesis, Storage, and Utilization of Fatty Acids and Triacylglycerols",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-18",
+          "number": 18,
+          "title": "Lipid Metabolism II: Pathways of Metabolism of Special Lipids",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-19",
+          "number": 19,
+          "title": "Amino Acid and Heme Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-20",
+          "number": 20,
+          "title": "Purine and Pyrimidine Nucleotide Metabolism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-21",
+          "number": 21,
+          "title": "Metabolic Interrelationships",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-22",
+          "number": 22,
+          "title": "Biochemistry of Hormones",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-23",
+          "number": 23,
+          "title": "Molecular Cell Biology",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-24",
+          "number": 24,
+          "title": "Cell Cycle, Programmed Cell Death and Cancer",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-25",
+          "number": 25,
+          "title": "Digestion and Absorption of Basic Nutritional Constituents",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-26",
+          "number": 26,
+          "title": "Vitamins and Minerals: Requirements and Function",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "devlin-27",
+          "number": 27,
+          "title": "Macronutrients: Metabolic Effects and Health Implications",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null,
+      "editionNote": "The 8th edition is listed by Wiley for March 2027; as of 2026-12-29, the indexed contents here are for the 7th edition."
     },
     {
       "id": "berg-stryer",
