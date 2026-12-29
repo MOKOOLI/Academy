@@ -4,11 +4,12 @@ export const MAX_BACKUP_BYTES=5*1024*1024;
 export type BackupEntry={key:string;value:string};
 export type ProgressBackup={schema:typeof BACKUP_SCHEMA;version:1;createdAt:string;entries:BackupEntry[]};
 export interface StorageLike{length:number;key(index:number):string|null;getItem(key:string):string|null;setItem(key:string,value:string):void;removeItem(key:string):void;}
-const exactKeys=["bioacademy.chapter-learning.v1","bioacademy.chapter-reviews.v1","bioacademy.locale.v1"];
+const exactKeys=["bioacademy.chapter-learning.v1","bioacademy.chapter-reviews.v1","bioacademy.locale.v1","bioacademy.cumulative-assessments.v1"];
 const prefixes=["bioacademy.mastery.v1:","bioacademy.mechanism-map.v1:","bioacademy.protein-quiz.v1:","bioacademy.enzyme-quiz.v1:"];
 export function isExportableProgressKey(key:string):boolean{return exactKeys.includes(key)||prefixes.some(prefix=>key.startsWith(prefix)&&key.length>prefix.length);}
 function validateValue(key:string,value:unknown):boolean{
  if(typeof value!=="string")return false;if(key==="bioacademy.locale.v1")return value==="fa"||value==="en";let parsed:unknown;try{parsed=JSON.parse(value);}catch{return false;}
+ if(key==="bioacademy.cumulative-assessments.v1")return Array.isArray(parsed)&&parsed.length<=50&&parsed.every(x=>!!x&&typeof x==="object"&&typeof x.id==="string"&&typeof x.createdAt==="string"&&Number.isFinite(Date.parse(x.createdAt))&&Number.isInteger(x.seed)&&Number(x.seed)>=0&&Number.isInteger(x.total)&&Number(x.total)>0&&Number.isInteger(x.correct)&&Number(x.correct)>=0&&Number(x.correct)<=Number(x.total)&&Number.isInteger(x.percent)&&Number(x.percent)>=0&&Number(x.percent)<=100&&Array.isArray(x.byChapter)&&Array.isArray(x.missedQuestionIds)&&x.missedQuestionIds.every((id:unknown)=>typeof id==="string")&&Array.isArray(x.weakChapterIds)&&x.weakChapterIds.every((id:unknown)=>typeof id==="string"));
  if(key==="bioacademy.chapter-learning.v1"){const p=parsed as {completed?:unknown};return !!p&&typeof p==="object"&&Array.isArray(p.completed)&&p.completed.every(x=>typeof x==="string");}
  if(key==="bioacademy.chapter-reviews.v1")return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&typeof x.chapterId==="string"&&Number.isInteger(x.lastGrade)&&x.lastGrade>=0&&x.lastGrade<=4&&Number.isFinite(Date.parse(x.dueAt)));
 
