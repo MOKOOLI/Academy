@@ -1,0 +1,97 @@
+{
+  "version": 2,
+  "nonNegotiablePrinciple": "Teach for durable understanding, retrieval, explanation, mechanism reconstruction and transfer—not rote memorization.",
+  "methods": [
+    {
+      "id": "active-retrieval",
+      "fa": "بازیابی فعال",
+      "operational": "Before showing model answers, require an unaided learner response; record attempt and feedback.",
+      "measure": "independent retrieval grade"
+    },
+    {
+      "id": "spaced-practice",
+      "fa": "مرور فاصله‌دار",
+      "operational": "Schedule next retrieval from demonstrated quality, confidence calibration and hint use; weak recall returns quickly.",
+      "measure": "dueAt and intervalDays"
+    },
+    {
+      "id": "interleaving",
+      "fa": "درهم‌آمیزی",
+      "operational": "Mix related but distinguishable concepts/domains; avoid long blocked runs when an alternative exists.",
+      "measure": "domain transitions in practice queue"
+    },
+    {
+      "id": "elaboration",
+      "fa": "بسط و توضیح با زبان خود",
+      "operational": "Ask why/how and require causal explanation in the learner's own words.",
+      "measure": "causal reasoning rubric"
+    },
+    {
+      "id": "dual-coding",
+      "fa": "کدگذاری دوگانه",
+      "operational": "Pair concise text with meaningful diagrams, labeled pathway maps and animations; never rely on color alone.",
+      "measure": "visual plus text alternative"
+    },
+    {
+      "id": "worked-examples",
+      "fa": "مثال حل‌شده و محوشدن تدریجی راهنما",
+      "operational": "Show a fully worked example, then remove steps and ask the learner to complete missing reasoning.",
+      "measure": "scaffold level"
+    },
+    {
+      "id": "retrieval-feedback",
+      "fa": "بازخورد اصلاحی",
+      "operational": "Give explanatory feedback after an attempt, identify misconception and schedule a corrected retrieval.",
+      "measure": "error repair attempt"
+    },
+    {
+      "id": "metacognition",
+      "fa": "فراشناخت و کالیبراسیون اطمینان",
+      "operational": "Capture confidence separately from correctness and surface over/under-confidence.",
+      "measure": "confidence calibration"
+    },
+    {
+      "id": "transfer",
+      "fa": "انتقال به مسئله تازه",
+      "operational": "Use novel clinical, laboratory or research scenarios that require the same principle in a different context.",
+      "measure": "transfer rubric"
+    },
+    {
+      "id": "cumulative-review",
+      "fa": "مرور تجمعی",
+      "operational": "Bring prior chapters back into later quizzes and mixed problem sets.",
+      "measure": "cross-chapter item coverage"
+    },
+    {
+      "id": "desirable-difficulty",
+      "fa": "چالش مطلوب",
+      "operational": "Require effortful retrieval while keeping prompts solvable and prerequisites explicit.",
+      "measure": "independent success without hint"
+    },
+    {
+      "id": "mastery-gates",
+      "fa": "دروازه تسلط",
+      "operational": "Do not equate page completion or self-reported confidence with mastery; require accuracy, causal reasoning, mechanism and transfer.",
+      "measure": "rubric threshold plus delayed review"
+    }
+  ],
+  "masteryRubric": {
+    "accuracy": "0-2",
+    "causalReasoning": "0-2",
+    "mechanismSequence": "0-2",
+    "transfer": "0-2",
+    "threshold": 6,
+    "accuracyMinimum": 2,
+    "rule": "A high total score cannot compensate for a fundamental scientific accuracy failure."
+  },
+  "reviewLadderDays": [
+    1,
+    2,
+    4,
+    7,
+    14,
+    30
+  ],
+  "hintPolicy": "Using a hint limits interval growth; a wrong or very weak answer returns within one day.",
+  "contentRule": "Every lesson chapter must include unaided retrieval, explanatory feedback, at least one transfer task, a visual representation with accessible text, and a spaced-review hook."
+}
