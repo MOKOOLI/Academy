@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "types": [
+    {
+      "id": "single-best-answer",
+      "label": "تستی تک‌پاسخ",
+      "requires": [
+        "stem",
+        "options",
+        "correctOption",
+        "rationale",
+        "objectiveId"
+      ]
+    },
+    {
+      "id": "multiple-select",
+      "label": "چندگزینه‌ای",
+      "requires": [
+        "stem",
+        "options",
+        "correctOptions",
+        "rationale"
+      ]
+    },
+    {
+      "id": "short-answer",
+      "label": "تشریحی",
+      "requires": [
+        "prompt",
+        "rubric",
+        "modelAnswer",
+        "objectiveId"
+      ]
+    },
+    {
+      "id": "mechanism-reconstruction",
+      "label": "بازسازی مکانیسم",
+      "requires": [
+        "pathwayId",
+        "missingSteps",
+        "enzymeLabels",
+        "feedback"
+      ]
+    },
+    {
+      "id": "diagram-labeling",
+      "label": "شکل‌محور",
+      "requires": [
+        "assetId",
+        "hotspots",
+        "accessibleDescription"
+      ]
+    },
+    {
+      "id": "graph-interpretation",
+      "label": "تفسیر نمودار",
+      "requires": [
+        "datasetId",
+        "prompt",
+        "expectedInference",
+        "rubric"
+      ]
+    },
+    {
+      "id": "clinical-vignette",
+      "label": "سناریوی بالینی",
+      "requires": [
+        "case",
+        "questions",
+        "rationale",
+        "scopeWarning"
+      ]
+    },
+    {
+      "id": "calculation",
+      "label": "محاسباتی",
+      "requires": [
+        "inputs",
+        "formula",
+        "units",
+        "tolerance",
+        "solution"
+      ]
+    },
+    {
+      "id": "research-appraisal",
+      "label": "ارزیابی مقاله",
+      "requires": [
+        "citation",
+        "studyDesign",
+        "appraisalQuestions",
+        "limitations"
+      ]
+    }
+  ]
+}
