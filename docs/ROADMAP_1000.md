@@ -74,7 +74,7 @@
 - [ ] BA1K-0064 — مستندسازی توضیح مولد — Protein Composition and Structure (Biochemistry)
 - [ ] BA1K-0065 — مستندسازی کدگذاری دوگانه — Binding and Molecular Recognition (Biochemistry)
 - [ ] BA1K-0066 — مستندسازی مثال حل‌شده — Protein Methods (Biochemistry)
-- [ ] BA1K-0067 — مستندسازی بازخورد اصلاحی — Enzymes: Core Concepts and Kinetics (Biochemistry)
+- [x] BA1K-0067 — مستندسازی بازخورد اصلاحی — Enzymes: Core Concepts and Kinetics (Biochemistry) (درس تألیفی، بازخورد اصلاحی آزمون و آزمون خودکار در CI)
 - [ ] BA1K-0068 — مستندسازی فراشناخت — Enzyme Catalytic Strategies (Biochemistry)
 - [ ] BA1K-0069 — مستندسازی انتقال — Enzyme Regulatory Strategies (Biochemistry)
 - [ ] BA1K-0070 — مستندسازی مرور تجمعی — DNA, RNA, and the Flow of Genetic Information (Biochemistry)
