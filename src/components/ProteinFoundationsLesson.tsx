@@ -9,7 +9,8 @@ export function ProteinFoundationsLesson({chapterId}:Props){
  const charge=useMemo(()=>{try{return estimateProteinNetCharge(sequence,pH);}catch{return null;}},[sequence,pH]);
  const complete=Object.keys(answers).length===currentQuestions.length;
  const result=submitted&&complete?gradeProteinQuiz(pack,answers):null;
- const setAnswer=(id:string,value:number)=>{setAnswers(old=>({...old,[id]:value}));setSubmitted(false);};\n const submitQuiz=()=>{setSubmitted(true);try{if(typeof window==="undefined")return;setHistory(appendProteinQuizAttempt(window.localStorage,pack,answers));setQuizError("");}catch(error){setQuizError(error instanceof Error?error.message:(en?"Could not save quiz history.":"ذخیره تاریخچه آزمون ممکن نشد."));}};
+ const setAnswer=(id:string,value:number)=>{setAnswers(old=>({...old,[id]:value}));setSubmitted(false);};
+ const submitQuiz=()=>{setSubmitted(true);try{if(typeof window==="undefined")return;setHistory(appendProteinQuizAttempt(window.localStorage,pack,answers));setQuizError("");}catch(error){setQuizError(error instanceof Error?error.message:(en?"Could not save quiz history.":"ذخیره تاریخچه آزمون ممکن نشد."));}};
  return <section className="protein-lesson" dir={en?"ltr":"rtl"} aria-label={en?pack.titleEn:pack.titleFa}>
   <header className="protein-lesson-head"><div><small>ORIGINAL BILINGUAL LESSON · EXPERT REVIEW PENDING</small><h5>{en?pack.titleEn:pack.titleFa}</h5><p>{en?"Original learning content; not reproduced from publisher text or figures.":"محتوای آموزشی تألیفی؛ بدون بازنشر متن یا شکل ناشر."}</p></div><span>{en?"Lesson draft":"پیش‌نویس درس"}</span></header>
   <section className="protein-objectives"><b>{en?"Measurable learning objectives":"اهداف قابل سنجش یادگیری"}</b><ul>{(en?pack.objectivesEn:pack.objectivesFa).map(x=><li key={x}>{x}</li>)}</ul></section>
