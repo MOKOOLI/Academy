@@ -19,4 +19,6 @@
 ## Verification
 - Added focused tests for bilingual parity, content completeness, unique question IDs, answer-key bounds, and core conceptual distinctions.
 - Updated cumulative retrieval tests for 24 chapters and 48 baseline questions.
-- CI verification is pending.
+- PR CI run `52514935627` passed: TypeScript, 29 test files / 250 tests, production build, and npm audit (0 vulnerabilities).
+- Main-branch CI run `52515041659` independently passed on merge commit `2221c66bf3b6c973cb28cf84f95290a0e659287d`.
+- Initial entry chunk is 173.43 KB (57.01 KB gzip); the new lesson UI is lazy-loaded as a 2.79 KB chunk (1.34 KB gzip).
