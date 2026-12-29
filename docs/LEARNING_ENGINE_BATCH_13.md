@@ -9,6 +9,10 @@
 - Added a signed passive-flux calculator for a simplified neutral-solute diffusion model.
 - Added a versioned local progress backup and restore module, validation tests, and a bilingual dashboard panel.
 
+
+- Added a balanced 12-question cumulative challenge that interleaves two questions from each of six authored lessons (chapters 7–11 and 14), with per-chapter diagnostics and bilingual feedback.
+- Added tests for balanced coverage, deterministic question rotation, grading, and weak-chapter identification.
+
 ## Backup and privacy behavior
 - Export includes only recognized BioAcademy keys: chapter activity completion, chapter review schedule, locale preference, mastery histories, mechanism maps, and supported protein/enzyme quiz histories.
 - Import validates schema version, key allowlist, JSON structure, duplicate keys, per-record shape, and a 5 MiB size limit before writing.
