@@ -27,7 +27,7 @@ export function validateMechanismMap(value:unknown,expectedChapterId?:string):va
  for(const raw of edges){if(!raw||typeof raw!=="object")return false;const e=raw as Record<string,unknown>;if(typeof e.id!=="string"||!e.id.trim()||edgeIds.has(e.id)||typeof e.from!=="string"||typeof e.to!=="string"||!nodeIds.has(e.from)||!nodeIds.has(e.to)||e.from===e.to||typeof e.label!=="string"||e.label.trim().length<2)return false;const key=e.from+"|"+e.to+"|"+e.label.trim().toLowerCase();if(relations.has(key))return false;edgeIds.add(e.id);relations.add(key);}
  return m.updatedAt===""||Number.isFinite(Date.parse(m.updatedAt));
 }
-export function analyzeMechanismMap(map:MechanismMap):MechanismAnalysis{
+export function removeMechanismNode(map:MechanismMap,nodeId:string):MechanismMap{if(!map.nodes.some(n=>n.id===nodeId))return map;return {...map,nodes:map.nodes.filter(n=>n.id!==nodeId),edges:map.edges.filter(e=>e.from!==nodeId&&e.to!==nodeId)};}\nexport function removeMechanismEdge(map:MechanismMap,edgeId:string):MechanismMap{return {...map,edges:map.edges.filter(e=>e.id!==edgeId)};}\nexport function analyzeMechanismMap(map:MechanismMap):MechanismAnalysis{
  const degree=new Map(map.nodes.map(n=>[n.id,0]));for(const e of map.edges){degree.set(e.from,(degree.get(e.from)||0)+1);degree.set(e.to,(degree.get(e.to)||0)+1);}
  const orphanNodeIds=map.nodes.filter(n=>(degree.get(n.id)||0)===0).map(n=>n.id),issues:string[]=[];
  if(map.nodes.length<3)issues.push("برای بازسازی معنادار، دست‌کم سه گره تعریف کن.");
