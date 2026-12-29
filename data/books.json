@@ -275,13 +275,16 @@
         "Elliott S. Goldstein",
         "Stephen T. Kilpatrick"
       ],
-      "edition": "13th (verify)",
+      "edition": "12th",
       "publisher": "Jones & Bartlett Learning",
       "domains": [
         "molecular-biology",
         "genetics"
       ],
-      "status": "edition-needs-verification"
+      "status": "publisher-verified",
+      "year": 2018,
+      "isbn": "9781284104493",
+      "url": "https://samples.jblearning.com/9781284104493/9781284457162_TGxx_GENESXII.pdf"
     },
     {
       "id": "genomes",

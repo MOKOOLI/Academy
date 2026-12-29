@@ -2315,21 +2315,232 @@
         "Elliott S. Goldstein",
         "Stephen T. Kilpatrick"
       ],
-      "edition": "13th (verify)",
-      "year": null,
-      "isbn": null,
+      "edition": "12th",
+      "year": 2018,
+      "isbn": "9781284104493",
       "domains": [
         "molecular-biology",
         "genetics"
       ],
-      "status": "toc-pending-verification",
-      "source": null,
-      "sourceType": "pending-official-toc",
-      "tocEdition": "13th (verify)",
-      "chapterCount": 0,
+      "status": "chapter-list-verified",
+      "source": "https://samples.jblearning.com/9781284104493/9781284457162_TGxx_GENESXII.pdf",
+      "sourceType": "publisher-transition-guide-full-contents",
+      "tocEdition": "12th",
+      "chapterCount": 30,
       "sections": [],
-      "chapters": [],
-      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+      "chapters": [
+        {
+          "id": "lewins-01",
+          "number": 1,
+          "title": "Genes are DNA and Encode RNAs and Polypeptides",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-02",
+          "number": 2,
+          "title": "Methods in Molecular Biology and Genetic Engineering",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-03",
+          "number": 3,
+          "title": "The Interrupted Gene",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-04",
+          "number": 4,
+          "title": "The Content of the Genome",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-05",
+          "number": 5,
+          "title": "Genome Sequences and Evolution",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-06",
+          "number": 6,
+          "title": "Clusters and Repeats",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-07",
+          "number": 7,
+          "title": "Chromosomes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-08",
+          "number": 8,
+          "title": "Chromatin",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-09",
+          "number": 9,
+          "title": "Replication Is Connected to the Cell Cycle",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-10",
+          "number": 10,
+          "title": "The Replicon: Initiation of Replication",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-11",
+          "number": 11,
+          "title": "DNA Replication",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-12",
+          "number": 12,
+          "title": "Extrachromosomal Replicons",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-13",
+          "number": 13,
+          "title": "Homologous and Site-Specific Recombination",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-14",
+          "number": 14,
+          "title": "Repair Systems",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-15",
+          "number": 15,
+          "title": "Transposable Elements and Retroviruses",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-16",
+          "number": 16,
+          "title": "Somatic DNA Recombination and Hypermutation in the Immune System",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-17",
+          "number": 17,
+          "title": "Prokaryotic Transcription",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-18",
+          "number": 18,
+          "title": "Eukaryotic Transcription",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-19",
+          "number": 19,
+          "title": "RNA Splicing and Processing",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-20",
+          "number": 20,
+          "title": "mRNA Stability and Localization",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-21",
+          "number": 21,
+          "title": "Catalytic RNA",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-22",
+          "number": 22,
+          "title": "Translation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-23",
+          "number": 23,
+          "title": "Using the Genetic Code",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-24",
+          "number": 24,
+          "title": "The Operon",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-25",
+          "number": 25,
+          "title": "Phage Strategies",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-26",
+          "number": 26,
+          "title": "Eukaryotic Transcription Regulation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-27",
+          "number": 27,
+          "title": "Epigenetics I",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-28",
+          "number": 28,
+          "title": "Epigenetics II",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-29",
+          "number": 29,
+          "title": "Noncoding RNA",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "lewins-30",
+          "number": 30,
+          "title": "Regulatory RNA",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
     },
     {
       "id": "genomes",
