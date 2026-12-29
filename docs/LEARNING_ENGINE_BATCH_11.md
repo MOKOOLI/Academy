@@ -11,7 +11,8 @@
 - Added a reusable bilingual lesson component with language-aware objectives, sections, case prompts, misconception checks, quiz feedback, and references.
 - Integrated the lessons into the chapter learning plans for Lehninger chapters 3 and 4.
 - Updated the chapter registry to mark only chapters 3 and 4 as lesson drafts alongside the existing chapter 6 enzyme draft.
-- Added unit tests for lesson completeness, bilingual parity, stable quiz identities and answer keys, sequence validation, pH bounds, charge directionality, transparent assumptions, quiz scoring, and invalid lesson structures.
+- Added bounded, validated per-chapter quiz attempt history (latest 20 attempts), best-score/attempt display, malformed/cross-chapter record rejection, and explicit storage-failure feedback.
+- Added unit tests for lesson completeness, bilingual parity, stable quiz identities and answer keys, sequence validation, pH bounds, charge directionality, transparent assumptions, quiz scoring, invalid lesson structures, attempt-history bounds, and storage failures.
 - Corrected the roadmap header totals to 55 completed / 945 pending. No new roadmap tasks were marked complete merely because a lesson draft was added.
 
 ## Scientific and product limitations
@@ -24,4 +25,4 @@
 
 ## Verification
 
-- GitHub Actions is expected to run on the latest main commit after this batch. Do not treat earlier CI runs as verification of subsequent commits.
+- GitHub Actions is expected to run on the latest main commit after this batch. Do not treat earlier CI runs as verification of subsequent commits. Two intermediate CI failures were caused by stale registry assertions and a literal newline typo in the quiz component; both were corrected, and the current verification run includes the corrections.
