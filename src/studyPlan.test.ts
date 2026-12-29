@@ -18,7 +18,7 @@ describe("explainable daily study plan",()=>{
   expect(new Set(p.tasks.map(x=>x.id)).size).toBe(p.tasks.length);
   expect(p.tasks.map(x=>x.type)).toEqual(["review","remediation"]);
  });
- it("ignores malformed due dates and impossible assessment scores",()=>{
+ it("deduplicates repeated chapter records, keeping the earliest review and weakest score",()=>{\n  const p=buildDailyStudyPlan({due:[due("dup","2027-01-03T00:00:00Z"),due("dup","2027-01-01T00:00:00Z")],needsWork:[weak("dup",80),weak("dup",25)],availableMinutes:20,now:new Date("2026-12-29T00:00:00Z")});\n  expect(p.tasks.filter(x=>x.type==="review")).toHaveLength(1);\n  expect(p.tasks.filter(x=>x.type==="remediation")).toHaveLength(1);\n  expect(p.tasks.find(x=>x.type==="review")?.dueAt).toBe("2027-01-01T00:00:00Z");\n  expect(p.tasks.find(x=>x.type==="remediation")?.score).toBe(25);\n });\n it("ignores empty identifiers and missing display metadata",()=>{\n  const invalid={...due("","2026-01-01T00:00:00Z")};\n  const p=buildDailyStudyPlan({due:[invalid,{...due("x","2026-01-01T00:00:00Z"),chapterTitle:""}],needsWork:[{...weak("","20"),score:20}],availableMinutes:20});\n  expect(p.tasks).toEqual([]);\n });\n it("ignores malformed due dates and impossible assessment scores",()=>{
   const p=buildDailyStudyPlan({due:[due("bad","not-a-date")],needsWork:[weak("bad-score",101)],availableMinutes:20});
   expect(p.tasks).toEqual([]);
   expect(p.remainingMinutes).toBe(20);
