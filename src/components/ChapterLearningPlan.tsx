@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react";
 import {buildChapterLearningPlan,planProgress,readCompletion,setStepDone} from "../chapterLearning";
 import {chapterReviewReadiness,dueChapterReviews,scheduleChapterReview,type ChapterReviewRecord,type RecallGrade} from "../chapterReview";
-import {appendMasteryAttempt,emptyMasteryScores,evaluateChapterMastery,masteryDimensions,remediationForAttempt,type MasteryAttempt,type MasteryDimension,type MasteryScores} from "../chapterMastery";
+import {appendMasteryAttempt,emptyMasteryScores,evaluateChapterMastery,masteryDimensions,remediationForAttempt,type MasteryAttempt,type MasteryScores} from "../chapterMastery";
 type Props={bookId:string;bookTitle:string;domain:string;chapter:{id:string;number:number;title:string;learningStatus:string}};
 const REVIEW_KEY="bioacademy.chapter-reviews.v1";
 function readReviews():ChapterReviewRecord[]{try{const value=JSON.parse(localStorage.getItem(REVIEW_KEY)||"[]");return Array.isArray(value)?value.filter((x:any)=>x&&typeof x.chapterId==="string"&&Number.isFinite(Date.parse(x.dueAt))):[];}catch{return [];}}
