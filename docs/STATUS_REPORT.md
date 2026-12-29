@@ -37,7 +37,7 @@
 - این شمارش به معنی تکمیل ۱۰۰۰ درس یا تألیف همه فصل‌ها نیست.
 
 ## آزمون و CI
-- GitHub Actions شماره ۱۶۶ روی commit `b01f46907d993cc21235fc0b0a5aff7f242f8984` موفق: Node.js 24.24.0، npm 11.21.3، TypeScript typecheck، ۱۲ فایل آزمون، ۱۳۴ تست و production build.
+- آخرین تأیید یکپارچه: GitHub Actions شماره ۲۲۸ روی commit `cffdf9370558d96faae34bab1b1f5a09abcbb6bb` موفق؛ ۱۶ فایل آزمون، ۱۵۸ تست، TypeScript، production build و npm audit با صفر آسیب‌پذیری.
 - ممیزی خودکار npm در CI فعال است؛ خروجی ممیزی آخر: صفر آسیب‌پذیری.
 - workflow به actions/checkout@v5 و actions/setup-node@v6 منتقل شده است؛ اجرای CI بدون هشدار deprecation مربوط به Node.js 20 موفق شد.
 - در مسیر این بسته چند اجرای میانی به‌علت خطاهای typecheck، تست دادهٔ TOC، طبقه‌بندی نادرست مهار و اعتبارسنجی تاریخچه آزمون شکست خوردند؛ همه اصلاح و اجرای ۱۶۶ با موفقیت کامل شد.
