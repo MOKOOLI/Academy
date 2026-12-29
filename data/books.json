@@ -193,20 +193,22 @@
       "title": "Essential Cell Biology",
       "authors": [
         "Bruce Alberts",
+        "Rebecca Heald",
         "Karen Hopkin",
         "Alexander Johnson",
         "David Morgan",
-        "Martin Raff",
         "Keith Roberts",
         "Peter Walter"
       ],
-      "edition": "6th (confirm ISBN)",
+      "edition": "6th International Student Edition",
       "publisher": "W. W. Norton",
       "domains": [
         "cell-biology"
       ],
-      "status": "author-site-edition-needs-isbn-verification",
-      "url": "https://brucealberts.org/most-recent-work/molecular-biology-of-the-cell/"
+      "status": "publisher-verified",
+      "url": "https://wwnorton.co.uk/books/9781324033394-essential-cell-biology-c7a43b27-8186-4ee2-b83f-e60dd511e7ac",
+      "year": 2023,
+      "isbn": "9781324033394"
     },
     {
       "id": "lodish",

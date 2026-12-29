@@ -1773,20 +1773,161 @@
         "Keith Roberts",
         "Peter Walter"
       ],
-      "edition": "6th (confirm ISBN)",
-      "year": null,
-      "isbn": null,
+      "edition": "6th International Student Edition",
+      "year": 2023,
+      "isbn": "9781324033394",
       "domains": [
         "cell-biology"
       ],
-      "status": "toc-pending-verification",
-      "source": "https://brucealberts.org/most-recent-work/molecular-biology-of-the-cell/",
-      "sourceType": "pending-official-toc",
-      "tocEdition": "6th (confirm ISBN)",
-      "chapterCount": 0,
+      "status": "chapter-list-verified",
+      "source": "https://wwnorton.co.uk/books/9781324033394-essential-cell-biology-c7a43b27-8186-4ee2-b83f-e60dd511e7ac",
+      "sourceType": "publisher-edition-and-library-catalog-toc",
+      "tocEdition": "6th International Student Edition",
+      "chapterCount": 20,
       "sections": [],
-      "chapters": [],
-      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+      "chapters": [
+        {
+          "id": "essential-cell-01",
+          "number": 1,
+          "title": "Cells: The Fundamental Units of Life",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-02",
+          "number": 2,
+          "title": "Chemical Components of Cells",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-03",
+          "number": 3,
+          "title": "Energy, Catalysis, and Biosynthesis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-04",
+          "number": 4,
+          "title": "Protein Structure and Function",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-05",
+          "number": 5,
+          "title": "DNA and Chromosomes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-06",
+          "number": 6,
+          "title": "DNA Replication and Repair",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-07",
+          "number": 7,
+          "title": "From DNA to Protein: How Cells Read the Genome",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-08",
+          "number": 8,
+          "title": "Control of Gene Expression",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-09",
+          "number": 9,
+          "title": "How Genes and Genomes Evolve",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-10",
+          "number": 10,
+          "title": "Analyzing the Structure and Function of Genes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-11",
+          "number": 11,
+          "title": "Membrane Structure",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-12",
+          "number": 12,
+          "title": "Transport Across Cell Membranes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-13",
+          "number": 13,
+          "title": "How Cells Obtain Energy from Food",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-14",
+          "number": 14,
+          "title": "Energy Generation in Mitochondria and Chloroplasts",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-15",
+          "number": 15,
+          "title": "Intracellular Compartments and Protein Transport",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-16",
+          "number": 16,
+          "title": "Cell Signaling",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-17",
+          "number": 17,
+          "title": "Cytoskeleton",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-18",
+          "number": 18,
+          "title": "The Cell Cycle",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-19",
+          "number": 19,
+          "title": "Sexual Reproduction and Genetics",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "essential-cell-20",
+          "number": 20,
+          "title": "Cell Communities: Tissues, Stem Cells, and Cancer",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
     },
     {
       "id": "lodish",
