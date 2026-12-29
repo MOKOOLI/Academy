@@ -6,8 +6,25 @@ import {synthesisAndIntegrationLessons} from "./synthesisAndIntegration";
 import {molecularInformationLessons} from "./molecularInformation";
 import {biochemicalSignalingLesson} from "./biochemicalSignaling";
 import {foundationalLessons} from "./foundations";
+import {aminoAcidLesson,proteinStructureLesson,proteinFunctionLesson,type ProteinLessonPack} from "./proteinFoundations";
+import {enzymeLesson} from "./enzymeLesson";
+function adaptProteinLesson(pack:ProteinLessonPack):MetabolicLesson{
+ return {chapterId:pack.chapterId,titleFa:pack.titleFa,titleEn:pack.titleEn,objectivesFa:pack.objectivesFa,objectivesEn:pack.objectivesEn,
+  sections:pack.sections.map(section=>({id:section.id,titleFa:section.titleFa,titleEn:section.titleEn,bodyFa:section.bodyFa,bodyEn:section.bodyEn,takeawayFa:section.takeawaysFa.join(" "),takeawayEn:section.takeawaysEn.join(" ")})),
+  questions:pack.questionsFa.map((question,index)=>{const translated=pack.questionsEn[index];return {id:question.id,promptFa:question.prompt,promptEn:translated.prompt,optionsFa:question.options,optionsEn:translated.options,answer:question.answer,feedbackFa:question.explanation,feedbackEn:translated.explanation};}),
+  caseFa:pack.caseFa,caseEn:pack.caseEn,references:pack.references};
+}
+const proteinLessons:MetabolicLesson[]=[aminoAcidLesson,proteinStructureLesson,proteinFunctionLesson].map(adaptProteinLesson);
+const enzymeEnglish=enzymeLesson.en;
+const enzymeRetrievalLesson:MetabolicLesson={
+ chapterId:enzymeLesson.chapterId,titleFa:enzymeLesson.title,titleEn:enzymeEnglish?.title??enzymeLesson.title,
+ objectivesFa:enzymeLesson.objectives,objectivesEn:enzymeEnglish?.objectives??enzymeLesson.objectives,
+ sections:enzymeLesson.sections.map((section,index)=>{const translated=enzymeEnglish?.sections[index]??section;return {id:"enzyme-"+index,titleFa:section.title,titleEn:translated.title,bodyFa:section.body,bodyEn:translated.body,takeawayFa:section.takeaway,takeawayEn:translated.takeaway};}),
+ questions:enzymeLesson.questions.map((question,index)=>{const translated=enzymeEnglish?.questions[index]??question;return {id:question.id,promptFa:question.prompt,promptEn:translated.prompt,optionsFa:question.options,optionsEn:translated.options,answer:question.correctIndex,feedbackFa:question.explanation,feedbackEn:translated.explanation};}),
+ caseFa:enzymeLesson.caseStudy.scenario,caseEn:enzymeEnglish?.caseStudy.scenario??enzymeLesson.caseStudy.scenario,references:enzymeLesson.references
+};
 export type InterleavedItem={id:string;chapterId:string;chapterTitleFa:string;chapterTitleEn:string;question:MetabolicQuestion;sourceIndex:number};
-const packs:MetabolicLesson[]=[...foundationalLessons,...metabolicLessons,...macromoleculeLessons,...integratedMetabolismLessons,...advancedMetabolismLessons,...synthesisAndIntegrationLessons,...molecularInformationLessons,biochemicalSignalingLesson];
+const packs:MetabolicLesson[]=[...foundationalLessons,...proteinLessons,enzymeRetrievalLesson,...metabolicLessons,...macromoleculeLessons,...integratedMetabolismLessons,...advancedMetabolismLessons,...synthesisAndIntegrationLessons,...molecularInformationLessons,biochemicalSignalingLesson];
 export type AdaptiveSetOptions={seed?:number;perChapter?:number;focusChapterIds?:string[];extraFocusedQuestions?:number};
 export function buildAdaptiveInterleavedSet({seed=0,perChapter=2,focusChapterIds=[],extraFocusedQuestions=1}:AdaptiveSetOptions={}):InterleavedItem[]{
  if(!Number.isInteger(seed)||seed<0||!Number.isInteger(perChapter)||perChapter<1||perChapter>4||!Number.isInteger(extraFocusedQuestions)||extraFocusedQuestions<0||extraFocusedQuestions>2)throw new Error("Invalid adaptive-set parameters.");
