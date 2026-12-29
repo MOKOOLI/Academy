@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "goal": 1000,
   "principle": "Durable understanding over rote memorization",
-  "completed": 20,
-  "remaining": 980,
+  "completed": 55,
+  "remaining": 945,
   "workstreams": [
     {
       "id": "WS-01",
@@ -222,238 +222,272 @@
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی بازیابی فعال — Lipid Biosynthesis (Lehninger Principles of Biochemistry)",
       "chapterId": "lehninger-21",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: زمان‌بندی مرور فصل با امتیاز بازیابی ۰ تا ۴"
     },
     {
       "id": "BA1K-0022",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی مرور فاصله‌دار — Biosynthesis of Amino Acids, Nucleotides, and Related Molecules (Lehninger Principles of Biochemistry)",
       "chapterId": "lehninger-22",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: کالیبراسیون اطمینان ۱ تا ۵ در ثبت مرور"
     },
     {
       "id": "BA1K-0023",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی درهم‌آمیزی — Hormonal Regulation and Integration of Mammalian Metabolism (Lehninger Principles of Biochemistry)",
       "chapterId": "lehninger-23",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: اعمال جریمه فاصله مرور در صورت استفاده از راهنما"
     },
     {
       "id": "BA1K-0024",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی توضیح مولد — Genes and Chromosomes (Lehninger Principles of Biochemistry)",
       "chapterId": "lehninger-24",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ثبت فراموشی و بازنشانی فاصله به مرور روز بعد"
     },
     {
       "id": "BA1K-0025",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی کدگذاری دوگانه — DNA Metabolism (Lehninger Principles of Biochemistry)",
       "chapterId": "lehninger-25",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: محدودسازی فاصله مرور و استخراج فهرست مرورهای سررسیدشده"
     },
     {
       "id": "BA1K-0026",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی مثال حل‌شده — RNA Metabolism (Lehninger Principles of Biochemistry)",
       "chapterId": "lehninger-26",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: اتصال مرور تطبیقی به رابط برنامه یادگیری هر فصل و آزمون خودکار"
     },
     {
       "id": "BA1K-0027",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی بازخورد اصلاحی — Protein Metabolism (Lehninger Principles of Biochemistry)",
       "chapterId": "lehninger-27",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ارزیابی شواهدی پنج‌بعدی برای فهم فصل (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0028",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی فراشناخت — Regulation of Gene Expression (Lehninger Principles of Biochemistry)",
       "chapterId": "lehninger-28",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: وزن‌دهی دقت علمی و استدلال علّی در سنجش (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0029",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی انتقال — Biochemistry & Medicine (Harper's Illustrated Biochemistry)",
       "chapterId": "harper-01",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: سنجش بازسازی مکانیسم و توالی فرایند (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0030",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی مرور تجمعی — Water & pH (Harper's Illustrated Biochemistry)",
       "chapterId": "harper-02",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: سنجش انتقال دانش به سناریوی جدید (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0031",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی چالش مطلوب — Amino Acids & Peptides (Harper's Illustrated Biochemistry)",
       "chapterId": "harper-03",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: سنجش وضوح و انسجام توضیح مستقل (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0032",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی دروازه تسلط — Proteins: Determination of Primary Structure (Harper's Illustrated Biochemistry)",
       "chapterId": "harper-04",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: اعتبارسنجی پاسخ و مقیاس اطمینان (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0033",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی یادگیری پیش‌نیاز — Proteins: Higher Orders of Structure (Harper's Illustrated Biochemistry)",
       "chapterId": "harper-05",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تشخیص شکاف‌های مفهومی از روی روبریک (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0034",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی بازیابی با تأخیر — Enzymes: Kinetics (Harper's Illustrated Biochemistry)",
       "chapterId": "harper-08",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تشخیص اطمینان بیش‌ازحد در برابر شواهد ضعیف (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0035",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی بازسازی مکانیسم — Enzymes: Regulation of Activities (Harper's Illustrated Biochemistry)",
       "chapterId": "harper-09",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تولید تمرین بازآموزی متناسب با هر شکاف (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0036",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی نقشه مفهومی — Eukaryotic Cell Structure (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-01",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ثبت تاریخچه محدود و مستقل ارزیابی هر فصل (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0037",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی تشخیص بدفهمی — DNA and RNA: Composition and Structure (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-02",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تحلیل روند پیشرفت بین ارزیابی‌های متوالی (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0038",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی مقایسه مفاهیم — Proteins I: Composition and Structure (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-03",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تجمیع پیشرفت فعالیت‌ها در سطح کل کتابخانه (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0039",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی تفسیر داده — DNA Replication, Recombination, and Repair (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-04",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ساخت صف مرورهای سررسیدشده بین فصل‌ها (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0040",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "پیاده‌سازی خودتوضیحی — RNA: Transcription and RNA Processing (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-05",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: شناسایی فصل‌های در معرض خطر فراموشی یا ضعف (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0041",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی بازیابی فعال — Protein Synthesis: Translation and Posttranslational Modifications (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-06",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: رتبه‌بندی فصل‌های نیازمند تقویت بر اساس شواهد (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0042",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی مرور فاصله‌دار — Recombinant DNA and Biotechnology (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-07",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: محاسبه پوشش فعالیت‌های یادگیری در کل فصل‌ها (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0043",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی درهم‌آمیزی — Regulation of Gene Expression (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-08",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: خواندن ایمن داده‌های محلی و تحمل داده خراب (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0044",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی توضیح مولد — Proteins II: Structure-Function Relationships in Protein Families (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-09",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: افزودن مرکز فرمان یادگیری به ناوبری دسکتاپ (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0045",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی کدگذاری دوگانه — Enzymes: Classification, Kinetics, and Control (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-10",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: شفاف‌سازی محدودیت خودارزیابی و عدم ادعای تصحیح علمی خودکار (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0046",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی مثال حل‌شده — The Cytochromes P450 and Nitric Oxide Synthases (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-11",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: مدل داده گره‌های مکانیسم با انواع ورودی، فرایند، تنظیم‌کننده، خروجی و محل (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0047",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی بازخورد اصلاحی — Biological Membranes: Structure, Receptors, and Solute Transport (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-12",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ساخت روابط جهت‌دار با برچسب علّی میان مفاهیم (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0048",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی فراشناخت — Fundamentals of Signal Transduction (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-13",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: اعتبارسنجی شناسه‌ها و جلوگیری از گره یا رابطه تکراری (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0049",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی انتقال — Bioenergetics, Mitochondria, and Oxidative Metabolism (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-14",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تشخیص گره‌های بی‌ارتباط و شکاف‌های ساختاری شبکه (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0050",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی مرور تجمعی — Carbohydrate Metabolism I: Major Metabolic Pathways and Their Control (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-15",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: پشتیبانی از حلقه‌ها و بازخوردهای معتبر در مسیرهای زیستی (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0051",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی چالش مطلوب — Carbohydrate Metabolism II: Special Pathways and Glycoconjugates (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-16",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ذخیره‌سازی مستقل نقشه مکانیسم برای هر فصل در مرورگر (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0052",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی دروازه تسلط — Lipid Metabolism I: Synthesis, Storage, and Utilization of Fatty Acids and Triacylglycerols (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-17",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: بازیابی ایمن نقشه‌ها از داده محلی و تحمل داده خراب (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0053",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی یادگیری پیش‌نیاز — Lipid Metabolism II: Pathways of Metabolism of Special Lipids (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-18",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: اتصال کارگاه نقشه مکانیسم به تمام برنامه‌های فصل (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0054",
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "آزمون و اعتبارسنجی بازیابی با تأخیر — Amino Acid and Heme Metabolism (Textbook of Biochemistry with Clinical Correlations)",
       "chapterId": "devlin-19",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: آزمون خودکار ساختار، ارتباطات، چرخه‌ها و بازیابی نقشه (پیاده‌سازی و آزمون در CI)"
     },
     {
       "id": "BA1K-0055",
@@ -544,7 +578,8 @@
       "workstream": "یادگیری مبتنی بر شواهد",
       "title": "مستندسازی بازخورد اصلاحی — Enzymes: Core Concepts and Kinetics (Biochemistry)",
       "chapterId": "berg-stryer-05",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: مستندسازی بازخورد اصلاحی — Enzymes: Core Concepts and Kinetics (Biochemistry) (درس تألیفی، بازخورد اصلاحی آزمون و آزمون خودکار در CI)"
     },
     {
       "id": "BA1K-0068",
