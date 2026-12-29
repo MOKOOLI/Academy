@@ -1,4 +1,4 @@
-import {dueChapterReviews,type ChapterReviewRecord,chapterReviewReadiness} from "./chapterReview";
+import {dueChapterReviews,isChapterReviewRecord,type ChapterReviewRecord,chapterReviewReadiness} from "./chapterReview";
 import {masteryHistoryKey,masteryTrend,type MasteryAttempt} from "./chapterMastery";
 export type DashboardChapter={id:string;title:string;bookId:string;bookTitle:string;steps:string[]};
 export type DashboardInput={chapters:DashboardChapter[];completed:string[];reviews:ChapterReviewRecord[];attempts:Record<string,MasteryAttempt[]>;now?:Date};
@@ -17,7 +17,7 @@ export function buildLearningDashboard(input:DashboardInput):LearningDashboard{
 export function readDashboardStorage(store:{getItem(key:string):string|null},chapters:DashboardChapter[]){
  let completed:string[]=[];let reviews:ChapterReviewRecord[]=[];const attempts:Record<string,MasteryAttempt[]>={};
  try{const p=JSON.parse(store.getItem("bioacademy.chapter-learning.v1")||"{}");if(Array.isArray(p.completed))completed=p.completed.filter((x:unknown)=>typeof x==="string");}catch{}
- try{const p=JSON.parse(store.getItem("bioacademy.chapter-reviews.v1")||"[]");if(Array.isArray(p))reviews=p.filter((x:any)=>x&&typeof x.chapterId==="string"&&Number.isFinite(Date.parse(x.dueAt)));}catch{}
+ try{const p=JSON.parse(store.getItem("bioacademy.chapter-reviews.v1")||"[]");if(Array.isArray(p))reviews=p.filter(isChapterReviewRecord);}catch{}
  for(const c of chapters){try{const p=JSON.parse(store.getItem(masteryHistoryKey(c.id))||"[]");if(Array.isArray(p))attempts[c.id]=p.filter((x:any)=>x&&x.chapterId===c.id&&Number.isFinite(x.score));}catch{attempts[c.id]=[];}}
  return {completed,reviews,attempts};
 }
