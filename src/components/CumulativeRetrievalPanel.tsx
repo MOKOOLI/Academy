@@ -5,13 +5,12 @@ import {adaptiveFocusChapters,assessmentTrend,createCumulativeAssessmentAttempt,
 function readHistory():CumulativeAssessmentAttempt[]{try{return typeof window==="undefined"?[]:readCumulativeAssessmentHistory(window.localStorage);}catch{return [];}}
 export function CumulativeRetrievalPanel(){
  const {locale}=useI18n();const en=locale==="en";
- const [seed,setSeed]=useState(0),[history,setHistory]=useState(readHistory),[answers,setAnswers]=useState<Record<string,number>>({}),[submitted,setSubmitted]=useState(false),[saveError,setSaveError]=useState(false);
- const focusChapters=useMemo(()=>adaptiveFocusChapters(history),[history]);
+ const [seed,setSeed]=useState(0),[history,setHistory]=useState(readHistory),[focusChapters,setFocusChapters]=useState(()=>adaptiveFocusChapters(readHistory())),[answers,setAnswers]=useState<Record<string,number>>({}),[submitted,setSubmitted]=useState(false),[saveError,setSaveError]=useState(false);
  const items=useMemo(()=>buildAdaptiveInterleavedSet({seed,perChapter:2,focusChapterIds:focusChapters.slice(0,8),extraFocusedQuestions:1}),[seed,focusChapters]);
  const result=useMemo(()=>submitted&&Object.keys(answers).length===items.length?gradeInterleavedSet(items,answers):null,[submitted,answers,items]);
  const trend=assessmentTrend(history);
  const grade=()=>{const next=gradeInterleavedSet(items,answers);const attempt=createCumulativeAssessmentAttempt(items,next,seed,answers);let saved=false;try{saved=typeof window!=="undefined"&&saveCumulativeAssessmentAttempt(window.localStorage,attempt);}catch{saved=false;}setSaveError(!saved);if(saved)setHistory(old=>[...old,attempt].slice(-50));setSubmitted(true);};
- const reset=()=>{setAnswers({});setSubmitted(false);setSaveError(false);setSeed(x=>x+1);};
+ const reset=()=>{setAnswers({});setSubmitted(false);setSaveError(false);setFocusChapters(adaptiveFocusChapters(history));setSeed(x=>x+1);};
  const last=history[history.length-1];
  return <section className="cumulative-review"><header><div><small>INTERLEAVING · CUMULATIVE RETRIEVAL</small><h3>{en?"Adaptive cross-chapter challenge":"چالش تطبیقی بازیابی بین‌فصلی"}</h3><p>{en?items.length+" questions across "+new Set(items.map(x=>x.chapterId)).size+" authored bilingual chapters. Repeatedly weak chapters receive extra questions based on your recent saved attempts. This is formative practice, not a validated certification exam.":" "+items.length+" پرسش از "+new Set(items.map(x=>x.chapterId)).size+" فصل دارای درس تألیفی دوزبانه. فصل‌های ضعیف‌تر بر اساس تلاش‌های اخیر ذخیره‌شده، پرسش بیشتری می‌گیرند. این تمرین تکوینی است، نه آزمون گواهی معتبرشده."}</p></div><b>{Object.keys(answers).length}/{items.length}</b></header>
  {focusChapters.length>0&&<div className="adaptive-focus-note">{en?"Adaptive focus from recent attempts: ":"تمرکز تطبیقی بر اساس تلاش‌های اخیر: "}{focusChapters.slice(0,5).join(" · ")}</div>}
