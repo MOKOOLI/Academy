@@ -70,7 +70,7 @@
 - [ ] BA1K-0060 — آزمون و اعتبارسنجی خودتوضیحی — Digestion and Absorption of Basic Nutritional Constituents (Textbook of Biochemistry with Clinical Correlations)
 - [ ] BA1K-0061 — مستندسازی بازیابی فعال — Vitamins and Minerals: Requirements and Function (Textbook of Biochemistry with Clinical Correlations)
 - [ ] BA1K-0062 — مستندسازی مرور فاصله‌دار — Macronutrients: Metabolic Effects and Health Implications (Textbook of Biochemistry with Clinical Correlations)
-- [ ] BA1K-0063 — مستندسازی درهم‌آمیزی — Biochemistry: Biochemistry in Space and Time
+- [ ] BA1K-0063 — مستندسازی درهم‌آمیزی — Biochemistry in Space and Time (Biochemistry)
 - [ ] BA1K-0064 — مستندسازی توضیح مولد — Protein Composition and Structure (Biochemistry)
 - [ ] BA1K-0065 — مستندسازی کدگذاری دوگانه — Binding and Molecular Recognition (Biochemistry)
 - [ ] BA1K-0066 — مستندسازی مثال حل‌شده — Protein Methods (Biochemistry)
