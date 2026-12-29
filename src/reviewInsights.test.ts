@@ -1,0 +1,23 @@
+import {describe,it,expect} from "vitest";
+import {buildReviewQueueInsights,reviewPriority} from "./reviewInsights";
+import type {ReviewQueueItem,ReviewQueueSnapshot} from "./reviewQueue";
+const item=(id:string,dueAt:string,extra:Partial<ReviewQueueItem>={}):ReviewQueueItem=>({chapterId:id,chapterTitle:id,bookTitle:"Book",repetitions:3,intervalDays:14,dueAt,lastReviewedAt:"2026-01-01T00:00:00.000Z",lastGrade:3,confidence:3,lapses:0,...extra});
+const snapshot=(due:ReviewQueueItem[],upcoming:ReviewQueueItem[]=[]):ReviewQueueSnapshot=>({due,upcoming,total:due.length+upcoming.length});
+const now=new Date("2026-01-10T12:00:00.000Z");
+describe("adaptive review queue insights",()=>{
+ it("counts due, overdue, and upcoming reviews from actual due dates",()=>{const s=buildReviewQueueInsights(snapshot([item("a","2026-01-09T12:00:00Z"),item("b","2026-01-10T08:00:00Z")],[item("c","2026-01-12T12:00:00Z")]),now);expect(s).toMatchObject({total:3,due:2,overdue:1,dueToday:1,nextSevenDays:1});});
+ it("identifies high-priority overdue reviews after seven full days",()=>expect(reviewPriority(item("a","2026-01-01T00:00:00Z"),now)).toBe("overdue-high"));
+ it("distinguishes recent overdue and due-now",()=>{expect(reviewPriority(item("a","2026-01-10T00:00:00Z"),now)).toBe("due");expect(reviewPriority(item("b","2026-01-09T00:00:00Z"),now)).toBe("overdue");});
+ it("flags lapse-heavy and low-recall records as at risk",()=>{const s=buildReviewQueueInsights(snapshot([item("a","2026-01-10T00:00:00Z",{lapses:2}),item("b","2026-01-10T00:00:00Z",{lastGrade:1})]),now);expect(s.atRisk).toBe(2);});
+ it("detects confidence overreach without pretending to diagnose a misconception",()=>{const s=buildReviewQueueInsights(snapshot([item("a","2026-01-10T00:00:00Z",{confidence:5,lastGrade:2})]),now);expect(s.atRisk).toBe(1);});
+ it("recognizes stable retrieval only after repeated high-quality spaced recall",()=>{expect(reviewPriority(item("a","2026-01-15T00:00:00Z"),now)).toBe("stable");expect(reviewPriority(item("b","2026-01-15T00:00:00Z",{repetitions:2}),now)).toBe("upcoming");});
+ it("does not label overdue records stable even with a long interval",()=>expect(reviewPriority(item("a","2026-01-09T00:00:00Z"),now)).toBe("overdue"));
+ it("calculates average interval over valid positive intervals",()=>{const s=buildReviewQueueInsights(snapshot([item("a","2026-01-10T00:00:00Z",{intervalDays:10}),item("b","2026-01-10T00:00:00Z",{intervalDays:20}),item("c","2026-01-10T00:00:00Z",{intervalDays:0})]),now);expect(s.averageIntervalDays).toBe(15);});
+ it("estimates four minutes per due review",()=>expect(buildReviewQueueInsights(snapshot([item("a","2026-01-09T00:00:00Z"),item("b","2026-01-10T00:00:00Z")]),now).estimatedMinutes).toBe(8));
+ it("bounds the suggested daily target",()=>{const many=Array.from({length:80},(_,i)=>item(String(i),"2026-01-09T00:00:00Z"));expect(buildReviewQueueInsights(snapshot(many),now).recommendedDailyTarget).toBeLessThanOrEqual(12);expect(buildReviewQueueInsights(snapshot([]),now).recommendedDailyTarget).toBeGreaterThanOrEqual(3);});
+ it("keeps the oldest overdue age in whole days",()=>expect(buildReviewQueueInsights(snapshot([item("a","2026-01-01T00:00:00Z")]),now).oldestOverdueDays).toBe(9));
+ it("deduplicates duplicate chapter records by latest review timestamp",()=>{const old=item("a","2026-01-01T00:00:00Z"),fresh=item("a","2026-01-15T00:00:00Z",{lastReviewedAt:"2026-01-08T00:00:00Z"});expect(buildReviewQueueInsights(snapshot([old],[fresh]),now).total).toBe(1);});
+ it("rejects an invalid reference date",()=>expect(()=>buildReviewQueueInsights(snapshot([]),new Date("invalid"))).toThrow());
+ it("returns zero-safe metrics for an empty queue",()=>expect(buildReviewQueueInsights(snapshot([]),now)).toMatchObject({total:0,due:0,overdue:0,averageIntervalDays:0,estimatedMinutes:0,oldestOverdueDays:0}));
+ it("provides a complete priority distribution",()=>{const p=buildReviewQueueInsights(snapshot([item("a","2026-01-01T00:00:00Z"),item("b","2026-01-10T00:00:00Z")],[item("c","2026-01-12T00:00:00Z")]),now).priorities;expect(Object.values(p).reduce((a,b)=>a+b,0)).toBe(3);});
+});
