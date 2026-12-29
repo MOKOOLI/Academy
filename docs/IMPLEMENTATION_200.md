@@ -202,8 +202,3 @@
 - [ ] BA-198 **Quality & release:** Create starter quiz samples
 - [ ] BA-199 **Quality & release:** Validate book metadata
 - [ ] BA-200 **Quality & release:** Flag unverified editions
-- [ ] BA-201 **Quality & release:** Separate open and licensed content
-- [ ] BA-202 **Quality & release:** Run typecheck
-- [ ] BA-203 **Quality & release:** Run unit tests
-- [ ] BA-204 **Quality & release:** Run production build
-- [ ] BA-205 **Quality & release:** Review desktop visual hierarchy
