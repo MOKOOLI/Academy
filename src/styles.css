@@ -21,3 +21,26 @@
 .chapter-review-grades{display:flex;gap:7px;flex-wrap:wrap}
 .chapter-review-grades button{border:1px solid rgba(124,215,190,.25);border-radius:7px;padding:8px 11px;background:#173a38;color:#bdebdc;font-size:10px;cursor:pointer}
 .chapter-review-grades button:hover{background:#23534a;border-color:#80dfc1}
+
+.chapter-mastery{margin-top:20px;padding:18px;border:1px solid rgba(126,179,221,.2);border-radius:13px;background:linear-gradient(130deg,#142c3b,#111f2d);color:#e5eef4}
+.chapter-mastery>header{height:auto;padding:0;background:transparent;border:0;margin-bottom:13px}
+.chapter-mastery>header small{display:block;color:#87c9d8;font:9px Arial;letter-spacing:1px}
+.chapter-mastery>header h5{font-size:14px;margin:7px 0}
+.chapter-mastery>header p{font-size:10px;line-height:1.9;color:#a2b4c0;margin:0}
+.chapter-mastery textarea{width:100%;resize:vertical;min-height:110px;background:#0a1925;color:#e8f1f5;border:1px solid #30495b;border-radius:9px;padding:12px;outline:none;font-size:11px;line-height:2}
+.chapter-mastery textarea:focus{border-color:#75c6d5}
+.mastery-rubric{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mastery-rubric label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid rgba(153,190,214,.13);border-radius:8px;background:#102333}
+.mastery-rubric label span{display:grid;gap:4px}
+.mastery-rubric b{font-size:10px;color:#dce9ef}
+.mastery-rubric small{font-size:9px;color:#91a6b3}
+.mastery-rubric select{background:#1a3547;color:#d8edf3;border:1px solid #34546a;border-radius:6px;padding:5px;font-size:10px}
+.mastery-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;color:#a6bac5;font-size:10px}
+.mastery-actions button{background:#1d5556;border:1px solid #3c8981;color:#d6fff0;border-radius:8px;padding:9px 13px;cursor:pointer;font-size:10px}
+.mastery-error{color:#ffb7a8;font-size:10px}
+.mastery-result{margin-top:14px;padding:13px;border-radius:9px;background:#0b1b28;border:1px solid rgba(117,198,213,.25);font-size:10px;line-height:2}
+.mastery-result>b{display:block;color:#9ce5d2;font-size:13px}
+.mastery-result>span{color:#c0d9e3}
+.mastery-result p,.mastery-result small{color:#a4b8c4}
+.mastery-result ul{padding-right:18px;color:#d0dfe6}
+@media(max-width:900px){.mastery-rubric{grid-template-columns:1fr}}
