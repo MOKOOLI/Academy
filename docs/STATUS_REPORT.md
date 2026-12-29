@@ -58,3 +58,12 @@
 - Preserved question IDs and answer keys across languages; scoring and attempt history remain shared and language-independent.
 - Added a dedicated parity test for translated lesson blocks and quiz answer-key alignment.
 - Scope note: this is the first bilingual delivery slice, not yet a claim that every legacy screen, the lipid lesson, chapter explorer, review dashboard, and research catalog are fully translated. Those areas remain in the next localization pass.
+
+
+## Batch 08 — دوزبانه‌سازی فارسی/انگلیسی
+- زیرساخت انتخاب زبان با ذخیره محلی، تغییر خودکار lang و RTL/LTR، و کلید تغییر زبان در سربرگ اضافه شد.
+- پوسته اصلی، ناوبری، جست‌وجو، بخش خوشامدگویی، کارت‌های دانشکده و بخشی از داشبورد و صف مرور ترجمه شدند.
+- نسخه انگلیسی کامل درس اصیل آنزیم‌ها (اهداف، توضیح علمی، معادلات، مکانیسم، مثال، بدفهمی‌ها، مطالعه موردی، پرسش‌ها و بازخورد) اضافه شد؛ شناسه و کلید پاسخ آزمون در هر دو زبان یکسان است.
+- آزمون برابری ساختاری ترجمه و همسانی کلید پاسخ اضافه شد.
+- GitHub Actions شماره ۱۷۴ روی commit 556356b45793a4ca5496efb1c2ad568054a493ac موفق: ۱۳ فایل آزمون، ۱۳۸ تست، TypeScript، build و npm audit با صفر آسیب‌پذیری.
+- مرز دامنه: کل محصول هنوز کاملاً ترجمه نشده؛ درس لیپید، تمام فصل‌ها، کاوشگر کتاب‌ها و بخش‌هایی از کاتالوگ/رابط هنوز نیازمند ترجمه هستند. شمار roadmap همچنان ۵۵/۱۰۰۰ است.
