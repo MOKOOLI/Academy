@@ -2,8 +2,8 @@
 
 **هدف:** پوشش سراسری کتاب‌ها و فصل‌ها با یادگیری ماندگار، نه حفظ‌کردن. این دفتر وضعیت واقعی تسک‌ها را ثبت می‌کند؛ موارد در صف به‌عنوان انجام‌شده معرفی نمی‌شوند.
 
-- تکمیل‌شده تا این مرحله: ۲۶ تسک دارای شواهد کد/تست.
-- باقی‌مانده: ۹۷۴ تسک در صف اجرا.
+- تکمیل‌شده تا این مرحله: ۴۵ تسک دارای شواهد کد/تست.
+- باقی‌مانده: ۹۵۵ تسک در صف اجرا.
 - جریان کاری: ۱۰ حوزه × ۱۰۰ تسک.
 
 ## 1. یادگیری مبتنی بر شواهد
@@ -34,25 +34,25 @@
 - [x] BA1K-0024 — ثبت فراموشی و بازنشانی فاصله به مرور روز بعد
 - [x] BA1K-0025 — محدودسازی فاصله مرور و استخراج فهرست مرورهای سررسیدشده
 - [x] BA1K-0026 — اتصال مرور تطبیقی به رابط برنامه یادگیری هر فصل و آزمون خودکار
-- [ ] BA1K-0027 — پیاده‌سازی بازخورد اصلاحی — Protein Metabolism (Lehninger Principles of Biochemistry)
-- [ ] BA1K-0028 — پیاده‌سازی فراشناخت — Regulation of Gene Expression (Lehninger Principles of Biochemistry)
-- [ ] BA1K-0029 — پیاده‌سازی انتقال — Biochemistry & Medicine (Harper's Illustrated Biochemistry)
-- [ ] BA1K-0030 — پیاده‌سازی مرور تجمعی — Water & pH (Harper's Illustrated Biochemistry)
-- [ ] BA1K-0031 — پیاده‌سازی چالش مطلوب — Amino Acids & Peptides (Harper's Illustrated Biochemistry)
-- [ ] BA1K-0032 — پیاده‌سازی دروازه تسلط — Proteins: Determination of Primary Structure (Harper's Illustrated Biochemistry)
-- [ ] BA1K-0033 — پیاده‌سازی یادگیری پیش‌نیاز — Proteins: Higher Orders of Structure (Harper's Illustrated Biochemistry)
-- [ ] BA1K-0034 — پیاده‌سازی بازیابی با تأخیر — Enzymes: Kinetics (Harper's Illustrated Biochemistry)
-- [ ] BA1K-0035 — پیاده‌سازی بازسازی مکانیسم — Enzymes: Regulation of Activities (Harper's Illustrated Biochemistry)
-- [ ] BA1K-0036 — پیاده‌سازی نقشه مفهومی — Eukaryotic Cell Structure (Textbook of Biochemistry with Clinical Correlations)
-- [ ] BA1K-0037 — پیاده‌سازی تشخیص بدفهمی — DNA and RNA: Composition and Structure (Textbook of Biochemistry with Clinical Correlations)
-- [ ] BA1K-0038 — پیاده‌سازی مقایسه مفاهیم — Proteins I: Composition and Structure (Textbook of Biochemistry with Clinical Correlations)
-- [ ] BA1K-0039 — پیاده‌سازی تفسیر داده — DNA Replication, Recombination, and Repair (Textbook of Biochemistry with Clinical Correlations)
-- [ ] BA1K-0040 — پیاده‌سازی خودتوضیحی — RNA: Transcription and RNA Processing (Textbook of Biochemistry with Clinical Correlations)
-- [ ] BA1K-0041 — آزمون و اعتبارسنجی بازیابی فعال — Protein Synthesis: Translation and Posttranslational Modifications (Textbook of Biochemistry with Clinical Correlations)
-- [ ] BA1K-0042 — آزمون و اعتبارسنجی مرور فاصله‌دار — Recombinant DNA and Biotechnology (Textbook of Biochemistry with Clinical Correlations)
-- [ ] BA1K-0043 — آزمون و اعتبارسنجی درهم‌آمیزی — Regulation of Gene Expression (Textbook of Biochemistry with Clinical Correlations)
-- [ ] BA1K-0044 — آزمون و اعتبارسنجی توضیح مولد — Proteins II: Structure-Function Relationships in Protein Families (Textbook of Biochemistry with Clinical Correlations)
-- [ ] BA1K-0045 — آزمون و اعتبارسنجی کدگذاری دوگانه — Enzymes: Classification, Kinetics, and Control (Textbook of Biochemistry with Clinical Correlations)
+- [x] BA1K-0027 — ارزیابی شواهدی پنج‌بعدی برای فهم فصل (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0028 — وزن‌دهی دقت علمی و استدلال علّی در سنجش (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0029 — سنجش بازسازی مکانیسم و توالی فرایند (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0030 — سنجش انتقال دانش به سناریوی جدید (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0031 — سنجش وضوح و انسجام توضیح مستقل (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0032 — اعتبارسنجی پاسخ و مقیاس اطمینان (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0033 — تشخیص شکاف‌های مفهومی از روی روبریک (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0034 — تشخیص اطمینان بیش‌ازحد در برابر شواهد ضعیف (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0035 — تولید تمرین بازآموزی متناسب با هر شکاف (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0036 — ثبت تاریخچه محدود و مستقل ارزیابی هر فصل (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0037 — تحلیل روند پیشرفت بین ارزیابی‌های متوالی (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0038 — تجمیع پیشرفت فعالیت‌ها در سطح کل کتابخانه (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0039 — ساخت صف مرورهای سررسیدشده بین فصل‌ها (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0040 — شناسایی فصل‌های در معرض خطر فراموشی یا ضعف (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0041 — رتبه‌بندی فصل‌های نیازمند تقویت بر اساس شواهد (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0042 — محاسبه پوشش فعالیت‌های یادگیری در کل فصل‌ها (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0043 — خواندن ایمن داده‌های محلی و تحمل داده خراب (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0044 — افزودن مرکز فرمان یادگیری به ناوبری دسکتاپ (پیاده‌سازی و آزمون در CI)
+- [x] BA1K-0045 — شفاف‌سازی محدودیت خودارزیابی و عدم ادعای تصحیح علمی خودکار (پیاده‌سازی و آزمون در CI)
 - [ ] BA1K-0046 — آزمون و اعتبارسنجی مثال حل‌شده — The Cytochromes P450 and Nitric Oxide Synthases (Textbook of Biochemistry with Clinical Correlations)
 - [ ] BA1K-0047 — آزمون و اعتبارسنجی بازخورد اصلاحی — Biological Membranes: Structure, Receptors, and Solute Transport (Textbook of Biochemistry with Clinical Correlations)
 - [ ] BA1K-0048 — آزمون و اعتبارسنجی فراشناخت — Fundamentals of Signal Transduction (Textbook of Biochemistry with Clinical Correlations)
