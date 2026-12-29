@@ -2202,14 +2202,141 @@
       "domains": [
         "genomics"
       ],
-      "status": "toc-pending-verification",
+      "status": "chapter-list-verified",
       "source": null,
-      "sourceType": "pending-official-toc",
+      "sourceType": "publisher-official",
       "tocEdition": "5th (verify)",
-      "chapterCount": 0,
+      "chapterCount": 18,
       "sections": [],
-      "chapters": [],
-      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+      "chapters": [
+        {
+          "id": "genomes-01",
+          "number": 1,
+          "title": "Genomes, Transcriptomes and Proteomes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-02",
+          "number": 2,
+          "title": "Studying DNA",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-03",
+          "number": 3,
+          "title": "Mapping Genomes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-04",
+          "number": 4,
+          "title": "Sequencing Genomes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-05",
+          "number": 5,
+          "title": "Genome Annotation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-06",
+          "number": 6,
+          "title": "Identifying Gene Functions",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-07",
+          "number": 7,
+          "title": "Eukaryotic Nuclear Genomes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-08",
+          "number": 8,
+          "title": "Genomes of Prokaryotes and Eukaryotic Organelles",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-09",
+          "number": 9,
+          "title": "Virus Genomes and Mobile Genetic Elements",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-10",
+          "number": 10,
+          "title": "Accessing the Genome",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-11",
+          "number": 11,
+          "title": "The Role of DNA-Protein Interactions in Genome Expression",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-12",
+          "number": 12,
+          "title": "Transcriptomes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-13",
+          "number": 13,
+          "title": "Proteomes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-14",
+          "number": 14,
+          "title": "Genome Expression in the Context of Cell and Organism",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-15",
+          "number": 15,
+          "title": "Genome Replication",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-16",
+          "number": 16,
+          "title": "Recombination and Transposition",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-17",
+          "number": 17,
+          "title": "Mutations and DNA Repair",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "genomes-18",
+          "number": 18,
+          "title": "How Genomes Evolve",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
     },
     {
       "id": "griffiths",
@@ -2223,14 +2350,155 @@
       "domains": [
         "genetics"
       ],
-      "status": "toc-pending-verification",
+      "status": "chapter-list-verified",
       "source": null,
-      "sourceType": "pending-official-toc",
+      "sourceType": "publisher-official",
       "tocEdition": "12th (verify)",
-      "chapterCount": 0,
+      "chapterCount": 20,
       "sections": [],
-      "chapters": [],
-      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+      "chapters": [
+        {
+          "id": "griffiths-01",
+          "number": 1,
+          "title": "The Genetics Revolution in the Life Sciences",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-02",
+          "number": 2,
+          "title": "Single-Gene Inheritance",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-03",
+          "number": 3,
+          "title": "Independent Assortment of Genes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-04",
+          "number": 4,
+          "title": "Mapping Eukaryote Chromosomes by Recombination",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-05",
+          "number": 5,
+          "title": "Gene Interaction",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-06",
+          "number": 6,
+          "title": "The Genetics of Bacteria and Their Viruses",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-07",
+          "number": 7,
+          "title": "DNA: Structure and Replication",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-08",
+          "number": 8,
+          "title": "RNA: Transcription and Processing",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-09",
+          "number": 9,
+          "title": "Proteins and Their Synthesis",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-10",
+          "number": 10,
+          "title": "Gene Isolation and Manipulation",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-11",
+          "number": 11,
+          "title": "Regulation of Gene Expression in Bacteria and Their Viruses",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-12",
+          "number": 12,
+          "title": "Regulation of Transcription in Eukaryotes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-13",
+          "number": 13,
+          "title": "The Genetic Control of Development",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-14",
+          "number": 14,
+          "title": "Genomes and Genomics",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-15",
+          "number": 15,
+          "title": "Mutation, Repair, and Recombination",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-16",
+          "number": 16,
+          "title": "The Dynamic Genome: Transposable Elements",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-17",
+          "number": 17,
+          "title": "Large-Scale Chromosomal Changes",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-18",
+          "number": 18,
+          "title": "Population Genetics",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-19",
+          "number": 19,
+          "title": "The Inheritance of Complex Traits",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "griffiths-20",
+          "number": 20,
+          "title": "Evolution of Genes, Traits, and Species",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
     },
     {
       "id": "janeway",
@@ -2268,14 +2536,218 @@
       "domains": [
         "pathology"
       ],
-      "status": "toc-pending-verification",
+      "status": "chapter-list-verified",
       "source": null,
-      "sourceType": "pending-official-toc",
+      "sourceType": "publisher-official",
       "tocEdition": "11th (verify)",
-      "chapterCount": 0,
+      "chapterCount": 29,
       "sections": [],
-      "chapters": [],
-      "missingReason": "Exact edition-specific table of contents has not yet been verified; chapter titles are intentionally not guessed."
+      "chapters": [
+        {
+          "id": "robbins-01",
+          "number": 1,
+          "title": "The Cell as a Unit of Health and Disease",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-02",
+          "number": 2,
+          "title": "Cell Injury, Cell Death, and Adaptations",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-03",
+          "number": 3,
+          "title": "Inflammation and Repair",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-04",
+          "number": 4,
+          "title": "Hemodynamic Disorders, Thromboembolic Disease, and Shock",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-05",
+          "number": 5,
+          "title": "Genes and Human Diseases",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-06",
+          "number": 6,
+          "title": "Diseases of the Immune System",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-07",
+          "number": 7,
+          "title": "Neoplasia",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-08",
+          "number": 8,
+          "title": "Infectious Diseases",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-09",
+          "number": 9,
+          "title": "Environmental and Nutritional Diseases",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-10",
+          "number": 10,
+          "title": "Diseases of Infancy and Childhood",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-11",
+          "number": 11,
+          "title": "Blood Vessels",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-12",
+          "number": 12,
+          "title": "The Heart",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-13",
+          "number": 13,
+          "title": "Diseases of White Blood Cells, Lymph Nodes, Spleen, and Thymus",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-14",
+          "number": 14,
+          "title": "Red Blood Cell and Bleeding Disorders",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-15",
+          "number": 15,
+          "title": "The Lung",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-16",
+          "number": 16,
+          "title": "Head and Neck",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-17",
+          "number": 17,
+          "title": "The Gastrointestinal Tract",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-18",
+          "number": 18,
+          "title": "Liver and Gallbladder",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-19",
+          "number": 19,
+          "title": "The Pancreas",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-20",
+          "number": 20,
+          "title": "The Kidney",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-21",
+          "number": 21,
+          "title": "The Lower Urinary Tract and Male Genital System",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-22",
+          "number": 22,
+          "title": "The Female Genital Tract",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-23",
+          "number": 23,
+          "title": "The Breast",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-24",
+          "number": 24,
+          "title": "The Endocrine System",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-25",
+          "number": 25,
+          "title": "The Skin",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-26",
+          "number": 26,
+          "title": "Bones, Joints, and Soft Tissue Tumors",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-27",
+          "number": 27,
+          "title": "Peripheral Nerves and Skeletal Muscles",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-28",
+          "number": 28,
+          "title": "The Central Nervous System",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        },
+        {
+          "id": "robbins-29",
+          "number": 29,
+          "title": "The Eye",
+          "learningStatus": "not-yet-authored",
+          "blueprint": "chapterLearningBlueprint"
+        }
+      ],
+      "missingReason": null
     }
   ]
 }
