@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "pubmed",
+      "name": "PubMed",
+      "type": "literature",
+      "access": "free",
+      "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "docs": "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+      "use": "Search biomedical citations and retrieve metadata; observe NCBI usage guidance."
+    },
+    {
+      "id": "europe-pmc",
+      "name": "Europe PMC",
+      "type": "literature",
+      "access": "free",
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/",
+      "docs": "https://europepmc.org/RestfulWebService",
+      "use": "Search publications and open-access full-text availability metadata."
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref",
+      "type": "metadata",
+      "access": "free",
+      "endpoint": "https://api.crossref.org/",
+      "docs": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "use": "Resolve DOI metadata and bibliographic records."
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex",
+      "type": "scholarly-graph",
+      "access": "free-tier-availability-to-verify",
+      "endpoint": "https://api.openalex.org/",
+      "docs": "https://docs.openalex.org/",
+      "use": "Discover works, authors, institutions and citation relationships; verify current service terms before production."
+    },
+    {
+      "id": "clinicaltrials",
+      "name": "ClinicalTrials.gov",
+      "type": "clinical-studies",
+      "access": "free",
+      "endpoint": "https://clinicaltrials.gov/api/v2/",
+      "docs": "https://clinicaltrials.gov/data-api/about-api",
+      "use": "Retrieve registered study metadata and status; not a substitute for peer-reviewed evidence."
+    }
+  ],
+  "policy": "Research requests are opt-in, rate-limited, cached, attributed, and must not transmit learner notes or personal data. API adapters are specified but not yet implemented."
+}
