@@ -105,3 +105,5 @@
 .mechanism-check p{color:#a9ddc7;line-height:1.9}
 .mechanism-error{color:#ffb9aa;font-size:10px}
 .mechanism-disclaimer{display:block;color:#9f9cb7;font-size:9px;line-height:1.9;margin-top:9px}
+
+.review-open-chapter{margin-top:7px;border:1px solid rgba(112,217,189,.28);background:#17302f;color:#9ce7d2;border-radius:7px;padding:6px 9px;font-size:9px;cursor:pointer;align-self:flex-start}.review-open-chapter:hover{background:#21433e}.review-due-list article{display:flex;flex-direction:column;align-items:flex-start}
