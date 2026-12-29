@@ -19,11 +19,11 @@ export function evaluateChapterMastery(chapterId:string,answer:string,scores:Mas
  const weighted=masteryDimensions.reduce((sum,d)=>sum+scores[d.key]*d.weight,0);
  const max=masteryDimensions.reduce((sum,d)=>sum+4*d.weight,0);
  const score=Math.round(weighted/max*100),misconceptions:MisconceptionCode[]=[];
- if(scores.accuracy<=1)misconceptions.push("accuracy-gap");
- if(scores.causal<=1)misconceptions.push("causal-gap");
- if(scores.mechanism<=1)misconceptions.push("sequence-gap");
- if(scores.transfer<=1)misconceptions.push("transfer-gap");
- if(scores.explanation<=1)misconceptions.push("explanation-gap");
+ if(scores.accuracy<=2)misconceptions.push("accuracy-gap");
+ if(scores.causal<=2)misconceptions.push("causal-gap");
+ if(scores.mechanism<=2)misconceptions.push("sequence-gap");
+ if(scores.transfer<=2)misconceptions.push("transfer-gap");
+ if(scores.explanation<=2)misconceptions.push("explanation-gap");
  if(confidence>=4&&score<60)misconceptions.push("confidence-overreach");
  const status=score<50||misconceptions.length>=3?"repair":score<80||misconceptions.length>0?"developing":"provisional";
  return {chapterId,answer:trimmed,scores:{...scores},confidence,createdAt:now.toISOString(),score,misconceptions,status};
