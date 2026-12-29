@@ -39,3 +39,12 @@ export const masteryPriorityEnglish: Record<string, string> = {
   developing: "Complete one additional practice cycle and retrieve the concept again.",
   provisional: "Practise independent transfer; this is not final confirmation of mastery."
 };
+
+export const misconceptionEnglish: Record<string,string> = {
+  "accuracy-gap":"Scientific accuracy gap",
+  "causal-gap":"Causal reasoning gap",
+  "sequence-gap":"Mechanism sequence gap",
+  "transfer-gap":"Transfer-to-new-problem gap",
+  "explanation-gap":"Explanation clarity gap",
+  "confidence-overreach":"Confidence exceeds demonstrated performance"
+};
