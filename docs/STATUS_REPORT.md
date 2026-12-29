@@ -3,56 +3,50 @@
 **Repository:** MOKOOLI/Academy  
 **Default branch:** main  
 **Repository visibility:** Public  
-**Report date:** 2026-12-29
+**Report date:** 2026-12-29  
+**Latest verified commit:** `de0e87e1bdfc04849d0b2d8533f64b75e68738c2`
 
-## Delivered in this foundation pass
+## Delivered in this development batch
 
-- Created the first React 18 + TypeScript + Vite desktop-first application shell.
-- Added a Persian RTL dashboard with navigation, course cards, a lipid-metabolism pathway entry point and topic search.
-- Added a browsable textbook catalogue view and a research-source directory view.
-- Seeded 19 bibliographic records across biochemistry, cell biology, molecular biology, genetics/genomics, immunology and pathology.
-- Added a starter biochemistry curriculum with foundational chemistry, carbohydrate metabolism, lipid metabolism, energy metabolism, nitrogen metabolism and metabolic integration.
-- Added JSON schemas for rapid/deep/research learning modes and nine assessment formats.
-- Defined source adapters for PubMed, Europe PMC, Crossref, OpenAlex and ClinicalTrials.gov. These are specifications only; live API retrieval is not implemented yet.
-- Added product, architecture, learning-engine, copyright and reference-source documentation.
-- Added a 200-item implementation register (BA-001 through BA-200).
-- Added a GitHub Actions workflow for typecheck, tests and production build.
+- Added a dedicated Persian RTL desktop lesson workspace for lipid metabolism.
+- Authored an eight-section lesson covering lipid roles, digestion/absorption, lipoproteins, adipose lipolysis, fatty-acid activation and carnitine transport, beta oxidation, ketogenesis, and fatty-acid synthesis/regulation.
+- Added eight measurable lesson objectives, bilingual section labels, key takeaways, a compact glossary, reference links, and a scientific-scope disclaimer.
+- Added an eight-question single-best-answer recall assessment with answer reveal, explanations, topic tags, and live score.
+- Added an interactive saturated even-chain beta-oxidation calculator (C4–C24) with dynamic carbon-chain display and cycle / acetyl-CoA / NADH / FADH2 outputs.
+- Added palmitate C16 reference validation and explicit exclusion notes for odd-chain, unsaturated, and peroxisomal oxidation.
+- Added browser-local progress persistence for lesson completion and confidence rating, plus versioned backup export/import primitives.
+- Added a confidence-aware spaced-review interval function and aggregate mastery calculation.
+- Added keyboard focus styling, descriptive control labels, and reduced-motion support for the lesson workspace.
+- Added deterministic tests for pathway arithmetic, question identifiers, spaced-review behavior, mastery aggregation, and backup import/export.
+- Added `docs/LIPID_100_TASKS.md`: exactly 100 completed, granular acceptance items tied to this first lesson slice. These are not 100 completed items from the broader BA-001–BA-200 roadmap.
+- Connected the dashboard's lipid pathway entry button to the new lesson workspace.
 
-## Bibliography status
+## Validation
 
-There are 19 catalogue entries:
-- 4 marked publisher-verified (Lehninger 8e, Harper 33e, Molecular Biology of the Cell 7e, Molecular Cell Biology 9e).
-- 14 marked as requiring edition/ISBN verification.
-- 1 marked as requiring ISBN confirmation despite an author-site edition reference.
+- GitHub Actions CI run **#19** passed for commit `de0e87e1bdfc04849d0b2d8533f64b75e68738c2`.
+- `npm run typecheck`: passed.
+- `npm test`: passed.
+- `npm run build`: passed.
+- CI run: https://github.com/MOKOOLI/Academy/actions/runs/52467944802
 
-This is a starter catalogue of the titles previously identified for the project, not an exhaustive list of every textbook in life sciences and medicine. Chapter-by-chapter mapping, ISBN validation for provisional entries, and full lesson content remain outstanding.
+## Security and dependency follow-up
 
-## Validation status
+The successful CI install reported **6 dependency advisories (3 moderate, 3 critical)** across the installed dependency tree. The exact advisory/package breakdown has not yet been captured in a dedicated audit report. No blind `npm audit fix --force` was applied because it can introduce breaking upgrades. A targeted dependency audit and safe version/lockfile remediation remain required.
 
-- GitHub repository and committed files: confirmed.
-- Task register: exactly 200 sequential IDs confirmed.
-- Remote font dependency: removed; UI uses local system font fallbacks.
-- CSS typo found during review: corrected.
-- CI run #8 started, but failed during actions/setup-node before npm install because the workflow requested npm caching without a lockfile.
-- The cache requirement was removed from the workflow. A subsequent successful run has not yet been observed, so typecheck, unit tests and production build are **not yet verified**.
+## Existing project scope and limitations
 
-## Important limitations
+- The starter reference library still contains 19 bibliographic records; some editions/ISBNs remain provisional.
+- The 100-item lipid lesson ledger is a focused, completed slice; the wider BA-001–BA-200 roadmap remains in progress.
+- The lesson is an initial deep-learning module, not yet a complete two-day adaptive course or a full textbook chapter crosswalk.
+- The research-source directory remains a specification/catalogue. Live PubMed/Europe PMC/Crossref/OpenAlex/ClinicalTrials.gov retrieval, caching, rate limiting, and provenance UI are not implemented.
+- Progress is stored in the current browser profile's local storage. A full user-facing backup/restore workflow and multi-device sync are not implemented; no cloud sync is planned without explicit approval.
+- The public repository must not contain copyrighted book scans, publisher artwork, commercial question banks, API keys, or private notes.
 
-- The repository is public. Do not upload copyrighted textbooks, licensed scans, private notes, API keys or secrets.
-- Full textbook content, publisher images and proprietary test banks are not bundled.
-- Research APIs are documented but not connected.
-- The current UI is a functional visual scaffold, not a complete lesson player or assessment engine.
-- The 200-item register is a scoped work plan; it does not mean 200 implementation tasks have been completed.
+## Next high-value batch
 
-## Recommended next execution batch
-
-1. Obtain a successful CI run and fix any compile/test/build failures.
-2. Add a reproducible npm lockfile.
-3. Validate every provisional textbook edition and ISBN against publisher/library records.
-4. Build a chapter-to-topic crosswalk for the 19 titles without copying protected text.
-5. Implement the first complete biochemistry module and lesson renderer.
-6. Implement question delivery, answer rationale, scoring and local progress persistence.
-7. Add the first interactive lipid pathway model and mechanism-reconstruction exercise.
-8. Implement one free research adapter with caching, attribution and rate-limit handling.
-9. Add accessibility and desktop browser checks.
-10. Continue the 200-task register in coherent batches, updating statuses only after evidence of completion.
+1. Capture and triage the six npm dependency advisories; add a reproducible lockfile and update dependencies safely.
+2. Expand the lipid lesson with original diagrams, animation, mechanism reconstruction, case-based and graph-based assessment.
+3. Build the full two-day lipid pathway plan with prerequisite checks, timed retrieval, and spaced review.
+4. Add tested, user-facing progress export/import and recovery UX.
+5. Implement one free research adapter with attribution, duplicate detection, caching, and rate-limit handling.
+6. Continue the wider BA-001–BA-200 register in coherent batches, marking only evidenced work complete.
