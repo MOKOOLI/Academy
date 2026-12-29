@@ -34,3 +34,7 @@ npm test
 
 ## Status
 Foundational scaffold and first desktop learning workspace. Content depth, scientific review, accessibility validation and end-to-end testing remain ongoing work; the task register reports status honestly.
+
+
+## Initial implementation status
+The first desktop UI scaffold, 19-title bibliographic catalogue, curriculum seed, learning-mode and assessment schemas, research-source adapter specifications, copyright policy, and CI workflow are committed. Research API calls and full course content are not yet implemented. See the 200-task register for outstanding work.
