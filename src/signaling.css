@@ -1,0 +1,9 @@
+
+/* Batch 18: biochemical signaling explorer */
+.signaling-lesson .signal-output-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.signaling-lesson .signal-output{border:1px solid var(--line);border-radius:9px;padding:10px;background:#0d1d29}
+.signaling-lesson .signal-output>div{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#a8bac2;margin-bottom:8px}
+.signaling-lesson .signal-output b{color:#8ce4c7;font-variant-numeric:tabular-nums}
+.signaling-lesson .signal-output i{display:block;height:7px;border-radius:20px;background:#263a46;overflow:hidden}
+.signaling-lesson .signal-output em{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#6acdb2,#b7a5ef);transition:width .2s}
+@media(max-width:720px){.signaling-lesson .signal-output-list{grid-template-columns:1fr}}
