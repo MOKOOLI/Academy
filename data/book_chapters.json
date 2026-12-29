@@ -186,7 +186,7 @@
           "id": "lehninger-20",
           "number": 20,
           "title": "Photosynthesis and Carbohydrate Synthesis in Plants",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
@@ -200,14 +200,14 @@
           "id": "lehninger-22",
           "number": 22,
           "title": "Biosynthesis of Amino Acids, Nucleotides, and Related Molecules",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
           "id": "lehninger-23",
           "number": 23,
           "title": "Hormonal Regulation and Integration of Mammalian Metabolism",
-          "learningStatus": "not-yet-authored",
+          "learningStatus": "lesson-draft",
           "blueprint": "chapterLearningBlueprint"
         },
         {
