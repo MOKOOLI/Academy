@@ -3,11 +3,11 @@ import registry from "../data/book_chapters.json";
 describe("complete textbook chapter registry",()=>{
  it("keeps all 19 reference books represented",()=>expect(registry.books).toHaveLength(19));
  it("has unique stable book and chapter identifiers",()=>{const ids=registry.books.map(b=>b.id);expect(new Set(ids).size).toBe(ids.length);const ch=registry.books.flatMap(b=>b.chapters.map(c=>c.id));expect(new Set(ch).size).toBe(ch.length);});
- it("indexes chapter lists verified in this batch",()=>{const counts={lehninger:28,lodish:25,alberts:24,tietz:50,baynes:43,karp:18,devlin:27,voet:26};for(const [id,count] of Object.entries(counts))expect(registry.books.find(b=>b.id===id)?.chapterCount).toBe(count);});
- it("keeps aggregate chapter count aligned with indexed records",()=>expect(registry.books.reduce((sum,b)=>sum+b.chapterCount,0)).toBe(248));
+ it("indexes chapter lists verified in this batch",()=>{const counts={lehninger:28,lodish:25,alberts:24,tietz:50,baynes:43,karp:18,devlin:27,voet:26,essential-cell:20};for(const [id,count] of Object.entries(counts))expect(registry.books.find(b=>b.id===id)?.chapterCount).toBe(count);});
+ it("keeps aggregate chapter count aligned with indexed records",()=>expect(registry.books.reduce((sum,b)=>sum+b.chapterCount,0)).toBe(335));
  it("marks Harper's partial chapter list without pretending it is complete",()=>{const b=registry.books.find(x=>x.id==="harper");expect(b?.status).toBe("partial-chapter-list-verified");expect(b?.chapters.map(x=>x.number)).toEqual([1,2,3,4,5,8,9]);});
  it("does not invent chapters for books whose edition TOC is pending",()=>expect(registry.books.filter(b=>b.status==="toc-pending-verification").every(b=>b.chapters.length===0)).toBe(true));
  it("marks indexed titles as not-yet-authored rather than claiming complete lessons",()=>expect(registry.books.flatMap(b=>b.chapters).every(c=>c.learningStatus==="not-yet-authored")).toBe(true));
  it("requires original educational content and retrieval for each chapter",()=>{expect(registry.chapterLearningBlueprint.requiredBlocks).toContain("original_explanation_fa");expect(registry.chapterLearningBlueprint.requiredBlocks).toContain("active_recall");expect(registry.chapterLearningBlueprint.requiredBlocks).toContain("spaced_review");});
- it("has eight fully chapter-list verified book TOCs",()=>expect(registry.books.filter(b=>b.status==="chapter-list-verified")).toHaveLength(8));
+ it("has twelve fully chapter-list verified book TOCs",()=>expect(registry.books.filter(b=>b.status==="chapter-list-verified")).toHaveLength(12));
 });
