@@ -18,6 +18,10 @@ The 28 chapter lesson drafts do not mean all 28 chapters have passed expert revi
 
 The app does not redistribute copyrighted textbook chapters, figures, scans, instructor materials or commercial question banks. Bibliographic metadata and links do not grant reproduction rights. Source edition and table-of-contents records marked for verification remain provisional.
 
+## Privacy
+
+The bilingual privacy notice is available as a repository draft at [docs/PRIVACY_NOTICE_FA_EN.md](docs/PRIVACY_NOTICE_FA_EN.md). It is not yet a public-domain privacy policy: the production host, official support contact and legal review must be confirmed before public release.
+
 ## Development
 
 Requires Node.js 20+ and npm.
@@ -31,7 +35,7 @@ npm run build
 npm audit
 ```
 
-CI runs typecheck, tests, production build and a high/critical dependency-audit gate. The repository currently does not include a committed `package-lock.json`; dependency-tree reproducibility remains an open release-hardening item.
+CI verifies Node.js 20, 22 and 24. It currently uses `npm install` because a committed lockfile has not yet been generated and validated; dependency-tree reproducibility remains an open release-hardening item.
 
 ## Project documentation
 
