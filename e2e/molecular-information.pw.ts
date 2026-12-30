@@ -11,7 +11,7 @@ test("DNA, RNA, protein, and gene-regulation lessons render bilingually", async 
 
   await page.getByRole("button", { name: /^CHAPTER 26 RNA Metabolism/ }).click();
   await expect(page.getByText("(RNA)n + NTP → (RNA)n+1 + PPi", { exact: true })).toBeVisible();
-  await expect(page.getByText("pre-mRNA → 5′ cap + spliced exons + 3′ poly(A)", { exact: true })).toBeVisible();
+  await expect(page.getByText("pre-mRNA → 5′ cap + spliced exons + 3′ poly(A) tail", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: /^CHAPTER 27 Protein Metabolism/ }).click();
   await expect(page.getByText("Amino acid + tRNA + ATP → aminoacyl-tRNA + AMP + PPi", { exact: true })).toBeVisible();
