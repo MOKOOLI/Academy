@@ -8,13 +8,14 @@ BioAcademy در محدوده فعلی یک برنامه آموزشی وبِ بد
 ## چه داده‌هایی ممکن است در مرورگر ذخیره شوند؟
 بسته به قابلیت‌هایی که استفاده می‌کنید، برنامه ممکن است این موارد را در فضای ذخیره‌سازی محلی مرورگر ثبت کند:
 - پیشرفت فصل‌ها و وضعیت یادگیری؛
+- یادداشت‌های زمان‌دار ویدئو که در مرورگر ذخیره می‌شوند و در فایل پشتیبان معتبر قرار می‌گیرند؛
 - تاریخچه مرور، پاسخ‌ها و خودارزیابی‌هایی که وارد می‌کنید؛
 - نقشه‌های مکانیسم، بازاندیشی‌های مربی سقراطی و تنظیمات رابط؛
 - رکوردهای گردش‌کار بازبینی علمی، یادداشت‌های بازبین و تاریخچه نسخه‌ها؛
 - فراداده و چکیده‌های دریافت‌شده از Research Radar و داده‌های cache/محدودیت درخواست؛
 - داده‌ای که از طریق قابلیت پشتیبان‌گیری صادر یا بازیابی می‌کنید.
 
-رکوردهای بازبینی علمی در کلید محلی جداگانه نگهداری می‌شوند و در فایل پشتیبان پیشرفت آموزشی فعلی قرار نمی‌گیرند. فایل پشتیبان آموزشی شامل برخی داده‌های پیشرفت و بازاندیشی‌های مربی سقراطی است؛ پیش از استفاده، محتوای فایل را بررسی کنید.
+رکوردهای بازبینی علمی در کلید محلی جداگانه نگهداری می‌شوند و در فایل پشتیبان پیشرفت آموزشی فعلی قرار نمی‌گیرند. فایل پشتیبان آموزشی شامل داده‌های پیشرفت، بازاندیشی‌های مربی سقراطی و یادداشت‌های زمان‌دار ویدئو است؛ پیش از استفاده، محتوای فایل را بررسی کنید.
 
 ## حساب، سرور و ردیابی
 در معماری فعلی، ورود/حساب کاربری، همگام‌سازی ابری، backend اختصاصی و telemetry محصولی جزو قابلیت‌های فعال اعلام‌شده نیستند. این موضوع به معنی ناشناس‌بودن کامل ترافیک وب نیست: میزبان وب و زیرساخت تحویل محتوا ممکن است داده‌های فنی معمول درخواست (مانند نشانی IP، زمان درخواست، مرورگر و گزارش خطاهای سرور) را طبق سیاست خود پردازش و ثبت کنند. برای جزئیات این پردازش باید اطلاعیه حریم خصوصی میزبان نهایی نیز مطالعه شود.
@@ -25,7 +26,7 @@ BioAcademy در محدوده فعلی یک برنامه آموزشی وبِ بد
 - Research Radar فقط پس از اقدام صریح کاربر جست‌وجو می‌کند. عبارت جست‌وجو برای منبع یا منابع انتخاب‌شده ارسال می‌شود: Europe PMC، PubMed، Crossref، OpenAlex و/یا ClinicalTrials.gov. اگر گزینه «هر پنج منبع» انتخاب شود، عبارت جست‌وجو به هر پنج ارائه‌دهنده فرستاده می‌شود.
 - درخواست جست‌وجو شامل پاسخ‌های مربی، یادداشت‌های یادگیرنده، رکوردهای پیشرفت یا شناسه حساب BioAcademy نیست. ارائه‌دهندگان بیرونی ممکن است فراداده فنی درخواست و عبارت جست‌وجو را طبق شرایط و سیاست‌های خود پردازش کنند؛ سیاست هر ارائه‌دهنده باید جداگانه بررسی شود.
 - فراداده و چکیده‌های دریافت‌شده ممکن است تا شش ساعت در فضای ذخیره‌سازی همان مرورگر cache شوند. cache و زمان آخرین درخواست برای هر ارائه‌دهنده جداگانه نگهداری می‌شوند. جست‌وجوی خودکار یا زمان‌بندی‌شده در پس‌زمینه انجام نمی‌شود.
-- بازاندیشی‌های مربی سقراطی در مرورگر محلی ذخیره می‌شوند و در نسخه فعلی در فایل پشتیبان پیشرفت قرار می‌گیرند. رکوردهای بازبینی علمی و یادداشت‌های بازبین در فایل پشتیبان پیشرفت قرار نمی‌گیرند.
+- بازاندیشی‌های مربی سقراطی و یادداشت‌های زمان‌دار ویدئو در مرورگر محلی ذخیره و در فایل پشتیبان معتبر قرار می‌گیرند. رکوردهای بازبینی علمی و یادداشت‌های بازبین در فایل پشتیبان پیشرفت قرار نمی‌گیرند.
 - رکورد ClinicalTrials.gov ثبت کارآزمایی است و به‌خودی‌خود اثبات اثربخشی نیست. نشان دسترسی آزاد نیز به‌تنهایی مجوز بازنشر محتوا نیست.
 
 ## پشتیبان‌گیری و بازیابی
@@ -59,6 +60,7 @@ The current BioAcademy scope is a browser-based learning application without an 
 ## Data that may be stored in your browser
 Depending on the features you use, the application may store:
 - chapter progress, review history, answers, and self-assessments;
+- timestamped video-study notes stored locally in the current browser;
 - mechanism maps and Socratic tutor reflections;
 - scientific-review workflow records, reviewer notes, and revision audit events;
 - interface preferences;
@@ -66,6 +68,8 @@ Depending on the features you use, the application may store:
 - data included in a backup you export or restore.
 
 Scientific-review records are stored under a separate local key and are not included in the current learning-progress backup. The learning backup includes selected progress records and Socratic tutor reflections; inspect the file before storing or sharing it.
+
+- Video files selected in the Video Learning Studio are previewed locally with browser object URLs and are not uploaded by the application. Imported SRT/WebVTT subtitle text is parsed in memory; timestamped study notes are stored in local browser storage under a BioAcademy-managed key and included in the validated progress backup. Use the browser data controls to delete them.
 
 ## Accounts, servers, and analytics
 The current architecture does not include an application sign-in/account system, cloud synchronization, a dedicated backend, or product telemetry as active declared features. This does not mean web traffic is completely anonymous: the website host and content-delivery infrastructure may process ordinary technical request data (such as IP address, request time, browser details, and server error logs) under their own policies. Consult the production host's privacy notice for details about that processing.
@@ -76,11 +80,11 @@ If you follow external links to publishers, libraries, or research sources, your
 - Research Radar searches only after an explicit user action. The search phrase is sent to the selected provider or providers: Europe PMC, PubMed, Crossref, OpenAlex, and/or ClinicalTrials.gov. Selecting “All five sources” sends the phrase to all five providers.
 - Search requests do not include tutor answers, learner notes, learning-progress records, or a BioAcademy account identifier. External providers may process the search phrase and technical request data under their own terms and privacy practices; review each provider's policy separately.
 - Returned metadata and abstracts may be cached in this browser for up to six hours. Cache and last-request timestamps are stored separately per provider. No automatic or scheduled background search runs.
-- Socratic tutor reflections are stored locally and included in the current learning-progress backup. Scientific-review records and reviewer notes are not included in that backup.
+- Socratic tutor reflections and timestamped video-study notes are stored locally and included in the validated progress backup. Scientific-review records and reviewer notes are not included in that backup.
 - ClinicalTrials.gov records are registry entries, not proof of efficacy. An open-access label does not itself grant reuse rights.
 
 ## Backups and restores
-A backup file may contain learning data and reflections you entered. Treat it as a personal document: store it securely, do not share it unless you choose to, and avoid keeping unnecessary copies. Restoring an unknown or modified file may change application data; restore only files whose origin you trust. Scientific-review records are not included in the current learning-progress backup.
+A backup file may contain learning data and reflections you entered. Treat it as a personal document: store it securely, do not share it unless you choose to, and avoid keeping unnecessary copies. Restoring an unknown or modified file may change application data; restore only files whose origin you trust. Scientific-review records are not included in the current learning-progress backup; timestamped video notes are included.
 
 ## Your controls and deletion
 - To delete application data, use the Privacy & Data screen in the app. It removes only recognized BioAcademy keys and preserves unrelated browser storage. The allowlist includes local scientific-review records and Research Radar cache/cooldown data.

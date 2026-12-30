@@ -56,6 +56,8 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Release preflight and deployment gates](docs/RELEASE_PREFLIGHT_2026-12-30.md)
 - [Batch 47 — bilingual molecular-information retrieval practice](docs/MOLECULAR_INFORMATION_PRACTICE_BATCH_47.md)
 - [Batch 50 — balanced adaptive daily study planner](docs/ADAPTIVE_STUDY_PLANNER_BATCH_50.md)
+- [Six-pillar implementation and production gates](docs/SIX_PILLAR_IMPLEMENTATION_BATCH.md)
+- [Production readiness gates](docs/PRODUCTION_READINESS_GATES_SIX_PILLARS.md)
 - [Current verified release status — 30 Dec 2026](docs/CURRENT_RELEASE_STATUS_2026-12-30.md)
 - [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
 - [Scientific review ledger — 28 Lehninger lessons](docs/SCIENTIFIC_REVIEW_LEDGER.md)

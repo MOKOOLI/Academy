@@ -360,3 +360,36 @@ test("metabolism, glycolysis, and glycogen chapters expose deep bilingual conten
   await page.getByRole("button", { name: /^CHAPTER 15 The Metabolism of Glycogen in Animals/ }).click();
   await expect(page.getByText("Glycogenin", { exact: true }).first()).toBeVisible();
 });
+
+test("video learning imports local WebVTT captions and exposes timestamp navigation", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /ویدئو و زیرنویس/ }).click();
+  await expect(page.getByRole("heading", { name: "استودیوی یادگیری ویدئویی" })).toBeVisible();
+  await page.getByLabel("فایل زیرنویس").setInputFiles({
+    name: "lesson.vtt",
+    mimeType: "text/vtt",
+    buffer: Buffer.from("WEBVTT\n\n00:01.000 --> 00:03.000\nATP synthase couples proton flow to ATP production.")
+  });
+  await expect(page.getByText(/قطعه زیرنویس به‌صورت محلی وارد شد/)).toBeVisible();
+  await expect(page.getByText("ATP synthase couples proton flow to ATP production.")).toBeVisible();
+  await page.getByRole("searchbox", { name: "جست‌وجو در زیرنویس" }).fill("proton flow");
+  await expect(page.getByText("ATP synthase couples proton flow to ATP production.")).toBeVisible();
+});
+
+test("adaptive assessment presents the bilingual synthetic kinetics case and returns feedback", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /آزمون و تسلط/ }).click();
+  await expect(page.getByRole("heading", { name: "استودیوی آزمون تطبیقی" })).toBeVisible();
+  await page.getByText("پرونده آموزشی: اثر یک مهارکننده بر سینتیک آنزیم", { exact: true }).click();
+  await expect(page.getByText(/تمام داده‌های این پرونده ساختگی/)).toBeVisible();
+  const cards = page.locator(".assessment-question-list > article");
+  await expect(cards).toHaveCount(8);
+  for (let i = 0; i < await cards.count(); i++) {
+    await cards.nth(i).locator('input[type="radio"]').first().check();
+  }
+  await page.getByRole("button", { name: "ثبت و ارزیابی پاسخ‌ها" }).click();
+  await expect(page.getByRole("heading", { name: "نتیجه آزمون" })).toBeVisible();
+  await expect(page.getByText(/\d+\/8 · \d+%/)).toBeVisible();
+});

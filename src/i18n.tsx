@@ -2,7 +2,7 @@ import {createContext,useContext,useEffect,useMemo,useState,type ReactNode} from
 export type Locale="fa"|"en";
 const messages={fa:{
 brand:"دانشگاه دیجیتال علوم زیستی",workspace:"فضای یادگیری",academy:"آکادمی من",personal:"مسیر یادگیری شخصی",space:"فضای آکادمی",
-nav0:"میز کار",nav1:"دانشکده‌ها",nav2:"مسیرهای یادگیری",nav3:"کتابخانه علمی",nav4:"رصد پژوهش",nav5:"آزمون و تسلط",nav6:"مربی سقراطی",nav7:"حریم خصوصی و داده‌ها",
+nav0:"میز کار",nav1:"دانشکده‌ها",nav2:"مسیرهای یادگیری",nav3:"کتابخانه علمی",nav4:"رصد پژوهش",nav5:"آزمون و تسلط",nav6:"مربی سقراطی",nav7:"حریم خصوصی و داده‌ها",nav8:"ویدئو و زیرنویس",
 search:"جست‌وجوی درس، مفهوم یا مسیر...",notifications:"اعلان‌ها",version:"نسخه آزمایشی · ۰.۱.۰",
 welcome:"مسیر یادگیری علمی تو",welcomeTitle:"دانش را عمیق یاد بگیر.",welcomeBody:"از فهم سازوکارهای مولکولی تا تحلیل شواهد پژوهشی؛ هر مفهوم را به دانش قابل استفاده تبدیل کن.",
 hero:"مسیر پیشنهادی امروز",heroButton:"ورود به مسیر یادگیری ←",domains:"دانشکده‌های آکادمی",topics:"مباحث بیوشیمی",viewAll:"مشاهده همه ←",
@@ -18,7 +18,7 @@ caveat:"طبقه‌بندی بر اساس مدل‌های کلاسیک و تغی
 intro:"محتوای آموزشی تألیفی؛ مستقل از متن و شکل‌های ناشر",takeaway:"نکتهٔ کلیدی:",attempts:"تلاش‌های ذخیره‌شده",best:"بهترین"
 },en:{
 brand:"Digital Life Sciences University",workspace:"Learning space",academy:"My Academy",personal:"Personal learning path",space:"Academy space",
-nav0:"Dashboard",nav1:"Faculties",nav2:"Learning paths",nav3:"Scientific library",nav4:"Research radar",nav5:"Assessment & mastery",nav6:"Socratic tutor",nav7:"Privacy & data",
+nav0:"Dashboard",nav1:"Faculties",nav2:"Learning paths",nav3:"Scientific library",nav4:"Research radar",nav5:"Assessment & mastery",nav6:"Socratic tutor",nav7:"Privacy & data",nav8:"Video learning",
 search:"Search lessons, concepts, or paths...",notifications:"Notifications",version:"Preview · 0.1.0",
 welcome:"YOUR SCIENTIFIC LEARNING PATH",welcomeTitle:"Learn deeply. Think scientifically.",welcomeBody:"From molecular mechanisms to research evidence, turn every concept into usable knowledge.",
 hero:"TODAY'S SUGGESTED PATH",heroButton:"Enter learning path →",domains:"ACADEMY FACULTIES",topics:"BIOCHEMISTRY TOPICS",viewAll:"View all →",
