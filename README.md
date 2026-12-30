@@ -20,7 +20,7 @@ The app does not redistribute copyrighted textbook chapters, figures, scans, ins
 
 ## Privacy
 
-The bilingual privacy notice is available as a repository draft at [docs/PRIVACY_NOTICE_FA_EN.md](docs/PRIVACY_NOTICE_FA_EN.md). It is not yet a public-domain privacy policy: the production host, official support contact and legal review must be confirmed before public release.
+The bilingual privacy notice is available as a repository draft at [docs/PRIVACY_NOTICE_FA_EN.md](docs/PRIVACY_NOTICE_FA_EN.md). It is not yet a published public-domain privacy policy: the production host, official support contact and legal review must be confirmed before public release.
 
 ## Development
 
@@ -35,7 +35,7 @@ npm run build
 npm audit
 ```
 
-CI verifies Node.js 20, 22 and 24. It currently uses `npm install` because a committed lockfile has not yet been generated and validated; dependency-tree reproducibility remains an open release-hardening item.
+CI verifies Node.js 20, 22 and 24 using npm 11 for consistent dependency resolution. It currently uses `npm install` because a committed lockfile has not yet been generated and validated; dependency-tree reproducibility remains an open release-hardening item.
 
 ## Project documentation
 
