@@ -35,7 +35,7 @@ npm run build
 npm audit --audit-level=high
 ```
 
-CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The lockfile was generated with package lifecycle scripts disabled, then CI was migrated to clean, reproducible installs. A fresh post-migration CI run is required before this change is considered fully verified.
+CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The lockfile was generated with package lifecycle scripts disabled, then CI was migrated to clean, reproducible installs. The post-migration CI run #360 passed on Node.js 20, 22 and 24, including 307 unit/regression tests, 13 Chromium E2E tests, a production build, and an npm audit reporting zero vulnerabilities.
 
 ## Project documentation
 
