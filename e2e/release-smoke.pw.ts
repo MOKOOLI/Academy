@@ -179,7 +179,8 @@ test("privacy center reports local storage and deletes only BioAcademy records",
       completed: ["protein"], mastery: [], confidence: {}, updatedAt: "2026-12-30T00:00:00.000Z",
     }));
     localStorage.setItem("bioacademy.research-radar.cache.v1", JSON.stringify({topic: {at: Date.now(), works: []}}));
-    localStorage.setItem("bioacademy.research-radar.last-request.v1", String(Date.now()));\n    localStorage.setItem("unrelated.preference", "preserve-me");
+    localStorage.setItem("bioacademy.research-radar.last-request.v1", String(Date.now()));
+    localStorage.setItem("unrelated.preference", "preserve-me");
   });
   await page.goto("/");
   await page.getByRole("navigation", { name: "ناوبری اصلی" })
