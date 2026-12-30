@@ -1,0 +1,38 @@
+# BioAcademy learning evidence guardrails
+
+This note translates a Consensus literature synthesis into conservative product rules. It is a design guide, not a claim that BioAcademy itself has been validated in a controlled trial.
+
+## Evidence-informed rules
+
+- Keep retrieval practice low-stakes, repeated during learning, and followed by corrective explanations. Do not reduce learning quality to the number of questions attempted.
+- Use spaced retrieval, but treat intervals as tunable heuristics. Evidence supports distributed practice overall, while course-specific STEM results and the optimal interval remain heterogeneous.
+- Keep spacing and interleaving as separate mechanisms. Spacing creates recovery between efforts; interleaving supports discrimination between similar categories.
+- Start unfamiliar material with coherent, blocked foundations. Introduce moderate interleaving when learners can distinguish similar mechanisms; do not randomly mix every topic.
+- Use objective performance as one completion signal. Session counts, time-on-page, and self-reported confidence are not proof of mastery.
+- Treat teach-back, confidence calibration, and complex-diagram accessibility as promising design hypotheses that require local evaluation, not established guarantees.
+
+## Product acceptance rules
+
+1. A formative lesson completion gate must require every assessment item to be answered and checked.
+2. The default completion threshold remains explicit and configurable; the current lipid lesson uses 80%. A single quiz result is not a certification or proof of durable mastery.
+3. Incorrect or partially correct responses must receive concept-specific corrective feedback before the learner retries.
+4. After an answer is revealed, the learner cannot silently change that answer in the same attempt; a deliberate retry starts a fresh attempt.
+5. The scheduler must not present one interval ladder as universally optimal. Preserve the basis for each due date and allow future local validation against delayed retention.
+6. Interleaving must be limited to concept pairs or groups where discrimination is pedagogically meaningful; preserve blocked practice for first exposure.
+7. Evaluate learning outcomes with delayed and transfer-oriented assessments. Treat usage metrics only as operational diagnostics.
+
+## Evidence base
+
+- Yang et al. (2021), classroom testing meta-analysis, *Psychological Bulletin*. https://doi.org/10.1037/bul0000309
+- Agarwal et al. (2021), applied retrieval-practice systematic review, *Educational Psychology Review*. https://doi.org/10.1007/s10648-021-09595-9
+- Trumble et al. (2023), distributed and retrieval practice in health-professions education, *Advances in Health Sciences Education*. https://doi.org/10.1007/s10459-023-10274-3
+- Green et al. (2018), test-enhanced learning in health-professions education, *Medical Teacher*. https://doi.org/10.1080/0142159x.2018.1430354
+- Bego et al. (2024), spaced retrieval across nine introductory STEM courses, *International Journal of STEM Education*. https://doi.org/10.1186/s40594-024-00468-5
+- Brunmair & Richter (2019), interleaved learning and moderators, *Psychological Bulletin*. https://doi.org/10.1037/bul0000209
+- Chen et al. (2021), distinct theoretical bases for spacing and interleaving, *Educational Psychology Review*. https://doi.org/10.1007/s10648-021-09613-w
+- Fraundorf et al. (2023), testing to maintain physicians' expertise, *Cognitive Research: Principles and Implications*. https://doi.org/10.1186/s41235-023-00508-8
+- Donoghue & Hattie (2021), meta-analysis of learning techniques and moderators, *Frontiers in Education*. https://doi.org/10.3389/feduc.2021.581216
+
+## Limitations
+
+Evidence is not uniform across subjects, question formats, or delayed intervals. Direct controlled evidence for automated teach-back scoring, confidence-calibration UI, and diagram accessibility in this exact product context is limited. BioAcademy should not claim causal efficacy without prospective evaluation.
