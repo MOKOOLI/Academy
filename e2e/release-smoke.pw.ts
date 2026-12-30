@@ -134,6 +134,7 @@ test("Socratic tutor guides a learner through mechanism reasoning without automa
   await page.getByRole("button", { name: "ادامه" }).click();
   await expect(page.getByText(/زنجیره علت و معلولی را مرحله‌به‌مرحله/)).toBeVisible();
   await expect(page.getByRole("button", { name: "نمایش راهنما" })).toBeVisible();
+  expect(localCalls).toBe(0);
 });
 
 test("key desktop learning views meet WCAG 2.1 A/AA automated checks", async ({ page }) => {
