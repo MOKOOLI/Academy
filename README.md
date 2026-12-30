@@ -42,6 +42,7 @@ CI verifies Node.js 20, 22 and 24 using npm 11 for consistent dependency resolut
 - [Product brief](docs/PRODUCT_BRIEF.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Learning design](docs/LEARNING_ENGINE.md)
+- [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
 - [Book catalogue](data/books.json)
 - [Chapter registry](data/book_chapters.json)
 - [1,000-task roadmap](docs/ROADMAP_1000.md)
