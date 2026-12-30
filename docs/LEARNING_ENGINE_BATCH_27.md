@@ -22,7 +22,7 @@ Core progress import is validated before writing and remains part of the existin
 
 ## Verification status
 
-The code and tests have been committed to this feature branch. The PR CI and post-merge main CI results must be recorded after the workflow completes. Until then, this batch is not marked merged or verified.
+PR #20 was merged as `d0a9e69743de5a01d062c0fdc9e9ddd6681fdc9d`. PR #21 subsequently corrected Research Radar cache/cooldown coverage and was merged as `dc22232a70c96274dbe6c85239aac7042826b34e`. Post-merge main CI run #52762247879 passed on Node.js 20/22/24, with 39 test files, 329 unit/regression tests, 16 Chromium E2E tests, TypeScript, production build, and npm audit reporting zero vulnerabilities. The run is available at https://github.com/MOKOOLI/Academy/actions/runs/52762247879.
 
 ## Remaining release gates — not represented as complete
 
