@@ -314,6 +314,7 @@ test("metabolism, glycolysis, and glycogen chapters expose deep bilingual conten
 
   await page.getByRole("button", { name: /^CHAPTER 13 Introduction to Metabolism/ }).click();
   await expect(page.getByText("ΔG°′ = −nFΔE°′", { exact: true })).toBeVisible();
+  await expect(page.getByText("ΔG = ΔG°′ + RT ln Q", { exact: true })).toBeVisible();
   await expect(page.getByText("شار متابولیکی", { exact: true }).first()).toBeVisible();
 
   await page.getByRole("button", { name: /^CHAPTER 14 Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway/ }).click();
@@ -322,7 +323,13 @@ test("metabolism, glycolysis, and glycogen chapters expose deep bilingual conten
 
   await page.getByRole("button", { name: /^CHAPTER 15 The Metabolism of Glycogen in Animals/ }).click();
   await expect(page.getByText("Glycogenₙ + Pi → Glycogenₙ₋₁ + glucose-1-phosphate", { exact: true })).toBeVisible();
-  await page.getByText("English", { exact: true }).click();
+  await expect(page.getByText("گلوکز-۶-فسفاتاز", { exact: true }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: "English" }).click();
   await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
-  await expect(page.getByText("Glycogen breakdown", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /^CHAPTER 14 Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway/ }).click();
+  await expect(page.getByText("Allosteric regulation of PFK-1", { exact: true })).toBeVisible();
+  await expect(page.getByText("6 NADPH and 3 CO₂", { exact: false }).first()).toBeVisible();
+  await page.getByRole("button", { name: /^CHAPTER 15 The Metabolism of Glycogen in Animals/ }).click();
+  await expect(page.getByText("Glycogenin", { exact: true }).first()).toBeVisible();
 });
