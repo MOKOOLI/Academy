@@ -11,7 +11,7 @@ test("oxidative phosphorylation, photosynthesis, and lipid biosynthesis lessons 
 
   await page.getByRole("button", { name: /^CHAPTER 20 Photosynthesis and Carbohydrate Synthesis in Plants/ }).click();
   await expect(page.getByText("2 H₂O → O₂ + 4 H⁺ + 4 e⁻", { exact: true })).toBeVisible();
-  await expect(page.getByText(/3 CO₂ \+ 9 ATP \+ 6 NADPH/)).toBeVisible();
+  await expect(page.getByText("3 CO₂ → 1 net G3P (requires 9 ATP + 6 NADPH)", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: /^CHAPTER 21 Lipid Biosynthesis/ }).click();
   await expect(page.getByText("Acetyl-CoA + HCO₃⁻ + ATP → malonyl-CoA + ADP + Pi", { exact: true })).toBeVisible();
