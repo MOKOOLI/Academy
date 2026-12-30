@@ -83,3 +83,16 @@ test("key desktop learning views meet WCAG 2.1 A/AA automated checks", async ({ 
   await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
   await scan("learning paths");
 });
+
+test("narrow mobile viewport keeps the academy shell and primary navigation usable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".shell")).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
+  await expect(page.locator("#main-content")).toBeVisible();
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.document, "The page should not overflow horizontally at 390px").toBeLessThanOrEqual(dimensions.viewport);
+});
