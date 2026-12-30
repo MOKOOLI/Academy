@@ -171,3 +171,40 @@ test("oversized progress backup is rejected before import and reported accessibl
   await page.getByLabel("انتخاب فایل پشتیبان BioAcademy").setInputFiles(oversized);
   await expect(page.getByRole("alert")).toContainText("۵ مگابایت");
 });
+
+test("privacy center reports local storage and deletes only BioAcademy records", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("bioacademy.locale.v1", "fa");
+    localStorage.setItem("bioacademy.progress.v1", JSON.stringify({
+      completed: ["protein"], mastery: [], confidence: {}, updatedAt: "2026-12-30T00:00:00.000Z",
+    }));
+    localStorage.setItem("unrelated.preference", "preserve-me");
+  });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /حریم خصوصی و داده‌ها/ }).click();
+  await expect(page.getByRole("heading", { name: "داده‌های یادگیری تو" })).toBeVisible();
+  await expect(page.getByText("۲", { exact: true })).toBeVisible();
+  page.on("dialog", dialog => dialog.accept());
+  await page.getByRole("button", { name: "حذف داده‌های یادگیری محلی" }).click();
+  await expect(page.getByRole("status")).toContainText("۲ رکورد");
+  const remaining = await page.evaluate(() => ({
+    progress: localStorage.getItem("bioacademy.progress.v1"),
+    locale: localStorage.getItem("bioacademy.locale.v1"),
+    unrelated: localStorage.getItem("unrelated.preference"),
+  }));
+  expect(remaining.progress).toBeNull();
+  expect(remaining.locale).toBeNull();
+  expect(remaining.unrelated).toBe("preserve-me");
+});
+
+test("privacy center passes automated WCAG 2.1 A/AA checks", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /حریم خصوصی و داده‌ها/ }).click();
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+});

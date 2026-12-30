@@ -30,7 +30,7 @@ BioAcademy در محدوده فعلی یک برنامه آموزشی وبِ بد
 فایل پشتیبان ممکن است شامل داده‌های یادگیری و یادداشت‌هایی باشد که خودتان وارد کرده‌اید. آن را مانند یک سند شخصی حساس نگهداری کنید، برای دیگران ارسال نکنید مگر با تصمیم خودتان، و از نگهداری نسخه‌های ناخواسته خودداری کنید. بازیابی یک فایل ناشناخته یا دست‌کاری‌شده می‌تواند داده‌های برنامه را تغییر دهد؛ فقط فایل‌هایی را بازیابی کنید که منبع آن‌ها را می‌شناسید.
 
 ## کنترل و حذف داده
-- برای حذف داده‌های محلی، از کنترل‌های پاک‌سازی داخل برنامه (اگر در نسخه مورد استفاده موجود است) یا تنظیمات مرورگر برای حذف داده‌های این سایت استفاده کنید.
+- برای حذف داده‌های یادگیری، از بخش «حریم خصوصی و داده‌ها» در خود برنامه استفاده کنید؛ این کنترل فقط کلیدهای شناخته‌شده BioAcademy را حذف می‌کند و داده‌های نامرتبط مرورگر را نگه می‌دارد. همچنین می‌توانید همه داده‌های سایت را از تنظیمات مرورگر حذف کنید.
 - حذف داده‌های سایت ممکن است پیشرفت، تاریخچه و تنظیمات محلی را نیز پاک کند.
 - اگر نسخه پشتیبان جداگانه‌ای ذخیره کرده‌اید، حذف داده مرورگر آن فایل را حذف نمی‌کند؛ باید آن را جداگانه مدیریت کنید.
 - قابلیت همگام‌سازی مرورگر یا سیستم‌عامل ممکن است داده‌های محلی را مطابق تنظیمات خود همگام کند؛ این رفتار خارج از کنترل مستقیم BioAcademy است.
@@ -86,7 +86,7 @@ If you follow external links to publishers, libraries, or research sources, your
 A backup file may contain learning data and notes you entered. Treat it as a personal document: store it securely, do not share it unless you choose to, and avoid keeping unnecessary copies. Restoring an unknown or modified file may change application data; restore only files whose origin you trust.
 
 ## Your controls and deletion
-- To delete local data, use in-app clearing controls (if present in the version you use) or your browser's controls for deleting this site's data.
+- To delete learning data, use the Privacy & Data screen in the app. It removes only recognized BioAcademy keys and preserves unrelated browser storage. You may also delete all site data through your browser settings.
 - Deleting site data may also erase local progress, history, and preferences.
 - If you saved a separate backup file, deleting browser data does not delete that file; manage it separately.
 - Browser or operating-system synchronization may sync local data according to your own settings; this behavior is outside BioAcademy's direct control.

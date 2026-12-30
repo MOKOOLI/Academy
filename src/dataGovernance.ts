@@ -1,0 +1,5 @@
+import {isExportableProgressKey,type StorageLike} from "./progressBackup";
+export type ManagedDataSummary={records:number;bytes:number;keys:string[]};
+export function listManagedDataKeys(store:StorageLike):string[]{const keys:string[]=[];for(let i=0;i<store.length;i++){const key=store.key(i);if(key&&isExportableProgressKey(key))keys.push(key);}return keys.sort();}
+export function summarizeManagedData(store:StorageLike):ManagedDataSummary{const keys=listManagedDataKeys(store);let bytes=0;for(const key of keys){const value=store.getItem(key);if(value!==null)bytes+=new TextEncoder().encode(key+value).byteLength;}return{records:keys.length,bytes,keys};}
+export function clearManagedData(store:StorageLike):{removed:number}{const keys=listManagedDataKeys(store);let removed=0;for(const key of keys){store.removeItem(key);removed++;}return{removed};}
