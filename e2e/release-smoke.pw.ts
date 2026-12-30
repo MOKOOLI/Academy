@@ -19,6 +19,16 @@ test("Persian dashboard navigates through faculties, learning paths, and library
   await expect(page.getByText("رکورد فصل ثبت‌شده", { exact: true })).toBeVisible();
 });
 
+test("unauthored catalogue chapters are labelled as a general study framework", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /کتابخانه علمی/ }).click();
+  await page.getByRole("button", { name: /Textbook of Biochemistry with Clinical Correlations/ }).click();
+  await page.getByRole("button", { name: /Eukaryotic Cell Structure/ }).click();
+  await expect(page.getByRole("heading", { name: "چارچوب عمومی مطالعه این فصل" })).toBeVisible();
+  await expect(page.getByText(/درس تخصصی این فصل هنوز تألیف نشده است/)).toBeVisible();
+});
+
 test("English switch updates language, direction, and navigation labels", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "English" }).click();
