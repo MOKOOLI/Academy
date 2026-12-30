@@ -280,3 +280,20 @@
 
 ### معیار پذیرش بسته
 هیچ ادعای تکمیل علمی، انتشار عمومی، همگام‌سازی ابری یا اجرای E2E صرفاً بر اساس وجود کد/مستندات ثبت نمی‌شود. فقط نتیجهٔ CI و تست اجراشده پس از merge معیار تحویل فنی است.
+
+
+---
+
+## Batch 24 / release-hardening update — 30 December 2026
+
+- Dedicated bilingual Faculties and Learning Paths pages now exist; only biochemistry is connected to authored chapter content, and other faculties are explicitly marked roadmap-only.
+- Navigation semantics, keyboard skip navigation, localized status messages, and small-viewport layout were improved.
+- Backup import/export is capped at 5 MB, validates before writing, rejects oversized files before reading, and uses best-effort rollback after partial restore failure.
+- Playwright Chromium coverage now includes navigation, language persistence and direction, keyboard skip navigation, backup download, search empty state, Research Radar disclosures, and 390px/320px viewport regressions.
+- Automated axe WCAG 2.1 A/AA checks cover the dashboard, Faculties, Learning Paths, and mobile dashboard.
+- Evidence-informed lesson completion, retry, confidence capture, teach-back rubric validation, and learning-science guardrails from the superseded PR #16 were integrated into the Batch 24 branch.
+- CI Run #355 passed on Node 20/22/24: 35 test files, 307 unit/regression tests, 13 Chromium E2E tests, production build, TypeScript, and npm audit with zero reported vulnerabilities.
+- A v3 npm lockfile is now committed; CI has been migrated from `npm install` to `npm ci`. The fresh post-migration CI run is the final technical check for this migration.
+- The privacy notice remains a repository draft. No production host, public support contact, legal sign-off, public deployment, or release has been verified.
+- All 28 registered Lehninger lessons remain drafts; expert-reviewed count remains zero. The 19-book / 413-chapter / 3,304-scaffold catalogue is not equivalent to completed course content.
+- Roadmap accounting remains 55 completed / 945 pending. This is a task-ledger count, not a product completion or release-readiness percentage.

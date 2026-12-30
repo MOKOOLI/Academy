@@ -4,22 +4,45 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: bioacademy-ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+# CI is read-only. Let verification runs finish instead of cancelling a valid
+# run when several commits are pushed in one implementation batch.
 jobs:
   verify:
+    name: Verify (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22, 24]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: ${{ matrix.node-version }}
+      - name: Pin npm major for consistent dependency resolution
+        run: npm install --global npm@11
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium for browser verification
+        if: matrix.node-version == 22
+        run: npx playwright install --with-deps chromium
+      - name: Browser end-to-end tests
+        if: matrix.node-version == 22
+        run: npm run test:e2e
+      - name: Upload browser test report
+        if: always() && matrix.node-version == 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: bioacademy-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Enforce dependency security audit
         run: npm audit --audit-level=high
       - name: TypeScript

@@ -18,31 +18,37 @@ The 28 chapter lesson drafts do not mean all 28 chapters have passed expert revi
 
 The app does not redistribute copyrighted textbook chapters, figures, scans, instructor materials or commercial question banks. Bibliographic metadata and links do not grant reproduction rights. Source edition and table-of-contents records marked for verification remain provisional.
 
+## Privacy
+
+The bilingual privacy notice is available as a repository draft at [docs/PRIVACY_NOTICE_FA_EN.md](docs/PRIVACY_NOTICE_FA_EN.md). It is not yet a published public-domain privacy policy: the production host, official support contact and legal review must be confirmed before public release.
+
 ## Development
 
 Requires Node.js 20+ and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 npm run typecheck
 npm test
 npm run build
-npm audit
+npm audit --audit-level=high
 ```
 
-CI runs typecheck, tests, production build and a high/critical dependency-audit gate. The repository currently does not include a committed `package-lock.json`; dependency-tree reproducibility remains an open release-hardening item.
+CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The lockfile was generated with package lifecycle scripts disabled, then CI was migrated to clean, reproducible installs. The post-migration CI run #360 passed on Node.js 20, 22 and 24, including 307 unit/regression tests, 13 Chromium E2E tests, a production build, and an npm audit reporting zero vulnerabilities.
 
 ## Project documentation
 
 - [Product brief](docs/PRODUCT_BRIEF.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Learning design](docs/LEARNING_ENGINE.md)
+- [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
 - [Book catalogue](data/books.json)
 - [Chapter registry](data/book_chapters.json)
 - [1,000-task roadmap](docs/ROADMAP_1000.md)
 - [Implementation status](docs/STATUS_REPORT.md)
-- [Comprehensive audit](docs/COMPREHENSIVE_AUDIT_2026-12-29.md)
+- [Comprehensive audit (29 Dec)](docs/COMPREHENSIVE_AUDIT_2026-12-29.md)
+- [Comprehensive audit (30 Dec)](docs/COMPREHENSIVE_AUDIT_2026-12-30.md)
 - [Reference sources](docs/REFERENCE_SOURCES.md)
 - [Copyright policy](docs/COPYRIGHT_POLICY.md)
 

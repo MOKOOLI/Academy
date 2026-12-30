@@ -1,0 +1,159 @@
+import { expect, test } from "@playwright/test";
+
+test("Persian dashboard navigates through faculties, learning paths, and library", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".shell")).toHaveAttribute("lang", "fa");
+  await expect(page.locator(".shell")).toHaveAttribute("dir", "rtl");
+
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await expect(page.getByRole("heading", { name: "دانشکده‌های علوم زیستی" })).toBeVisible();
+
+  await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
+  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری" })).toBeVisible();
+  await expect(page.getByText("این مسیر هنوز به‌صورت یک دوره کامل در دسترس نیست.", { exact: true })).toHaveCount(2);
+
+  await page.getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await page.getByRole("button", { name: /مشاهده فصل‌های بیوشیمی/ }).click();
+  await expect(page.getByRole("heading", { name: /کتابخانه علمی/ })).toBeVisible();
+  await expect(page.getByText("رکورد فصل ثبت‌شده", { exact: true })).toBeVisible();
+});
+
+test("unauthored catalogue chapters are labelled as a general study framework", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /کتابخانه علمی/ }).click();
+  await expect(page.getByText("نقشه فصل‌های کتاب‌های مرجع")).toBeVisible();
+  await page.getByRole("button", { name: /Textbook of Biochemistry with Clinical Correlations/ }).click();
+  await page.getByRole("button", { name: /Eukaryotic Cell Structure/ }).click();
+  await expect(page.getByRole("heading", { name: "چارچوب عمومی مطالعه این فصل" })).toBeVisible();
+  await expect(page.getByText(/درس تخصصی این فصل هنوز تألیف نشده است/)).toBeVisible();
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("heading", { name: "General study framework" })).toBeVisible();
+  await expect(page.getByText(/chapter-specific lesson has not been authored yet/)).toBeVisible();
+});
+
+test("English switch updates language, direction, and navigation labels", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "English" }).click();
+
+  await expect(page.locator(".shell")).toHaveAttribute("lang", "en");
+  await expect(page.locator(".shell")).toHaveAttribute("dir", "ltr");
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  await nav.getByRole("button", { name: /Faculties/ }).click();
+  await expect(page.getByRole("heading", { name: "Faculties of life sciences" })).toBeVisible();
+
+  await page.reload();
+  await expect(page.locator(".shell")).toHaveAttribute("lang", "en");
+  await expect(page.locator(".shell")).toHaveAttribute("dir", "ltr");
+});
+
+test("skip link moves keyboard users to the main content", async ({ page }) => {
+  await page.goto("/");
+  const skipLink = page.getByRole("link", { name: "رفتن به محتوای اصلی" });
+  await skipLink.focus();
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main-content$/);
+  await expect(page.locator("#main-content")).toBeVisible();
+});
+
+test("progress backup export downloads a portable JSON file", async ({ page }) => {
+  await page.goto("/");
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "دریافت فایل پشتیبان" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("bioacademy-progress-backup.json");
+});
+
+test("topic search provides a truthful empty state", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("textbox", { name: /جست‌وجوی درس/ }).fill("موضوع ناموجود");
+  await expect(page.getByText("مبحثی با این عبارت پیدا نشد.")).toBeVisible();
+});
+
+test("dashboard topic cards open the structured learning-path view", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /مسیر عمیق/ }).first().click();
+  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری" })).toBeVisible();
+});
+
+test("research radar clearly distinguishes planned integrations from live retrieval", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /رصد پژوهش/ }).click();
+  await expect(page.getByText("اتصال زنده هنوز فعال نشده است")).toBeVisible();
+  await expect(page.getByText(/دریافت زنده مقاله، کش و زمان‌بندی به مرحله پیاده‌سازی بعدی تعلق دارد/)).toBeVisible();
+});
+
+test("key desktop learning views meet WCAG 2.1 A/AA automated checks", async ({ page }) => {
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  await page.goto("/");
+
+  const scan = async (view: string) => {
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(results.violations, `Accessibility violations on ${view}: ${JSON.stringify(results.violations, null, 2)}`).toEqual([]);
+  };
+
+  await scan("dashboard");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await scan("faculties");
+  await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
+  await scan("learning paths");
+});
+
+test("narrow mobile viewport keeps the academy shell and primary navigation usable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".shell")).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
+  await expect(page.locator("#main-content")).toBeVisible();
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.document, "The page should not overflow horizontally at 390px").toBeLessThanOrEqual(dimensions.viewport);
+});
+
+test("mobile dashboard has no automated WCAG 2.1 A/AA violations", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+});
+
+test("small-phone layouts stay within the viewport across faculty and pathway screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/");
+  const assertNoHorizontalOverflow = async (view: string) => {
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.document, `${view} overflows a 320px viewport`).toBeLessThanOrEqual(dimensions.viewport);
+  };
+
+  await assertNoHorizontalOverflow("dashboard");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await assertNoHorizontalOverflow("faculties");
+  await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
+  await assertNoHorizontalOverflow("learning paths");
+});
+
+test("oversized progress backup is rejected before import and reported accessibly", async ({ page }) => {
+  await page.goto("/");
+  const oversized = {
+    name: "oversized-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(" ".repeat(5 * 1024 * 1024 + 1)),
+  };
+  await page.getByLabel("انتخاب فایل پشتیبان BioAcademy").setInputFiles(oversized);
+  await expect(page.getByRole("alert")).toContainText("۵ مگابایت");
+});
