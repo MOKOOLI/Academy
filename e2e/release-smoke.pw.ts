@@ -304,3 +304,23 @@ test("lipid, membrane, and signaling chapters expose deep bilingual content", as
   await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
   await expect(page.getByText("GPCR activation cycle", { exact: true })).toBeVisible();
 });
+
+test("metabolism, glycolysis, and glycogen chapters expose deep bilingual content", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /کتابخانه علمی/ }).click();
+
+  await page.getByRole("button", { name: /^CHAPTER 13 Introduction to Metabolism/ }).click();
+  await expect(page.getByText("ΔG°′ = −nFΔE°′", { exact: true })).toBeVisible();
+  await expect(page.getByText("شار متابولیکی", { exact: true }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: /^CHAPTER 14 Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway/ }).click();
+  await expect(page.getByText("4 ATP + 2 GTP + 2 NADH", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("مسیر پنتوز فسفات", { exact: true }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: /^CHAPTER 15 The Metabolism of Glycogen in Animals/ }).click();
+  await expect(page.getByText("Glycogenₙ + Pi → Glycogenₙ₋₁ + glucose-1-phosphate", { exact: true })).toBeVisible();
+  await page.getByText("English", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
+  await expect(page.getByText("Glycogen breakdown", { exact: true })).toBeVisible();
+});
