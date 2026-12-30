@@ -23,6 +23,7 @@ test("unauthored catalogue chapters are labelled as a general study framework", 
   await page.goto("/");
   await page.getByRole("navigation", { name: "ناوبری اصلی" })
     .getByRole("button", { name: /کتابخانه علمی/ }).click();
+  await expect(page.getByText("نقشه فصل‌های کتاب‌های مرجع")).toBeVisible();
   await page.getByRole("button", { name: /Textbook of Biochemistry with Clinical Correlations/ }).click();
   await page.getByRole("button", { name: /Eukaryotic Cell Structure/ }).click();
   await expect(page.getByRole("heading", { name: "چارچوب عمومی مطالعه این فصل" })).toBeVisible();
