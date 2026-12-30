@@ -256,3 +256,5 @@
 .pathway-resources a{color:#9de4cf;text-decoration:underline;text-underline-offset:3px}
 .pathway-resources small{display:block;color:#899da8;font-size:9px}
 @media(max-width:760px){.pathway-detail-grid{grid-template-columns:1fr}.pathway-resources{grid-column:auto}}
+
+.radar-warning{border:1px solid #c49b4c66;border-radius:8px;background:#3b3020;color:#f1d59a;padding:10px 12px;font-size:10px;line-height:1.8}
