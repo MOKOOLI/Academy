@@ -389,3 +389,15 @@
 
 ### Release decision
 BioAcademy is **not yet production-ready**. A green CI run establishes repository-level automated quality only; it does not certify scientific accuracy, legal compliance, live external integrations, public deployment, or manual accessibility. Complete independent scientific review, privacy/legal sign-off, staging deployment, live-host verification, manual QA, rollback preparation, and public privacy-policy publication before release.
+
+
+---
+
+## Batch 50 — balanced adaptive daily study planner (30 December 2026)
+
+- PR #50 merged: `7a60e169aa0cf15125f2f838087c1656d71fd14c`.
+- Corrected the planner's review-first starvation behavior by alternating review and targeted remediation tasks.
+- Retained earliest-due-first ordering, lowest-score-first remediation, deterministic tie breaks, deduplication, input validation, and 5–180 minute budget constraints.
+- Added tests for mixed workloads, long review backlogs, deterministic ordering, invalid data, and every supported time budget.
+- Main CI Run #52800969145 passed on Node 20/22/24: 53 test files, 396 unit/regression tests, 26 Chromium E2E tests, TypeScript, build, and zero reported npm audit vulnerabilities.
+- This change improves scheduling; it does not provide semantic grading, AI diagnosis, or expert verification.
