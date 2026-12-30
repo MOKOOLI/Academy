@@ -16,6 +16,7 @@ test("Persian dashboard navigates through faculties, learning paths, and library
   await page.getByRole("button", { name: /دانشکده‌ها/ }).click();
   await page.getByRole("button", { name: /مشاهده فصل‌های بیوشیمی/ }).click();
   await expect(page.getByRole("heading", { name: /کتابخانه علمی/ })).toBeVisible();
+  await expect(page.getByText("رکورد فصل ثبت‌شده", { exact: true })).toBeVisible();
 });
 
 test("English switch updates language, direction, and navigation labels", async ({ page }) => {
@@ -55,6 +56,12 @@ test("topic search provides a truthful empty state", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("textbox", { name: /جست‌وجوی درس/ }).fill("موضوع ناموجود");
   await expect(page.getByText("مبحثی با این عبارت پیدا نشد.")).toBeVisible();
+});
+
+test("dashboard topic cards open the structured learning-path view", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /مسیر عمیق/ }).first().click();
+  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری" })).toBeVisible();
 });
 
 test("research radar clearly distinguishes planned integrations from live retrieval", async ({ page }) => {
