@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "goal": 1000,
   "principle": "Durable understanding over rote memorization",
-  "completed": 55,
-  "remaining": 945,
+  "completed": 70,
+  "remaining": 930,
   "workstreams": [
     {
       "id": "WS-01",
@@ -4317,35 +4317,40 @@
       "workstream": "پژوهش و سواد شواهد",
       "title": "طراحی و تعریف اتصال PubMed — Hormones (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)",
       "chapterId": "tietz-25",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Provider design evidence: data/research_sources.json records all five API endpoints, provider contracts, documentation URLs and privacy policy; docs/RESEARCH_RADAR_BATCH_29.md; PRs #23 and #25."
     },
     {
       "id": "BA1K-0602",
       "workstream": "پژوهش و سواد شواهد",
       "title": "طراحی و تعریف دریافت Europe PMC — Catecholamines and Serotonin (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)",
       "chapterId": "tietz-26",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Provider design evidence: data/research_sources.json records all five API endpoints, provider contracts, documentation URLs and privacy policy; docs/RESEARCH_RADAR_BATCH_29.md; PRs #23 and #25."
     },
     {
       "id": "BA1K-0603",
       "workstream": "پژوهش و سواد شواهد",
       "title": "طراحی و تعریف Crossref — Vitamins and Trace Elements (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)",
       "chapterId": "tietz-27",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Provider design evidence: data/research_sources.json records all five API endpoints, provider contracts, documentation URLs and privacy policy; docs/RESEARCH_RADAR_BATCH_29.md; PRs #23 and #25."
     },
     {
       "id": "BA1K-0604",
       "workstream": "پژوهش و سواد شواهد",
       "title": "طراحی و تعریف OpenAlex — Hemoglobin and Iron (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)",
       "chapterId": "tietz-28",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Provider design evidence: data/research_sources.json records all five API endpoints, provider contracts, documentation URLs and privacy policy; docs/RESEARCH_RADAR_BATCH_29.md; PRs #23 and #25."
     },
     {
       "id": "BA1K-0605",
       "workstream": "پژوهش و سواد شواهد",
       "title": "طراحی و تعریف ClinicalTrials.gov — Porphyrins and Porphyrias (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)",
       "chapterId": "tietz-29",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Provider design evidence: data/research_sources.json records all five API endpoints, provider contracts, documentation URLs and privacy policy; docs/RESEARCH_RADAR_BATCH_29.md; PRs #23 and #25."
     },
     {
       "id": "BA1K-0606",
@@ -4457,35 +4462,40 @@
       "workstream": "پژوهش و سواد شواهد",
       "title": "پیاده‌سازی اتصال PubMed — Newborn Screening and Inborn Errors of Metabolism (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)",
       "chapterId": "tietz-45",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Implementation evidence: src/researchProviders.ts, src/components/ResearchRadar.tsx, src/researchProviders.test.ts and the merged PR #25. Provider adapters and user-triggered source selection are implemented; live host integration remains separately gated."
     },
     {
       "id": "BA1K-0622",
       "workstream": "پژوهش و سواد شواهد",
       "title": "پیاده‌سازی دریافت Europe PMC — Pharmacogenetics (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)",
       "chapterId": "tietz-46",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Implementation evidence: src/researchProviders.ts, src/components/ResearchRadar.tsx, src/researchProviders.test.ts and the merged PR #25. Provider adapters and user-triggered source selection are implemented; live host integration remains separately gated."
     },
     {
       "id": "BA1K-0623",
       "workstream": "پژوهش و سواد شواهد",
       "title": "پیاده‌سازی Crossref — Principles of Molecular Biology (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)",
       "chapterId": "tietz-47",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Implementation evidence: src/researchProviders.ts, src/components/ResearchRadar.tsx, src/researchProviders.test.ts and the merged PR #25. Provider adapters and user-triggered source selection are implemented; live host integration remains separately gated."
     },
     {
       "id": "BA1K-0624",
       "workstream": "پژوهش و سواد شواهد",
       "title": "پیاده‌سازی OpenAlex — Genomes, Variants, and Massively Paralleled Methods (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)",
       "chapterId": "tietz-48",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Implementation evidence: src/researchProviders.ts, src/components/ResearchRadar.tsx, src/researchProviders.test.ts and the merged PR #25. Provider adapters and user-triggered source selection are implemented; live host integration remains separately gated."
     },
     {
       "id": "BA1K-0625",
       "workstream": "پژوهش و سواد شواهد",
       "title": "پیاده‌سازی ClinicalTrials.gov — Molecular Microbiology (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)",
       "chapterId": "tietz-49",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Implementation evidence: src/researchProviders.ts, src/components/ResearchRadar.tsx, src/researchProviders.test.ts and the merged PR #25. Provider adapters and user-triggered source selection are implemented; live host integration remains separately gated."
     },
     {
       "id": "BA1K-0626",
@@ -4737,35 +4747,40 @@
       "workstream": "پژوهش و سواد شواهد",
       "title": "مستندسازی اتصال PubMed — Membrane Structure (Essential Cell Biology)",
       "chapterId": "essential-cell-11",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Documentation evidence: data/research_sources.json contains source descriptions and official API documentation links; docs/RESEARCH_RADAR_BATCH_29.md and README.md describe provider behavior and limitations."
     },
     {
       "id": "BA1K-0662",
       "workstream": "پژوهش و سواد شواهد",
       "title": "مستندسازی دریافت Europe PMC — Transport Across Cell Membranes (Essential Cell Biology)",
       "chapterId": "essential-cell-12",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Documentation evidence: data/research_sources.json contains source descriptions and official API documentation links; docs/RESEARCH_RADAR_BATCH_29.md and README.md describe provider behavior and limitations."
     },
     {
       "id": "BA1K-0663",
       "workstream": "پژوهش و سواد شواهد",
       "title": "مستندسازی Crossref — How Cells Obtain Energy from Food (Essential Cell Biology)",
       "chapterId": "essential-cell-13",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Documentation evidence: data/research_sources.json contains source descriptions and official API documentation links; docs/RESEARCH_RADAR_BATCH_29.md and README.md describe provider behavior and limitations."
     },
     {
       "id": "BA1K-0664",
       "workstream": "پژوهش و سواد شواهد",
       "title": "مستندسازی OpenAlex — Energy Generation in Mitochondria and Chloroplasts (Essential Cell Biology)",
       "chapterId": "essential-cell-14",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Documentation evidence: data/research_sources.json contains source descriptions and official API documentation links; docs/RESEARCH_RADAR_BATCH_29.md and README.md describe provider behavior and limitations."
     },
     {
       "id": "BA1K-0665",
       "workstream": "پژوهش و سواد شواهد",
       "title": "مستندسازی ClinicalTrials.gov — Intracellular Compartments and Protein Transport (Essential Cell Biology)",
       "chapterId": "essential-cell-15",
-      "status": "backlog"
+      "status": "completed",
+      "completionEvidence": "Documentation evidence: data/research_sources.json contains source descriptions and official API documentation links; docs/RESEARCH_RADAR_BATCH_29.md and README.md describe provider behavior and limitations."
     },
     {
       "id": "BA1K-0666",
