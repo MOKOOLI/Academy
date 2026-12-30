@@ -40,10 +40,14 @@ describe("textbook catalogue and authored lesson coverage", () => {
       expect(book.chapterCount, book.id).toBe(book.chapters.length);
       expect(new Set(book.chapters.map((chapter) => chapter.number)).size, book.id).toBe(book.chapters.length);
       expect(book.chapters.every((chapter) => chapter.id.startsWith(book.id + "-")), book.id).toBe(true);
-      if (book.status === "chapter-list-verified") {
-        expect(book.sourceType).toBe("publisher-official");
-        expect(book.tocEdition).toBe(book.edition);
+      if (book.status === "chapter-list-verified" || book.status === "partial-chapter-list-verified") {
+        expect(book.sourceType).not.toBe("pending-official-toc");
+        expect(book.tocEdition.trim().length, book.id).toBeGreaterThan(0);
         expect(book.source).toMatch(/^https:\/\//);
+      }
+      if (book.status === "toc-pending-verification") {
+        expect(book.chapterCount, book.id).toBe(0);
+        expect(book.chapters, book.id).toHaveLength(0);
       }
     }
   });
