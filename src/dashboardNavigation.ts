@@ -9,3 +9,10 @@ export function topicCategoryLabel(topic: DashboardTopic, locale: Locale): strin
 export function facultyDestination(facultyId: string): "کتابخانه علمی" | "دانشکده‌ها" {
   return facultyId === "bio" ? "کتابخانه علمی" : "دانشکده‌ها";
 }
+
+export function formatLocalizedNumber(value: number, locale: Locale, minimumIntegerDigits = 1): string {
+  return new Intl.NumberFormat(locale === "en" ? "en-US" : "fa-IR", {
+    minimumIntegerDigits,
+    useGrouping: false,
+  }).format(value);
+}
