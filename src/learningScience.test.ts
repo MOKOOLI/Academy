@@ -50,5 +50,5 @@ describe("staged practice sequencing",()=>{
  it("limits avoidable long runs while retaining every item exactly once",()=>{const result=buildStagedPracticeSequence(items,2);expect(result.map(x=>x.id).sort()).toEqual(items.map(x=>x.id).sort());for(let i=4;i<result.length;i++)expect(result.slice(i-2,i+1).every(x=>x.domain===result[i].domain)).toBe(false);});
  it("supports fully blocked or fully staged sequences",()=>{expect(buildStagedPracticeSequence(items,items.length)).toEqual(items);expect(buildStagedPracticeSequence(items,0)).toHaveLength(items.length);});
  it("rejects impossible foundation counts",()=>expect(()=>buildStagedPracticeSequence(items,7)).toThrow(/foundation/i));
- it("rejects malformed item metadata",()=>expect(()=>buildStagedPracticeSequence([{id:"",domain:"A"}])).toThrow(/id and domain/i));
+ it("rejects malformed item metadata",()=>expect(()=>buildStagedPracticeSequence([{id:"",domain:"A"}],0)).toThrow(/id and domain/i));
 });
