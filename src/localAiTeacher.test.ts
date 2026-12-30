@@ -1,4 +1,4 @@
-import{describe,it,expect,vi}from"vitest";import{askLocalTeacher,listLocalOllamaModels,LOCAL_OLLAMA_ENDPOINT}from"./localAiTeacher";
+import{describe,it,expect,vi}from"vitest";import{askLocalTeacher,listLocalOllamaModels,LOCAL_OLLAMA_ENDPOINT}from"./localAiTeacher";import{retrieveTeacherEvidence}from"./teacherKnowledge";
 const response=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json"}});
 describe("optional local Ollama teacher",()=>{
  it("discovers unique valid local model names only on explicit invocation",async()=>{const fetcher=vi.fn(async()=>response({models:[{name:"qwen2.5:3b"},{name:"qwen2.5:3b"},{name:""},{name:4}]}));expect(await listLocalOllamaModels(fetcher)).toEqual(["qwen2.5:3b"]);expect(fetcher).toHaveBeenCalledWith(LOCAL_OLLAMA_ENDPOINT+"/api/tags",expect.objectContaining({method:"GET"}));});
