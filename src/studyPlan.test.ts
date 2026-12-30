@@ -3,50 +3,16 @@ import {buildDailyStudyPlan} from "./studyPlan";
 import type {DueChapter,WeakChapter} from "./learningDashboard";
 const due=(id:string,date:string):DueChapter=>({chapterId:id,chapterTitle:"Chapter "+id,bookTitle:"Biochemistry",dueAt:date,intervalDays:1});
 const weak=(id:string,score:number):WeakChapter=>({chapterId:id,chapterTitle:"Chapter "+id,bookTitle:"Biochemistry",score,status:"repair",weakDimensions:["causal"],trend:"stable"});
-describe("explainable daily study plan",()=>{
- it("prioritizes due reviews before remediation and stays within the time budget",()=>{
-  const p=buildDailyStudyPlan({due:[due("later","2027-01-03T00:00:00Z"),due("earlier","2026-01-01T00:00:00Z")],needsWork:[weak("weak",20),weak("less-weak",60)],availableMinutes:16,now:new Date("2026-12-29T00:00:00Z")});
-  expect(p.tasks.map(x=>x.id)).toEqual(["review:earlier","review:later","repair:weak"]);
-  expect(p).toMatchObject({availableMinutes:16,plannedMinutes:16,remainingMinutes:0,reviewCount:2,remediationCount:1});
- });
- it("uses only the lowest scoring chapters when time is limited",()=>{
-  const p=buildDailyStudyPlan({due:[],needsWork:[weak("a",70),weak("b",30),weak("c",50)],availableMinutes:16});
-  expect(p.tasks.map(x=>x.chapterId)).toEqual(["b","c"]);
- });
- it("does not duplicate task IDs when review and remediation target the same chapter",()=>{
-  const p=buildDailyStudyPlan({due:[due("same","2026-01-01T00:00:00Z")],needsWork:[weak("same",20)],availableMinutes:20});
-  expect(new Set(p.tasks.map(x=>x.id)).size).toBe(p.tasks.length);
-  expect(p.tasks.map(x=>x.type)).toEqual(["review","remediation"]);
- });
- it("deduplicates repeated chapter records, keeping the earliest review and weakest score",()=>{
-  const p=buildDailyStudyPlan({due:[due("dup","2027-01-03T00:00:00Z"),due("dup","2027-01-01T00:00:00Z")],needsWork:[weak("dup",80),weak("dup",25)],availableMinutes:20,now:new Date("2026-12-29T00:00:00Z")});
-  expect(p.tasks.filter(x=>x.type==="review")).toHaveLength(1);
-  expect(p.tasks.filter(x=>x.type==="remediation")).toHaveLength(1);
-  expect(p.tasks.find(x=>x.type==="review")?.dueAt).toBe("2027-01-01T00:00:00Z");
-  expect(p.tasks.find(x=>x.type==="remediation")?.score).toBe(25);
- });
- it("ignores empty identifiers and missing display metadata",()=>{
-  const invalid=due("","2026-01-01T00:00:00Z");
-  const p=buildDailyStudyPlan({due:[invalid,{...due("x","2026-01-01T00:00:00Z"),chapterTitle:""}],needsWork:[weak("",20)],availableMinutes:20});
-  expect(p.tasks).toEqual([]);
- });
- it("ignores malformed due dates and impossible assessment scores",()=>{
-  const p=buildDailyStudyPlan({due:[due("bad","not-a-date")],needsWork:[weak("bad-score",101)],availableMinutes:20});
-  expect(p.tasks).toEqual([]);
-  expect(p.remainingMinutes).toBe(20);
- });
- it("returns an honest empty plan when no local work is due or flagged",()=>{
-  expect(buildDailyStudyPlan({due:[],needsWork:[],availableMinutes:15})).toMatchObject({plannedMinutes:0,remainingMinutes:15,tasks:[]});
- });
- it("rejects invalid time budgets",()=>{
-  for(const availableMinutes of [0,4,181,5.5,NaN])expect(()=>buildDailyStudyPlan({due:[],needsWork:[],availableMinutes})).toThrow();
- });
- it("keeps every task within the selected time budget",()=>{
-  for(let minutes=5;minutes<=180;minutes++){
-   const p=buildDailyStudyPlan({due:Array.from({length:20},(_,i)=>due("d"+i,"2026-01-01T00:00:00Z")),needsWork:Array.from({length:20},(_,i)=>weak("w"+i,i)),availableMinutes:minutes});
-   expect(p.plannedMinutes).toBeLessThanOrEqual(minutes);
-   expect(p.plannedMinutes).toBe(p.tasks.reduce((n,x)=>n+x.minutes,0));
-   expect(p.remainingMinutes+p.plannedMinutes).toBe(minutes);
-  }
- });
+describe("explainable adaptive daily study plan",()=>{
+ it("interleaves overdue review and weakest-concept remediation within the time budget",()=>{const p=buildDailyStudyPlan({due:[due("later","2027-01-03T00:00:00Z"),due("earlier","2026-01-01T00:00:00Z")],needsWork:[weak("weak",20),weak("less-weak",60)],availableMinutes:16,now:new Date("2026-12-29T00:00:00Z")});expect(p.tasks.map(x=>x.id)).toEqual(["review:earlier","repair:weak","review:later"]);expect(p).toMatchObject({availableMinutes:16,plannedMinutes:16,remainingMinutes:0,reviewCount:2,remediationCount:1});expect(p.tasks[0].reason).toBe("overdue");});
+ it("uses lowest scoring chapters first when only remediation is available",()=>{const p=buildDailyStudyPlan({due:[],needsWork:[weak("a",70),weak("b",30),weak("c",50)],availableMinutes:16});expect(p.tasks.map(x=>x.chapterId)).toEqual(["b","c"]);});
+ it("keeps review and remediation task IDs unique for the same chapter",()=>{const p=buildDailyStudyPlan({due:[due("same","2026-01-01T00:00:00Z")],needsWork:[weak("same",20)],availableMinutes:20});expect(new Set(p.tasks.map(x=>x.id)).size).toBe(p.tasks.length);expect(p.tasks.map(x=>x.type)).toEqual(["review","remediation"]);});
+ it("deduplicates repeated chapter records, keeping earliest review and weakest score",()=>{const p=buildDailyStudyPlan({due:[due("dup","2027-01-03T00:00:00Z"),due("dup","2027-01-01T00:00:00Z")],needsWork:[weak("dup",80),weak("dup",25)],availableMinutes:20,now:new Date("2026-12-29T00:00:00Z")});expect(p.tasks.filter(x=>x.type==="review")).toHaveLength(1);expect(p.tasks.filter(x=>x.type==="remediation")).toHaveLength(1);expect(p.tasks.find(x=>x.type==="review")?.dueAt).toBe("2027-01-01T00:00:00Z");expect(p.tasks.find(x=>x.type==="remediation")?.score).toBe(25);});
+ it("ignores empty identifiers and missing display metadata",()=>{const p=buildDailyStudyPlan({due:[due("","2026-01-01T00:00:00Z"),{...due("x","2026-01-01T00:00:00Z"),chapterTitle:""}],needsWork:[weak("",20)],availableMinutes:20});expect(p.tasks).toEqual([]);});
+ it("ignores malformed due dates and impossible assessment scores",()=>{const p=buildDailyStudyPlan({due:[due("bad","not-a-date")],needsWork:[weak("bad-score",101)],availableMinutes:20});expect(p.tasks).toEqual([]);expect(p.remainingMinutes).toBe(20);});
+ it("returns an honest empty plan when no local work is due or flagged",()=>expect(buildDailyStudyPlan({due:[],needsWork:[],availableMinutes:15})).toMatchObject({plannedMinutes:0,remainingMinutes:15,tasks:[]}));
+ it("rejects invalid budgets and invalid planning dates",()=>{for(const availableMinutes of [0,4,181,5.5,NaN])expect(()=>buildDailyStudyPlan({due:[],needsWork:[],availableMinutes})).toThrow();expect(()=>buildDailyStudyPlan({due:[],needsWork:[],now:new Date("invalid")})).toThrow();});
+ it("keeps every task within every supported time budget",()=>{for(let minutes=5;minutes<=180;minutes++){const p=buildDailyStudyPlan({due:Array.from({length:20},(_,i)=>due("d"+i,"2026-01-01T00:00:00Z")),needsWork:Array.from({length:20},(_,i)=>weak("w"+i,i)),availableMinutes:minutes});expect(p.plannedMinutes).toBeLessThanOrEqual(minutes);expect(p.plannedMinutes).toBe(p.tasks.reduce((n,x)=>n+x.minutes,0));expect(p.remainingMinutes+p.plannedMinutes).toBe(minutes);}});
+ it("does not let a long review backlog starve remediation when the budget can fit both",()=>{const p=buildDailyStudyPlan({due:Array.from({length:12},(_,i)=>due("review-"+i,"2026-12-01T00:00:00Z")),needsWork:[weak("weakest",5),weak("next",20)],availableMinutes:25,now:new Date("2026-12-30T00:00:00Z")});expect(p.reviewCount).toBeGreaterThan(0);expect(p.remediationCount).toBeGreaterThan(0);expect(p.tasks[0].type).toBe("review");expect(p.tasks[1].type).toBe("remediation");expect(p.plannedMinutes).toBe(24);});
+ it("uses deterministic chapter-ID tie breaks",()=>{const p=buildDailyStudyPlan({due:[due("z","2026-12-01T00:00:00Z"),due("a","2026-12-01T00:00:00Z")],needsWork:[weak("y",10),weak("b",10)],availableMinutes:24,now:new Date("2026-12-30T00:00:00Z")});expect(p.tasks.map(x=>x.chapterId)).toEqual(["a","b","z"]);});
 });
