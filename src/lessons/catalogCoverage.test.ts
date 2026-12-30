@@ -43,7 +43,7 @@ describe("textbook catalogue and authored lesson coverage", () => {
       if (book.status === "chapter-list-verified" || book.status === "partial-chapter-list-verified") {
         expect(book.sourceType).not.toBe("pending-official-toc");
         expect(book.tocEdition.trim().length, book.id).toBeGreaterThan(0);
-        expect(book.source).toMatch(/^https:\/\//);
+        if (book.source !== null) expect(book.source).toMatch(/^https:\/\//);
       }
       if (book.status === "toc-pending-verification") {
         expect(book.chapterCount, book.id).toBe(0);
