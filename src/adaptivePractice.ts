@@ -42,7 +42,9 @@ export function buildAdaptivePracticeSequence(
  while(remaining.length){
   const eligible=remaining.filter(item=>sameDomainRun===0||item.card.domain!==previousDomain);
   const pool=eligible.length?eligible:remaining;
-  pool.sort((a,b)=>b.priority-a.priority||a.index-b.index);
+  const domainCounts=new Map<string,number>();
+  for(const item of remaining)domainCounts.set(item.card.domain,(domainCounts.get(item.card.domain)||0)+1);
+  pool.sort((a,b)=>b.priority-a.priority||(domainCounts.get(b.card.domain)||0)-(domainCounts.get(a.card.domain)||0)||a.index-b.index);
   const next=pool[0];
   remaining.splice(remaining.findIndex(item=>item.card.id===next.card.id),1);
   sequence.push(next.card);
