@@ -354,3 +354,38 @@
 - گزارش ممیزی: docs/POST_BATCH_27_AUDIT_2026-12-30.md.
 - موانع انتشار عمومی همچنان شامل استقرار HTTPS و smoke test/rollback، اطلاعیه عمومی و بازبینی حقوقی، تماس رسمی پشتیبانی، QA دستی صفحه‌خوان/صفحه‌کلید، اتصال زنده Europe PMC و بازبینی علمی/زبانی مستقل ۲۸ پیش‌نویس است.
 - شمار دفتر ۱۰۰۰ تسکی تا زمان ممیزی شواهد تسک‌به‌تسک همچنان ۵۵/۱۰۰۰ است؛ این عدد درصد تکمیل محصول نیست.
+
+
+---
+
+## Current verified status — 30 December 2026 (supersedes older snapshots)
+
+### Verified repository state
+- Repository: `MOKOOLI/Academy`; production branch: `main`.
+- Current main commit: `0e02ffc555d70cb4256ac44014c003555c8374b7`.
+- Main CI Run #52797171355 passed on Node 20, 22, and 24.
+- CI verified 53 test files, 394 unit/regression tests, 26 Chromium E2E tests, TypeScript, production build, and npm audit with zero reported vulnerabilities.
+- PR #45 merged DNA/RNA/protein/gene-expression lesson content (merge commit `8120080fa49286aa992fa6cd75633a7504300e22`).
+- PR #47 merged four bilingual chapter-specific retrieval cards for Lehninger chapters 25–28 and integrated a chapter-scoped StudyCoach into the matching chapter learning plans (merge commit `2def7d5a49c72109ab1bf489c806d61449677f6a`).
+- PR #48 added a Chromium backup/restore round-trip test. It verifies the confirmation dialog, successful restoration of a validated record, and preservation of unrelated browser storage (merge commit `0e02ffc555d70cb4256ac44014c003555c8374b7`).
+- The final PR #48 CI run #52796865066 passed all three Node versions; the browser suite passed 26 tests.
+
+### Task-ledger accounting — not product completion
+- The evidence-based 1,000-task index currently records 15 completed and 985 pending.
+- This is a task-ledger count only. It must not be described as the percentage of the product that is complete or production-ready.
+- Earlier status snapshots in this file that report 55/1,000 are historical and superseded by the latest evidence-based index.
+
+### Confirmed product limitations and release blockers
+- The catalogue contains 19 book records, 413 chapter records, and 3,304 activity scaffolds; these are not 413 complete courses or independently validated exercise packs.
+- The 28 Lehninger lesson drafts have not received independent subject-matter expert approval; the verified expert-reviewed count remains zero.
+- The 12 life-sciences pathways are curriculum blueprints. Only the biochemistry pathway is connected to the 28 lesson drafts; the other 11 are not released courses.
+- The Socratic tutor is an offline structured reasoning scaffold, not a generative AI tutor or automated scientific fact-checker.
+- A complete video-ingestion/transcription/slide-understanding pipeline and a live classroom assistant are not yet implemented.
+- Research Radar provider adapters exist, but live CORS, rate limits, provider uptime, and recovery behavior have not been verified from a deployed production origin.
+- Progress and tutor reflections remain browser-local. There is no account system, cloud synchronization, or multi-device continuity.
+- The privacy notice remains a repository draft. A public production host, official support contact, and legal/privacy approval have not been verified.
+- No public production deployment or custom domain has been verified. A Vercel project for this repository has not been created/linked.
+- Automated accessibility checks and Chromium workflows exist, but manual screen-reader, keyboard, RTL/LTR, and production-host smoke testing remain outstanding.
+
+### Release decision
+BioAcademy is **not yet production-ready**. A green CI run establishes repository-level automated quality only; it does not certify scientific accuracy, legal compliance, live external integrations, public deployment, or manual accessibility. Complete independent scientific review, privacy/legal sign-off, staging deployment, live-host verification, manual QA, rollback preparation, and public privacy-policy publication before release.
