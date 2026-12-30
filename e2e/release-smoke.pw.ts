@@ -11,7 +11,10 @@ test("Persian dashboard navigates through faculties, learning paths, and library
 
   await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
   await expect(page.getByRole("heading", { name: "مسیرهای یادگیری" })).toBeVisible();
-  await expect(page.getByText("این مسیر هنوز به‌صورت یک دوره کامل در دسترس نیست.", { exact: true })).toHaveCount(2);
+  await expect(page.getByText("چارچوب آماده است؛ درس‌ها و ارزیابی‌های کامل هنوز منتشر نشده‌اند.", { exact: true })).toHaveCount(11);
+  await page.getByText("مشاهده طرح اجرایی مسیر", { exact: true }).first().click();
+  await expect(page.getByRole("heading", { name: "پیش‌نیازها" })).toBeVisible();
+  await expect(page.getByText("شیمی عمومی و پیوندهای شیمیایی", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: /دانشکده‌ها/ }).click();
   await page.getByRole("button", { name: /مشاهده فصل‌های بیوشیمی/ }).click();
