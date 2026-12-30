@@ -96,3 +96,13 @@ test("narrow mobile viewport keeps the academy shell and primary navigation usab
   }));
   expect(dimensions.document, "The page should not overflow horizontally at 390px").toBeLessThanOrEqual(dimensions.viewport);
 });
+
+test("mobile dashboard has no automated WCAG 2.1 A/AA violations", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+});
