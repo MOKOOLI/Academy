@@ -7,6 +7,7 @@ Added original structured content for Lehninger chapters 10–12 and connected i
 ## Chapter 10 — Lipids
 
 - fatty acids, triacylglycerols, phospholipids, sphingolipids, cholesterol, and β-oxidation;
+- carnitine-dependent long-chain transport and the distinction between acyl-CoA activation cost and mitochondrial entry;
 - fatty-acid activation, carnitine-dependent long-chain transport, and the four recurring β-oxidation reactions;
 - palmitate cycle/acetyl-CoA counting and ATP-yield calculation;
 - explicit P/O assumptions and caveats for unsaturated and odd-chain fatty acids.
@@ -22,8 +23,8 @@ Added original structured content for Lehninger chapters 10–12 and connected i
 
 - ligand/receptor, GPCR, G proteins, second messengers, RTKs, phosphorylation, and signal termination;
 - GPCR activation, RTK autophosphorylation, and signal shutoff mechanisms;
-- cAMP balance and phosphorylation stoichiometry examples;
-- explicit note that phosphorylation does not invariably activate a protein.
+- cAMP balance, receptor occupancy, phosphorylation stoichiometry, and Gq–PLC–IP₃/DAG examples;
+- explicit note that phosphorylation does not invariably activate a protein, and that occupancy does not uniquely determine response magnitude.
 
 ## Product and QA
 
