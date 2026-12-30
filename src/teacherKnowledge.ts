@@ -98,7 +98,7 @@ export function retrieveTeacherEvidence(
   const queryTokens = tokens(query);
   if (!queryTokens.size) return [];
   const limit = options.limit ?? 4;
-  const minOverlap = options.minOverlap ?? 1;
+  const minOverlap = options.minOverlap ?? 2;
   if (!Number.isInteger(limit) || limit < 1 || limit > 8) throw new Error("Evidence limit must be between 1 and 8.");
   if (!Number.isInteger(minOverlap) || minOverlap < 1) throw new Error("Minimum evidence overlap must be a positive integer.");
 
