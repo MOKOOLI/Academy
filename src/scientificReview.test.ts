@@ -99,7 +99,7 @@ describe("scientific review workflow", () => {
     expect(loadScientificReviews(storage)).toHaveLength(1);
     const forged = { ...approved, dimensions: { ...approved.dimensions, coreClaims: "pending" } };
     expect(validateScientificReview(forged)).toBe(false);
-    expect(saveScientificReviews([forged], storage)).toBe(false);
+    expect(saveScientificReviews([forged as unknown as ScientificReviewRecord], storage)).toBe(false);
   });
 
   it("rejects non-HTTPS evidence links and duplicate evidence IDs", () => {
