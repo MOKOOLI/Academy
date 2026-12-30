@@ -49,3 +49,16 @@ The evidence-based 1,000-task index records **15 completed / 985 pending**. This
 ## Release decision
 
 **Not production-ready yet.** A green CI run demonstrates automated repository quality, not scientific approval, legal compliance, live integration reliability, public deployment, or manual accessibility sign-off.
+
+
+## Latest verified development — Batch 50 (30 December 2026)
+
+- PR #50 is merged in main: balanced adaptive daily study planning.
+- The daily planner now alternates due spaced-retrieval work and targeted remediation, starting with review when due reviews exist.
+- Within each task type, the oldest due review and lowest self-assessed mastery score are prioritized; ties are deterministic.
+- If the preferred task does not fit the remaining budget, the planner tries the other task type before ending the session.
+- Planning remains local-first and does not modify learner records or claim scientific mastery.
+- Main commit: `7a60e169aa0cf15125f2f838087c1656d71fd14c`.
+- Post-merge main CI Run #52800969145 passed on Node 20/22/24: 53 test files, 396 unit/regression tests, 26 Chromium E2E tests, TypeScript, production build, and zero npm audit vulnerabilities.
+
+The production blockers listed above remain unchanged.
