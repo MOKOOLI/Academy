@@ -16,7 +16,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "ساخت مولد برنامه یادگیری فصل‌محور",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -76,7 +76,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "تولید برنامه برای تمام فصل‌های فهرست‌شده",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -136,7 +136,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "افزودن بازیابی پیش‌نیازها",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -196,7 +196,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "افزودن توضیح مولد و خودتوضیحی",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -256,7 +256,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "افزودن نقشه مفهومی و کدگذاری دوگانه",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -316,7 +316,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "افزودن بازسازی مکانیسم",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -376,7 +376,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "افزودن مثال حل‌شده با حذف تدریجی راهنما",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -436,7 +436,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "افزودن مقایسه درهم‌آمیخته",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -496,7 +496,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "افزودن مسئله انتقال به سناریوی تازه",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -556,7 +556,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "افزودن تدریس به دیگری و فراشناخت",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -616,7 +616,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "شخصی‌سازی تمرین‌ها با عنوان فصل",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -676,7 +676,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "تعریف معیار تسلط چندبعدی",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -736,7 +736,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "ذخیره محلی پیشرفت فصل",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -796,7 +796,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "حذف امن وضعیت تکمیل مرحله",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -856,7 +856,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "بازیابی امن داده خراب",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -916,7 +916,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "جلوگیری از شناسه‌های تکمیل تکراری",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -976,7 +976,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "محاسبه درصد پیشرفت برنامه",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -1036,7 +1036,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "اتصال برنامه یادگیری به کاوشگر فصل‌ها",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -1096,7 +1096,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "افزودن کنترل تعاملی مرحله‌ها",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -1156,7 +1156,7 @@
       "phaseFa": "طراحی و تعریف",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "افزودن آزمون واحد برای موتور یادگیری",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "No predecessor phase.",
       "acceptanceCriteria": [
@@ -1216,7 +1216,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: زمان‌بندی مرور فصل با امتیاز بازیابی ۰ تا ۴",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1278,7 +1278,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: کالیبراسیون اطمینان ۱ تا ۵ در ثبت مرور",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1340,7 +1340,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: اعمال جریمه فاصله مرور در صورت استفاده از راهنما",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1402,7 +1402,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ثبت فراموشی و بازنشانی فاصله به مرور روز بعد",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1464,7 +1464,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: محدودسازی فاصله مرور و استخراج فهرست مرورهای سررسیدشده",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1526,7 +1526,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: اتصال مرور تطبیقی به رابط برنامه یادگیری هر فصل و آزمون خودکار",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1588,7 +1588,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ارزیابی شواهدی پنج‌بعدی برای فهم فصل (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1650,7 +1650,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: وزن‌دهی دقت علمی و استدلال علّی در سنجش (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1712,7 +1712,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: سنجش بازسازی مکانیسم و توالی فرایند (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1774,7 +1774,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: سنجش انتقال دانش به سناریوی جدید (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1836,7 +1836,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: سنجش وضوح و انسجام توضیح مستقل (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1898,7 +1898,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: اعتبارسنجی پاسخ و مقیاس اطمینان (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -1960,7 +1960,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تشخیص شکاف‌های مفهومی از روی روبریک (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2022,7 +2022,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تشخیص اطمینان بیش‌ازحد در برابر شواهد ضعیف (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2084,7 +2084,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تولید تمرین بازآموزی متناسب با هر شکاف (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2146,7 +2146,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ثبت تاریخچه محدود و مستقل ارزیابی هر فصل (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2208,7 +2208,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تحلیل روند پیشرفت بین ارزیابی‌های متوالی (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2270,7 +2270,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تجمیع پیشرفت فعالیت‌ها در سطح کل کتابخانه (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2332,7 +2332,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ساخت صف مرورهای سررسیدشده بین فصل‌ها (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2394,7 +2394,7 @@
       "phaseFa": "پیاده‌سازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: شناسایی فصل‌های در معرض خطر فراموشی یا ضعف (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2456,7 +2456,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: رتبه‌بندی فصل‌های نیازمند تقویت بر اساس شواهد (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2517,7 +2517,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: محاسبه پوشش فعالیت‌های یادگیری در کل فصل‌ها (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2578,7 +2578,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: خواندن ایمن داده‌های محلی و تحمل داده خراب (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2639,7 +2639,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: افزودن مرکز فرمان یادگیری به ناوبری دسکتاپ (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2700,7 +2700,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: شفاف‌سازی محدودیت خودارزیابی و عدم ادعای تصحیح علمی خودکار (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2761,7 +2761,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: مدل داده گره‌های مکانیسم با انواع ورودی، فرایند، تنظیم‌کننده، خروجی و محل (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2822,7 +2822,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ساخت روابط جهت‌دار با برچسب علّی میان مفاهیم (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2883,7 +2883,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: اعتبارسنجی شناسه‌ها و جلوگیری از گره یا رابطه تکراری (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -2944,7 +2944,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: تشخیص گره‌های بی‌ارتباط و شکاف‌های ساختاری شبکه (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -3005,7 +3005,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: پشتیبانی از حلقه‌ها و بازخوردهای معتبر در مسیرهای زیستی (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -3066,7 +3066,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: ذخیره‌سازی مستقل نقشه مکانیسم برای هر فصل در مرورگر (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -3127,7 +3127,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: بازیابی ایمن نقشه‌ها از داده محلی و تحمل داده خراب (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -3188,7 +3188,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: اتصال کارگاه نقشه مکانیسم به تمام برنامه‌های فصل (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -3249,7 +3249,7 @@
       "phaseFa": "آزمون و اعتبارسنجی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: آزمون خودکار ساختار، ارتباطات، چرخه‌ها و بازیابی نقشه (پیاده‌سازی و آزمون در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
@@ -4036,7 +4036,7 @@
       "phaseFa": "مستندسازی",
       "priority": "P2",
       "status": "backlog",
-      "completionEvidence": "Verified against checked entry in docs/ROADMAP_1000.md: مستندسازی بازخورد اصلاحی — Enzymes: Core Concepts and Kinetics (Biochemistry) (درس تألیفی، بازخورد اصلاحی آزمون و آزمون خودکار در CI)",
+      "completionEvidence": null,
       "dependsOn": [],
       "dependencyNote": "Source roadmap does not define task-level dependency IDs; validate chapter-specific prerequisites before execution rather than inferring dependencies from task order.",
       "acceptanceCriteria": [
