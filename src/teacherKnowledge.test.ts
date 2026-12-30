@@ -32,12 +32,17 @@ describe("offline evidence retrieval for the local teacher", () => {
   });
 
   it("rejects invalid evidence and unsafe non-HTTPS references", () => {
-    expect(validateTeacherEvidence({ id: "x", title: "x", text: "x", contentStatus: "lesson-draft", language: "en", references: [{ label: "bad", uri: "javascript:alert(1)" }] })).toBe(false);
+    expect(validateTeacherEvidence({
+      id: "x", title: "x", text: "x", contentStatus: "lesson-draft", language: "en",
+      references: [{ label: "bad", uri: "javascript:alert(1)" }],
+    })).toBe(false);
   });
 
   it("enforces bounded result sizes", () => {
-    expect(() => retrieveTeacherEvidence("ATP", "en", { limit: 99 })).toThrow(/between 1 and 8/);
-    expect(() => retrieveTeacherEvidence("ATP", "en", { minOverlap: 0 })).toThrow(/
+    expect(() => retrieveTeacherEvidence("ATP", "en", { limit: 99 })).toThrow("between 1 and 8");
+    expect(() => retrieveTeacherEvidence("ATP", "en", { minOverlap: 0 })).toThrow("positive integer");
+  });
+
   it("audits model citations against only the evidence IDs supplied to that request", () => {
     const evidence = retrieveTeacherEvidence("beta oxidation palmitate", "en");
     expect(auditTeacherCitations("Claim [E1] and another [E2].", evidence)).toEqual({
@@ -47,7 +52,5 @@ describe("offline evidence retrieval for the local teacher", () => {
       cited: [], unknown: ["E9"], missing: false,
     });
     expect(auditTeacherCitations("No source marker here.", evidence).missing).toBe(true);
-  });
-positive integer/);
   });
 });
