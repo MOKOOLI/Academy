@@ -2,7 +2,8 @@ import type{Question}from"./engine";
 export type AssessmentResponse=Record<string,number>;
 export type AssessmentResult={total:number;correct:number;percent:number;passed:boolean;byTopic:Record<string,{correct:number;total:number}>;feedback:Array<{questionId:string;correct:boolean;explanation:string}>};
 /** Deterministic adaptive selection; it schedules authored questions but does not generate or grade free text. */
-type AssessmentQuestion=Question&{domain?:string};\nexport function buildAdaptiveAssessment(bank:AssessmentQuestion[],options:{count?:number;mastery?:Record<string,{correct:number;attempts:number;dueAt?:string}>;now?:Date}={}):AssessmentQuestion[]{
+type AssessmentQuestion=Question&{domain?:string};
+export function buildAdaptiveAssessment(bank:AssessmentQuestion[],options:{count?:number;mastery?:Record<string,{correct:number;attempts:number;dueAt?:string}>;now?:Date}={}):AssessmentQuestion[]{
  if(!Array.isArray(bank)||bank.some(q=>!q||!q.id.trim()||!q.topic.trim()||!q.prompt.trim()||q.choices.length<2||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.choices.length||!q.why.trim()))throw new Error("Assessment bank contains an invalid authored question.");
  if(new Set(bank.map(q=>q.id)).size!==bank.length)throw new Error("Assessment question IDs must be unique.");
  const count=options.count??Math.min(10,bank.length);if(!Number.isInteger(count)||count<1||count>bank.length)throw new Error("Assessment count is outside the available question bank.");
