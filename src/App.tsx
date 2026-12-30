@@ -10,7 +10,8 @@ const FacultiesPage=lazy(()=>import("./components/FacultiesPage").then(m=>({defa
 const LearningPathsPage=lazy(()=>import("./components/LearningPathsPage").then(m=>({default:m.LearningPathsPage})));
 const CumulativeRetrievalPanel=lazy(()=>import("./components/CumulativeRetrievalPanel").then(m=>({default:m.CumulativeRetrievalPanel})));
 const ResearchRadar=lazy(()=>import("./components/ResearchRadar").then(m=>({default:m.ResearchRadar})));
-const SocraticTutor=lazy(()=>import("./components/SocraticTutor").then(m=>({default:m.SocraticTutor})));\nconst DataPrivacyCenter=lazy(()=>import("./components/DataPrivacyCenter").then(m=>({default:m.DataPrivacyCenter})));
+const SocraticTutor=lazy(()=>import("./components/SocraticTutor").then(m=>({default:m.SocraticTutor})));
+const DataPrivacyCenter=lazy(()=>import("./components/DataPrivacyCenter").then(m=>({default:m.DataPrivacyCenter})));
 import booksCatalog from "../data/books.json";
 type Course={id:string;title:string;en:string;tag:string;tagEn:string;chapters:number;color:string;symbol:string;desc:string;descEn:string};
 const courses:Course[]=[
