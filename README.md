@@ -8,9 +8,11 @@ A Persian-first, bilingual (Persian/English) learning environment for life scien
 - 19 bibliographic reference records and a 413-chapter registry. Chapter records and activity scaffolds are not full authored lessons.
 - 28 Lehninger 8th-edition chapter lesson drafts, in Persian and English. They are original educational drafts, not peer-reviewed or publication-approved content.
 - Cumulative retrieval assessment: 56 questions across 28 Lehninger chapters.
+- Chapter-specific molecular-information retrieval practice: four bilingual cards for Lehninger chapters 25–28, each with closed-book recall, a model explanation, key points, transfer reasoning, and a common-misconception check.
 - Spaced review, learner self-assessment rubric, chapter dashboard, explainable daily study plan, mechanism-map workspace, and validated local progress backup/restore.
 - Adaptive practice sequencing prioritizes overdue and weak topics from local mastery history while preserving the initial foundation sequence and interleaving domains.
-- Research Radar supports user-triggered searches across Europe PMC, PubMed, Crossref, OpenAlex, and ClinicalTrials.gov, with provider-specific metadata mapping, one-source or all-five-source search, DOI/PMID-based cross-source deduplication, open-access filtering where supplied, provider-specific local six-hour caches, partial-failure reporting, and query-only disclosure. It does not run background scheduled retrieval; live provider uptime and browser CORS must be verified on the production host.\n- Twelve bilingual life-sciences pathway blueprints now specify prerequisites, phases, lesson modules, practice, capstone projects, assessments, catalogue references, and completion criteria. Only the biochemistry pathway currently has 28 lesson drafts; the other 11 are curriculum blueprints, not released courses.
+- Research Radar supports user-triggered searches across Europe PMC, PubMed, Crossref, OpenAlex, and ClinicalTrials.gov, with provider-specific metadata mapping, one-source or all-five-source search, DOI/PMID-based cross-source deduplication, open-access filtering where supplied, provider-specific local six-hour caches, partial-failure reporting, and query-only disclosure. It does not run background scheduled retrieval; live provider uptime and browser CORS must be verified on the production host.
+- Twelve bilingual life-sciences pathway blueprints now specify prerequisites, phases, lesson modules, practice, capstone projects, assessments, catalogue references, and completion criteria. Only the biochemistry pathway currently has 28 lesson drafts; the other 11 are curriculum blueprints, not released courses.
 - A bilingual Privacy & Data screen inventories recognized local records and deletes only managed BioAcademy keys, including the Research Radar cache/cooldown, while preserving unrelated browser storage. Core progress is included in validated versioned backups; the short-lived research cache is not exported.
 - The offline Socratic tutor guides clarification, mechanism reconstruction, counterfactual reasoning and transfer; reflections are local and included in validated progress backups. It is a structured reasoning scaffold, not a generative AI tutor or automated scientific grader.
 - No paid APIs, subscriptions, telemetry, cloud sync or external account infrastructure by default.
@@ -52,6 +54,7 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Batch 28 — twelve bilingual pathway blueprints](docs/LEARNING_PATHWAYS_BATCH_28.md)
 - [Batch 29 — cross-source Research Radar](docs/RESEARCH_RADAR_BATCH_29.md)
 - [Release preflight and deployment gates](docs/RELEASE_PREFLIGHT_2026-12-30.md)
+- [Batch 47 — bilingual molecular-information retrieval practice](docs/MOLECULAR_INFORMATION_PRACTICE_BATCH_47.md)
 - [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
 - [Scientific review ledger — 28 Lehninger lessons](docs/SCIENTIFIC_REVIEW_LEDGER.md)
 - [Book catalogue](data/books.json)

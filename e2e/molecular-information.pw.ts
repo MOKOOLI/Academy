@@ -25,6 +25,8 @@ test("DNA, RNA, protein, and gene-regulation lessons render bilingually", async 
   await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
   await page.getByRole("button", { name: /^CHAPTER 25 DNA Metabolism/ }).click();
   await expect(page.getByText("Replication fork and leading/lagging-strand synthesis", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Durable-learning coach" })).toBeVisible();
+  await expect(page.getByText(/At a replication fork, explain the difference/)).toBeVisible();
   await page.getByRole("button", { name: /^CHAPTER 26 RNA Metabolism/ }).click();
   await expect(page.getByText("Eukaryotic pre-mRNA maturation", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /^CHAPTER 27 Protein Metabolism/ }).click();

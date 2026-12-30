@@ -6,9 +6,10 @@ import {buildAdaptivePracticeSequence} from "../adaptivePractice";
 import {loadProgress,saveProgress} from "../storage";
 import {useI18n} from "../i18n";
 const blank:TeachBackRubric={accuracy:0,causalReasoning:0,mechanismSequence:0,transfer:0};
-export function StudyCoach({lessonId}:{lessonId:string}){
+export function StudyCoach({lessonId,chapterId}:{lessonId:string;chapterId?:string}){
  const {locale}=useI18n();const en=locale==="en";
- const queue=useMemo(()=>buildAdaptivePracticeSequence(practiceCards,loadProgress().mastery,{foundationCount:2}),[]);
+ const scopedCards=useMemo(()=>practiceCards.filter(card=>chapterId?card.chapterId===chapterId:!card.chapterId),[chapterId]);
+ const queue=useMemo(()=>buildAdaptivePracticeSequence(scopedCards,loadProgress().mastery,{foundationCount:Math.min(2,scopedCards.length)}),[scopedCards]);
  const [index,setIndex]=useState(0),[response,setResponse]=useState(""),[revealed,setRevealed]=useState(false),[transferResponse,setTransferResponse]=useState(""),[transferRevealed,setTransferRevealed]=useState(false),[hint,setHint]=useState(false),[confidence,setConfidence]=useState(3),[rubric,setRubric]=useState<TeachBackRubric>(blank),[rubricTouched,setRubricTouched]=useState<Record<keyof TeachBackRubric,boolean>>({accuracy:false,causalReasoning:false,mechanismSequence:false,transfer:false}),[saved,setSaved]=useState(false),[saveError,setSaveError]=useState(false);
  const rawCard=queue[index],card=en?{...rawCard,...practiceCardsEnglish[rawCard.id]}:rawCard,score=scoreTeachBack(rubric);
  const canSave=revealed&&transferRevealed&&response.trim().length>=12&&transferResponse.trim().length>=12&&Object.values(rubricTouched).every(Boolean);
