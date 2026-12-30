@@ -56,7 +56,7 @@ describe("deep bilingual fuel-catabolism lessons", () => {
     const fatty = fuelCatabolismDeepExtensions["lehninger-17"];
     expect(18 / 2 - 1).toBe(8);
     expect(18 / 2).toBe(9);
-    expect(17 / 2 - 0.5).toBe(8);
+    expect((17 - 3) / 2).toBe(7);
     expect(fatty.equations[2].formula).toContain("methylmalonyl-CoA");
     expect(fatty.mechanisms.some((item) => item.titleEn.includes("odd-chain"))).toBe(true);
     expect(fatty.glossary.some((item) => item.termEn === "Carnitine shuttle")).toBe(true);
