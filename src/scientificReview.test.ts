@@ -90,6 +90,8 @@ describe("scientific review workflow", () => {
     expect(next.approvedRevision).toBeNull();
     expect(next.dimensions.coreClaims).toBe("pending");
     expect(next.events.map((entry) => entry.type)).toContain("approved");
+    expect(next.events[next.events.length - 1].revision).toBe(2);
+    expect(validateScientificReview(next)).toBe(true);
   });
 
   it("round-trips valid records and rejects malformed or tampered approvals", () => {
@@ -100,6 +102,35 @@ describe("scientific review workflow", () => {
     const forged = { ...approved, dimensions: { ...approved.dimensions, coreClaims: "pending" } };
     expect(validateScientificReview(forged)).toBe(false);
     expect(saveScientificReviews([forged as unknown as ScientificReviewRecord], storage)).toBe(false);
+  });
+
+  it("prevents evidence changes after submission so sign-off cannot be mutated", () => {
+    const active = activeReview();
+    expect(() => addReviewEvidence(active, { id: "late", label: "Late evidence" })).toThrow(/before submission/i);
+    const approved = approveScientificReview(completeDimensions(active), "Dr Reviewer", at, "approved", "Reviewed.");
+    expect(() => addReviewEvidence(approved, { id: "late", label: "Late evidence" })).toThrow(/before submission/i);
+  });
+
+  it("rejects forged states, duplicate audit IDs, and inconsistent reviewer metadata", () => {
+    const active = activeReview();
+    expect(validateScientificReview({ ...active, reviewer: null })).toBe(false);
+    const duplicateEvents = { ...active, events: [...active.events, { ...active.events[0] }] };
+    expect(validateScientificReview(duplicateEvents)).toBe(false);
+    const invalidTimestamp = { ...active, reviewedAt: "not-a-date" };
+    expect(validateScientificReview(invalidTimestamp)).toBe(false);
+    expect(() => startScientificReview(
+      { ...active, status: "ready-for-review" },
+      "Dr Reviewer",
+      at,
+      "event-1",
+    )).toThrow(/unique/i);
+  });
+
+  it("rejects duplicate lesson-revision identities in one storage write", () => {
+    const storage = memoryStorage();
+    const draft = createScientificReview("lehninger-01");
+    expect(saveScientificReviews([draft, { ...draft }], storage)).toBe(false);
+    expect(loadScientificReviews(storage)).toHaveLength(0);
   });
 
   it("rejects non-HTTPS evidence links and duplicate evidence IDs", () => {
