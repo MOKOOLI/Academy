@@ -17,7 +17,7 @@ React 18, TypeScript strict mode, Vite, CSS variables and static JSON content. N
 ## Data contracts
 Entities carry stable IDs, language variants, domain tags, prerequisites, citations, review status, version and licensing metadata. Questions carry rationale, difficulty, objective and review status. Research items carry DOI/PMID, dates, study design, limitations and source URL.
 
-## Persistence
+## Video learning\nThe Video Learning Studio previews user-selected local video files in the browser and parses SRT/WebVTT captions locally. Caption text is not uploaded by this feature. Timestamped notes are stored under a dedicated local-storage key and are included in the privacy deletion allowlist, but are not part of the current learning-progress backup. Automatic transcription, slide OCR, cloud processing, and generated video summaries are not implemented.\n\n## Assessment and prerequisite planning\nThe prerequisite planner validates a directed acyclic learning-unit graph, topologically orders units, and computes unlock eligibility. Adaptive assessment assembly selects only authored questions using local topic-level performance and due dates; grading is limited to the authored multiple-choice answer keys. Neither function infers free-text correctness or durable mastery.\n\n## Persistence
 Start with bundled JSON and browser-local persistence behind an interface. Keep storage replaceable with IndexedDB or a future desktop wrapper.
 
 ## Security
