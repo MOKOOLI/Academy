@@ -88,10 +88,10 @@ test("Research Radar exposes a live search without triggering an automatic netwo
   await expect(page.getByRole("heading", { name: "رصد پژوهش‌های علمی" })).toBeVisible();
   await expect(page.getByLabel("موضوع، DOI، نویسنده یا عبارت")).toBeVisible();
   const source = page.getByLabel("منبع پژوهش");
-  await expect(source.locator("option")).toHaveCount(5);
-  await source.selectOption("pubmed");
+  await expect(source.locator("option")).toHaveCount(6);
+  await source.selectOption("all");
   await expect(page.getByRole("button", { name: "جست‌وجو در منبع انتخابی" })).toBeDisabled();
-  await expect(page.getByText(/عبارت جست‌وجو فقط به منبع انتخاب‌شده ارسال می‌شود/)).toBeVisible();
+  await expect(page.getByText(/فقط عبارت جست‌وجوی صریح تو ارسال می‌شود/)).toBeVisible();
 });
 
 test("Socratic tutor guides a learner through mechanism reasoning", async ({ page }) => {
