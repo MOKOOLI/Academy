@@ -10,6 +10,7 @@ import {metabolicDeepExtensions} from "../lessons/metabolicDeepExtensions";
 import {DeepLessonExtensionView} from "./DeepLessonExtensionView";
 import {cellularDeepExtensions} from "../lessons/cellularDeepExtensions";
 import {energyDeepExtensions} from "../lessons/energyDeepExtensions";
+import {fuelCatabolismDeepExtensions} from "../lessons/fuelCatabolismDeepExtensions";
 const EnzymeLesson=lazy(()=>import("./EnzymeLesson").then(m=>({default:m.EnzymeLesson})));
 const ProteinFoundationsLesson=lazy(()=>import("./ProteinFoundationsLesson").then(m=>({default:m.ProteinFoundationsLesson})));
 const MetabolicFoundationsLesson=lazy(()=>import("./MetabolicFoundationsLesson").then(m=>({default:m.MetabolicFoundationsLesson})));
@@ -23,7 +24,7 @@ type Props={bookId:string;bookTitle:string;domain:string;chapter:{id:string;numb
 const REVIEW_KEY="bioacademy.chapter-reviews.v1";
 function readReviews():ChapterReviewRecord[]{try{const value=JSON.parse(localStorage.getItem(REVIEW_KEY)||"[]");return Array.isArray(value)?value.filter(isChapterReviewRecord):[];}catch{return [];}}
 export function ChapterLearningPlan({bookId,bookTitle,domain,chapter}:Props){
- const {locale}=useI18n();const en=locale==="en";const deepExtension=metabolicDeepExtensions[chapter.id]??cellularDeepExtensions[chapter.id]??energyDeepExtensions[chapter.id];
+ const {locale}=useI18n();const en=locale==="en";const deepExtension=metabolicDeepExtensions[chapter.id]??cellularDeepExtensions[chapter.id]??energyDeepExtensions[chapter.id]??fuelCatabolismDeepExtensions[chapter.id];
  const hasAuthoredDraft=chapter.learningStatus==="lesson-draft";
  const plan=useMemo(()=>buildChapterLearningPlan({bookId,bookTitle,domain,chapter}),[bookId,bookTitle,domain,chapter.id]);
  const steps=en?plan.steps.map(step=>({...step,...chapterStepEnglish[step.id],prompt:chapterStepEnglish[step.id].prompt(chapter.title)})):plan.steps;
