@@ -242,3 +242,25 @@ test("foundations and water chapter pages expose deep bilingual learning content
   await expect(page.getByText("Hydrogen bond", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Π = iCRT", { exact: true })).toBeVisible();
 });
+
+test("protein chemistry chapters expose deep content and bilingual equations", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /کتابخانه علمی/ }).click();
+
+  await page.getByRole("button", { name: /Amino Acids, Peptides, and Proteins/ }).click();
+  await expect(page.getByRole("heading", { name: "واژگان، معادلات و تحلیل عمیق" })).toBeVisible();
+  await expect(page.getByText("pI ≈ (pKa₁ + pKa₂) / 2", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: /The Three-Dimensional Structure of Proteins/ }).click();
+  await expect(page.getByText("ΔG°fold = −RT ln Kfold", { exact: true })).toBeVisible();
+  await expect(page.getByText("نمودار رامچاندران", { exact: true }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: /Protein Function/ }).click();
+  await expect(page.getByText("Y = [L] / (Kd + [L])", { exact: true })).toBeVisible();
+  await expect(page.getByText("اثر بوهر", { exact: true }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: /English/ }).click();
+  await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
+  await expect(page.getByText("Bohr effect", { exact: true }).first()).toBeVisible();
+});
