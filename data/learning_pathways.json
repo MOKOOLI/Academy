@@ -1,0 +1,883 @@
+{
+  "schemaVersion": 1,
+  "policy": "These are bilingual curriculum blueprints, not released courses. A pathway becomes available only when its lessons, exercises, assessment keys, sources, and review gates are implemented and verified. Reference IDs point to the bibliographic catalogue; they do not imply that the full books are available in-app.",
+  "pathways": [
+    {
+      "id": "biochem-core",
+      "facultyId": "bio",
+      "fa": "مسیر جامع بیوشیمی",
+      "en": "Biochemistry core pathway",
+      "statusFa": "فعال · پیش‌نویس‌های آموزشی",
+      "statusEn": "Active · lesson drafts",
+      "active": true,
+      "chapterDraftCount": 28,
+      "descFa": "از بنیان‌های شیمیایی حیات تا ساختار و عملکرد زیست‌مولکول‌ها، انرژی، متابولیسم، پیام‌رسانی و اطلاعات ژنتیکی.",
+      "descEn": "From the chemical foundations of life through biomolecular structure and function, energy, metabolism, signaling, and genetic information.",
+      "prerequisitesFa": [
+        "شیمی عمومی و پیوندهای شیمیایی",
+        "آشنایی پایه با سلول و ریاضیات دبیرستانی"
+      ],
+      "prerequisitesEn": [
+        "General chemistry and chemical bonding",
+        "Basic cell biology and secondary-school mathematics"
+      ],
+      "phasesFa": [
+        "مبانی شیمیایی حیات، آب، pH و زیست‌مولکول‌ها",
+        "ساختار پروتئین، عملکرد، آنزیم‌ها و کاتالیز",
+        "غشاها، انرژی زیستی، مسیرهای متابولیک و تنظیم",
+        "پیام‌رسانی، نوکلئوتیدها و جریان اطلاعات ژنتیکی"
+      ],
+      "phasesEn": [
+        "Chemical foundations of life, water, pH, and biomolecules",
+        "Protein structure and function, enzymes, and catalysis",
+        "Membranes, bioenergetics, metabolic pathways, and regulation",
+        "Signaling, nucleotides, and genetic information flow"
+      ],
+      "modulesFa": [
+        "ساختار و ویژگی اسیدهای آمینه، پروتئین‌ها و اسیدهای نوکلئیک",
+        "سینتیک آنزیمی، مهار، تنظیم و محاسبات مایکلـیس–منتن",
+        "گلیکولیز، چرخه اسید سیتریک، فسفریلاسیون اکسیداتیو و متابولیسم لیپید",
+        "همانندسازی، رونویسی، ترجمه و تنظیم بیان ژن"
+      ],
+      "modulesEn": [
+        "Structure and properties of amino acids, proteins, and nucleic acids",
+        "Enzyme kinetics, inhibition, regulation, and Michaelis–Menten calculations",
+        "Glycolysis, the citric acid cycle, oxidative phosphorylation, and lipid metabolism",
+        "Replication, transcription, translation, and gene-expression regulation"
+      ],
+      "practiceFa": [
+        "حل مسئله و محاسبات کمی",
+        "بازسازی مکانیسم‌ها و نقشه مسیرهای متابولیک",
+        "تفسیر داده‌های سینتیکی و سناریوهای انتقال دانش"
+      ],
+      "practiceEn": [
+        "Quantitative problem solving",
+        "Mechanism reconstruction and metabolic pathway mapping",
+        "Kinetic data interpretation and transfer scenarios"
+      ],
+      "capstoneFa": "تحلیل یک وضعیت متابولیک با استفاده از داده‌های آزمایشگاهی ساختگیِ آموزشی و توضیح پیوند میان مکانیسم، تنظیم و پیامد.",
+      "capstoneEn": "Analyze a teaching case of metabolic state using clearly labeled synthetic laboratory data, explaining links among mechanism, regulation, and outcome.",
+      "assessmentFa": [
+        "آزمون بازیابی تجمعی",
+        "مسئله محاسباتی و نمودارخوانی",
+        "بازسازی مکانیسم و دفاع از استدلال"
+      ],
+      "assessmentEn": [
+        "Cumulative retrieval assessment",
+        "Quantitative problems and graph interpretation",
+        "Mechanism reconstruction and reasoning defense"
+      ],
+      "completionFa": "کسب حداقل معیار تسلط در هر فاز، تکمیل پروژه نهایی، عبور از آزمون انتقال و رفع شکاف‌های بحرانی؛ انتشار علمی همچنان منوط به بازبینی متخصص است.",
+      "completionEn": "Meet the mastery threshold in each phase, complete the capstone, pass transfer assessment, and resolve critical gaps; scientific publication still requires expert review.",
+      "referenceBookIds": [
+        "lehninger",
+        "harper",
+        "berg-stryer",
+        "voet"
+      ]
+    },
+    {
+      "id": "cell-biology",
+      "facultyId": "cell",
+      "fa": "دانشکده زیست‌شناسی سلولی",
+      "en": "Cell biology pathway",
+      "statusFa": "چارچوب طراحی‌شده · محتوای در دست تألیف",
+      "statusEn": "Blueprint defined · content in authoring",
+      "active": false,
+      "descFa": "درک سازمان سلولی، غشاها، اندامک‌ها، اسکلت سلولی، انتقال درون‌سلولی، چرخه سلولی و ارتباط سلول با محیط.",
+      "descEn": "Understand cellular organization, membranes, organelles, the cytoskeleton, intracellular transport, the cell cycle, and cell–environment interactions.",
+      "prerequisitesFa": [
+        "بیوشیمی مقدماتی",
+        "مفاهیم پایه زیست‌شناسی و میکروسکوپی"
+      ],
+      "prerequisitesEn": [
+        "Introductory biochemistry",
+        "Foundational biology and microscopy concepts"
+      ],
+      "phasesFa": [
+        "ساختار سلول، غشا و کمپارتمان‌بندی",
+        "اندامک‌ها، اسکلت سلولی و جابه‌جایی درون‌سلولی",
+        "چرخه سلولی، تقسیم و مرگ برنامه‌ریزی‌شده",
+        "ارتباط سلولی، چسبندگی و سازمان بافت"
+      ],
+      "phasesEn": [
+        "Cell architecture, membranes, and compartmentalization",
+        "Organelles, cytoskeleton, and intracellular trafficking",
+        "Cell cycle, division, and programmed cell death",
+        "Cell communication, adhesion, and tissue organization"
+      ],
+      "modulesFa": [
+        "غشاهای زیستی و انتقال غشایی",
+        "شبکه آندوپلاسمی، گلژی، لیزوزوم و میتوکندری",
+        "میکروتوبول، اکتین، موتورهای مولکولی و انتقال وزیکولی",
+        "چرخه سلولی، نقاط وارسی و آپوپتوز"
+      ],
+      "modulesEn": [
+        "Biological membranes and membrane transport",
+        "Endoplasmic reticulum, Golgi, lysosomes, and mitochondria",
+        "Microtubules, actin, molecular motors, and vesicular transport",
+        "Cell cycle, checkpoints, and apoptosis"
+      ],
+      "practiceFa": [
+        "تفسیر تصاویر میکروسکوپی آموزشی",
+        "پیش‌بینی اثر اختلال در پروتئین‌های انتقال",
+        "تحلیل نمودار چرخه سلولی"
+      ],
+      "practiceEn": [
+        "Interpretation of teaching microscopy images",
+        "Predict effects of transport-protein perturbations",
+        "Cell-cycle data interpretation"
+      ],
+      "capstoneFa": "ساخت نقشه یک سلول فرضی و تحلیل پیامد اختلال در یک اندامک یا مسیر انتقال.",
+      "capstoneEn": "Build a map of a model cell and analyze the consequences of disrupting one organelle or trafficking pathway.",
+      "assessmentFa": [
+        "برچسب‌گذاری ساختارها",
+        "سناریوهای عملکرد اندامک",
+        "آزمون یکپارچه چرخه سلولی"
+      ],
+      "assessmentEn": [
+        "Structure-labeling assessment",
+        "Organelle-function scenarios",
+        "Integrated cell-cycle assessment"
+      ],
+      "completionFa": "تسلط بر ساختار و عملکرد، تفسیر شواهد تصویری، حل سناریوی اختلال و تکمیل پروژه نقشه سلولی.",
+      "completionEn": "Demonstrate structure–function mastery, interpret image-based evidence, solve a perturbation case, and complete the cell-map project.",
+      "referenceBookIds": [
+        "alberts",
+        "essential-cell",
+        "karp",
+        "lodish"
+      ]
+    },
+    {
+      "id": "molecular-biology",
+      "facultyId": "mol",
+      "fa": "دانشکده زیست‌شناسی مولکولی",
+      "en": "Molecular biology pathway",
+      "statusFa": "چارچوب طراحی‌شده · محتوای در دست تألیف",
+      "statusEn": "Blueprint defined · content in authoring",
+      "active": false,
+      "descFa": "از ساختار ژنوم تا همانندسازی، ترمیم، رونویسی، پردازش RNA، ترجمه و کنترل بیان ژن.",
+      "descEn": "From genome organization through replication, repair, transcription, RNA processing, translation, and gene-expression control.",
+      "prerequisitesFa": [
+        "بیوشیمی و ساختار اسیدهای نوکلئیک",
+        "مبانی ژنتیک"
+      ],
+      "prerequisitesEn": [
+        "Biochemistry and nucleic-acid structure",
+        "Genetics foundations"
+      ],
+      "phasesFa": [
+        "ژنوم، کروماتین و سازمان DNA",
+        "همانندسازی، نوترکیبی و ترمیم DNA",
+        "رونویسی، پردازش RNA و تنظیم پسارونویسی",
+        "ترجمه، پروتئین‌سازی و تنظیم بیان ژن"
+      ],
+      "phasesEn": [
+        "Genome, chromatin, and DNA organization",
+        "DNA replication, recombination, and repair",
+        "Transcription, RNA processing, and post-transcriptional regulation",
+        "Translation, protein synthesis, and gene-expression control"
+      ],
+      "modulesFa": [
+        "ساختار ژن، اپرون و عناصر تنظیمی",
+        "آنزیم‌های همانندسازی و مسیرهای ترمیم",
+        "RNA پلیمراز، اسپلایسینگ، RNAهای تنظیمی",
+        "ریبوزوم، کد ژنتیکی و کنترل ترجمه"
+      ],
+      "modulesEn": [
+        "Gene structure, operons, and regulatory elements",
+        "Replication enzymes and DNA repair pathways",
+        "RNA polymerases, splicing, and regulatory RNAs",
+        "Ribosomes, the genetic code, and translational control"
+      ],
+      "practiceFa": [
+        "تحلیل توالی و نواحی تنظیمی",
+        "پیش‌بینی اثر جهش بر محصول ژنی",
+        "تفسیر نتایج PCR، الکتروفورز و سنجش بیان"
+      ],
+      "practiceEn": [
+        "Sequence and regulatory-region analysis",
+        "Predict mutation effects on gene products",
+        "Interpret PCR, electrophoresis, and expression-assay results"
+      ],
+      "capstoneFa": "طراحی یک گردش‌کار آموزشی برای بررسی اثر یک واریانت بر بیان ژن و محصول پروتئینی.",
+      "capstoneEn": "Design a teaching workflow to investigate how a variant may affect gene expression and its protein product.",
+      "assessmentFa": [
+        "تحلیل توالی",
+        "بازسازی مراحل بیان ژن",
+        "تفسیر داده‌های آزمایشگاهی"
+      ],
+      "assessmentEn": [
+        "Sequence analysis",
+        "Gene-expression process reconstruction",
+        "Laboratory-data interpretation"
+      ],
+      "completionFa": "توانایی توضیح جریان اطلاعات، تحلیل داده‌های مولکولی و استدلال درباره اثر تغییرات ژنتیکی.",
+      "completionEn": "Explain information flow, analyze molecular data, and reason about the effects of genetic changes.",
+      "referenceBookIds": [
+        "alberts",
+        "lodish",
+        "gene",
+        "lewins"
+      ]
+    },
+    {
+      "id": "genetics-genomics",
+      "facultyId": "gen",
+      "fa": "دانشکده ژنتیک و ژنومیک",
+      "en": "Genetics and genomics pathway",
+      "statusFa": "چارچوب طراحی‌شده · محتوای در دست تألیف",
+      "statusEn": "Blueprint defined · content in authoring",
+      "active": false,
+      "descFa": "پیوند ژنتیک کلاسیک، ژنتیک مولکولی، تنوع ژنتیکی، ژنومیک و تفسیر واریانت.",
+      "descEn": "Connect classical and molecular genetics with genetic variation, genomics, and variant interpretation.",
+      "prerequisitesFa": [
+        "زیست‌شناسی مولکولی مقدماتی",
+        "احتمال و آمار پایه"
+      ],
+      "prerequisitesEn": [
+        "Introductory molecular biology",
+        "Basic probability and statistics"
+      ],
+      "phasesFa": [
+        "قوانین وراثت و نقشه‌یابی ژنتیکی",
+        "ساختار ژنوم و تنوع ژنتیکی",
+        "فناوری‌های تعیین توالی و تحلیل داده ژنومی",
+        "تفسیر واریانت و ژنتیک جمعیت"
+      ],
+      "phasesEn": [
+        "Inheritance laws and genetic mapping",
+        "Genome structure and genetic variation",
+        "Sequencing technologies and genomic data analysis",
+        "Variant interpretation and population genetics"
+      ],
+      "modulesFa": [
+        "وراثت مندلی، پیوستگی و نوترکیبی",
+        "SNP، CNV، واریانت‌های ساختاری و هاپلوتیپ",
+        "NGS، پوشش، کیفیت و خطاهای توالی‌یابی",
+        "فراوانی آللی، تعادل هاردی–واینبرگ و تفسیر بالینی محتاطانه"
+      ],
+      "modulesEn": [
+        "Mendelian inheritance, linkage, and recombination",
+        "SNPs, CNVs, structural variants, and haplotypes",
+        "NGS, coverage, quality, and sequencing errors",
+        "Allele frequencies, Hardy–Weinberg equilibrium, and cautious clinical interpretation"
+      ],
+      "practiceFa": [
+        "حل شجره‌نامه",
+        "محاسبه فراوانی آللی",
+        "ارزیابی کیفیت واریانت و محدودیت داده"
+      ],
+      "practiceEn": [
+        "Pedigree problem solving",
+        "Allele-frequency calculations",
+        "Variant-quality assessment and data-limit analysis"
+      ],
+      "capstoneFa": "تحلیل یک مجموعه داده ژنومی آموزشی و ارائه گزارش واریانت با تفکیک شواهد، عدم قطعیت و محدودیت‌ها.",
+      "capstoneEn": "Analyze a teaching genomic dataset and produce a variant report separating evidence, uncertainty, and limitations.",
+      "assessmentFa": [
+        "مسائل وراثت و نقشه‌یابی",
+        "تحلیل داده توالی‌یابی",
+        "گزارش تفسیر واریانت"
+      ],
+      "assessmentEn": [
+        "Inheritance and mapping problems",
+        "Sequencing-data analysis",
+        "Variant-interpretation report"
+      ],
+      "completionFa": "عبور از آزمون‌های وراثت و ژنومیک، ارائه تحلیل بازتولیدپذیر و توضیح محدودیت تفسیر.",
+      "completionEn": "Pass inheritance and genomics assessments, provide a reproducible analysis, and explain interpretation limits.",
+      "referenceBookIds": [
+        "griffiths",
+        "genomes",
+        "lewins",
+        "gene"
+      ]
+    },
+    {
+      "id": "bioinformatics",
+      "facultyId": "bioinfo",
+      "fa": "دانشکده بیوانفورماتیک",
+      "en": "Bioinformatics pathway",
+      "statusFa": "چارچوب طراحی‌شده · محتوای در دست تألیف",
+      "statusEn": "Blueprint defined · content in authoring",
+      "active": false,
+      "descFa": "آموزش تحلیل محاسباتی توالی، پایگاه‌های داده زیستی، هم‌ترازی، فیلوژنی، اُمیکس و بازتولیدپذیری.",
+      "descEn": "Learn computational analysis of sequences, biological databases, alignment, phylogeny, omics, and reproducibility.",
+      "prerequisitesFa": [
+        "زیست‌شناسی مولکولی و ژنتیک پایه",
+        "آمار مقدماتی و مبانی برنامه‌نویسی"
+      ],
+      "prerequisitesEn": [
+        "Foundational molecular biology and genetics",
+        "Introductory statistics and programming"
+      ],
+      "phasesFa": [
+        "داده زیستی، فرمت‌ها و پایگاه‌های داده",
+        "هم‌ترازی توالی و جست‌وجوی شباهت",
+        "فیلوژنی، ژنومیک و تحلیل اُمیکس",
+        "بازتولیدپذیری، کنترل کیفیت و گزارش"
+      ],
+      "phasesEn": [
+        "Biological data, formats, and databases",
+        "Sequence alignment and similarity searching",
+        "Phylogeny, genomics, and omics analysis",
+        "Reproducibility, quality control, and reporting"
+      ],
+      "modulesFa": [
+        "FASTA، FASTQ، GFF و فراداده",
+        "BLAST و هم‌ترازی چندتوالی",
+        "درخت فیلوژنتیک و تحلیل بیان ژن",
+        "کنترل کیفیت، نسخه‌بندی و گزارش قابل بازتولید"
+      ],
+      "modulesEn": [
+        "FASTA, FASTQ, GFF, and metadata",
+        "BLAST and multiple-sequence alignment",
+        "Phylogenetic trees and gene-expression analysis",
+        "Quality control, versioning, and reproducible reports"
+      ],
+      "practiceFa": [
+        "تمرین خط فرمان و مدیریت فایل",
+        "تحلیل توالی با داده نمونه",
+        "ساخت گردش‌کار قابل تکرار"
+      ],
+      "practiceEn": [
+        "Command-line and file-management exercises",
+        "Sequence analysis with sample data",
+        "Build a reproducible workflow"
+      ],
+      "capstoneFa": "تحلیل یک مجموعه توالی عمومی یا داده آموزشی، همراه با ثبت نسخه ابزارها، پارامترها و محدودیت‌ها.",
+      "capstoneEn": "Analyze a public sequence set or teaching dataset while recording tool versions, parameters, and limitations.",
+      "assessmentFa": [
+        "آزمون فرمت و پایگاه داده",
+        "تمرین عملی تحلیل توالی",
+        "ممیزی بازتولیدپذیری"
+      ],
+      "assessmentEn": [
+        "Data-format and database assessment",
+        "Practical sequence-analysis task",
+        "Reproducibility audit"
+      ],
+      "completionFa": "تحویل تحلیل قابل بازتولید، مستند و بدون ادعای فراتر از داده.",
+      "completionEn": "Deliver a documented, reproducible analysis with conclusions bounded by the data.",
+      "referenceBookIds": [
+        "genomes",
+        "gene",
+        "lewins",
+        "alberts"
+      ]
+    },
+    {
+      "id": "structural-biology",
+      "facultyId": "structural",
+      "fa": "دانشکده زیست‌شناسی ساختاری",
+      "en": "Structural biology pathway",
+      "statusFa": "چارچوب طراحی‌شده · محتوای در دست تألیف",
+      "statusEn": "Blueprint defined · content in authoring",
+      "active": false,
+      "descFa": "رابطه ساختار سه‌بعدی و عملکرد زیست‌مولکول‌ها، روش‌های تعیین ساختار و محدودیت مدل‌ها.",
+      "descEn": "Explore how three-dimensional biomolecular structure relates to function, how structures are determined, and where models are limited.",
+      "prerequisitesFa": [
+        "بیوشیمی و شیمی آلی مقدماتی",
+        "مبانی پیوندهای غیرکووالانسی"
+      ],
+      "prerequisitesEn": [
+        "Introductory biochemistry and organic chemistry",
+        "Foundations of noncovalent interactions"
+      ],
+      "phasesFa": [
+        "هندسه مولکولی و برهم‌کنش‌های غیرکووالانسی",
+        "ساختار پروتئین و اسید نوکلئیک",
+        "روش‌های ساختاری و کیفیت داده",
+        "رابطه ساختار، پویایی و عملکرد"
+      ],
+      "phasesEn": [
+        "Molecular geometry and noncovalent interactions",
+        "Protein and nucleic-acid structure",
+        "Structural methods and data quality",
+        "Structure, dynamics, and function"
+      ],
+      "modulesFa": [
+        "ساختار اولیه تا چهارم پروتئین",
+        "بلورنگاری پرتو X، NMR و cryo-EM در سطح مفهومی",
+        "رزولوشن، مدل‌سازی و اعتبارسنجی ساختار",
+        "جایگاه اتصال، تغییر شکل و پویایی مولکولی"
+      ],
+      "modulesEn": [
+        "Primary through quaternary protein structure",
+        "Conceptual foundations of X-ray crystallography, NMR, and cryo-EM",
+        "Resolution, modeling, and structural validation",
+        "Binding sites, conformational change, and molecular dynamics"
+      ],
+      "practiceFa": [
+        "خواندن ساختارهای سه‌بعدی منتشرشده",
+        "مقایسه ساختار و توالی",
+        "تحلیل محدودیت رزولوشن و مدل"
+      ],
+      "practiceEn": [
+        "Inspect published three-dimensional structures",
+        "Compare structure and sequence",
+        "Analyze resolution and model limitations"
+      ],
+      "capstoneFa": "مقایسه دو ساختار زیستی معتبر و ارائه استدلال ساختار–عملکرد با ذکر محدودیت شواهد.",
+      "capstoneEn": "Compare two validated biological structures and present a structure–function argument with evidence limitations.",
+      "assessmentFa": [
+        "سنجش مفاهیم ساختاری",
+        "تفسیر تصویر و داده ساختاری",
+        "گزارش ساختار–عملکرد"
+      ],
+      "assessmentEn": [
+        "Structural-concept assessment",
+        "Structural image and data interpretation",
+        "Structure–function report"
+      ],
+      "completionFa": "تفسیر انتقادی ساختارها و توضیح رابطه ساختار–عملکرد بدون تعبیر قطعی مدل.",
+      "completionEn": "Critically interpret structures and explain structure–function relationships without treating models as absolute truth.",
+      "referenceBookIds": [
+        "lehninger",
+        "berg-stryer",
+        "alberts",
+        "lodish"
+      ]
+    },
+    {
+      "id": "biotechnology",
+      "facultyId": "biotech",
+      "fa": "دانشکده زیست‌فناوری",
+      "en": "Biotechnology pathway",
+      "statusFa": "چارچوب طراحی‌شده · محتوای در دست تألیف",
+      "statusEn": "Blueprint defined · content in authoring",
+      "active": false,
+      "descFa": "کاربرد اصول مولکولی و سلولی در طراحی، تولید، کنترل کیفیت و ارزیابی محصولات زیستی.",
+      "descEn": "Apply molecular and cellular principles to the design, production, quality control, and evaluation of biological products.",
+      "prerequisitesFa": [
+        "بیوشیمی و زیست‌شناسی مولکولی",
+        "مبانی ایمنی و روش‌های آزمایشگاهی"
+      ],
+      "prerequisitesEn": [
+        "Biochemistry and molecular biology",
+        "Laboratory methods and safety foundations"
+      ],
+      "phasesFa": [
+        "ابزارهای DNA نوترکیب و طراحی سازه",
+        "بیان پروتئین و سامانه‌های میزبان",
+        "فرایندهای پایین‌دستی و کنترل کیفیت",
+        "زیست‌فرایند، مقیاس‌افزایی و ارزیابی محصول"
+      ],
+      "phasesEn": [
+        "Recombinant-DNA tools and construct design",
+        "Protein expression and host systems",
+        "Downstream processing and quality control",
+        "Bioprocessing, scale-up, and product evaluation"
+      ],
+      "modulesFa": [
+        "کلونینگ، وکتور و طراحی سازه",
+        "بیان در باکتری، مخمر و سلول پستاندار",
+        "خالص‌سازی، خلوص، هویت و فعالیت محصول",
+        "اعتبارسنجی روش، کنترل فرایند و مستندسازی"
+      ],
+      "modulesEn": [
+        "Cloning, vectors, and construct design",
+        "Expression in bacterial, yeast, and mammalian systems",
+        "Purification, product identity, purity, and activity",
+        "Method validation, process control, and documentation"
+      ],
+      "practiceFa": [
+        "طراحی نقشه سازه ژنتیکی",
+        "تحلیل داده خالص‌سازی و بازده",
+        "ارزیابی انحراف فرایند و کنترل کیفیت"
+      ],
+      "practiceEn": [
+        "Design a genetic-construct map",
+        "Analyze purification and yield data",
+        "Evaluate process deviations and quality controls"
+      ],
+      "capstoneFa": "طراحی مفهومی یک گردش‌کار تولید پروتئین نوترکیب با نقاط کنترل کیفیت و معیارهای پذیرش.",
+      "capstoneEn": "Conceptually design a recombinant-protein production workflow with quality-control points and acceptance criteria.",
+      "assessmentFa": [
+        "مسائل طراحی سازه",
+        "تحلیل داده تولید و خالص‌سازی",
+        "ارائه پروژه فرایندی"
+      ],
+      "assessmentEn": [
+        "Construct-design problems",
+        "Production and purification data analysis",
+        "Process-design project presentation"
+      ],
+      "completionFa": "توجیه انتخاب میزبان و روش، تحلیل داده فرایندی و تعریف کنترل‌های کیفیت و ایمنی.",
+      "completionEn": "Justify host and method choices, analyze process data, and define quality and safety controls.",
+      "referenceBookIds": [
+        "alberts",
+        "lodish",
+        "lehninger",
+        "tietz"
+      ]
+    },
+    {
+      "id": "immunology",
+      "facultyId": "immunology",
+      "fa": "دانشکده ایمنی‌شناسی",
+      "en": "Immunology pathway",
+      "statusFa": "چارچوب طراحی‌شده · محتوای در دست تألیف",
+      "statusEn": "Blueprint defined · content in authoring",
+      "active": false,
+      "descFa": "از شناسایی پاتوژن تا ایمنی ذاتی و اکتسابی، ارائه آنتی‌ژن، فعال‌سازی لنفوسیت و حافظه ایمنی.",
+      "descEn": "From pathogen recognition through innate and adaptive immunity, antigen presentation, lymphocyte activation, and immune memory.",
+      "prerequisitesFa": [
+        "زیست‌شناسی سلولی و بیوشیمی",
+        "مبانی ژنتیک و فیزیولوژی"
+      ],
+      "prerequisitesEn": [
+        "Cell biology and biochemistry",
+        "Genetics and physiology foundations"
+      ],
+      "phasesFa": [
+        "اجزای سیستم ایمنی و شناسایی خطر",
+        "ایمنی ذاتی، التهاب و مکمل",
+        "ارائه آنتی‌ژن و پاسخ لنفوسیتی",
+        "حافظه، تحمل، واکسن و اختلالات ایمنی"
+      ],
+      "phasesEn": [
+        "Immune components and danger recognition",
+        "Innate immunity, inflammation, and complement",
+        "Antigen presentation and lymphocyte responses",
+        "Memory, tolerance, vaccines, and immune disorders"
+      ],
+      "modulesFa": [
+        "گیرنده‌های شناسایی الگو و سیتوکین‌ها",
+        "سلول‌های ارائه‌کننده آنتی‌ژن و MHC",
+        "فعال‌سازی سلول B و T و تولید آنتی‌بادی",
+        "تحمل ایمنی، خودایمنی و ایمنی ضدتومور"
+      ],
+      "modulesEn": [
+        "Pattern-recognition receptors and cytokines",
+        "Antigen-presenting cells and MHC",
+        "B- and T-cell activation and antibody production",
+        "Immune tolerance, autoimmunity, and antitumor immunity"
+      ],
+      "practiceFa": [
+        "ردیابی مسیر پاسخ ایمنی به یک پاتوژن",
+        "تحلیل نمودار فلوسایتومتری آموزشی",
+        "مقایسه پاسخ اولیه و ثانویه"
+      ],
+      "practiceEn": [
+        "Trace an immune response to a pathogen",
+        "Interpret teaching flow-cytometry plots",
+        "Compare primary and secondary responses"
+      ],
+      "capstoneFa": "تحلیل یک سناریوی ایمنی‌شناختی با تفکیک مکانیسم‌های ذاتی، اکتسابی و عدم قطعیت داده.",
+      "capstoneEn": "Analyze an immunology case by separating innate and adaptive mechanisms and stating data uncertainty.",
+      "assessmentFa": [
+        "بازسازی مسیر ایمنی",
+        "تفسیر داده سلولی و آنتی‌بادی",
+        "تحلیل سناریو"
+      ],
+      "assessmentEn": [
+        "Immune-pathway reconstruction",
+        "Cellular and antibody data interpretation",
+        "Case analysis"
+      ],
+      "completionFa": "توضیح هماهنگ پاسخ ذاتی و اکتسابی، تفسیر شواهد و تشخیص محدودیت استنباط.",
+      "completionEn": "Explain coordinated innate and adaptive responses, interpret evidence, and identify inference limits.",
+      "referenceBookIds": [
+        "janeway",
+        "alberts",
+        "harper",
+        "robbins"
+      ]
+    },
+    {
+      "id": "molecular-oncology",
+      "facultyId": "oncology",
+      "fa": "دانشکده سرطان‌شناسی مولکولی",
+      "en": "Molecular oncology pathway",
+      "statusFa": "چارچوب طراحی‌شده · محتوای در دست تألیف",
+      "statusEn": "Blueprint defined · content in authoring",
+      "active": false,
+      "descFa": "تحلیل تغییرات ژنتیکی و اپی‌ژنتیکی، مسیرهای پیام‌رسانی، چرخه سلولی، ریزمحیط تومور و زیست‌نشانگرها.",
+      "descEn": "Analyze genetic and epigenetic alterations, signaling pathways, cell-cycle control, tumor microenvironment, and biomarkers.",
+      "prerequisitesFa": [
+        "زیست‌شناسی سلولی و مولکولی",
+        "ژنتیک و بیوشیمی مقدماتی"
+      ],
+      "prerequisitesEn": [
+        "Cell and molecular biology",
+        "Introductory genetics and biochemistry"
+      ],
+      "phasesFa": [
+        "مبانی زیستی سرطان و تکامل کلونال",
+        "انکوژن‌ها، سرکوبگرهای تومور و ترمیم DNA",
+        "ریز‌محیط تومور، متاستاز و ایمنی",
+        "زیست‌نشانگرها و منطق درمان هدفمند"
+      ],
+      "phasesEn": [
+        "Cancer biology and clonal evolution",
+        "Oncogenes, tumor suppressors, and DNA repair",
+        "Tumor microenvironment, metastasis, and immunity",
+        "Biomarkers and the rationale of targeted therapy"
+      ],
+      "modulesFa": [
+        "چرخه سلولی، آپوپتوز و پیری سلولی",
+        "جهش، ناپایداری ژنومی و اپی‌ژنتیک",
+        "رگ‌زایی، تهاجم و متاستاز",
+        "زیست‌نشانگرهای تشخیصی و پیش‌بینی‌کننده"
+      ],
+      "modulesEn": [
+        "Cell cycle, apoptosis, and senescence",
+        "Mutation, genomic instability, and epigenetics",
+        "Angiogenesis, invasion, and metastasis",
+        "Diagnostic and predictive biomarkers"
+      ],
+      "practiceFa": [
+        "تحلیل مسیر پیام‌رسانی توموری",
+        "تفسیر داده واریانت و بیان ژن",
+        "مقایسه زیست‌نشانگر تشخیصی و پیش‌بینی‌کننده"
+      ],
+      "practiceEn": [
+        "Analyze tumor-signaling pathways",
+        "Interpret variant and gene-expression data",
+        "Compare diagnostic and predictive biomarkers"
+      ],
+      "capstoneFa": "تحلیل آموزشی یک پروفایل مولکولی تومور و پیشنهاد فرضیه‌های پژوهشی، بدون توصیه درمانی فردی.",
+      "capstoneEn": "Analyze a teaching tumor molecular profile and propose research hypotheses without making individual treatment recommendations.",
+      "assessmentFa": [
+        "تحلیل مکانیسم سرطان",
+        "تفسیر داده اُمیکس",
+        "گزارش فرضیه و محدودیت"
+      ],
+      "assessmentEn": [
+        "Cancer-mechanism analysis",
+        "Omics-data interpretation",
+        "Hypothesis and limitations report"
+      ],
+      "completionFa": "استدلال چندمرحله‌ای درباره سرطان، ارزیابی کیفیت شواهد و تفکیک فرضیه از کاربرد بالینی.",
+      "completionEn": "Demonstrate multistep cancer reasoning, evaluate evidence quality, and distinguish hypotheses from clinical application.",
+      "referenceBookIds": [
+        "robbins",
+        "alberts",
+        "lodish",
+        "harper"
+      ]
+    },
+    {
+      "id": "pharmacology-drug-discovery",
+      "facultyId": "pharmacology",
+      "fa": "دانشکده داروشناسی و کشف دارو",
+      "en": "Pharmacology and drug discovery pathway",
+      "statusFa": "چارچوب طراحی‌شده · محتوای در دست تألیف",
+      "statusEn": "Blueprint defined · content in authoring",
+      "active": false,
+      "descFa": "پیوند هدف مولکولی، برهم‌کنش دارو–هدف، فارماکودینامیک، فارماکوکینتیک، ایمنی و ارزیابی پیش‌بالینی.",
+      "descEn": "Connect molecular targets and drug–target interactions with pharmacodynamics, pharmacokinetics, safety, and preclinical evaluation.",
+      "prerequisitesFa": [
+        "بیوشیمی و فیزیولوژی پایه",
+        "آمار و طراحی آزمایش مقدماتی"
+      ],
+      "prerequisitesEn": [
+        "Foundational biochemistry and physiology",
+        "Introductory statistics and experimental design"
+      ],
+      "phasesFa": [
+        "اهداف دارویی و شناسایی hit و lead",
+        "برهم‌کنش دارو–هدف و فارماکودینامیک",
+        "جذب، توزیع، متابولیسم و دفع",
+        "ایمنی، توسعه پیش‌بالینی و شواهد بالینی"
+      ],
+      "phasesEn": [
+        "Drug targets and hit-to-lead discovery",
+        "Drug–target interaction and pharmacodynamics",
+        "Absorption, distribution, metabolism, and excretion",
+        "Safety, preclinical development, and clinical evidence"
+      ],
+      "modulesFa": [
+        "گیرنده، آنزیم و مهارکننده",
+        "قدرت، اثربخشی و رابطه دوز–پاسخ",
+        "متابولیسم دارو و تداخل‌ها",
+        "سمیت، پنجره درمانی و طراحی مطالعه"
+      ],
+      "modulesEn": [
+        "Receptors, enzymes, and inhibitors",
+        "Potency, efficacy, and dose–response relationships",
+        "Drug metabolism and interactions",
+        "Toxicity, therapeutic window, and study design"
+      ],
+      "practiceFa": [
+        "تحلیل منحنی دوز–پاسخ",
+        "محاسبه پارامترهای فارماکوکینتیک آموزشی",
+        "ارزیابی کیفیت شواهد پیش‌بالینی"
+      ],
+      "practiceEn": [
+        "Dose–response curve analysis",
+        "Teaching pharmacokinetic calculations",
+        "Preclinical evidence-quality appraisal"
+      ],
+      "capstoneFa": "ارائه یک پرونده فرضی کشف دارو با هدف، شواهد اتصال، فعالیت، ADME، ایمنی و نقاط توقف توسعه.",
+      "capstoneEn": "Prepare a hypothetical drug-discovery dossier covering target, binding evidence, activity, ADME, safety, and development stop/go criteria.",
+      "assessmentFa": [
+        "محاسبات فارماکولوژی",
+        "تفسیر منحنی و داده",
+        "ارزیابی انتقادی پرونده توسعه"
+      ],
+      "assessmentEn": [
+        "Pharmacology calculations",
+        "Curve and data interpretation",
+        "Critical appraisal of a development dossier"
+      ],
+      "completionFa": "تفسیر داده‌های فارماکولوژیک و تشخیص محدودیت انتقال نتایج پیش‌بالینی به انسان.",
+      "completionEn": "Interpret pharmacology data and identify limits in translating preclinical results to humans.",
+      "referenceBookIds": [
+        "lehninger",
+        "harper",
+        "marks",
+        "robbins"
+      ]
+    },
+    {
+      "id": "computational-biology",
+      "facultyId": "computational",
+      "fa": "دانشکده زیست‌شناسی محاسباتی",
+      "en": "Computational biology pathway",
+      "statusFa": "چارچوب طراحی‌شده · محتوای در دست تألیف",
+      "statusEn": "Blueprint defined · content in authoring",
+      "active": false,
+      "descFa": "مدل‌سازی کمی سامانه‌های زیستی، تحلیل شبکه، شبیه‌سازی، استنباط آماری و اعتبارسنجی مدل.",
+      "descEn": "Quantitatively model biological systems through network analysis, simulation, statistical inference, and model validation.",
+      "prerequisitesFa": [
+        "آمار و جبر خطی مقدماتی",
+        "زیست‌شناسی مولکولی و برنامه‌نویسی پایه"
+      ],
+      "prerequisitesEn": [
+        "Introductory statistics and linear algebra",
+        "Molecular biology and basic programming"
+      ],
+      "phasesFa": [
+        "مبانی مدل‌سازی و داده زیستی",
+        "مدل‌های آماری و احتمالاتی",
+        "شبکه‌های زیستی و پویایی سامانه",
+        "اعتبارسنجی، عدم قطعیت و بازتولیدپذیری"
+      ],
+      "phasesEn": [
+        "Modeling foundations and biological data",
+        "Statistical and probabilistic models",
+        "Biological networks and system dynamics",
+        "Validation, uncertainty, and reproducibility"
+      ],
+      "modulesFa": [
+        "مدل خطی، رگرسیون و آزمون فرض",
+        "شبکه تنظیم ژن و شبکه برهم‌کنش پروتئین",
+        "مدل‌های ODE و تحلیل حساسیت",
+        "اعتبارسنجی متقاطع، overfitting و تحلیل خطا"
+      ],
+      "modulesEn": [
+        "Linear models, regression, and hypothesis testing",
+        "Gene-regulatory and protein-interaction networks",
+        "ODE models and sensitivity analysis",
+        "Cross-validation, overfitting, and error analysis"
+      ],
+      "practiceFa": [
+        "تحلیل داده نمونه با کد",
+        "شبیه‌سازی یک مسیر زیستی ساده",
+        "مقایسه پیش‌بینی مدل با داده"
+      ],
+      "practiceEn": [
+        "Code-based analysis of sample data",
+        "Simulate a simple biological pathway",
+        "Compare model predictions with data"
+      ],
+      "capstoneFa": "ساخت مدل قابل بازتولید برای یک سامانه زیستی کوچک و گزارش فرض‌ها، پارامترها و عدم قطعیت.",
+      "capstoneEn": "Build a reproducible model of a small biological system and report assumptions, parameters, and uncertainty.",
+      "assessmentFa": [
+        "مسائل آماری و محاسباتی",
+        "تحلیل شبکه یا شبیه‌سازی",
+        "دفاع از اعتبار مدل"
+      ],
+      "assessmentEn": [
+        "Statistical and computational problems",
+        "Network analysis or simulation",
+        "Model-validation defense"
+      ],
+      "completionFa": "ارائه کد و گزارش بازتولیدپذیر، ارزیابی خطا و توضیح محدوده اعتبار مدل.",
+      "completionEn": "Provide reproducible code and reporting, evaluate error, and explain the model's domain of validity.",
+      "referenceBookIds": [
+        "genomes",
+        "alberts",
+        "lehninger",
+        "tietz"
+      ]
+    },
+    {
+      "id": "research-literacy",
+      "facultyId": "research",
+      "fa": "مسیر سواد پژوهش و روش تحقیق",
+      "en": "Research literacy and methods pathway",
+      "statusFa": "چارچوب طراحی‌شده · محتوای در دست تألیف",
+      "statusEn": "Blueprint defined · content in authoring",
+      "active": false,
+      "descFa": "از صورت‌بندی پرسش تا جست‌وجوی منابع، طراحی مطالعه، آمار، ارزیابی سوگیری و گزارش شفاف شواهد.",
+      "descEn": "From research-question formulation through literature search, study design, statistics, bias appraisal, and transparent evidence reporting.",
+      "prerequisitesFa": [
+        "آشنایی با یک حوزه علوم زیستی",
+        "ریاضیات و آمار مقدماتی"
+      ],
+      "prerequisitesEn": [
+        "Familiarity with a life-science domain",
+        "Introductory mathematics and statistics"
+      ],
+      "phasesFa": [
+        "پرسش، فرضیه و طراحی مطالعه",
+        "جست‌وجوی نظام‌مند و مدیریت منابع",
+        "روش‌شناسی، آمار و سوگیری",
+        "تفسیر، گزارش و بازتولیدپذیری"
+      ],
+      "phasesEn": [
+        "Questions, hypotheses, and study design",
+        "Systematic searching and reference management",
+        "Methods, statistics, and bias",
+        "Interpretation, reporting, and reproducibility"
+      ],
+      "modulesFa": [
+        "PICO/PECO، متغیر و پیامد",
+        "پایگاه‌های ادبیات و راهبرد جست‌وجو",
+        "اندازه اثر، فاصله اطمینان و سوگیری",
+        "شفافیت، داده و گزارش علمی"
+      ],
+      "modulesEn": [
+        "PICO/PECO, variables, and outcomes",
+        "Literature databases and search strategies",
+        "Effect sizes, confidence intervals, and bias",
+        "Transparency, data, and scientific reporting"
+      ],
+      "practiceFa": [
+        "ساخت راهبرد جست‌وجو",
+        "نقد ساختارمند یک مقاله",
+        "بازتحلیل یک مجموعه داده کوچک"
+      ],
+      "practiceEn": [
+        "Build a search strategy",
+        "Critically appraise a paper",
+        "Reanalyze a small dataset"
+      ],
+      "capstoneFa": "تهیه پروتکل کوتاه پژوهشی شامل پرسش، روش، تحلیل، محدودیت‌ها و برنامه اشتراک‌گذاری داده.",
+      "capstoneEn": "Prepare a concise research protocol covering question, methods, analysis, limitations, and a data-sharing plan.",
+      "assessmentFa": [
+        "آزمون سواد شواهد",
+        "نقد مقاله با روبریک",
+        "ارائه پروتکل و برنامه تحلیل"
+      ],
+      "assessmentEn": [
+        "Evidence-literacy assessment",
+        "Rubric-based paper appraisal",
+        "Protocol and analysis-plan presentation"
+      ],
+      "completionFa": "پروتکل قابل ارزیابی، جست‌وجوی قابل تکرار و نقدی که سوگیری و عدم قطعیت را آشکار کند.",
+      "completionEn": "Produce an assessable protocol, reproducible search, and critique that makes bias and uncertainty explicit.",
+      "referenceBookIds": [
+        "tietz",
+        "lehninger",
+        "harper",
+        "griffiths"
+      ]
+    }
+  ]
+}
