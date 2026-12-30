@@ -47,3 +47,17 @@ test("progress backup export downloads a portable JSON file", async ({ page }) =
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("bioacademy-progress-backup.json");
 });
+
+test("topic search provides a truthful empty state", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("textbox", { name: /جست‌وجوی درس/ }).fill("موضوع ناموجود");
+  await expect(page.getByText("مبحثی با این عبارت پیدا نشد.")).toBeVisible();
+});
+
+test("research radar clearly distinguishes planned integrations from live retrieval", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /رصد پژوهش/ }).click();
+  await expect(page.getByText("اتصال زنده هنوز فعال نشده است")).toBeVisible();
+  await expect(page.getByText(/دریافت زنده مقاله، کش و زمان‌بندی به مرحله پیاده‌سازی بعدی تعلق دارد/)).toBeVisible();
+});
