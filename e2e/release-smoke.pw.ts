@@ -186,27 +186,30 @@ test("privacy center reports local storage and deletes only BioAcademy records",
     }));
     localStorage.setItem("bioacademy.research-radar.cache.v1", JSON.stringify({topic: {at: Date.now(), works: []}}));
     localStorage.setItem("bioacademy.research-radar.last-request.v1", String(Date.now()));
+    localStorage.setItem("bioacademy.scientific-review.v1", JSON.stringify([{lessonId: "lehninger-01"}]));
     localStorage.setItem("unrelated.preference", "preserve-me");
   });
   await page.goto("/");
   await page.getByRole("navigation", { name: "ناوبری اصلی" })
     .getByRole("button", { name: /حریم خصوصی و داده‌ها/ }).click();
   await expect(page.getByRole("heading", { name: "داده‌های یادگیری تو" })).toBeVisible();
-  await expect(page.getByText("۴", { exact: true })).toBeVisible();
+  await expect(page.getByText("۵", { exact: true })).toBeVisible();
   page.on("dialog", dialog => dialog.accept());
   await page.getByRole("button", { name: "حذف داده‌های یادگیری محلی" }).click();
-  await expect(page.getByRole("status")).toContainText("۴ رکورد");
+  await expect(page.getByRole("status")).toContainText("۵ رکورد");
   const remaining = await page.evaluate(() => ({
     progress: localStorage.getItem("bioacademy.progress.v1"),
     locale: localStorage.getItem("bioacademy.locale.v1"),
     researchCache: localStorage.getItem("bioacademy.research-radar.cache.v1"),
     researchCooldown: localStorage.getItem("bioacademy.research-radar.last-request.v1"),
+    scientificReview: localStorage.getItem("bioacademy.scientific-review.v1"),
     unrelated: localStorage.getItem("unrelated.preference"),
   }));
   expect(remaining.progress).toBeNull();
   expect(remaining.locale).toBeNull();
   expect(remaining.researchCache).toBeNull();
   expect(remaining.researchCooldown).toBeNull();
+  expect(remaining.scientificReview).toBeNull();
   expect(remaining.unrelated).toBe("preserve-me");
 });
 
