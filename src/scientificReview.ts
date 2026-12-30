@@ -278,6 +278,7 @@ export function validateScientificReview(value: unknown): value is ScientificRev
   if (!value || typeof value !== "object") return false;
   const record = value as Partial<ScientificReviewRecord>;
   if (!nonEmpty(record.lessonId) || typeof record.revision !== "number" || !Number.isInteger(record.revision) || record.revision < 1) return false;
+  const currentRevision = record.revision;
   if (!["draft", "ready-for-review", "in-review", "revision-requested", "approved"].includes(record.status ?? "")) return false;
   if (!record.dimensions || !REVIEW_DIMENSIONS.every((key) => ["pending", "pass", "issue"].includes(record.dimensions?.[key] ?? ""))) return false;
   if (!Array.isArray(record.evidence) || !Array.isArray(record.issues) || !Array.isArray(record.events)) return false;
@@ -289,7 +290,7 @@ export function validateScientificReview(value: unknown): value is ScientificRev
   if (new Set(record.issues.map((item) => item.id)).size !== record.issues.length) return false;
   const eventTypes = ["prepared", "submitted", "review-started", "dimension-updated", "issue-raised", "issue-resolved", "revision-requested", "approved"];
   if (!record.events.every((item) => item && nonEmpty(item.id) && nonEmpty(item.actor) && validDate(item.at)
-    && Number.isInteger(item.revision) && item.revision >= 1 && item.revision <= record.revision
+    && Number.isInteger(item.revision) && item.revision >= 1 && item.revision <= currentRevision
     && eventTypes.includes(item.type)
     && (item.dimension === undefined || REVIEW_DIMENSIONS.includes(item.dimension))
     && (item.value === undefined || ["pending", "pass", "issue"].includes(item.value)))) return false;
