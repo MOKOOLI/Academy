@@ -1,16 +1,28 @@
-import {useI18n} from "../i18n";
-import {formatLocalizedNumber} from "../dashboardNavigation";
+import{useI18n}from"../i18n";import{formatLocalizedNumber}from"../dashboardNavigation";import pathwayData from "../../data/learning_pathways.json";import booksCatalog from "../../data/books.json";
 type Props={onOpenLibrary:()=>void};
-export const learningPathCatalog=[
- {id:"biochem-core",fa:"مسیر جامع بیوشیمی",en:"Biochemistry core pathway",statusFa:"فعال · پیش‌نویس‌های آموزشی",statusEn:"Active · lesson drafts",lengthFa:"۲۸ فصل",lengthEn:"28 chapters",descFa:"مسیر پیوسته از بنیادهای شیمیایی حیات تا متابولیسم یکپارچه و اطلاعات ژنتیکی.",descEn:"A connected route from the chemical foundations of life through integrated metabolism and genetic information.",phasesFa:["مبانی، آب و زیست‌مولکول‌ها","ساختار و عملکرد پروتئین، آنزیم‌ها","انرژی، مسیرهای متابولیک و تنظیم","پیام‌رسانی و اطلاعات ژنتیکی"],phasesEn:["Foundations, water, and biomolecules","Protein structure, function, and enzymes","Energy, metabolic pathways, and regulation","Signaling and genetic information"],active:true},
- {id:"research-literacy",fa:"سواد پژوهش در علوم زیستی",en:"Research literacy for life sciences",statusFa:"در نقشه راه",statusEn:"On the roadmap",lengthFa:"در حال طراحی",lengthEn:"In design",descFa:"از پرسش پژوهشی و ارزیابی مقاله تا تفسیر شواهد، آمار و محدودیت‌های استنباط.",descEn:"From research questions and paper appraisal to evidence interpretation, statistics, and limits of inference.",phasesFa:["ساخت پرسش و فرضیه","جست‌وجو و ارزیابی منابع","روش‌شناسی و تحلیل شواهد","تفسیر، بازتولیدپذیری و عدم قطعیت"],phasesEn:["Question and hypothesis design","Searching and appraising sources","Methods and evidence analysis","Interpretation, reproducibility, and uncertainty"],active:false},
- {id:"cell-molecular",fa:"سلول و زیست‌شناسی مولکولی",en:"Cell and molecular biology",statusFa:"در حال آماده‌سازی",statusEn:"In preparation",lengthFa:"۳۸ فصل پیشنهادی",lengthEn:"38 suggested chapters",descFa:"مسیر آینده برای اتصال ساختار سلولی، ژنوم، تنظیم بیان ژن و عملکرد سلول.",descEn:"A future pathway connecting cell structure, genomes, gene regulation, and cellular function.",phasesFa:["معماری و غشاهای سلولی","اندامک‌ها و انتقال درون‌سلولی","DNA، RNA و بیان ژن","چرخه سلولی و تنظیم"],phasesEn:["Cell architecture and membranes","Organelles and intracellular transport","DNA, RNA, and gene expression","Cell cycle and regulation"],active:false}
-];
+export const learningPathCatalog=pathwayData.pathways;
 export function LearningPathsPage({onOpenLibrary}:Props){
- const {locale}=useI18n();const en=locale==="en";
+ const{locale}=useI18n();const en=locale==="en";
+ const text=(fa:string,english:string)=>en?english:fa;
  return <section className="catalog-view">
-  <div className="section-head"><div><small>{en?"STRUCTURED LEARNING":"یادگیری ساختاریافته"}</small><h3>{en?"Learning pathways":"مسیرهای یادگیری"}</h3></div><span className="catalog-note">{en?"Availability and content maturity are shown explicitly":"وضعیت دسترسی و بلوغ محتوا شفاف نمایش داده می‌شود"}</span></div>
-  <p className="research-intro">{en?"Paths organize learning around prerequisites, conceptual progression, retrieval, and transfer. A planned path is not presented as a released course.":"مسیرها یادگیری را بر اساس پیش‌نیاز، توالی مفهومی، بازیابی و انتقال دانش سازمان می‌دهند. مسیر برنامه‌ریزی‌شده به‌عنوان دوره منتشرشده معرفی نمی‌شود."}</p>
-  <div className="pathway-list">{learningPathCatalog.map(path=><article className="pathway-card" key={path.id}><div className="pathway-heading"><div><small>{en?path.statusEn:path.statusFa}</small><h4>{en?path.en:path.fa}</h4></div><span>{en?path.lengthEn:path.lengthFa}</span></div><p>{en?path.descEn:path.descFa}</p><ol>{(en?path.phasesEn:path.phasesFa).map((phase,i)=><li key={phase}><span>{formatLocalizedNumber(i+1,locale,2)}</span>{phase}</li>)}</ol>{path.active?<button type="button" className="faculty-action" onClick={onOpenLibrary}>{en?"Open chapter library":"ورود به کتابخانه فصل‌ها"} ↗</button>:<div className="faculty-unavailable">{en?"This pathway is not yet available as a complete course.":"این مسیر هنوز به‌صورت یک دوره کامل در دسترس نیست."}</div>}</article>)}</div>
+  <div className="section-head"><div><small>{en?"STRUCTURED LEARNING":"یادگیری ساختاریافته"}</small><h3>{en?"Learning pathways":"مسیرهای یادگیری"}</h3></div><span className="catalog-note">{text("۱۲ چارچوب دوزبانه؛ فقط یک مسیر دارای پیش‌نویس درس است","12 bilingual blueprints; only one pathway currently has lesson drafts")}</span></div>
+  <p className="research-intro">{text("هر چارچوب شامل پیش‌نیاز، فازهای آموزشی، سرفصل‌های درس، تمرین، پروژه، ارزیابی، منابع و معیار پایان است. چارچوب طراحی‌شده به معنی دوره منتشرشده نیست.","Each blueprint defines prerequisites, learning phases, lesson modules, practice, a capstone, assessment, references, and completion criteria. A blueprint is not a released course.")}</p>
+  <div className="pathway-list">{learningPathCatalog.map(path=><article className="pathway-card" key={path.id}>
+   <div className="pathway-heading"><div><small>{en?path.statusEn:path.statusFa}</small><h4>{en?path.en:path.fa}</h4></div><span>{path.chapterDraftCount?text(formatLocalizedNumber(path.chapterDraftCount,locale)+" پیش‌نویس فصل",formatLocalizedNumber(path.chapterDraftCount,locale)+" lesson drafts"):text("چارچوب درسی · در دست تألیف","Curriculum blueprint · authoring pending")}</span></div>
+   <p>{en?path.descEn:path.descFa}</p>
+   <h5>{text("فازهای یادگیری","Learning phases")}</h5><ol>{(en?path.phasesEn:path.phasesFa).map((phase,i)=><li key={phase}><span>{formatLocalizedNumber(i+1,locale,2)}</span>{phase}</li>)}</ol>
+   <details className="pathway-details"><summary>{text("مشاهده طرح اجرایی مسیر","View pathway implementation blueprint")}</summary>
+    <div className="pathway-detail-grid">
+     <section><h5>{text("پیش‌نیازها","Prerequisites")}</h5><ul>{(en?path.prerequisitesEn:path.prerequisitesFa).map(x=><li key={x}>{x}</li>)}</ul></section>
+     <section><h5>{text("سرفصل‌های درسی","Lesson modules")}</h5><ul>{(en?path.modulesEn:path.modulesFa).map(x=><li key={x}>{x}</li>)}</ul></section>
+     <section><h5>{text("تمرین‌ها","Practice")}</h5><ul>{(en?path.practiceEn:path.practiceFa).map(x=><li key={x}>{x}</li>)}</ul></section>
+     <section><h5>{text("ارزیابی","Assessment")}</h5><ul>{(en?path.assessmentEn:path.assessmentFa).map(x=><li key={x}>{x}</li>)}</ul></section>
+     <section><h5>{text("پروژه پایانی","Capstone project")}</h5><p>{en?path.capstoneEn:path.capstoneFa}</p></section>
+     <section><h5>{text("معیار پایان مسیر","Completion criteria")}</h5><p>{en?path.completionEn:path.completionFa}</p></section>
+     <section className="pathway-resources"><h5>{text("منابع مرجع ثبت‌شده","Registered reference sources")}</h5><ul>{path.referenceBookIds.map(id=>{const book=booksCatalog.books.find(x=>x.id===id);return book?<li key={id}>{book.url?<a href={book.url} target="_blank" rel="noreferrer">{book.title}</a>:book.title} · {book.authors.join(", ")} <small>{book.status==="publisher-verified"?text("فراداده ناشر بررسی‌شده","Publisher metadata verified"):text("نیازمند بررسی ویرایش","Edition verification pending")}</small></li>:null;})}</ul><p className="catalog-note">{text("ثبت منبع به معنی دسترسی به متن کامل یا تأیید محتوای درس نیست.","A catalogue entry does not grant full-text access or constitute lesson approval.")}</p></section>
+    </div>
+   </details>
+   {path.active?<button type="button" className="faculty-action" onClick={onOpenLibrary}>{text("ورود به کتابخانه فصل‌ها","Open chapter library")} ↗</button>:<div className="faculty-unavailable">{text("چارچوب آماده است؛ درس‌ها و ارزیابی‌های کامل هنوز منتشر نشده‌اند.","Blueprint is available; complete lessons and assessments are not yet released.")}</div>}
+  </article>)}</div>
  </section>;
 }
