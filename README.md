@@ -43,6 +43,7 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Architecture](docs/ARCHITECTURE.md)
 - [Learning design](docs/LEARNING_ENGINE.md)
 - [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
+- [Scientific review ledger — 28 Lehninger lessons](docs/SCIENTIFIC_REVIEW_LEDGER.md)
 - [Book catalogue](data/books.json)
 - [Chapter registry](data/book_chapters.json)
 - [1,000-task roadmap](docs/ROADMAP_1000.md)
