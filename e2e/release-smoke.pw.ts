@@ -264,3 +264,23 @@ test("protein chemistry chapters expose deep content and bilingual equations", a
   await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
   await expect(page.getByText("Bohr effect", { exact: true }).first()).toBeVisible();
 });
+
+test("carbohydrate and nucleic-acid chapters expose deep bilingual content", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /کتابخانه علمی/ }).click();
+
+  await page.getByRole("button", { name: /Carbohydrates and Glycobiology/ }).click();
+  await expect(page.getByText("قند کاهنده", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("α-anomer ⇌ open-chain form ⇌ β-anomer", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: /Nucleotides and Nucleic Acids/ }).click();
+  await expect(page.getByText("DNAₙ–3′OH + dNTP → DNAₙ₊₁ + PPᵢ", { exact: true })).toBeVisible();
+  await expect(page.getByText("نوکلئوزید", { exact: true }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: /DNA-Based Information Technologies/ }).click();
+  await expect(page.getByText("Nₙ = N₀ × 2ⁿ", { exact: true })).toBeVisible();
+  await page.getByText("English", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
+  await expect(page.getByText("Polymerase chain reaction (PCR)", { exact: true })).toBeVisible();
+});
