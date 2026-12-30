@@ -44,7 +44,7 @@ describe("deep bilingual biosynthesis, hormonal integration, and chromosome less
     expect(biosynthesis.mechanisms[0].titleEn).toContain("purine");
     expect(biosynthesis.mechanisms[1].titleEn).toContain("pyrimidine");
     expect(biosynthesis.equations[2].formula).toContain("NDP");
-    expect(biosynthesis.workedExamples[0].answerEn).toContain("Purines are assembled on PRPP");
+    expect(biosynthesis.workedExamples[0].answerEn).toContain("purines are assembled on PRPP");
     expect(biosynthesis.glossary.some(item => item.termEn === "5-Phosphoribosyl-1-pyrophosphate (PRPP)")).toBe(true);
   });
 
