@@ -58,7 +58,7 @@ The current BioAcademy scope is a browser-based learning application without an 
 
 ## Data that may be stored in your browser
 Depending on the features you use, the application may store:
-- chapter progress, review history, answers, and self-assessments;
+- chapter progress, review history, answers, and self-assessments;\n- timestamped video-study notes stored locally in the current browser;
 - mechanism maps and Socratic tutor reflections;
 - scientific-review workflow records, reviewer notes, and revision audit events;
 - interface preferences;
@@ -67,7 +67,7 @@ Depending on the features you use, the application may store:
 
 Scientific-review records are stored under a separate local key and are not included in the current learning-progress backup. The learning backup includes selected progress records and Socratic tutor reflections; inspect the file before storing or sharing it.
 
-## Accounts, servers, and analytics
+- Video files selected in the Video Learning Studio are previewed locally with browser object URLs and are not uploaded by the application. Imported SRT/WebVTT subtitle text is parsed in memory; timestamped study notes may be stored in local browser storage under a BioAcademy-managed key. The current learning-progress backup does not include these video notes; use the browser data controls to delete them.\n\n## Accounts, servers, and analytics
 The current architecture does not include an application sign-in/account system, cloud synchronization, a dedicated backend, or product telemetry as active declared features. This does not mean web traffic is completely anonymous: the website host and content-delivery infrastructure may process ordinary technical request data (such as IP address, request time, browser details, and server error logs) under their own policies. Consult the production host's privacy notice for details about that processing.
 
 If you follow external links to publishers, libraries, or research sources, your request is sent to the destination website and is governed by that service's privacy policy.
@@ -76,7 +76,7 @@ If you follow external links to publishers, libraries, or research sources, your
 - Research Radar searches only after an explicit user action. The search phrase is sent to the selected provider or providers: Europe PMC, PubMed, Crossref, OpenAlex, and/or ClinicalTrials.gov. Selecting “All five sources” sends the phrase to all five providers.
 - Search requests do not include tutor answers, learner notes, learning-progress records, or a BioAcademy account identifier. External providers may process the search phrase and technical request data under their own terms and privacy practices; review each provider's policy separately.
 - Returned metadata and abstracts may be cached in this browser for up to six hours. Cache and last-request timestamps are stored separately per provider. No automatic or scheduled background search runs.
-- Socratic tutor reflections are stored locally and included in the current learning-progress backup. Scientific-review records and reviewer notes are not included in that backup.
+- Socratic tutor reflections are stored locally; verify the current backup schema before assuming all feature-specific notes are included. Video-study notes are not included in the current learning-progress backup. Scientific-review records and reviewer notes are not included in that backup.
 - ClinicalTrials.gov records are registry entries, not proof of efficacy. An open-access label does not itself grant reuse rights.
 
 ## Backups and restores
