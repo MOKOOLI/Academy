@@ -27,7 +27,7 @@ BioAcademy در محدوده فعلی یک برنامه آموزشی وبِ بد
 - درخواست Research Radar شامل پاسخ‌های مربی، یادداشت‌های یادگیرنده، رکوردهای پیشرفت یا شناسه حساب BioAcademy نیست. ارائه‌دهندگان بیرونی ممکن است فراداده فنی درخواست و عبارت جست‌وجو را طبق شرایط و سیاست‌های خود پردازش کنند؛ سیاست هر ارائه‌دهنده باید جداگانه بررسی شود.
 - فراداده و چکیده‌های دریافت‌شده ممکن است تا شش ساعت در فضای ذخیره‌سازی همان مرورگر cache شوند. cache و زمان آخرین درخواست برای هر ارائه‌دهنده جداگانه نگهداری می‌شوند. جست‌وجوی خودکار یا زمان‌بندی‌شده در پس‌زمینه انجام نمی‌شود.
 - بازاندیشی‌های مربی سقراطی و یادداشت‌های زمان‌دار ویدئو در مرورگر محلی ذخیره و در فایل پشتیبان معتبر قرار می‌گیرند.
-- اگر کاربر صریحاً مدل محلی را متصل و پرسش را ارسال کند، موضوع، پاسخ فعلی، زبان و راهنمای بازآموزی فقط به Ollama روی همان دستگاه در نشانی 127.0.0.1:11434 ارسال می‌شود؛ BioAcademy از API هوش مصنوعی ابری استفاده نمی‌کند.
+- اگر کاربر صریحاً مدل محلی را متصل و پرسش را ارسال کند، موضوع، پاسخ فعلی، زبان، راهنمای بازآموزی و بخش‌های مرتبط بازیابی‌شده از محتوای درسِ همراه برنامه فقط به Ollama روی همان دستگاه در نشانی 127.0.0.1:11434 ارسال می‌شوند؛ BioAcademy از API هوش مصنوعی ابری استفاده نمی‌کند.
 - پردازشگر محلی Ollama ممکن است طبق تنظیمات خودش داده‌ها را در حافظه یا گزارش‌های محلی نگهداری کند؛ این رفتار خارج از کنترل BioAcademy است.
 - رکوردهای بازبینی علمی و یادداشت‌های بازبین در فایل پشتیبان پیشرفت قرار نمی‌گیرند.
 - رکورد ClinicalTrials.gov ثبت کارآزمایی است و به‌خودی‌خود اثبات اثربخشی نیست. نشان دسترسی آزاد نیز به‌تنهایی مجوز بازنشر محتوا نیست.
@@ -84,7 +84,7 @@ If you follow external links to publishers, libraries, or research sources, your
 - Research Radar search requests do not include tutor answers, learner notes, learning-progress records, or a BioAcademy account identifier. External providers may process the search phrase and technical request data under their own terms and privacy practices; review each provider's policy separately.
 - Returned metadata and abstracts may be cached in this browser for up to six hours. Cache and last-request timestamps are stored separately per provider. No automatic or scheduled background search runs.
 - Socratic tutor reflections and timestamped video-study notes are stored locally and included in the validated progress backup.
-- If the user explicitly connects and submits a prompt to the local AI teacher, the current topic, answer, language, and remediation hint are sent only to Ollama on the same device at 127.0.0.1:11434. BioAcademy does not call a cloud AI API.
+- If the user explicitly connects and submits a prompt to the local AI teacher, the current topic, answer, language, remediation hint, and matched passages from bundled course content are sent only to Ollama on the same device at 127.0.0.1:11434. BioAcademy does not call a cloud AI API.
 - The local Ollama runtime may retain data in its own memory or local logs according to its configuration; this is outside the product's control.
 - Scientific-review records and reviewer notes are not included in that backup.
 - ClinicalTrials.gov records are registry entries, not proof of efficacy. An open-access label does not itself grant reuse rights.
