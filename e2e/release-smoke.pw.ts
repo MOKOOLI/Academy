@@ -234,8 +234,8 @@ test("foundations and water chapter pages expose deep bilingual learning content
   await expect(page.getByText("مثال‌های حل‌شده")).toBeVisible();
 
   await page.getByRole("button", { name: /Water, the Solvent of Life/ }).click();
-  await expect(page.getByText("اثر آب‌گریزی")).toBeVisible();
-  await expect(page.getByText("فشار اسمزی")).toBeVisible();
+  await expect(page.getByText("اثر آب‌گریزی", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("فشار اسمزی", { exact: true }).first()).toBeVisible();
 
   await page.getByRole("button", { name: /English/ }).click();
   await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
