@@ -11,7 +11,7 @@ test("Persian dashboard navigates through faculties, learning paths, and library
 
   await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
   await expect(page.getByRole("heading", { name: "مسیرهای یادگیری" })).toBeVisible();
-  await expect(page.getByText("این مسیر هنوز به‌صورت یک دوره کامل در دسترس نیست.")).toBeVisible();
+  await expect(page.getByText("این مسیر هنوز به‌صورت یک دوره کامل در دسترس نیست.", { exact: true })).toHaveCount(2);
 
   await page.getByRole("button", { name: /دانشکده‌ها/ }).click();
   await page.getByRole("button", { name: /مشاهده فصل‌های بیوشیمی/ }).click();
