@@ -304,3 +304,26 @@ test("lipid, membrane, and signaling chapters expose deep bilingual content", as
   await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
   await expect(page.getByText("GPCR activation cycle", { exact: true })).toBeVisible();
 });
+
+test("metabolic regulation chapters expose deep bilingual mechanisms and equations", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /کتابخانه علمی/ }).click();
+
+  await page.getByRole("button", { name: /^CHAPTER 13 Introduction to Metabolism/ }).click();
+  await expect(page.getByText("ΔG = ΔG°′ + RT ln Q", { exact: true })).toBeVisible();
+  await expect(page.getByText("ΔGtotal = ΔG₁ + ΔG₂", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: /^CHAPTER 14 Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway/ }).click();
+  await expect(page.getByText(/Glucose \+ 2 NAD⁺/)).toBeVisible();
+  await expect(page.getByText("Glucose-6-P + 2 NADP⁺ + H₂O → ribulose-5-P + 2 NADPH + 2 H⁺ + CO₂", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: /^CHAPTER 15 The Metabolism of Glycogen in Animals/ }).click();
+  await expect(page.getByText("Glycogen(n) + Pi → Glycogen(n−1) + glucose-1-phosphate", { exact: true })).toBeVisible();
+  await expect(page.getByText("گلوکز-۶-فسفاتاز", { exact: true }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
+  await expect(page.getByText("Bypassing irreversible steps in gluconeogenesis", { exact: true })).toBeVisible();
+  await expect(page.getByText("Reciprocal regulation of synthesis and breakdown", { exact: true })).toBeVisible();
+});
