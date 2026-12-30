@@ -26,7 +26,7 @@ jobs:
       - name: Pin npm major for consistent dependency resolution
         run: npm install --global npm@11
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Install Chromium for browser verification
         if: matrix.node-version == 22
         run: npx playwright install --with-deps chromium
@@ -42,14 +42,6 @@ jobs:
             playwright-report/
             test-results/
           if-no-files-found: ignore
-          retention-days: 7
-      - name: Upload generated lockfile for review
-        if: matrix.node-version == 20
-        uses: actions/upload-artifact@v4
-        with:
-          name: bioacademy-package-lock-node20
-          path: package-lock.json
-          if-no-files-found: error
           retention-days: 7
       - name: Enforce dependency security audit
         run: npm audit --audit-level=high
