@@ -1,6 +1,6 @@
 import {useI18n} from "../i18n";
 type Props={onOpenLibrary:()=>void;onOpenPaths:()=>void};
-const faculties=[
+export const facultyCatalog=[
  {id:"bio",fa:"بیوشیمی",en:"Biochemistry",statusFa:"مسیر فعال",statusEn:"Active pathway",chapters:28,descFa:"از ساختار مولکول‌ها و پروتئین‌ها تا آنزیم‌ها، پیام‌رسانی و یکپارچگی متابولیسم.",descEn:"From molecular and protein structure to enzymes, signaling, and integrated metabolism.",active:true},
  {id:"cell",fa:"زیست‌شناسی سلولی",en:"Cell Biology",statusFa:"در حال آماده‌سازی",statusEn:"In preparation",chapters:18,descFa:"ساختار سلول، اندامک‌ها، غشاها، انتقال درون‌سلولی و چرخه سلولی.",descEn:"Cell architecture, organelles, membranes, intracellular transport, and the cell cycle.",active:false},
  {id:"mol",fa:"زیست‌شناسی مولکولی",en:"Molecular Biology",statusFa:"در حال آماده‌سازی",statusEn:"In preparation",chapters:20,descFa:"جریان اطلاعات ژنتیکی، همانندسازی، رونویسی، ترجمه و تنظیم بیان ژن.",descEn:"Genetic information flow, replication, transcription, translation, and gene regulation.",active:false},
