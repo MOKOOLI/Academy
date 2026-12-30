@@ -9,6 +9,7 @@ import {saveChapterReview} from "../reviewQueue";
 import {metabolicDeepExtensions} from "../lessons/metabolicDeepExtensions";
 import {DeepLessonExtensionView} from "./DeepLessonExtensionView";
 import {cellularDeepExtensions} from "../lessons/cellularDeepExtensions";
+import {metabolicCoreDeepExtensions} from "../lessons/metabolicCoreDeepExtensions";
 import {energyDeepExtensions} from "../lessons/energyDeepExtensions";
 const EnzymeLesson=lazy(()=>import("./EnzymeLesson").then(m=>({default:m.EnzymeLesson})));
 const ProteinFoundationsLesson=lazy(()=>import("./ProteinFoundationsLesson").then(m=>({default:m.ProteinFoundationsLesson})));
