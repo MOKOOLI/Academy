@@ -106,3 +106,22 @@ test("mobile dashboard has no automated WCAG 2.1 A/AA violations", async ({ page
     .analyze();
   expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
 });
+
+test("small-phone layouts stay within the viewport across faculty and pathway screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/");
+  const assertNoHorizontalOverflow = async (view: string) => {
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.document, `${view} overflows a 320px viewport`).toBeLessThanOrEqual(dimensions.viewport);
+  };
+
+  await assertNoHorizontalOverflow("dashboard");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await assertNoHorizontalOverflow("faculties");
+  await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
+  await assertNoHorizontalOverflow("learning paths");
+});
