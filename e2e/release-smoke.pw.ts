@@ -193,10 +193,14 @@ test("privacy center reports local storage and deletes only BioAcademy records",
   const remaining = await page.evaluate(() => ({
     progress: localStorage.getItem("bioacademy.progress.v1"),
     locale: localStorage.getItem("bioacademy.locale.v1"),
+    researchCache: localStorage.getItem("bioacademy.research-radar.cache.v1"),
+    researchCooldown: localStorage.getItem("bioacademy.research-radar.last-request.v1"),
     unrelated: localStorage.getItem("unrelated.preference"),
   }));
   expect(remaining.progress).toBeNull();
   expect(remaining.locale).toBeNull();
+  expect(remaining.researchCache).toBeNull();
+  expect(remaining.researchCooldown).toBeNull();
   expect(remaining.unrelated).toBe("preserve-me");
 });
 
