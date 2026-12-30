@@ -93,6 +93,9 @@ function event(record: ScientificReviewRecord, value: Omit<ReviewEvent, "revisio
   if (!nonEmpty(value.actor) || !validDate(value.at) || !nonEmpty(value.id)) {
     throw new Error("Review events require an actor, unique ID, and valid timestamp.");
   }
+  if (record.events.some((existing) => existing.id === value.id)) {
+    throw new Error("Review event IDs must be unique across the audit history.");
+  }
   return { ...value, actor: value.actor.trim(), revision: record.revision };
 }
 
