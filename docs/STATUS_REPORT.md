@@ -320,3 +320,14 @@
 - The privacy notice remains a repository draft. No production host, public support contact, legal sign-off, public deployment, or release has been verified.
 - All 28 registered Lehninger lessons remain drafts; expert-reviewed count remains zero. The 19-book / 413-chapter / 3,304-scaffold catalogue is not equivalent to completed course content.
 - Roadmap accounting remains 55 completed / 945 pending. This is a task-ledger count, not a product completion or release-readiness percentage.
+
+ 
+## به‌روزرسانی Batch 27 — کنترل داده و حریم خصوصی
+- صفحه دوزبانه «حریم خصوصی و داده‌ها» به ناوبری اصلی اضافه شد؛ تعداد رکوردهای محلی و برآورد حجم ذخیره‌سازی را نمایش می‌دهد.
+- حذف داده‌ها فقط روی کلیدهای شناخته‌شده و allowlistشده BioAcademy انجام می‌شود؛ از localStorage.clear استفاده نمی‌شود و داده‌های نامرتبط مرورگر حفظ می‌شوند.
+- توضیح روشن درباره ذخیره محلی، نبود حساب/ابر/تحلیل‌گر محصولی و ارسال عبارت جست‌وجوی دستی Research Radar به Europe PMC در رابط قرار گرفت.
+- کلید اصلی پیشرفت bioacademy.progress.v1 به پشتیبان نسخه‌دار اضافه و اعتبارسنجی/آزمون round-trip آن تکمیل شد.
+- آزمون واحد برای فهرست مجاز، برآورد حجم، حذف محدود و حفظ داده نامرتبط اضافه شد؛ Playwright نیز مسیر پاک‌سازی و اسکن axe صفحه حریم خصوصی را پوشش می‌دهد.
+- اطلاعیه دوزبانه حریم خصوصی درباره کنترل حذف درون‌برنامه‌ای به‌روزرسانی شد.
+- این بسته روی شاخه ویژگی است؛ نتیجه CI و ادغام main تا پایان اجرای واقعی workflow اعلام نمی‌شود.
+- موانع انتشار عمومی، بازبینی متخصص ۲۸ پیش‌نویس، استقرار HTTPS، تماس رسمی، بازبینی حقوقی و QA دستی همچنان باز هستند.
