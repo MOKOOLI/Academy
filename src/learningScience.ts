@@ -42,3 +42,22 @@ export function canCompleteLesson(correct:number,total:number,answeredCount:numb
  if(typeof threshold!=="number"||!Number.isFinite(threshold)||threshold<=0||threshold>1)throw new Error("Mastery threshold must be greater than zero and at most one.");
  return answeredCount===total&&revealedCount===total&&correct>=Math.ceil(total*threshold);
 }
+
+/** Keeps first-exposure practice coherent, then introduces moderate contrast-based interleaving. */
+export function buildStagedPracticeSequence<T extends {id:string;domain:string}>(items:T[],foundationCount=2):T[]{
+ if(!Array.isArray(items))throw new Error("Practice items must be an array.");
+ if(!Number.isInteger(foundationCount)||foundationCount<0||foundationCount>items.length)throw new Error("Foundation count must be between zero and the item count.");
+ if(items.some(item=>!item||typeof item.id!=="string"||!item.id.trim()||typeof item.domain!=="string"||!item.domain.trim()))throw new Error("Every practice item needs a non-empty id and domain.");
+ const foundation=items.slice(0,foundationCount);
+ const remaining=[...items.slice(foundationCount)];
+ const sequence:T[]=[];let previous="",run=0;
+ while(remaining.length){
+  let index=run>=2?remaining.findIndex(item=>item.domain!==previous):0;
+  if(index<0)index=0;
+  const [next]=remaining.splice(index,1);
+  sequence.push(next);
+  run=next.domain===previous?run+1:1;
+  previous=next.domain;
+ }
+ return [...foundation,...sequence];
+}
