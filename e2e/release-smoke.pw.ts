@@ -121,16 +121,20 @@ test("Research Radar exposes a live search without triggering an automatic netwo
   await expect(page.getByText(/فقط عبارت جست‌وجوی صریح تو ارسال می‌شود/)).toBeVisible();
 });
 
-test("Socratic tutor guides a learner through mechanism reasoning", async ({ page }) => {
+test("Socratic tutor guides a learner through mechanism reasoning without automatic local-model requests", async ({ page }) => {
+  let localCalls = 0;
+  await page.route("http://127.0.0.1:11434/**", async route => { localCalls++; await route.abort(); });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
   await nav.getByRole("button", { name: /مربی سقراطی/ }).click();
   await expect(page.getByRole("heading", { name: "مربی سقراطی یادگیری" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "یافتن مدل‌های محلی" })).toBeVisible();
   await page.getByLabel("مفهومی که می‌خواهی بررسی کنی").fill("تنظیم آلوستریک آنزیم");
   await page.getByLabel("استدلال تو").fill("این مفهوم را با توجه به تغییر ساختار و فعالیت آنزیم توضیح می‌دهم.");
   await page.getByRole("button", { name: "ادامه" }).click();
   await expect(page.getByText(/زنجیره علت و معلولی را مرحله‌به‌مرحله/)).toBeVisible();
   await expect(page.getByRole("button", { name: "نمایش راهنما" })).toBeVisible();
+  expect(localCalls).toBe(0);
 });
 
 test("key desktop learning views meet WCAG 2.1 A/AA automated checks", async ({ page }) => {

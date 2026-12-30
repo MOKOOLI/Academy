@@ -58,6 +58,7 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Batch 50 — balanced adaptive daily study planner](docs/ADAPTIVE_STUDY_PLANNER_BATCH_50.md)
 - [Six-pillar implementation and production gates](docs/SIX_PILLAR_IMPLEMENTATION_BATCH.md)
 - [Production readiness gates](docs/PRODUCTION_READINESS_GATES_SIX_PILLARS.md)
+- [Batch 53 — local AI teacher and academic cases](docs/LOCAL_AI_TEACHER_AND_CASES_BATCH.md)
 - [Current verified release status — 30 Dec 2026](docs/CURRENT_RELEASE_STATUS_2026-12-30.md)
 - [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
 - [Scientific review ledger — 28 Lehninger lessons](docs/SCIENTIFIC_REVIEW_LEDGER.md)
