@@ -10,9 +10,9 @@ React 18, TypeScript strict mode, Vite, CSS variables and static JSON content. N
 4. Mechanism engine: reaction steps, enzymes, substrates, products, cofactors, energy and regulation.
 5. Assessment engine: MCQ, multi-select, short answer, calculation, pathway reconstruction, diagram labeling, graph interpretation and cases.
 6. Mastery engine: recall history, confidence, misconceptions, spacing and mastery criteria.
-7. Research Radar: the current browser client queries Europe PMC on explicit user action, stores a six-hour local result cache, and links DOI/PMID/PMCID records. Other adapters remain future work.
+7. Research Radar: provider adapters query Europe PMC, PubMed, Crossref, OpenAlex, and ClinicalTrials.gov on explicit user action. A one-provider or all-provider search can be used; results are attributed and merged only on shared DOI/PMID identifiers. Provider-specific six-hour caches and cooldowns are managed by the privacy center. Live host CORS and provider availability remain release checks.
 9. Socratic tutor: offline guided reasoning prompts for clarification, mechanism, counterfactual reasoning, and transfer; learner reflections are stored locally and included in the validated progress backup.
-8. Content catalogue: bibliographic metadata and rights-aware source records.
+8. Content catalogue: bibliographic metadata, rights-aware source records, and the bilingual 12-pathway curriculum blueprint registry. Only the biochemistry path is currently linked to 28 lesson drafts; the other pathways are planning blueprints, not released courses.
 
 ## Data contracts
 Entities carry stable IDs, language variants, domain tags, prerequisites, citations, review status, version and licensing metadata. Questions carry rationale, difficulty, objective and review status. Research items carry DOI/PMID, dates, study design, limitations and source URL.
@@ -21,7 +21,7 @@ Entities carry stable IDs, language variants, domain tags, prerequisites, citati
 Start with bundled JSON and browser-local persistence behind an interface. Keep storage replaceable with IndexedDB or a future desktop wrapper.
 
 ## Security
-No secrets in source control, no telemetry by default, sanitize imported content, safe external links, and never send learner notes or tutor reflections to research services. Only the explicit Research Radar query is sent to Europe PMC.
+No secrets in source control, no telemetry by default, sanitize imported content, safe external links, and never send learner notes or tutor reflections to research services. Only the explicit Research Radar query is sent to the selected provider(s); learner notes and tutor reflections are not sent.
 
 ## Desktop layout
 Right-to-left Persian shell, persistent navigation, central lesson canvas, optional context panel and keyboard-first interactions. The responsive web interface is tested down to 320px; no native mobile application is included.
