@@ -52,7 +52,7 @@ describe("deep bilingual oxidative phosphorylation, photosynthesis, and lipid sy
   it("checks photosynthetic carbon and energy bookkeeping", () => {
     const photosynthesis = energyStoragePhotosynthesisDeepExtensions["lehninger-20"];
     expect(photosynthesis.equations[0].formula).toContain("2 H₂O → O₂ + 4 H⁺ + 4 e⁻");
-    expect(photosynthesis.equations[1].formula).toContain("9 ATP + 6 NADPH");
+    expect(photosynthesis.equations[1].formula).toContain("requires 9 ATP + 6 NADPH");
     expect(3 * 3).toBe(9);
     expect(3 * 2).toBe(6);
     expect(photosynthesis.mechanisms.some(item => item.titleEn.includes("cyclic PSI"))).toBe(true);
