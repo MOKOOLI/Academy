@@ -362,7 +362,7 @@
 
 ### Verified repository state
 - Repository: `MOKOOLI/Academy`; production branch: `main`.
-- Current main commit: `0e02ffc555d70cb4256ac44014c003555c8374b7`.
+- Main code baseline at this status snapshot: `0e02ffc555d70cb4256ac44014c003555c8374b7` (the current release-status update is documentation-only).
 - Main CI Run #52797171355 passed on Node 20, 22, and 24.
 - CI verified 53 test files, 394 unit/regression tests, 26 Chromium E2E tests, TypeScript, production build, and npm audit with zero reported vulnerabilities.
 - PR #45 merged DNA/RNA/protein/gene-expression lesson content (merge commit `8120080fa49286aa992fa6cd75633a7504300e22`).
