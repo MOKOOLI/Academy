@@ -369,7 +369,7 @@ test("video learning imports local WebVTT captions and exposes timestamp navigat
   await page.getByLabel("فایل زیرنویس").setInputFiles({
     name: "lesson.vtt",
     mimeType: "text/vtt",
-    buffer: Buffer.from("WEBVTT\\n\\n00:01.000 --> 00:03.000\\nATP synthase couples proton flow to ATP production.")
+    buffer: Buffer.from("WEBVTT\n\n00:01.000 --> 00:03.000\nATP synthase couples proton flow to ATP production.")
   });
   await expect(page.getByText(/قطعه زیرنویس به‌صورت محلی وارد شد/)).toBeVisible();
   await expect(page.getByText("ATP synthase couples proton flow to ATP production.")).toBeVisible();
