@@ -10,7 +10,8 @@ A Persian-first, bilingual (Persian/English) learning environment for life scien
 - Cumulative retrieval assessment: 56 questions across 28 Lehninger chapters.
 - Spaced review, learner self-assessment rubric, chapter dashboard, explainable daily study plan, mechanism-map workspace, and validated local progress backup/restore.
 - Adaptive practice sequencing prioritizes overdue and weak topics from local mastery history while preserving the initial foundation sequence and interleaving domains.
-- Research Radar currently documents candidate sources; live literature retrieval, caching and scheduling are not implemented.
+- Research Radar performs user-triggered Europe PMC searches for biomedical metadata/abstracts, supports open-access filtering and DOI/PMID/PMCID links, and caches results locally for six hours. It does not run background scheduled retrieval.
+- The offline Socratic tutor guides clarification, mechanism reconstruction, counterfactual reasoning and transfer; reflections are local and included in validated progress backups. It is a structured reasoning scaffold, not a generative AI tutor or automated scientific grader.
 - No paid APIs, subscriptions, telemetry, cloud sync or external account infrastructure by default.
 
 ## Product boundaries
@@ -45,6 +46,7 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Learning design](docs/LEARNING_ENGINE.md)
 - [Batch 25 — adaptive practice sequencing](docs/LEARNING_ENGINE_BATCH_25.md)
 - [Post-Batch-25 release audit (30 Dec 2026)](docs/POST_BATCH_25_AUDIT_2026-12-30.md)
+- [Batch 26 — Research Radar and Socratic tutor](docs/LEARNING_ENGINE_BATCH_26.md)
 - [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
 - [Scientific review ledger — 28 Lehninger lessons](docs/SCIENTIFIC_REVIEW_LEDGER.md)
 - [Book catalogue](data/books.json)
@@ -58,4 +60,4 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 
 ## Current verification snapshot
 
-The latest verified main-branch CI run before the comprehensive audit is recorded in the GitHub Actions history. Audit branch changes must pass their own PR CI and a separate main-branch CI after merge before being considered delivered.
+Batch 26 branch CI is in progress. Its final test matrix and merge status will be recorded only after the pull request checks pass and a post-merge main-branch run succeeds.
