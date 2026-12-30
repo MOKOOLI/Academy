@@ -1,0 +1,41 @@
+# BioAcademy release preflight — 30 December 2026
+
+## Current verified state
+
+- Main commit before this preflight: `e7bd6d7d10117e1d61b72dac4ea60e09111cd99d`.
+- Main CI Run #52771221936 passed on Node 20, 22, and 24: 40 test files, 340 unit/regression tests, 16 Playwright tests, TypeScript, production build, and npm audit with zero vulnerabilities.
+- Research Radar has five provider adapters and all-source aggregation. Live production-host CORS and provider availability are not verified.
+- Twelve bilingual pathway blueprints exist. Only biochemistry is active and linked to 28 lesson drafts.
+- The 28 lesson drafts have not received independent expert approval; the scientific review ledger remains the source of truth.
+- The 413-chapter catalogue and 3,304 activity scaffolds are not 413 completed courses or validated exercise packs.
+- No BioAcademy Vercel project is currently linked and no public production URL has been verified.
+
+## Deployment candidate
+
+The connected Vercel account exposes an AI Bio team on the Hobby plan. No project linked to `MOKOOLI/Academy` exists in that team. Vercel is therefore a feasible free-first candidate for a static Vite deployment, but the project has not been created and no deployment has been triggered.
+
+Do not link the Git repository until the release candidate is ready: linking it would establish automatic deployment behavior for future pushes to the production branch.
+
+## Release blockers
+
+1. **Scientific review:** independent subject-matter review and approval records for the 28 lesson drafts are missing.
+2. **Privacy publication:** the Persian/English privacy notice is still a repository draft. Production host, public support contact, retention details, and legal review must be completed before publishing it as final.
+3. **Live integration verification:** test Europe PMC, PubMed, Crossref, OpenAlex, and ClinicalTrials.gov from the actual deployed browser origin; record CORS, rate-limit, timeout, partial-failure, and recovery behavior.
+4. **Production host and domain:** choose the final public URL and confirm DNS/custom-domain requirements. No domain is assumed by this report.
+5. **Release QA:** run backup/restore, keyboard and screen-reader review, manual RTL/LTR review, and smoke tests against a deployed staging URL.
+6. **Rollback and monitoring:** define the production rollback procedure and post-release error monitoring.
+
+## Safe final deployment sequence
+
+1. Complete all code and documentation changes that do not require external credentials or human approvals.
+2. Obtain independent scientific review and legal/privacy sign-off; never synthesize approval.
+3. Freeze a release candidate on `main` after all CI checks pass.
+4. Create/link the Vercel project under the intended team and deploy a preview/staging candidate.
+5. Run live-host API, accessibility, backup/restore, and smoke tests.
+6. Assign the approved production domain and deploy the exact reviewed commit.
+7. Verify the public privacy notice, HTTPS, production smoke tests, and rollback readiness.
+8. Record the deployment URL, commit SHA, build status, and unresolved limitations.
+
+## Important
+
+A green GitHub Actions run proves the repository build and automated checks pass. It does not prove that the app is publicly deployed, that third-party APIs work from the production origin, that scientific content is peer-reviewed, or that legal publication requirements have been met.
