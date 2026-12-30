@@ -21,5 +21,7 @@ describe("1,000-task roadmap integrity",()=>{
   expect(executionIndex.remaining).toBe(roadmap.remaining);
   const statusById=new Map(roadmap.tasks.map(x=>[x.id,x.status]));
   for(const task of executionIndex.tasks)expect(task.status).toBe(statusById.get(task.id));
+  const requeuedIds=new Set([...Array(54)].map((_,i)=>`BA1K-${String(i+1).padStart(4,"0")}`).concat("BA1K-0067"));
+  for(const id of requeuedIds){expect(roadmap.tasks.find(x=>x.id===id)?.completionEvidence).toBeNull();expect(executionIndex.tasks.find(x=>x.id===id)?.completionEvidence).toBeNull();}
  });
 });
