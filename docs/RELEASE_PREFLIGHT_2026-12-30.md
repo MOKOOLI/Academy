@@ -2,7 +2,7 @@
 
 ## Current verified state
 
-- Latest main commit: `0e02ffc555d70cb4256ac44014c003555c8374b7`.
+- Main code baseline before this documentation-only status update: `0e02ffc555d70cb4256ac44014c003555c8374b7`.
 - Latest post-merge main CI Run #52797171355 passed on Node 20, 22, and 24: 53 test files, 394 unit/regression tests, 26 Playwright Chromium E2E tests, TypeScript, production build, and npm audit with zero vulnerabilities.
 - PR #48 adds a real browser backup/restore round-trip check, including preservation of unrelated localStorage records.
 - Research Radar has five provider adapters and all-source aggregation. Live production-host CORS and provider availability are not verified.
