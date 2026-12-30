@@ -12,7 +12,6 @@ import { biochemicalSignalingLesson } from "./biochemicalSignaling";
 
 const metabolicPacks = [
   ...foundationalLessons,
-  enzymeLesson,
   ...macromoleculeLessons,
   ...metabolicLessons,
   ...integratedMetabolismLessons,
@@ -22,7 +21,7 @@ const metabolicPacks = [
   biochemicalSignalingLesson,
 ];
 const proteinPacks = [aminoAcidLesson, proteinStructureLesson, proteinFunctionLesson];
-const allLessonIds = [...metabolicPacks.map((lesson) => lesson.chapterId), ...proteinPacks.map((lesson) => lesson.chapterId)];
+const allLessonIds = [...metabolicPacks.map((lesson) => lesson.chapterId), ...proteinPacks.map((lesson) => lesson.chapterId), enzymeLesson.chapterId];
 
 describe("Lehninger 28-lesson scientific content audit", () => {
   it("covers exactly 28 unique lesson chapters", () => {
@@ -92,6 +91,39 @@ describe("Lehninger 28-lesson scientific content audit", () => {
         expect(en.explanation.trim().length, en.id).toBeGreaterThan(20);
       }
     }
+  });
+
+
+  it("audits the enzyme lesson's separately structured bilingual content and answer keys", () => {
+    expect(enzymeLesson.status).toBe("lesson-draft");
+    expect(enzymeLesson.en).toBeDefined();
+    expect(enzymeLesson.objectives.length).toBeGreaterThanOrEqual(4);
+    expect(enzymeLesson.en!.objectives.length).toBe(enzymeLesson.objectives.length);
+    expect(enzymeLesson.sections.length).toBeGreaterThanOrEqual(4);
+    expect(enzymeLesson.en!.sections.length).toBe(enzymeLesson.sections.length);
+    expect(enzymeLesson.equations.length).toBeGreaterThanOrEqual(3);
+    expect(enzymeLesson.en!.equations.length).toBe(enzymeLesson.equations.length);
+    expect(enzymeLesson.mechanism.length).toBeGreaterThanOrEqual(3);
+    expect(enzymeLesson.en!.mechanism.length).toBe(enzymeLesson.mechanism.length);
+    expect(enzymeLesson.misconceptions.length).toBeGreaterThanOrEqual(3);
+    expect(enzymeLesson.en!.misconceptions.length).toBe(enzymeLesson.misconceptions.length);
+    expect(enzymeLesson.questions.length).toBeGreaterThanOrEqual(4);
+    expect(enzymeLesson.en!.questions.map((question) => question.id)).toEqual(enzymeLesson.questions.map((question) => question.id));
+    for (let index = 0; index < enzymeLesson.questions.length; index += 1) {
+      const fa = enzymeLesson.questions[index];
+      const en = enzymeLesson.en!.questions[index];
+      expect(fa.options.length).toBeGreaterThanOrEqual(4);
+      expect(en.options.length).toBe(fa.options.length);
+      expect(fa.correctIndex).toBe(en.correctIndex);
+      expect(fa.correctIndex).toBeGreaterThanOrEqual(0);
+      expect(fa.correctIndex).toBeLessThan(fa.options.length);
+      expect(fa.explanation.trim().length).toBeGreaterThan(20);
+      expect(en.explanation.trim().length).toBeGreaterThan(20);
+    }
+    expect(enzymeLesson.caseStudy.questions.length).toBeGreaterThanOrEqual(3);
+    expect(enzymeLesson.en!.caseStudy.questions.length).toBe(enzymeLesson.caseStudy.questions.length);
+    expect(enzymeLesson.references.length).toBeGreaterThanOrEqual(2);
+    expect(enzymeLesson.en!.references.length).toBe(enzymeLesson.references.length);
   });
 
   it("does not equate a structurally complete draft with scientific peer review", () => {
