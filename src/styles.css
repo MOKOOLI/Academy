@@ -258,3 +258,28 @@
 @media(max-width:760px){.pathway-detail-grid{grid-template-columns:1fr}.pathway-resources{grid-column:auto}}
 
 .radar-warning{border:1px solid #c49b4c66;border-radius:8px;background:#3b3020;color:#f1d59a;padding:10px 12px;font-size:10px;line-height:1.8}
+
+.deep-lesson-extension{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:#111f28;color:#e4edf0}
+.deep-extension-heading{margin-bottom:20px}
+.deep-extension-heading>small{color:#85c9b2;font-size:9px;letter-spacing:.14em}
+.deep-extension-heading h6{margin:7px 0;font-size:17px;color:#e7f2ef}
+.deep-extension-heading p,.deep-extension-block>p{color:#aabcc4;font-size:11px;line-height:1.9}
+.deep-extension-block{margin-top:22px}
+.deep-extension-block>h6{margin:0 0 12px;font-size:13px;color:#bce2d6}
+.deep-extension-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.deep-extension-card{min-width:0;border:1px solid #ffffff16;border-radius:10px;padding:13px;background:#ffffff05}
+.deep-extension-card>b{display:block;color:#e1eeea;font-size:11px;line-height:1.8}
+.deep-extension-card>small{display:block;margin-top:4px;color:#83a59a;font-size:9px}
+.deep-extension-card p,.deep-extension-card li{color:#b2c2c8;font-size:10px;line-height:1.9}
+.deep-extension-card ol,.deep-concept-map ol{margin:9px 0 0;padding-inline-start:22px}
+.deep-equation-card code{display:block;direction:ltr;text-align:center;margin:10px 0;padding:10px;border-radius:7px;background:#08141b;color:#f5c77c;font-size:13px;white-space:normal}
+.deep-equation-card>small{color:#8fa8b0;line-height:1.8}
+.deep-mechanism,.deep-worked-example{margin-top:10px}
+.deep-worked-example>strong{display:block;margin-top:10px;color:#aee1ca;font-size:10px;line-height:1.9}
+.deep-misconception{border-inline-start:3px solid #d4a36a}
+.deep-misconception>p{margin-bottom:0}
+.deep-concept-map>p{color:#c1d2d6;font-size:11px;line-height:1.9}
+.deep-concept-nodes{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.deep-concept-nodes span{padding:6px 9px;border:1px solid #83c8ae55;border-radius:20px;background:#16352f;color:#c9eee1;font-size:9px}
+.deep-concept-map li{color:#b2c2c8;font-size:10px;line-height:1.9}
+@media(max-width:760px){.deep-lesson-extension{padding:13px;margin:16px 0}.deep-extension-grid{grid-template-columns:1fr}.deep-equation-card code{font-size:11px}}
