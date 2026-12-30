@@ -125,3 +125,14 @@ test("small-phone layouts stay within the viewport across faculty and pathway sc
   await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
   await assertNoHorizontalOverflow("learning paths");
 });
+
+test("oversized progress backup is rejected before import and reported accessibly", async ({ page }) => {
+  await page.goto("/");
+  const oversized = {
+    name: "oversized-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(" ".repeat(5 * 1024 * 1024 + 1)),
+  };
+  await page.getByLabel("انتخاب فایل پشتیبان BioAcademy").setInputFiles(oversized);
+  await expect(page.getByRole("alert")).toContainText("۵ مگابایت");
+});
