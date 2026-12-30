@@ -158,6 +158,9 @@ export function addReviewEvidence(
   record: ScientificReviewRecord,
   evidence: ReviewEvidence,
 ): ScientificReviewRecord {
+  if (record.status !== "draft" && record.status !== "revision-requested") {
+    throw new Error("Evidence can only be added before submission or during a requested revision.");
+  }
   if (!nonEmpty(evidence.id) || !nonEmpty(evidence.label)) throw new Error("Evidence needs a stable ID and label.");
   if (record.evidence.some((item) => item.id === evidence.id)) throw new Error("Evidence IDs must be unique.");
   if (evidence.uri && !/^https:\/\//i.test(evidence.uri)) throw new Error("Evidence links must use HTTPS.");
@@ -174,8 +177,9 @@ export function raiseReviewIssue(
   if (record.status !== "in-review" || reviewer.trim() !== record.reviewer) {
     throw new Error("Only the assigned reviewer can raise issues during review.");
   }
-  if (!nonEmpty(issue.id) || !nonEmpty(issue.description) || record.issues.some((item) => item.id === issue.id)) {
-    throw new Error("Issues require unique IDs and a description.");
+  if (!nonEmpty(issue.id) || !nonEmpty(issue.description) || record.issues.some((item) => item.id === issue.id)
+    || !["minor", "major", "critical"].includes(issue.severity)) {
+    throw new Error("Issues require a unique ID, valid severity, and description.");
   }
   return {
     ...record,
@@ -266,7 +270,7 @@ export function beginNewScientificRevision(
   };
   return {
     ...next,
-    events: [...record.events, event(record, { id: eventId, type: "prepared", actor, at, note: changeSummary })],
+    events: [...record.events, event(next, { id: eventId, type: "prepared", actor, at, note: changeSummary })],
   };
 }
 
@@ -278,9 +282,41 @@ export function validateScientificReview(value: unknown): value is ScientificRev
   if (!record.dimensions || !REVIEW_DIMENSIONS.every((key) => ["pending", "pass", "issue"].includes(record.dimensions?.[key] ?? ""))) return false;
   if (!Array.isArray(record.evidence) || !Array.isArray(record.issues) || !Array.isArray(record.events)) return false;
   if (!record.evidence.every((item) => item && nonEmpty(item.id) && nonEmpty(item.label) && (!item.uri || /^https:\/\//i.test(item.uri)))) return false;
-  if (!record.issues.every((item) => item && nonEmpty(item.id) && nonEmpty(item.description) && REVIEW_DIMENSIONS.includes(item.dimension) && typeof item.resolved === "boolean")) return false;
-  if (!record.events.every((item) => item && nonEmpty(item.id) && nonEmpty(item.actor) && validDate(item.at) && Number.isInteger(item.revision))) return false;
-  if (record.status === "approved" && (!isReviewReady(record as ScientificReviewRecord) || !nonEmpty(record.reviewer) || !record.approvedAt || record.approvedRevision !== record.revision)) return false;
+  if (new Set(record.evidence.map((item) => item.id)).size !== record.evidence.length) return false;
+  if (!record.issues.every((item) => item && nonEmpty(item.id) && nonEmpty(item.description)
+    && REVIEW_DIMENSIONS.includes(item.dimension) && ["minor", "major", "critical"].includes(item.severity)
+    && typeof item.resolved === "boolean")) return false;
+  if (new Set(record.issues.map((item) => item.id)).size !== record.issues.length) return false;
+  const eventTypes = ["prepared", "submitted", "review-started", "dimension-updated", "issue-raised", "issue-resolved", "revision-requested", "approved"];
+  if (!record.events.every((item) => item && nonEmpty(item.id) && nonEmpty(item.actor) && validDate(item.at)
+    && Number.isInteger(item.revision) && item.revision >= 1 && item.revision <= record.revision
+    && eventTypes.includes(item.type)
+    && (item.dimension === undefined || REVIEW_DIMENSIONS.includes(item.dimension))
+    && (item.value === undefined || ["pending", "pass", "issue"].includes(item.value)))) return false;
+  if (new Set(record.events.map((item) => item.id)).size !== record.events.length) return false;
+  if (record.reviewer !== null && !nonEmpty(record.reviewer)) return false;
+  if (record.reviewedAt !== null && (typeof record.reviewedAt !== "string" || !validDate(record.reviewedAt))) return false;
+  if (record.approvedAt !== null && (typeof record.approvedAt !== "string" || !validDate(record.approvedAt))) return false;
+  if (record.approvedRevision !== null && (!Number.isInteger(record.approvedRevision) || record.approvedRevision < 1)) return false;
+
+  const events = record.events as ReviewEvent[];
+  if (record.status === "ready-for-review") {
+    if (record.evidence.length === 0 || !events.some((item) => item.type === "submitted" && item.revision === record.revision)) return false;
+  }
+  if (record.status === "in-review" || record.status === "revision-requested" || record.status === "approved") {
+    if (!nonEmpty(record.reviewer) || !record.reviewedAt || !validDate(record.reviewedAt)) return false;
+    if (!events.some((item) => item.type === "review-started" && item.revision === record.revision
+      && item.actor === record.reviewer && item.at === record.reviewedAt)) return false;
+  }
+  if (record.status === "approved") {
+    const signOff = events[events.length - 1];
+    if (!isReviewReady(record as ScientificReviewRecord) || !record.approvedAt
+      || record.approvedRevision !== record.revision || signOff?.type !== "approved"
+      || signOff.revision !== record.revision || signOff.actor !== record.reviewer
+      || signOff.at !== record.approvedAt || !nonEmpty(signOff.note)) return false;
+  } else if (record.approvedAt !== null || record.approvedRevision !== null) {
+    return false;
+  }
   return true;
 }
 
@@ -289,7 +325,15 @@ export function loadScientificReviews(storage: Pick<Storage, "getItem"> = localS
     const raw = storage.getItem(SCIENTIFIC_REVIEW_STORAGE_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter(validateScientificReview) : [];
+    if (!Array.isArray(parsed)) return [];
+    const seen = new Set<string>();
+    return parsed.filter((item) => {
+      if (!validateScientificReview(item)) return false;
+      const key = `${item.lessonId}:${item.revision}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
   } catch {
     return [];
   }
@@ -300,6 +344,8 @@ export function saveScientificReviews(
   storage: Pick<Storage, "setItem"> = localStorage,
 ): boolean {
   if (!records.every(validateScientificReview)) return false;
+  const identities = records.map((record) => `${record.lessonId}:${record.revision}`);
+  if (new Set(identities).size !== identities.length) return false;
   try {
     storage.setItem(SCIENTIFIC_REVIEW_STORAGE_KEY, JSON.stringify(records));
     return true;
