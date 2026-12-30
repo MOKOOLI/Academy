@@ -13,7 +13,7 @@ Examples of the mismatch:
 ## Correction
 
 - Reclassified those 55 entries from `completed` to `backlog`.
-- Cleared their completion evidence from the canonical roadmap so stale, mismatched evidence cannot be mistaken for approval.
+- Cleared their completion evidence from both the canonical roadmap and the execution overlay so stale, mismatched evidence cannot be mistaken for approval.
 - Preserved their stable IDs, titles, priority, phases, related paths, and acceptance criteria in the execution overlay.
 - Synchronized `data/task_execution_index.json` with canonical task statuses.
 - Updated `docs/ROADMAP_1000.md` and added regression tests to prevent silent drift.
