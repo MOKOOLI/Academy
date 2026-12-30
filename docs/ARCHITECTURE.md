@@ -17,11 +17,20 @@ React 18, TypeScript strict mode, Vite, CSS variables and static JSON content. N
 ## Data contracts
 Entities carry stable IDs, language variants, domain tags, prerequisites, citations, review status, version and licensing metadata. Questions carry rationale, difficulty, objective and review status. Research items carry DOI/PMID, dates, study design, limitations and source URL.
 
-## Video learning\nThe Video Learning Studio previews user-selected local video files in the browser and parses SRT/WebVTT captions locally. Caption text is not uploaded by this feature. Timestamped notes are stored under a dedicated local-storage key and are included in the privacy deletion allowlist, but are not part of the current learning-progress backup. Automatic transcription, slide OCR, cloud processing, and generated video summaries are not implemented.\n\n## Assessment and prerequisite planning\nThe prerequisite planner validates a directed acyclic learning-unit graph, topologically orders units, and computes unlock eligibility. Adaptive assessment assembly selects only authored questions using local topic-level performance and due dates; grading is limited to the authored multiple-choice answer keys. Neither function infers free-text correctness or durable mastery.\n\n## Persistence
+## Video learning
+The Video Learning Studio previews user-selected local video files in the browser and parses SRT/WebVTT captions locally. Caption text is not uploaded by this feature. Timestamped notes are stored under a dedicated local-storage key, included in the privacy deletion allowlist, and included in the validated learning-progress backup. Automatic transcription, slide OCR, cloud processing, and generated video summaries are not implemented.
+
+## Optional local AI teacher
+The Socratic teacher can optionally call a user-managed Ollama runtime at `http://127.0.0.1:11434`. Model discovery and prompt submission occur only after explicit user action. The request contains the current concept, answer, language, and optional local remediation focus; no cloud AI provider is called. Browser CORS must permit the exact BioAcademy origin in Ollama's `OLLAMA_ORIGINS` configuration. Model output is unverified and must not be treated as scientific authority.
+
+## Assessment and prerequisite planning
+The prerequisite planner validates a directed acyclic learning-unit graph, topologically orders units, and computes unlock eligibility. Adaptive assessment assembly selects only authored questions using local topic-level performance and due dates; grading is limited to the authored multiple-choice answer keys. Neither function infers free-text correctness or durable mastery.
+
+## Persistence
 Start with bundled JSON and browser-local persistence behind an interface. Keep storage replaceable with IndexedDB or a future desktop wrapper.
 
 ## Security
-No secrets in source control, no telemetry by default, sanitize imported content, safe external links, and never send learner notes or tutor reflections to research services. Only the explicit Research Radar query is sent to the selected provider(s); learner notes and tutor reflections are not sent.
+No secrets in source control, no telemetry by default, sanitize imported content, safe external links, and never send learner notes or tutor reflections to research services. Only the explicit Research Radar query is sent to selected research providers. If the learner explicitly submits to the optional local AI teacher, only the current topic, answer, language, and local remediation focus are sent to the Ollama runtime on the same device.
 
 ## Desktop layout
 Right-to-left Persian shell, persistent navigation, central lesson canvas, optional context panel and keyboard-first interactions. The responsive web interface is tested down to 320px; no native mobile application is included.
