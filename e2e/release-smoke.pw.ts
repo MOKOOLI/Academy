@@ -284,3 +284,26 @@ test("carbohydrate and nucleic-acid chapters expose deep bilingual content", asy
   await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
   await expect(page.getByText("Polymerase chain reaction (PCR)", { exact: true })).toBeVisible();
 });
+
+test("lipid, membrane, and signaling chapters expose deep bilingual content", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /کتابخانه علمی/ }).click();
+
+  await page.getByRole("button", { name: /Lipids/ }).click();
+  await expect(page.getByText("cycles = n/2 − 1; acetyl-CoA = n/2", { exact: true })).toBeVisible();
+  await expect(page.getByText("7(2.5) + 7(1.5) + 8(10) − 2 = 106 ATP", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: /Biological Membranes and Transport/ }).click();
+  await expect(page.getByText("Eion = (61.5 mV / z) log₁₀([ion]out/[ion]in) at 37°C", { exact: true })).toBeVisible();
+  await expect(page.getByText("3 Na⁺in + 2 K⁺out + ATP → 3 Na⁺out + 2 K⁺in + ADP + Pi", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: /Biochemical Signaling/ }).click();
+  await expect(page.getByText("Y = [L] / (Kd + [L])", { exact: true })).toBeVisible();
+  await expect(page.getByText("PIP₂ + H₂O → IP₃ + DAG", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
+  await expect(page.getByText("The GPCR–Gs–cAMP–PKA pathway", { exact: true })).toBeVisible();
+  await expect(page.getByText("Cholesterol's effect depends on temperature and membrane composition", { exact: false })).toBeVisible();
+});
