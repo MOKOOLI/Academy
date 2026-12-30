@@ -44,7 +44,10 @@ describe("offline evidence retrieval for the local teacher", () => {
   });
 
   it("audits model citations against only the evidence IDs supplied to that request", () => {
-    const evidence = retrieveTeacherEvidence("beta oxidation palmitate", "en");
+    const evidence = [
+      { id: "lesson:a", title: "A", text: "First passage", references: [], contentStatus: "lesson-draft" as const, language: "en" as const },
+      { id: "lesson:b", title: "B", text: "Second passage", references: [], contentStatus: "lesson-draft" as const, language: "en" as const },
+    ];
     expect(auditTeacherCitations("Claim [E1] and another [E2].", evidence)).toEqual({
       cited: ["E1", "E2"], unknown: [], missing: false,
     });
