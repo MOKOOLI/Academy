@@ -49,6 +49,8 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Post-Batch-25 release audit (30 Dec 2026)](docs/POST_BATCH_25_AUDIT_2026-12-30.md)
 - [Batch 26 — Research Radar and Socratic tutor](docs/LEARNING_ENGINE_BATCH_26.md)\n- [Batch 27 — learner data governance and privacy controls](docs/LEARNING_ENGINE_BATCH_27.md)
 - [Post-Batch-27 verification audit (30 Dec 2026)](docs/POST_BATCH_27_AUDIT_2026-12-30.md)
+- [Batch 28 — twelve bilingual pathway blueprints](docs/LEARNING_PATHWAYS_BATCH_28.md)
+- [Batch 29 — cross-source Research Radar](docs/RESEARCH_RADAR_BATCH_29.md)
 - [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
 - [Scientific review ledger — 28 Lehninger lessons](docs/SCIENTIFIC_REVIEW_LEDGER.md)
 - [Book catalogue](data/books.json)
