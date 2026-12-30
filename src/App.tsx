@@ -12,7 +12,6 @@ const CumulativeRetrievalPanel=lazy(()=>import("./components/CumulativeRetrieval
 const ResearchRadar=lazy(()=>import("./components/ResearchRadar").then(m=>({default:m.ResearchRadar})));
 const SocraticTutor=lazy(()=>import("./components/SocraticTutor").then(m=>({default:m.SocraticTutor})));
 import booksCatalog from "../data/books.json";
-import researchSources from "../data/research_sources.json";
 type Course={id:string;title:string;en:string;tag:string;tagEn:string;chapters:number;color:string;symbol:string;desc:string;descEn:string};
 const courses:Course[]=[
 {id:"bio",title:"بیوشیمی",en:"Biochemistry",tag:"هسته اصلی",tagEn:"Core",chapters:28,color:"mint",symbol:"◈",desc:"از ساختار مولکولی تا یکپارچگی متابولیسم و ارتباط آن با بیماری.",descEn:"From molecular structure to integrated metabolism and its links to disease."},
