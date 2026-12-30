@@ -40,7 +40,7 @@ export function buildAdaptivePracticeSequence(
  const sequence:PracticeCard[]=[];
  let previousDomain="",sameDomainRun=0;
  while(remaining.length){
-  const eligible=remaining.filter(item=>sameDomainRun<2||item.card.domain!==previousDomain);
+  const eligible=remaining.filter(item=>sameDomainRun===0||item.card.domain!==previousDomain);
   const pool=eligible.length?eligible:remaining;
   pool.sort((a,b)=>b.priority-a.priority||a.index-b.index);
   const next=pool[0];

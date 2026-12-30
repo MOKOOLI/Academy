@@ -1,14 +1,13 @@
 import {useMemo,useState} from "react";
 import {practiceCards} from "../content/learningPractice";
 import {practiceCardsEnglish} from "../content/learningPractice.en";
-import {confidenceCalibration,rubricToRetrievalGrade,scheduleLearningReview,scoreTeachBack,type TeachBackRubric} from "../learningScience";
-import {buildAdaptivePracticeSequence} from "../adaptivePractice";
+import {buildStagedPracticeSequence,confidenceCalibration,rubricToRetrievalGrade,scheduleLearningReview,scoreTeachBack,type TeachBackRubric} from "../learningScience";
 import {loadProgress,saveProgress} from "../storage";
 import {useI18n} from "../i18n";
 const blank:TeachBackRubric={accuracy:0,causalReasoning:0,mechanismSequence:0,transfer:0};
 export function StudyCoach({lessonId}:{lessonId:string}){
  const {locale}=useI18n();const en=locale==="en";
- const queue=useMemo(()=>buildAdaptivePracticeSequence(practiceCards,loadProgress().mastery,{foundationCount:2}),[]);
+ const queue=useMemo(()=>buildStagedPracticeSequence(practiceCards,2),[]);
  const [index,setIndex]=useState(0),[response,setResponse]=useState(""),[revealed,setRevealed]=useState(false),[transferResponse,setTransferResponse]=useState(""),[transferRevealed,setTransferRevealed]=useState(false),[hint,setHint]=useState(false),[confidence,setConfidence]=useState(3),[rubric,setRubric]=useState<TeachBackRubric>(blank),[rubricTouched,setRubricTouched]=useState<Record<keyof TeachBackRubric,boolean>>({accuracy:false,causalReasoning:false,mechanismSequence:false,transfer:false}),[saved,setSaved]=useState(false),[saveError,setSaveError]=useState(false);
  const rawCard=queue[index],card=en?{...rawCard,...practiceCardsEnglish[rawCard.id]}:rawCard,score=scoreTeachBack(rubric);
  const canSave=revealed&&transferRevealed&&response.trim().length>=12&&transferResponse.trim().length>=12&&Object.values(rubricTouched).every(Boolean);
