@@ -22,8 +22,8 @@ Added original structured content for Lehninger chapters 10–12 and connected i
 
 - ligand/receptor, GPCR, G proteins, second messengers, RTKs, phosphorylation, and signal termination;
 - GPCR activation, RTK autophosphorylation, and signal shutoff mechanisms;
-- cAMP balance and phosphorylation stoichiometry examples;
-- explicit note that phosphorylation does not invariably activate a protein.
+- cAMP balance, receptor occupancy, phosphorylation stoichiometry, and Gq–PLC–IP₃/DAG examples;
+- explicit note that phosphorylation does not invariably activate a protein, and that receptor occupancy does not uniquely determine response magnitude.
 
 ## Product and QA
 

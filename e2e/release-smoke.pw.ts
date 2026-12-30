@@ -300,9 +300,11 @@ test("lipid, membrane, and signaling chapters expose deep bilingual content", as
 
   await page.getByRole("button", { name: /^CHAPTER 12 Biochemical Signaling/ }).click();
   await expect(page.getByText("ATP → cAMP + PPᵢ", { exact: true })).toBeVisible();
+  await expect(page.getByText("PIP₂ + H₂O → IP₃ + DAG", { exact: true })).toBeVisible();
   await page.getByText("English", { exact: true }).click();
   await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
   await expect(page.getByText("GPCR activation cycle", { exact: true })).toBeVisible();
+  await expect(page.getByText("The Gq–PLC–IP₃/DAG pathway", { exact: true })).toBeVisible();
 });
 
 test("metabolism, glycolysis, and glycogen chapters expose deep bilingual content", async ({ page }) => {
