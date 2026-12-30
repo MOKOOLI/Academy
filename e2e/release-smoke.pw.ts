@@ -64,3 +64,22 @@ test("research radar clearly distinguishes planned integrations from live retrie
   await expect(page.getByText("اتصال زنده هنوز فعال نشده است")).toBeVisible();
   await expect(page.getByText(/دریافت زنده مقاله، کش و زمان‌بندی به مرحله پیاده‌سازی بعدی تعلق دارد/)).toBeVisible();
 });
+
+test("key desktop learning views meet WCAG 2.1 A/AA automated checks", async ({ page }) => {
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  await page.goto("/");
+
+  const scan = async (view: string) => {
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(results.violations, `Accessibility violations on ${view}: ${JSON.stringify(results.violations, null, 2)}`).toEqual([]);
+  };
+
+  await scan("dashboard");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await scan("faculties");
+  await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
+  await scan("learning paths");
+});
