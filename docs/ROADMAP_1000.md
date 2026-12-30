@@ -2,66 +2,66 @@
 
 **هدف:** پوشش سراسری کتاب‌ها و فصل‌ها با یادگیری ماندگار، نه حفظ‌کردن. این دفتر وضعیت واقعی تسک‌ها را ثبت می‌کند؛ موارد در صف به‌عنوان انجام‌شده معرفی نمی‌شوند.
 
-- تکمیل‌شده تا این مرحله: ۷۰ تسک دارای شواهد کد/تست.
-- باقی‌مانده: ۹۳۰ تسک در صف اجرا.
+- تکمیل‌شده تا این مرحله: ۱۵ تسک با شواهد مستقیم و قابل ردیابی برای معیار پذیرش.
+- باقی‌مانده: ۹۸۵ تسک در صف اجرا.
 - جریان کاری: ۱۰ حوزه × ۱۰۰ تسک.
 
 ## 1. یادگیری مبتنی بر شواهد
 
-- [x] BA1K-0001 — طراحی و تعریف بازیابی فعال — The Foundations of Biochemistry (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0002 — طراحی و تعریف مرور فاصله‌دار — Water, the Solvent of Life (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0003 — طراحی و تعریف درهم‌آمیزی — Amino Acids, Peptides, and Proteins (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0004 — طراحی و تعریف توضیح مولد — The Three-Dimensional Structure of Proteins (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0005 — طراحی و تعریف کدگذاری دوگانه — Protein Function (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0006 — طراحی و تعریف مثال حل‌شده — Enzymes (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0007 — طراحی و تعریف بازخورد اصلاحی — Carbohydrates and Glycobiology (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0008 — طراحی و تعریف فراشناخت — Nucleotides and Nucleic Acids (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0009 — طراحی و تعریف انتقال — DNA-Based Information Technologies (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0010 — طراحی و تعریف مرور تجمعی — Lipids (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0011 — طراحی و تعریف چالش مطلوب — Biological Membranes and Transport (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0012 — طراحی و تعریف دروازه تسلط — Biochemical Signaling (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0013 — طراحی و تعریف یادگیری پیش‌نیاز — Introduction to Metabolism (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0014 — طراحی و تعریف بازیابی با تأخیر — Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0015 — طراحی و تعریف بازسازی مکانیسم — The Metabolism of Glycogen in Animals (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0016 — طراحی و تعریف نقشه مفهومی — The Citric Acid Cycle (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0017 — طراحی و تعریف تشخیص بدفهمی — Fatty Acid Catabolism (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0018 — طراحی و تعریف مقایسه مفاهیم — Amino Acid Oxidation and the Production of Urea (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0019 — طراحی و تعریف تفسیر داده — Oxidative Phosphorylation (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0020 — طراحی و تعریف خودتوضیحی — Photosynthesis and Carbohydrate Synthesis in Plants (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
-- [x] BA1K-0021 — زمان‌بندی مرور فصل با امتیاز بازیابی ۰ تا ۴
-- [x] BA1K-0022 — کالیبراسیون اطمینان ۱ تا ۵ در ثبت مرور
-- [x] BA1K-0023 — اعمال جریمه فاصله مرور در صورت استفاده از راهنما
-- [x] BA1K-0024 — ثبت فراموشی و بازنشانی فاصله به مرور روز بعد
-- [x] BA1K-0025 — محدودسازی فاصله مرور و استخراج فهرست مرورهای سررسیدشده
-- [x] BA1K-0026 — اتصال مرور تطبیقی به رابط برنامه یادگیری هر فصل و آزمون خودکار
-- [x] BA1K-0027 — ارزیابی شواهدی پنج‌بعدی برای فهم فصل (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0028 — وزن‌دهی دقت علمی و استدلال علّی در سنجش (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0029 — سنجش بازسازی مکانیسم و توالی فرایند (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0030 — سنجش انتقال دانش به سناریوی جدید (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0031 — سنجش وضوح و انسجام توضیح مستقل (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0032 — اعتبارسنجی پاسخ و مقیاس اطمینان (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0033 — تشخیص شکاف‌های مفهومی از روی روبریک (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0034 — تشخیص اطمینان بیش‌ازحد در برابر شواهد ضعیف (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0035 — تولید تمرین بازآموزی متناسب با هر شکاف (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0036 — ثبت تاریخچه محدود و مستقل ارزیابی هر فصل (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0037 — تحلیل روند پیشرفت بین ارزیابی‌های متوالی (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0038 — تجمیع پیشرفت فعالیت‌ها در سطح کل کتابخانه (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0039 — ساخت صف مرورهای سررسیدشده بین فصل‌ها (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0040 — شناسایی فصل‌های در معرض خطر فراموشی یا ضعف (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0041 — رتبه‌بندی فصل‌های نیازمند تقویت بر اساس شواهد (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0042 — محاسبه پوشش فعالیت‌های یادگیری در کل فصل‌ها (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0043 — خواندن ایمن داده‌های محلی و تحمل داده خراب (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0044 — افزودن مرکز فرمان یادگیری به ناوبری دسکتاپ (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0045 — شفاف‌سازی محدودیت خودارزیابی و عدم ادعای تصحیح علمی خودکار (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0046 — مدل داده گره‌های مکانیسم با انواع ورودی، فرایند، تنظیم‌کننده، خروجی و محل (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0047 — ساخت روابط جهت‌دار با برچسب علّی میان مفاهیم (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0048 — اعتبارسنجی شناسه‌ها و جلوگیری از گره یا رابطه تکراری (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0049 — تشخیص گره‌های بی‌ارتباط و شکاف‌های ساختاری شبکه (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0050 — پشتیبانی از حلقه‌ها و بازخوردهای معتبر در مسیرهای زیستی (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0051 — ذخیره‌سازی مستقل نقشه مکانیسم برای هر فصل در مرورگر (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0052 — بازیابی ایمن نقشه‌ها از داده محلی و تحمل داده خراب (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0053 — اتصال کارگاه نقشه مکانیسم به تمام برنامه‌های فصل (پیاده‌سازی و آزمون در CI)
-- [x] BA1K-0054 — آزمون خودکار ساختار، ارتباطات، چرخه‌ها و بازیابی نقشه (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0001 — طراحی و تعریف بازیابی فعال — The Foundations of Biochemistry (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0002 — طراحی و تعریف مرور فاصله‌دار — Water, the Solvent of Life (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0003 — طراحی و تعریف درهم‌آمیزی — Amino Acids, Peptides, and Proteins (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0004 — طراحی و تعریف توضیح مولد — The Three-Dimensional Structure of Proteins (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0005 — طراحی و تعریف کدگذاری دوگانه — Protein Function (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0006 — طراحی و تعریف مثال حل‌شده — Enzymes (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0007 — طراحی و تعریف بازخورد اصلاحی — Carbohydrates and Glycobiology (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0008 — طراحی و تعریف فراشناخت — Nucleotides and Nucleic Acids (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0009 — طراحی و تعریف انتقال — DNA-Based Information Technologies (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0010 — طراحی و تعریف مرور تجمعی — Lipids (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0011 — طراحی و تعریف چالش مطلوب — Biological Membranes and Transport (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0012 — طراحی و تعریف دروازه تسلط — Biochemical Signaling (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0013 — طراحی و تعریف یادگیری پیش‌نیاز — Introduction to Metabolism (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0014 — طراحی و تعریف بازیابی با تأخیر — Glycolysis, Gluconeogenesis, and the Pentose Phosphate Pathway (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0015 — طراحی و تعریف بازسازی مکانیسم — The Metabolism of Glycogen in Animals (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0016 — طراحی و تعریف نقشه مفهومی — The Citric Acid Cycle (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0017 — طراحی و تعریف تشخیص بدفهمی — Fatty Acid Catabolism (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0018 — طراحی و تعریف مقایسه مفاهیم — Amino Acid Oxidation and the Production of Urea (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0019 — طراحی و تعریف تفسیر داده — Oxidative Phosphorylation (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0020 — طراحی و تعریف خودتوضیحی — Photosynthesis and Carbohydrate Synthesis in Plants (Lehninger Principles of Biochemistry) (انجام‌شده در کد)
+- [ ] BA1K-0021 — زمان‌بندی مرور فصل با امتیاز بازیابی ۰ تا ۴
+- [ ] BA1K-0022 — کالیبراسیون اطمینان ۱ تا ۵ در ثبت مرور
+- [ ] BA1K-0023 — اعمال جریمه فاصله مرور در صورت استفاده از راهنما
+- [ ] BA1K-0024 — ثبت فراموشی و بازنشانی فاصله به مرور روز بعد
+- [ ] BA1K-0025 — محدودسازی فاصله مرور و استخراج فهرست مرورهای سررسیدشده
+- [ ] BA1K-0026 — اتصال مرور تطبیقی به رابط برنامه یادگیری هر فصل و آزمون خودکار
+- [ ] BA1K-0027 — ارزیابی شواهدی پنج‌بعدی برای فهم فصل (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0028 — وزن‌دهی دقت علمی و استدلال علّی در سنجش (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0029 — سنجش بازسازی مکانیسم و توالی فرایند (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0030 — سنجش انتقال دانش به سناریوی جدید (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0031 — سنجش وضوح و انسجام توضیح مستقل (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0032 — اعتبارسنجی پاسخ و مقیاس اطمینان (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0033 — تشخیص شکاف‌های مفهومی از روی روبریک (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0034 — تشخیص اطمینان بیش‌ازحد در برابر شواهد ضعیف (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0035 — تولید تمرین بازآموزی متناسب با هر شکاف (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0036 — ثبت تاریخچه محدود و مستقل ارزیابی هر فصل (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0037 — تحلیل روند پیشرفت بین ارزیابی‌های متوالی (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0038 — تجمیع پیشرفت فعالیت‌ها در سطح کل کتابخانه (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0039 — ساخت صف مرورهای سررسیدشده بین فصل‌ها (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0040 — شناسایی فصل‌های در معرض خطر فراموشی یا ضعف (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0041 — رتبه‌بندی فصل‌های نیازمند تقویت بر اساس شواهد (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0042 — محاسبه پوشش فعالیت‌های یادگیری در کل فصل‌ها (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0043 — خواندن ایمن داده‌های محلی و تحمل داده خراب (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0044 — افزودن مرکز فرمان یادگیری به ناوبری دسکتاپ (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0045 — شفاف‌سازی محدودیت خودارزیابی و عدم ادعای تصحیح علمی خودکار (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0046 — مدل داده گره‌های مکانیسم با انواع ورودی، فرایند، تنظیم‌کننده، خروجی و محل (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0047 — ساخت روابط جهت‌دار با برچسب علّی میان مفاهیم (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0048 — اعتبارسنجی شناسه‌ها و جلوگیری از گره یا رابطه تکراری (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0049 — تشخیص گره‌های بی‌ارتباط و شکاف‌های ساختاری شبکه (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0050 — پشتیبانی از حلقه‌ها و بازخوردهای معتبر در مسیرهای زیستی (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0051 — ذخیره‌سازی مستقل نقشه مکانیسم برای هر فصل در مرورگر (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0052 — بازیابی ایمن نقشه‌ها از داده محلی و تحمل داده خراب (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0053 — اتصال کارگاه نقشه مکانیسم به تمام برنامه‌های فصل (پیاده‌سازی و آزمون در CI)
+- [ ] BA1K-0054 — آزمون خودکار ساختار، ارتباطات، چرخه‌ها و بازیابی نقشه (پیاده‌سازی و آزمون در CI)
 - [ ] BA1K-0055 — آزمون و اعتبارسنجی بازسازی مکانیسم — Purine and Pyrimidine Nucleotide Metabolism (Textbook of Biochemistry with Clinical Correlations)
 - [ ] BA1K-0056 — آزمون و اعتبارسنجی نقشه مفهومی — Metabolic Interrelationships (Textbook of Biochemistry with Clinical Correlations)
 - [ ] BA1K-0057 — آزمون و اعتبارسنجی تشخیص بدفهمی — Biochemistry of Hormones (Textbook of Biochemistry with Clinical Correlations)
@@ -74,7 +74,7 @@
 - [ ] BA1K-0064 — مستندسازی توضیح مولد — Protein Composition and Structure (Biochemistry)
 - [ ] BA1K-0065 — مستندسازی کدگذاری دوگانه — Binding and Molecular Recognition (Biochemistry)
 - [ ] BA1K-0066 — مستندسازی مثال حل‌شده — Protein Methods (Biochemistry)
-- [x] BA1K-0067 — مستندسازی بازخورد اصلاحی — Enzymes: Core Concepts and Kinetics (Biochemistry) (درس تألیفی، بازخورد اصلاحی آزمون و آزمون خودکار در CI)
+- [ ] BA1K-0067 — مستندسازی بازخورد اصلاحی — Enzymes: Core Concepts and Kinetics (Biochemistry) (درس تألیفی، بازخورد اصلاحی آزمون و آزمون خودکار در CI)
 - [ ] BA1K-0068 — مستندسازی فراشناخت — Enzyme Catalytic Strategies (Biochemistry)
 - [ ] BA1K-0069 — مستندسازی انتقال — Enzyme Regulatory Strategies (Biochemistry)
 - [ ] BA1K-0070 — مستندسازی مرور تجمعی — DNA, RNA, and the Flow of Genetic Information (Biochemistry)
@@ -1027,3 +1027,10 @@
 - [ ] BA1K-0999 — بازبینی و اصلاح مستندات — Electrochemistry and Chemical Sensors (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
 - [ ] BA1K-1000 — بازبینی و اصلاح انتشار آزمایشی — Electrophoresis (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
 
+
+
+## ممیزی شواهد تکمیل — Batch 43
+
+در بازبینی محافظه‌کارانه وضعیت تسک‌ها، ۵۵ مورد زیر از وضعیت تکمیل‌شده به صف بازگردانده شدند: BA1K-0001 تا BA1K-0054 و BA1K-0067. علت، نبود شواهد مستقل و هم‌خوان با معیار پذیرش همان تسک بود؛ در چند مورد، متن completionEvidence به قابلیت دیگری اشاره می‌کرد یا تنها وجود یک زیرساخت عمومی را نشان می‌داد، نه تکمیل فعالیت فصل‌محور مشخص. کد و قابلیت‌های عمومی حذف نشده‌اند؛ فقط ادعای تکمیل تسک‌های فاقد شواهد کافی پس گرفته شده است. این تسک‌ها پس از تعریف معیارهای دقیق، اتصال به شواهد فصل‌محور و اجرای آزمون‌های مرتبط دوباره قابل تکمیل‌اند.
+
+۱۵ تسک باقی‌مانده در وضعیت تکمیل‌شده مربوط به طراحی، پیاده‌سازی و مستندسازی پنج provider در Research Radar هستند: BA1K-0601..0605، BA1K-0621..0625 و BA1K-0661..0665. این وضعیت صرفاً به قراردادها، adapterها، تست‌های کنترل‌شده و مستندات provider مربوط است؛ آزمون live از origin نهایی همچنان جداگانه باز است.
