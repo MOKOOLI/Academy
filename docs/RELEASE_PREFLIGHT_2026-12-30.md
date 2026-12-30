@@ -2,8 +2,9 @@
 
 ## Current verified state
 
-- Main commit before this preflight: `e7bd6d7d10117e1d61b72dac4ea60e09111cd99d`.
-- Main CI Run #52771221936 passed on Node 20, 22, and 24: 40 test files, 340 unit/regression tests, 16 Playwright tests, TypeScript, production build, and npm audit with zero vulnerabilities.
+- Main code baseline before this documentation-only status update: `0e02ffc555d70cb4256ac44014c003555c8374b7`.
+- Latest post-merge main CI Run #52797171355 passed on Node 20, 22, and 24: 53 test files, 394 unit/regression tests, 26 Playwright Chromium E2E tests, TypeScript, production build, and npm audit with zero vulnerabilities.
+- PR #48 adds a real browser backup/restore round-trip check, including preservation of unrelated localStorage records.
 - Research Radar has five provider adapters and all-source aggregation. Live production-host CORS and provider availability are not verified.
 - Twelve bilingual pathway blueprints exist. Only biochemistry is active and linked to 28 lesson drafts.
 - The 28 lesson drafts have not received independent expert approval; the scientific review ledger remains the source of truth.
@@ -39,3 +40,13 @@ Do not link the Git repository until the release candidate is ready: linking it 
 ## Important
 
 A green GitHub Actions run proves the repository build and automated checks pass. It does not prove that the app is publicly deployed, that third-party APIs work from the production origin, that scientific content is peer-reviewed, or that legal publication requirements have been met.
+
+
+## Latest verified development addendum — 30 December 2026
+
+- PR #47 is merged. Four bilingual chapter-specific retrieval tasks now cover Lehninger chapters 25–28 and are displayed only in their matching chapter learning plans; the lipid lesson retains its separate general practice queue.
+- PR #48 is merged. A Chromium test now imports a valid versioned backup, accepts the confirmation dialog, verifies the restored record, and verifies unrelated browser storage remains intact.
+- PR #48 CI Run #52796865066 passed on Node 20/22/24: 53 test files, 394 unit/regression tests, 26 Chromium E2E tests, TypeScript, build, and npm audit with zero vulnerabilities.
+- Post-merge main CI Run #52797171355 also passed on Node 20/22/24.
+- Task index: 15/1,000 completed and 985 pending; this is not a product completion percentage.
+- Production blockers listed above remain unchanged: independent scientific review, public privacy/legal sign-off, production host/domain and deployment, live-provider testing from that host, manual accessibility QA, and rollback/monitoring readiness.
