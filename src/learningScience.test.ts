@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {buildInterleavedSequence,confidenceCalibration,dueReviewRecords,rubricToRetrievalGrade,scheduleLearningReview,scoreTeachBack} from "./learningScience";
+import {buildInterleavedSequence,canCompleteLesson,confidenceCalibration,dueReviewRecords,rubricToRetrievalGrade,scheduleLearningReview,scoreTeachBack} from "./learningScience";
 import type {MasteryRecord} from "./engine";
 const base:MasteryRecord={topic:"beta",attempts:2,correct:1,confidence:3,lastSeen:"2026-01-01T00:00:00.000Z",dueAt:"2026-01-02T00:00:00.000Z",intervalDays:4};
 describe("learning science engine",()=>{
@@ -34,4 +34,12 @@ describe("runtime validation at learning-engine boundaries",()=>{
  it("rejects non-boolean hint flags",()=>expect(()=>scheduleLearningReview(base,3,3,1 as never,new Date("2026-01-01"))).toThrow(/boolean/i));
  it("rejects invalid teach-back rubric input before grading",()=>expect(()=>rubricToRetrievalGrade({accuracy:2,causalReasoning:4,mechanismSequence:1,transfer:1})).toThrow(/rubric/i));
  it("rejects non-boolean correctness in confidence calibration",()=>expect(()=>confidenceCalibration("yes" as never,4)).toThrow(/boolean/i));
+});
+
+describe("evidence-aware lesson completion gate",()=>{
+ it("requires every item to be answered and checked",()=>expect(canCompleteLesson(8,10,10,9)).toBe(false));
+ it("requires the configured 80 percent threshold",()=>expect(canCompleteLesson(7,10,10,10)).toBe(false));
+ it("allows completion at the threshold after all answers are checked",()=>expect(canCompleteLesson(8,10,10,10)).toBe(true));
+ it("rejects an empty assessment",()=>expect(()=>canCompleteLesson(0,0,0,0)).toThrow(/total/i));
+ it("rejects invalid threshold values",()=>expect(()=>canCompleteLesson(8,10,10,10,1.2)).toThrow(/threshold/i));
 });

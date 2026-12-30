@@ -33,3 +33,12 @@ export function rubricToRetrievalGrade(r:TeachBackRubric):RetrievalGrade{const v
 export function scoreTeachBack(r:TeachBackRubric){const values=[r.accuracy,r.causalReasoning,r.mechanismSequence,r.transfer];if(values.some(v=>!Number.isInteger(v)||v<0||v>2))throw new Error("Rubric scores must be integers from 0 to 2.");const total=values.reduce((a,b)=>a+b,0);return {total,max:8,mastery:total>=6&&r.accuracy===2,needsRepair:r.accuracy===0||total<4};}
 export function dueReviewRecords(records:MasteryRecord[],now=new Date()){return records.filter(r=>Number.isFinite(Date.parse(r.dueAt))&&Date.parse(r.dueAt)<=now.getTime()).sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt));}
 export function confidenceCalibration(correct:boolean,confidence:number){if(typeof correct!=="boolean")throw new Error("Correctness must be a boolean.");if(!Number.isInteger(confidence)||confidence<1||confidence>5)throw new Error("Confidence must be an integer from 1 to 5.");return correct?(confidence>=4?"well-calibrated":"underconfident"):(confidence>=4?"overconfident":"appropriately-cautious");}
+
+export function canCompleteLesson(correct:number,total:number,answeredCount:number,revealedCount:number,threshold=0.8):boolean{
+ if(!Number.isInteger(total)||total<=0)throw new Error("Assessment total must be a positive integer.");
+ for(const [name,value] of [["correct",correct],["answeredCount",answeredCount],["revealedCount",revealedCount]] as const){
+  if(!Number.isInteger(value)||value<0||value>total)throw new Error(name+" must be an integer between zero and total.");
+ }
+ if(typeof threshold!=="number"||!Number.isFinite(threshold)||threshold<=0||threshold>1)throw new Error("Mastery threshold must be greater than zero and at most one.");
+ return answeredCount===total&&revealedCount===total&&correct>=Math.ceil(total*threshold);
+}
