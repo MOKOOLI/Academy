@@ -284,3 +284,23 @@ test("carbohydrate and nucleic-acid chapters expose deep bilingual content", asy
   await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
   await expect(page.getByText("Polymerase chain reaction (PCR)", { exact: true })).toBeVisible();
 });
+
+test("lipid, membrane, and signaling chapters expose deep bilingual content", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /کتابخانه علمی/ }).click();
+
+  await page.getByRole("button", { name: /^CHAPTER 10 Lipids/ }).click();
+  await expect(page.getByText("ATPnet = 8×10 + 7×2.5 + 7×1.5 − 2 = 106", { exact: true })).toBeVisible();
+  await expect(page.getByText("بتااکسیداسیون", { exact: true }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: /^CHAPTER 11 Biological Membranes and Transport/ }).click();
+  await expect(page.getByText("Eion = (RT/zF) ln([ion]out/[ion]in)", { exact: true })).toBeVisible();
+  await expect(page.getByText("شیب الکتروشیمیایی", { exact: true }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: /^CHAPTER 12 Biochemical Signaling/ }).click();
+  await expect(page.getByText("ATP → cAMP + PPᵢ", { exact: true })).toBeVisible();
+  await page.getByText("English", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
+  await expect(page.getByText("GPCR activation cycle", { exact: true })).toBeVisible();
+});
