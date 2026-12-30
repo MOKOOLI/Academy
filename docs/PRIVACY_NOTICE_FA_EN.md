@@ -58,7 +58,8 @@ The current BioAcademy scope is a browser-based learning application without an 
 
 ## Data that may be stored in your browser
 Depending on the features you use, the application may store:
-- chapter progress, review history, answers, and self-assessments;\n- timestamped video-study notes stored locally in the current browser;
+- chapter progress, review history, answers, and self-assessments;
+- timestamped video-study notes stored locally in the current browser;
 - mechanism maps and Socratic tutor reflections;
 - scientific-review workflow records, reviewer notes, and revision audit events;
 - interface preferences;
@@ -67,7 +68,9 @@ Depending on the features you use, the application may store:
 
 Scientific-review records are stored under a separate local key and are not included in the current learning-progress backup. The learning backup includes selected progress records and Socratic tutor reflections; inspect the file before storing or sharing it.
 
-- Video files selected in the Video Learning Studio are previewed locally with browser object URLs and are not uploaded by the application. Imported SRT/WebVTT subtitle text is parsed in memory; timestamped study notes are stored in local browser storage under a BioAcademy-managed key and included in the validated progress backup. Use the browser data controls to delete them.\n\n## Accounts, servers, and analytics
+- Video files selected in the Video Learning Studio are previewed locally with browser object URLs and are not uploaded by the application. Imported SRT/WebVTT subtitle text is parsed in memory; timestamped study notes are stored in local browser storage under a BioAcademy-managed key and included in the validated progress backup. Use the browser data controls to delete them.
+
+## Accounts, servers, and analytics
 The current architecture does not include an application sign-in/account system, cloud synchronization, a dedicated backend, or product telemetry as active declared features. This does not mean web traffic is completely anonymous: the website host and content-delivery infrastructure may process ordinary technical request data (such as IP address, request time, browser details, and server error logs) under their own policies. Consult the production host's privacy notice for details about that processing.
 
 If you follow external links to publishers, libraries, or research sources, your request is sent to the destination website and is governed by that service's privacy policy.
