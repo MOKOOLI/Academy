@@ -10,7 +10,7 @@ A Persian-first, bilingual (Persian/English) learning environment for life scien
 - Cumulative retrieval assessment: 56 questions across 28 Lehninger chapters.
 - Spaced review, learner self-assessment rubric, chapter dashboard, explainable daily study plan, mechanism-map workspace, and validated local progress backup/restore.
 - Adaptive practice sequencing prioritizes overdue and weak topics from local mastery history while preserving the initial foundation sequence and interleaving domains.
-- Research Radar performs user-triggered Europe PMC searches for biomedical metadata/abstracts, supports open-access filtering and DOI/PMID/PMCID links, and caches results locally for six hours. It does not run background scheduled retrieval.\n- A bilingual Privacy & Data screen inventories recognized local learning records and can delete only allowlisted BioAcademy keys while preserving unrelated browser storage. Core progress is included in validated versioned backups.
+- Research Radar performs user-triggered Europe PMC searches for biomedical metadata/abstracts, supports open-access filtering and DOI/PMID/PMCID links, and caches results locally for six hours. It does not run background scheduled retrieval.\n- A bilingual Privacy & Data screen inventories recognized local records and deletes only managed BioAcademy keys, including the Research Radar cache/cooldown, while preserving unrelated browser storage. Core progress is included in validated versioned backups; the short-lived research cache is not exported.
 - The offline Socratic tutor guides clarification, mechanism reconstruction, counterfactual reasoning and transfer; reflections are local and included in validated progress backups. It is a structured reasoning scaffold, not a generative AI tutor or automated scientific grader.
 - No paid APIs, subscriptions, telemetry, cloud sync or external account infrastructure by default.
 
@@ -37,7 +37,7 @@ npm run build
 npm audit --audit-level=high
 ```
 
-CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The lockfile was generated with package lifecycle scripts disabled, then CI was migrated to clean, reproducible installs. The latest main-branch CI verification is recorded in the post-Batch-26 audit. Batch 27's additional privacy and backup tests are pending PR and post-merge CI.
+CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The lockfile was generated with package lifecycle scripts disabled, then CI was migrated to clean, reproducible installs. The post-Batch-27 main-branch CI run #52762247879 passed on Node.js 20, 22 and 24: 39 test files, 329 unit/regression tests, 16 Chromium E2E tests, TypeScript, production build, and npm audit reporting zero vulnerabilities.
 
 ## Project documentation
 
@@ -47,6 +47,7 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Batch 25 — adaptive practice sequencing](docs/LEARNING_ENGINE_BATCH_25.md)
 - [Post-Batch-25 release audit (30 Dec 2026)](docs/POST_BATCH_25_AUDIT_2026-12-30.md)
 - [Batch 26 — Research Radar and Socratic tutor](docs/LEARNING_ENGINE_BATCH_26.md)\n- [Batch 27 — learner data governance and privacy controls](docs/LEARNING_ENGINE_BATCH_27.md)
+- [Post-Batch-27 verification audit (30 Dec 2026)](docs/POST_BATCH_27_AUDIT_2026-12-30.md)
 - [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
 - [Scientific review ledger — 28 Lehninger lessons](docs/SCIENTIFIC_REVIEW_LEDGER.md)
 - [Book catalogue](data/books.json)
@@ -60,4 +61,4 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 
 ## Current verification snapshot
 
-Batch 27 is under verification. Its final test matrix and merge status will be recorded only after the pull request checks pass and a post-merge main-branch run succeeds.
+Batch 27 and its cache-coverage correction are merged. The post-merge main CI run #52762247879 passed; external release gates remain open.
