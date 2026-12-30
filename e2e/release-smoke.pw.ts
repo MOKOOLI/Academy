@@ -78,12 +78,26 @@ test("dashboard topic cards open the structured learning-path view", async ({ pa
   await expect(page.getByRole("heading", { name: "مسیرهای یادگیری" })).toBeVisible();
 });
 
-test("research radar clearly distinguishes planned integrations from live retrieval", async ({ page }) => {
+test("Research Radar exposes a live search without triggering an automatic network request", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
   await nav.getByRole("button", { name: /رصد پژوهش/ }).click();
-  await expect(page.getByText("اتصال زنده هنوز فعال نشده است")).toBeVisible();
-  await expect(page.getByText(/دریافت زنده مقاله، کش و زمان‌بندی به مرحله پیاده‌سازی بعدی تعلق دارد/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "رصد پژوهش‌های علمی" })).toBeVisible();
+  await expect(page.getByLabel("موضوع، DOI، نویسنده یا عبارت")).toBeVisible();
+  await expect(page.getByRole("button", { name: "جست‌وجوی مقالات" })).toBeDisabled();
+  await expect(page.getByText(/جست‌وجو با درخواست تو انجام می‌شود/)).toBeVisible();
+});
+
+test("Socratic tutor guides a learner through mechanism reasoning", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /مربی سقراطی/ }).click();
+  await expect(page.getByRole("heading", { name: "مربی سقراطی یادگیری" })).toBeVisible();
+  await page.getByLabel("مفهومی که می‌خواهی بررسی کنی").fill("تنظیم آلوستریک آنزیم");
+  await page.getByLabel("استدلال تو").fill("این مفهوم را با توجه به تغییر ساختار و فعالیت آنزیم توضیح می‌دهم.");
+  await page.getByRole("button", { name: "ادامه" }).click();
+  await expect(page.getByText(/زنجیره علت و معلولی را مرحله‌به‌مرحله/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "نمایش راهنما" })).toBeVisible();
 });
 
 test("key desktop learning views meet WCAG 2.1 A/AA automated checks", async ({ page }) => {

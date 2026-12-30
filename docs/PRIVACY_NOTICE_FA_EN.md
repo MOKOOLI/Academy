@@ -20,6 +20,12 @@ BioAcademy در محدوده فعلی یک برنامه آموزشی وبِ بد
 
 اگر از پیوندهای بیرونی به ناشر، کتابخانه یا منابع پژوهشی استفاده کنید، درخواست شما به وب‌سایت مقصد ارسال می‌شود و آن سرویس تابع سیاست حریم خصوصی خودش است.
 
+## جست‌وجوی پژوهش و مربی سقراطی
+- با اجرای دستی جست‌وجو در Research Radar، عبارت جست‌وجو برای دریافت فراداده و چکیده به سرویس Europe PMC ارسال می‌شود؛ این درخواست شامل پاسخ‌ها، یادداشت‌های یادگیرنده یا شناسه حساب BioAcademy نیست.
+- نتایج جست‌وجو تا شش ساعت در فضای ذخیره‌سازی همان مرورگر cache می‌شوند. جست‌وجو خودکار یا زمان‌بندی‌شده در پس‌زمینه انجام نمی‌شود.
+- بازاندیشی‌های مربی سقراطی در مرورگر محلی ذخیره می‌شوند و در نسخه فعلی، همراه با سایر رکوردهای مجاز در فایل پشتیبان قرار می‌گیرند.
+- Europe PMC پردازش درخواست را طبق شرایط و سیاست‌های خودش انجام می‌دهد؛ برای جزئیات باید مستندات و سیاست‌های همان سرویس بررسی شود.
+
 ## پشتیبان‌گیری و بازیابی
 فایل پشتیبان ممکن است شامل داده‌های یادگیری و یادداشت‌هایی باشد که خودتان وارد کرده‌اید. آن را مانند یک سند شخصی حساس نگهداری کنید، برای دیگران ارسال نکنید مگر با تصمیم خودتان، و از نگهداری نسخه‌های ناخواسته خودداری کنید. بازیابی یک فایل ناشناخته یا دست‌کاری‌شده می‌تواند داده‌های برنامه را تغییر دهد؛ فقط فایل‌هایی را بازیابی کنید که منبع آن‌ها را می‌شناسید.
 
@@ -61,6 +67,20 @@ This data supports local application functionality. Clearing this site's browser
 The current architecture does not include an application sign-in/account system, cloud synchronization, a dedicated backend, or product telemetry as active declared features. This does not mean web traffic is completely anonymous: the website host and content-delivery infrastructure may process ordinary technical request data (such as IP address, request time, browser details, and server error logs) under their own policies. Consult the production host's privacy notice for details about that processing.
 
 If you follow external links to publishers, libraries, or research sources, your request is sent to the destination website and is governed by that service's privacy policy.
+
+## Research search and Socratic tutor
+- When you manually run a Research Radar search, the search phrase is sent to Europe PMC to retrieve bibliographic metadata and abstracts. Tutor reflections, learner answers, and a BioAcademy account identifier are not included in the request.
+- Search results are cached in this browser for up to six hours. No automatic or scheduled background search runs.
+- Socratic tutor reflections are stored locally and included in the recognized progress backup in this release.
+- Europe PMC processes search requests under its own terms and privacy practices.
+
+
+## Research search and Socratic tutor
+- When you manually run a Research Radar search, the search phrase is sent to Europe PMC to retrieve bibliographic metadata and abstracts. Tutor reflections, learner answers, and a BioAcademy account identifier are not included in the request.
+- Search results are cached in this browser for up to six hours. No automatic or scheduled background search runs.
+- Socratic tutor reflections are stored locally and included in the recognized progress backup in this release.
+- Europe PMC processes search requests under its own terms and privacy practices.
+
 
 ## Backups and restores
 A backup file may contain learning data and notes you entered. Treat it as a personal document: store it securely, do not share it unless you choose to, and avoid keeping unnecessary copies. Restoring an unknown or modified file may change application data; restore only files whose origin you trust.

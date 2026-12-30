@@ -6,7 +6,7 @@ export type BackupEntry={key:string;value:string};
 export type ProgressBackup={schema:typeof BACKUP_SCHEMA;version:1;createdAt:string;entries:BackupEntry[]};
 export interface StorageLike{length:number;key(index:number):string|null;getItem(key:string):string|null;setItem(key:string,value:string):void;removeItem(key:string):void;}
 const exactKeys=["bioacademy.chapter-learning.v1","bioacademy.chapter-reviews.v1","bioacademy.locale.v1","bioacademy.cumulative-assessments.v1"];
-const prefixes=["bioacademy.mastery.v1:","bioacademy.mechanism-map.v1:","bioacademy.protein-quiz.v1:","bioacademy.enzyme-quiz.v1:"];
+const prefixes=["bioacademy.mastery.v1:","bioacademy.mechanism-map.v1:","bioacademy.protein-quiz.v1:","bioacademy.enzyme-quiz.v1:","bioacademy.socratic-tutor.v1:"];
 export function isExportableProgressKey(key:string):boolean{return exactKeys.includes(key)||prefixes.some(prefix=>key.startsWith(prefix)&&key.length>prefix.length);}
 export function assertBackupFileSize(size:number):void{
  if(!Number.isSafeInteger(size)||size<0||size>MAX_BACKUP_BYTES)throw new Error("Backup file is too large or invalid.");
@@ -21,6 +21,7 @@ function validateValue(key:string,value:unknown):boolean{
  if(key.startsWith("bioacademy.mastery.v1:"))return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&x.chapterId===key.slice("bioacademy.mastery.v1:".length)&&typeof x.answer==="string"&&Number.isFinite(x.score));
  if(key.startsWith("bioacademy.mechanism-map.v1:")){if(!parsed||typeof parsed!=="object")return false;const map=parsed as Record<string,unknown>;return map.chapterId===key.slice("bioacademy.mechanism-map.v1:".length)&&Array.isArray(map.nodes)&&Array.isArray(map.edges);}
  if(key.startsWith("bioacademy.protein-quiz.v1:")||key.startsWith("bioacademy.enzyme-quiz.v1:"))return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&typeof x.chapterId==="string"&&Number.isFinite(x.percent));
+ if(key.startsWith("bioacademy.socratic-tutor.v1:")){if(!parsed||typeof parsed!=="object")return false;const p=parsed as Record<string,unknown>,r=p.responses;if(typeof p.updatedAt!=="string"||!Number.isFinite(Date.parse(p.updatedAt))||!r||typeof r!=="object"||Array.isArray(r))return false;const answers=r as Record<string,unknown>;return Object.entries(answers).every(([stage,value])=>["clarify","mechanism","counterfactual","transfer"].includes(stage)&&typeof value==="string"&&value.length<=5000);}
  return false;
 }
 export function createProgressBackup(store:StorageLike,now=new Date()):ProgressBackup{
