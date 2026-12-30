@@ -73,4 +73,4 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 
 ## Current verification snapshot
 
-Batch 45/46/47, browser backup/restore verification, and Batch 50 balanced adaptive planning are merged. Main CI Run #52800969145 passed on Node.js 20, 22 and 24: 53 test files, 396 unit/regression tests, 26 Chromium E2E tests, TypeScript, production build, and npm audit with zero reported vulnerabilities. External scientific, legal, live-host, and deployment gates remain open.
+Batch 45/46/47, Batch 50, and six-pillar increments in PRs #52/#53 are merged. Main CI Run #52808838043 passed on Node.js 20/22/24: 60 test files, 426 unit/regression tests, 28 Chromium E2E tests, TypeScript, production build, and npm audit with zero reported vulnerabilities. Video transcription/OCR, expert review, legal sign-off, public deployment, live-provider verification, manual QA, monitoring, and rollback remain open.
