@@ -18,7 +18,7 @@ type LessonSection = {
   body?: string;
   bodyFa?: string;
   bodyEn?: string;
-  takeaways?: string[];
+  takeaways?: readonly string[];
   takeawayFa?: string;
   takeawayEn?: string;
 };
