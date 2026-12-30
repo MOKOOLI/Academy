@@ -49,6 +49,6 @@ describe("prioritized 1,000-task execution index", () => {
   it("does not treat planned files or empty dependency mappings as implemented facts", () => {
     expect(execution.policy).toContain("Dependencies remain empty");
     expect(execution.tasks.some((task) => task.relatedFileStatus.some((file) => file.status === "planned"))).toBe(true);
-    expect(execution.tasks.every((task) => task.dependencyNote.includes("No ") || task.phase === "design")).toBe(true);
+    expect(execution.tasks.every((task) => task.dependencyNote.includes("No predecessor") || task.dependencyNote.includes("does not define"))).toBe(true);
   });
 });
