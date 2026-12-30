@@ -277,7 +277,7 @@ export function beginNewScientificRevision(
 export function validateScientificReview(value: unknown): value is ScientificReviewRecord {
   if (!value || typeof value !== "object") return false;
   const record = value as Partial<ScientificReviewRecord>;
-  if (!nonEmpty(record.lessonId) || !Number.isInteger(record.revision) || (record.revision ?? 0) < 1) return false;
+  if (!nonEmpty(record.lessonId) || typeof record.revision !== "number" || !Number.isInteger(record.revision) || record.revision < 1) return false;
   if (!["draft", "ready-for-review", "in-review", "revision-requested", "approved"].includes(record.status ?? "")) return false;
   if (!record.dimensions || !REVIEW_DIMENSIONS.every((key) => ["pending", "pass", "issue"].includes(record.dimensions?.[key] ?? ""))) return false;
   if (!Array.isArray(record.evidence) || !Array.isArray(record.issues) || !Array.isArray(record.events)) return false;
@@ -297,7 +297,7 @@ export function validateScientificReview(value: unknown): value is ScientificRev
   if (record.reviewer !== null && !nonEmpty(record.reviewer)) return false;
   if (record.reviewedAt !== null && (typeof record.reviewedAt !== "string" || !validDate(record.reviewedAt))) return false;
   if (record.approvedAt !== null && (typeof record.approvedAt !== "string" || !validDate(record.approvedAt))) return false;
-  if (record.approvedRevision !== null && (!Number.isInteger(record.approvedRevision) || record.approvedRevision < 1)) return false;
+  if (record.approvedRevision !== null && (typeof record.approvedRevision !== "number" || !Number.isInteger(record.approvedRevision) || record.approvedRevision < 1)) return false;
 
   const events = record.events as ReviewEvent[];
   if (record.status === "ready-for-review") {
