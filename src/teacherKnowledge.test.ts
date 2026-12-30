@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  auditTeacherCitations,
   formatTeacherEvidenceContext,
   retrieveTeacherEvidence,
   validateTeacherEvidence,
@@ -36,6 +37,17 @@ describe("offline evidence retrieval for the local teacher", () => {
 
   it("enforces bounded result sizes", () => {
     expect(() => retrieveTeacherEvidence("ATP", "en", { limit: 99 })).toThrow(/between 1 and 8/);
-    expect(() => retrieveTeacherEvidence("ATP", "en", { minOverlap: 0 })).toThrow(/positive integer/);
+    expect(() => retrieveTeacherEvidence("ATP", "en", { minOverlap: 0 })).toThrow(/
+  it("audits model citations against only the evidence IDs supplied to that request", () => {
+    const evidence = retrieveTeacherEvidence("beta oxidation palmitate", "en");
+    expect(auditTeacherCitations("Claim [E1] and another [E2].", evidence)).toEqual({
+      cited: ["E1", "E2"], unknown: [], missing: false,
+    });
+    expect(auditTeacherCitations("Unsupported marker [E9].", evidence)).toEqual({
+      cited: [], unknown: ["E9"], missing: false,
+    });
+    expect(auditTeacherCitations("No source marker here.", evidence).missing).toBe(true);
+  });
+positive integer/);
   });
 });
