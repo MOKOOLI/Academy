@@ -13,8 +13,8 @@ describe("learning science engine",()=>{
  it("awards mastery only for strong total and accuracy",()=>expect(scoreTeachBack({accuracy:2,causalReasoning:2,mechanismSequence:1,transfer:1}).mastery).toBe(true));
  it("flags serious conceptual gaps",()=>expect(scoreTeachBack({accuracy:0,causalReasoning:2,mechanismSequence:2,transfer:2}).needsRepair).toBe(true));
  it("rejects invalid rubric scores",()=>expect(()=>scoreTeachBack({accuracy:3,causalReasoning:0,mechanismSequence:0,transfer:0})).toThrow());
- it("detects overconfidence",()=>expect(confidenceCalibration(false,5)).toBe("overconfident"));
- it("detects underconfidence",()=>expect(confidenceCalibration(true,1)).toBe("underconfident"));
+ it("flags a high-confidence incorrect response without claiming calibrated trait status",()=>expect(confidenceCalibration(false,5)).toBe("confident-incorrect"));
+ it("flags a low-confidence correct response without inferring stable underconfidence",()=>expect(confidenceCalibration(true,1)).toBe("low-confidence-correct"));
  it("rejects invalid confidence",()=>expect(()=>confidenceCalibration(true,6)).toThrow());
  it("selects only due records",()=>expect(dueReviewRecords([base,{...base,topic:"later",dueAt:"2099-01-01T00:00:00.000Z"}],new Date("2026-01-03")).map(x=>x.topic)).toEqual(["beta"]));
 });
@@ -51,4 +51,13 @@ describe("staged practice sequencing",()=>{
  it("supports fully blocked or fully staged sequences",()=>{expect(buildStagedPracticeSequence(items,items.length)).toEqual(items);expect(buildStagedPracticeSequence(items,0)).toHaveLength(items.length);});
  it("rejects impossible foundation counts",()=>expect(()=>buildStagedPracticeSequence(items,7)).toThrow(/foundation/i));
  it("rejects malformed item metadata",()=>expect(()=>buildStagedPracticeSequence([{id:"",domain:"A"}],0)).toThrow(/id and domain/i));
+});
+
+describe("single-attempt confidence language",()=>{
+ it("distinguishes all four response-confidence patterns",()=>{
+  expect(confidenceCalibration(true,5)).toBe("confident-correct");
+  expect(confidenceCalibration(true,2)).toBe("low-confidence-correct");
+  expect(confidenceCalibration(false,5)).toBe("confident-incorrect");
+  expect(confidenceCalibration(false,2)).toBe("low-confidence-incorrect");
+ });
 });
