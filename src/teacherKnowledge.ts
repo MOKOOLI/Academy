@@ -26,8 +26,8 @@ type LessonSource = {
   chapterId: string;
   titleFa: string;
   titleEn: string;
-  sections: LessonSection[];
-  references: Array<string | { label: string; url?: string }>;
+  sections: readonly LessonSection[];
+  references: readonly (string | { readonly label: string; readonly url?: string })[];
 };
 
 const sources: LessonSource[] = [
