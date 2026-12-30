@@ -40,7 +40,7 @@ npm run build
 npm audit --audit-level=high
 ```
 
-CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The lockfile was generated with package lifecycle scripts disabled, then CI was migrated to clean, reproducible installs. The post-Batch-29 main-branch CI run #52771221936 passed on Node.js 20, 22 and 24: 40 test files, 340 unit/regression tests, 16 Chromium E2E tests, TypeScript, production build, and npm audit reporting zero vulnerabilities.
+CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The latest post-restore main-branch run #52797171355 passed on Node.js 20, 22 and 24: 53 test files, 394 unit/regression tests, 26 Chromium E2E tests, TypeScript, production build, and npm audit reporting zero vulnerabilities.
 
 ## Project documentation
 
@@ -68,4 +68,4 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 
 ## Current verification snapshot
 
-Batch 27 and its cache-coverage correction are merged. The post-merge main CI run #52762247879 passed; external release gates remain open.
+Batch 45/46/47 and the browser backup/restore verification are merged. The latest post-merge main CI run #52797171355 passed on Node 20/22/24; external scientific, legal, live-host, and deployment gates remain open.
