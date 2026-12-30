@@ -2,8 +2,8 @@
 
 **هدف:** پوشش سراسری کتاب‌ها و فصل‌ها با یادگیری ماندگار، نه حفظ‌کردن. این دفتر وضعیت واقعی تسک‌ها را ثبت می‌کند؛ موارد در صف به‌عنوان انجام‌شده معرفی نمی‌شوند.
 
-- تکمیل‌شده تا این مرحله: ۵۵ تسک دارای شواهد کد/تست.
-- باقی‌مانده: ۹۴۵ تسک در صف اجرا.
+- تکمیل‌شده تا این مرحله: ۷۰ تسک دارای شواهد کد/تست.
+- باقی‌مانده: ۹۳۰ تسک در صف اجرا.
 - جریان کاری: ۱۰ حوزه × ۱۰۰ تسک.
 
 ## 1. یادگیری مبتنی بر شواهد
@@ -620,11 +620,11 @@
 - [ ] BA1K-0600 — بازبینی و اصلاح پیشنهاد گام بعد — Electrolytes and Blood Gases (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
 
 ## 7. پژوهش و سواد شواهد
-- [ ] BA1K-0601 — طراحی و تعریف اتصال PubMed — Hormones (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
-- [ ] BA1K-0602 — طراحی و تعریف دریافت Europe PMC — Catecholamines and Serotonin (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
-- [ ] BA1K-0603 — طراحی و تعریف Crossref — Vitamins and Trace Elements (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
-- [ ] BA1K-0604 — طراحی و تعریف OpenAlex — Hemoglobin and Iron (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
-- [ ] BA1K-0605 — طراحی و تعریف ClinicalTrials.gov — Porphyrins and Porphyrias (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
+- [x] BA1K-0601 — طراحی و تعریف اتصال PubMed — Hormones (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0602 — طراحی و تعریف دریافت Europe PMC — Catecholamines and Serotonin (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0603 — طراحی و تعریف Crossref — Vitamins and Trace Elements (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0604 — طراحی و تعریف OpenAlex — Hemoglobin and Iron (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0605 — طراحی و تعریف ClinicalTrials.gov — Porphyrins and Porphyrias (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
 - [ ] BA1K-0606 — طراحی و تعریف شناسه DOI — Therapeutic Drug Monitoring (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
 - [ ] BA1K-0607 — طراحی و تعریف عنوان مقاله — Clinical Toxicology (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
 - [ ] BA1K-0608 — طراحی و تعریف چکیده — Toxic elements (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
@@ -640,11 +640,11 @@
 - [ ] BA1K-0618 — طراحی و تعریف محدودیت مطالعه — Thyroid Disorders (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
 - [ ] BA1K-0619 — طراحی و تعریف تعارض منافع — Reproductive Endocrinology and Related Disorders (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
 - [ ] BA1K-0620 — طراحی و تعریف ارجاع‌دهی — Pregnancy and Prenatal Testing (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
-- [ ] BA1K-0621 — پیاده‌سازی اتصال PubMed — Newborn Screening and Inborn Errors of Metabolism (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
-- [ ] BA1K-0622 — پیاده‌سازی دریافت Europe PMC — Pharmacogenetics (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
-- [ ] BA1K-0623 — پیاده‌سازی Crossref — Principles of Molecular Biology (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
-- [ ] BA1K-0624 — پیاده‌سازی OpenAlex — Genomes, Variants, and Massively Paralleled Methods (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
-- [ ] BA1K-0625 — پیاده‌سازی ClinicalTrials.gov — Molecular Microbiology (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
+- [x] BA1K-0621 — پیاده‌سازی اتصال PubMed — Newborn Screening and Inborn Errors of Metabolism (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0622 — پیاده‌سازی دریافت Europe PMC — Pharmacogenetics (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0623 — پیاده‌سازی Crossref — Principles of Molecular Biology (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0624 — پیاده‌سازی OpenAlex — Genomes, Variants, and Massively Paralleled Methods (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0625 — پیاده‌سازی ClinicalTrials.gov — Molecular Microbiology (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
 - [ ] BA1K-0626 — پیاده‌سازی شناسه DOI — Appendix: Reference Information for the Clinical Laboratory (Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics)
 - [ ] BA1K-0627 — پیاده‌سازی عنوان مقاله — Cells, Genomes, and the Diversity of Life (Molecular Biology of the Cell)
 - [ ] BA1K-0628 — پیاده‌سازی چکیده — Cell Chemistry and Bioenergetics (Molecular Biology of the Cell)
@@ -680,11 +680,11 @@
 - [ ] BA1K-0658 — آزمون و اعتبارسنجی محدودیت مطالعه — Control of Gene Expression (Essential Cell Biology)
 - [ ] BA1K-0659 — آزمون و اعتبارسنجی تعارض منافع — How Genes and Genomes Evolve (Essential Cell Biology)
 - [ ] BA1K-0660 — آزمون و اعتبارسنجی ارجاع‌دهی — Analyzing the Structure and Function of Genes (Essential Cell Biology)
-- [ ] BA1K-0661 — مستندسازی اتصال PubMed — Membrane Structure (Essential Cell Biology)
-- [ ] BA1K-0662 — مستندسازی دریافت Europe PMC — Transport Across Cell Membranes (Essential Cell Biology)
-- [ ] BA1K-0663 — مستندسازی Crossref — How Cells Obtain Energy from Food (Essential Cell Biology)
-- [ ] BA1K-0664 — مستندسازی OpenAlex — Energy Generation in Mitochondria and Chloroplasts (Essential Cell Biology)
-- [ ] BA1K-0665 — مستندسازی ClinicalTrials.gov — Intracellular Compartments and Protein Transport (Essential Cell Biology)
+- [x] BA1K-0661 — مستندسازی اتصال PubMed — Membrane Structure (Essential Cell Biology) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0662 — مستندسازی دریافت Europe PMC — Transport Across Cell Membranes (Essential Cell Biology) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0663 — مستندسازی Crossref — How Cells Obtain Energy from Food (Essential Cell Biology) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0664 — مستندسازی OpenAlex — Energy Generation in Mitochondria and Chloroplasts (Essential Cell Biology) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
+- [x] BA1K-0665 — مستندسازی ClinicalTrials.gov — Intracellular Compartments and Protein Transport (Essential Cell Biology) (شواهد: data/research_sources.json، src/researchProviders.ts، تست‌ها و PR #25)
 - [ ] BA1K-0666 — مستندسازی شناسه DOI — Cell Signaling (Essential Cell Biology)
 - [ ] BA1K-0667 — مستندسازی عنوان مقاله — Cytoskeleton (Essential Cell Biology)
 - [ ] BA1K-0668 — مستندسازی چکیده — The Cell Cycle (Essential Cell Biology)
