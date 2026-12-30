@@ -69,6 +69,33 @@ test("progress backup export downloads a portable JSON file", async ({ page }) =
   expect(download.suggestedFilename()).toBe("bioacademy-progress-backup.json");
 });
 
+test("progress backup restore round-trips validated records and preserves unrelated browser data", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => localStorage.setItem("unrelated.preference", "keep"));
+  const backup = {
+    schema: "bioacademy-progress-backup",
+    version: 1,
+    createdAt: "2026-12-30T00:00:00.000Z",
+    entries: [{
+      key: "bioacademy.chapter-learning.v1",
+      value: JSON.stringify({ completed: ["lehninger-25:retrieval"] })
+    }]
+  };
+  const dialogPromise = page.waitForEvent("dialog");
+  await page.getByLabel("انتخاب فایل پشتیبان BioAcademy").setInputFiles({
+    name: "bioacademy-valid-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(backup))
+  });
+  const dialog = await dialogPromise;
+  expect(dialog.message()).toContain("1 رکورد");
+  await dialog.accept();
+  await expect(page.getByRole("status").filter({ hasText: /1 رکورد بازیابی شد/ })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("bioacademy.chapter-learning.v1")))
+    .toBe(JSON.stringify({ completed: ["lehninger-25:retrieval"] }));
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("unrelated.preference"))).toBe("keep");
+});
+
 test("topic search provides a truthful empty state", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("textbox", { name: /جست‌وجوی درس/ }).fill("موضوع ناموجود");
