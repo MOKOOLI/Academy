@@ -86,7 +86,7 @@ If you follow external links to publishers, libraries, or research sources, your
 A backup file may contain learning data and notes you entered. Treat it as a personal document: store it securely, do not share it unless you choose to, and avoid keeping unnecessary copies. Restoring an unknown or modified file may change application data; restore only files whose origin you trust.
 
 ## Your controls and deletion
-- To delete local data, use in-app clearing controls (if present in the version you use) or your browser's controls for deleting this site's data.
+- To delete learning data, use the Privacy & Data screen in the app. It removes only recognized BioAcademy keys and preserves unrelated browser storage. You may also delete all site data through your browser settings.
 - Deleting site data may also erase local progress, history, and preferences.
 - If you saved a separate backup file, deleting browser data does not delete that file; manage it separately.
 - Browser or operating-system synchronization may sync local data according to your own settings; this behavior is outside BioAcademy's direct control.
