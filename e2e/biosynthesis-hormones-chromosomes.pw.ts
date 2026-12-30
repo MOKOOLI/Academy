@@ -19,7 +19,10 @@ test("biosynthesis, hormonal integration, and chromosome lessons render bilingua
 
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
+  await page.getByRole("button", { name: /^CHAPTER 22 Biosynthesis of Amino Acids, Nucleotides, and Related Molecules/ }).click();
   await expect(page.getByText("De novo purine assembly on PRPP", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /^CHAPTER 23 Hormonal Regulation and Integration of Mammalian Metabolism/ }).click();
   await expect(page.getByText("Integration of the fed state", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /^CHAPTER 24 Genes and Chromosomes/ }).click();
   await expect(page.getByText("DNA packaging into a nucleosome", { exact: true })).toBeVisible();
 });
