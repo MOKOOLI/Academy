@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from "react";
 import {useI18n} from "./i18n";
-import {facultyDestination,topicCategoryLabel} from "./dashboardNavigation";
+import {facultyDestination,topicCategoryLabel,type DashboardTopic} from "./dashboardNavigation";
 const LessonWorkspace=lazy(()=>import("./components/LessonWorkspace").then(m=>({default:m.LessonWorkspace})));
 const BookChapterExplorer=lazy(()=>import("./components/BookChapterExplorer").then(m=>({default:m.BookChapterExplorer})));
 const ReviewQueue=lazy(()=>import("./components/ReviewQueue").then(m=>({default:m.ReviewQueue})));
@@ -17,7 +17,7 @@ const courses:Course[]=[
 {id:"cell",title:"زیست‌شناسی سلولی",en:"Cell Biology",tag:"در حال آماده‌سازی",tagEn:"In preparation",chapters:18,color:"violet",symbol:"⌬",desc:"ساختار سلول، اندامک‌ها، پیام‌رسانی و چرخه سلولی.",descEn:"Cell architecture, organelles, signaling, and the cell cycle."},
 {id:"mol",title:"زیست‌شناسی مولکولی",en:"Molecular Biology",tag:"در حال آماده‌سازی",tagEn:"In preparation",chapters:20,color:"amber",symbol:"⟠",desc:"جریان اطلاعات ژنتیکی، همانندسازی و تنظیم بیان ژن.",descEn:"Genetic information flow, replication, and gene-expression regulation."},
 {id:"gen",title:"ژنتیک و ژنومیک",en:"Genetics & Genomics",tag:"مسیر توسعه",tagEn:"Roadmap",chapters:16,color:"blue",symbol:"⌘",desc:"وراثت، تنوع ژنتیکی، ژنوم و روش‌های تحلیل داده.",descEn:"Inheritance, genetic variation, genomes, and data-analysis methods."}];
-const topics=[["ساختار و عملکرد پروتئین‌ها","Protein structure & function","پایه","Foundations"],["آنزیم‌شناسی و سینتیک","Enzymology & kinetics","پایه","Foundations"],["متابولیسم کربوهیدرات‌ها","Carbohydrate metabolism","متابولیسم","Metabolism"],["متابولیسم لیپیدها","Lipid metabolism","متابولیسم","Metabolism"],["چرخه اسید سیتریک و فسفریلاسیون اکسیداتیو","TCA cycle & oxidative phosphorylation","متابولیسم","Metabolism"]];
+const topics:DashboardTopic[]=[["ساختار و عملکرد پروتئین‌ها","Protein structure & function","پایه","Foundations"],["آنزیم‌شناسی و سینتیک","Enzymology & kinetics","پایه","Foundations"],["متابولیسم کربوهیدرات‌ها","Carbohydrate metabolism","متابولیسم","Metabolism"],["متابولیسم لیپیدها","Lipid metabolism","متابولیسم","Metabolism"],["چرخه اسید سیتریک و فسفریلاسیون اکسیداتیو","TCA cycle & oxidative phosphorylation","متابولیسم","Metabolism"]];
 const nav=["میز کار","دانشکده‌ها","مسیرهای یادگیری","کتابخانه علمی","رصد پژوهش","آزمون و تسلط"];
 export default function App(){
 const {locale,setLocale,t}=useI18n();
