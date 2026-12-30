@@ -1,0 +1,49 @@
+import { expect, test } from "@playwright/test";
+
+test("Persian dashboard navigates through faculties, learning paths, and library", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".shell")).toHaveAttribute("lang", "fa");
+  await expect(page.locator(".shell")).toHaveAttribute("dir", "rtl");
+
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await expect(page.getByRole("heading", { name: "دانشکده‌های علوم زیستی" })).toBeVisible();
+
+  await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
+  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری" })).toBeVisible();
+  await expect(page.getByText("این مسیر هنوز به‌صورت یک دوره کامل در دسترس نیست.")).toBeVisible();
+
+  await page.getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await page.getByRole("button", { name: /مشاهده فصل‌های بیوشیمی/ }).click();
+  await expect(page.getByRole("heading", { name: /کتابخانه علمی/ })).toBeVisible();
+});
+
+test("English switch updates language, direction, and navigation labels", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "English" }).click();
+
+  await expect(page.locator(".shell")).toHaveAttribute("lang", "en");
+  await expect(page.locator(".shell")).toHaveAttribute("dir", "ltr");
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  await nav.getByRole("button", { name: /Faculties/ }).click();
+  await expect(page.getByRole("heading", { name: "Faculties of life sciences" })).toBeVisible();
+
+  await page.reload();
+  await expect(page.locator(".shell")).toHaveAttribute("lang", "en");
+  await expect(page.locator(".shell")).toHaveAttribute("dir", "ltr");
+});
+
+test("skip link moves keyboard users to the main content", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "رفتن به محتوای اصلی" }).click();
+  await expect(page).toHaveURL(/#main-content$/);
+  await expect(page.locator("#main-content")).toBeVisible();
+});
+
+test("progress backup export downloads a portable JSON file", async ({ page }) => {
+  await page.goto("/");
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "دریافت فایل پشتیبان" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("bioacademy-progress-backup.json");
+});
