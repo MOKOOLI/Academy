@@ -32,5 +32,12 @@
 - Full authored, cited and reviewed lessons for all 413 chapter records.
 - Production hosting, public privacy notice, legal review, manual accessibility QA and rollback drill.
 
-## Verification status
-Do not treat this batch as delivered until PR #19 passes all Node 20/22/24 CI jobs, then merges, and a separate main-branch CI run passes. No scientific sign-off or production release is implied.
+## Verification result — delivered
+- PR #19 merged on 30 December 2026. Merge commit: `70105f7955fbd7c27e4ef30d9411586d7054bd18`.
+- Post-merge main CI: [Run #52746165951](https://github.com/MOKOOLI/Academy/actions/runs/52746165951) — success on Node 20, 22 and 24.
+- 38 test files / 323 unit and regression tests passed.
+- 14 Chromium Playwright end-to-end tests passed, including new Research Radar and Socratic tutor navigation/interaction checks.
+- TypeScript, production build and npm audit passed; zero vulnerabilities reported.
+- API adapter tests use mocked fetch responses. A live Europe PMC network integration check and manual visual/screen-reader QA have not been performed.
+
+No scientific sign-off or production release is implied.
