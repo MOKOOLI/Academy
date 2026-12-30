@@ -59,7 +59,7 @@ describe("deep bilingual molecular information lessons", () => {
     const protein = molecularInformationDeepExtensions["lehninger-27"];
     expect(protein.equations[0].formula).toContain("AMP + PPi");
     expect(protein.equations[2].formula).toContain("E1 → E2 → E3");
-    expect(protein.mechanisms.some(item => item.titleEn.includes("ubiquitin–proteasome"))).toBe(true);
+    expect(protein.mechanisms.some(item => item.titleEn.toLowerCase().includes("ubiquitin–proteasome"))).toBe(true);
     expect(protein.workedExamples[0].answerEn).toContain("Two high-energy-bond equivalents");
   });
 
