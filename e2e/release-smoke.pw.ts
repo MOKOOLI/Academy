@@ -178,16 +178,16 @@ test("privacy center reports local storage and deletes only BioAcademy records",
     localStorage.setItem("bioacademy.progress.v1", JSON.stringify({
       completed: ["protein"], mastery: [], confidence: {}, updatedAt: "2026-12-30T00:00:00.000Z",
     }));
-    localStorage.setItem("unrelated.preference", "preserve-me");
+    localStorage.setItem("bioacademy.research-radar.cache.v1", JSON.stringify({topic: {at: Date.now(), works: []}}));\n    localStorage.setItem("bioacademy.research-radar.last-request.v1", String(Date.now()));\n    localStorage.setItem("unrelated.preference", "preserve-me");
   });
   await page.goto("/");
   await page.getByRole("navigation", { name: "ناوبری اصلی" })
     .getByRole("button", { name: /حریم خصوصی و داده‌ها/ }).click();
   await expect(page.getByRole("heading", { name: "داده‌های یادگیری تو" })).toBeVisible();
-  await expect(page.getByText("۲", { exact: true })).toBeVisible();
+  await expect(page.getByText("۴", { exact: true })).toBeVisible();
   page.on("dialog", dialog => dialog.accept());
   await page.getByRole("button", { name: "حذف داده‌های یادگیری محلی" }).click();
-  await expect(page.getByRole("status")).toContainText("۲ رکورد");
+  await expect(page.getByRole("status")).toContainText("۴ رکورد");
   const remaining = await page.evaluate(() => ({
     progress: localStorage.getItem("bioacademy.progress.v1"),
     locale: localStorage.getItem("bioacademy.locale.v1"),
