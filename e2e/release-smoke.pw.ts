@@ -240,5 +240,5 @@ test("foundations and water chapter pages expose deep bilingual learning content
   await page.getByRole("button", { name: /English/ }).click();
   await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
   await expect(page.getByText("Hydrogen bond", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Π = iCRT")).toBeVisible();
+  await expect(page.getByText("Π = iCRT", { exact: true })).toBeVisible();
 });
