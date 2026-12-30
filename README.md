@@ -36,7 +36,7 @@ npm run build
 npm audit --audit-level=high
 ```
 
-CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The lockfile was generated with package lifecycle scripts disabled, then CI was migrated to clean, reproducible installs. The post-migration CI run #360 passed on Node.js 20, 22 and 24, including 307 unit/regression tests, 13 Chromium E2E tests, a production build, and an npm audit reporting zero vulnerabilities.
+CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The lockfile was generated with package lifecycle scripts disabled, then CI was migrated to clean, reproducible installs. The latest post-Batch-25 main-branch CI run #52738640051 passed on Node.js 20, 22 and 24, including 313 unit/regression tests across 36 files, 13 Chromium E2E tests, TypeScript, production build, and an npm audit reporting zero vulnerabilities.
 
 ## Project documentation
 
@@ -44,6 +44,7 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Architecture](docs/ARCHITECTURE.md)
 - [Learning design](docs/LEARNING_ENGINE.md)
 - [Batch 25 — adaptive practice sequencing](docs/LEARNING_ENGINE_BATCH_25.md)
+- [Post-Batch-25 release audit (30 Dec 2026)](docs/POST_BATCH_25_AUDIT_2026-12-30.md)
 - [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
 - [Scientific review ledger — 28 Lehninger lessons](docs/SCIENTIFIC_REVIEW_LEDGER.md)
 - [Book catalogue](data/books.json)
