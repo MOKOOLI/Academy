@@ -15,6 +15,7 @@ import {energyStoragePhotosynthesisDeepExtensions} from "../lessons/energyStorag
 import {biosynthesisHormonesChromosomesDeepExtensions} from "../lessons/biosynthesisHormonesChromosomesDeepExtensions";
 import {StudyCoach} from "./StudyCoach";
 import {practiceCards} from "../content/learningPractice";
+import {molecularInformationDeepExtensions} from "../lessons/molecularInformationDeepExtensions";
 const EnzymeLesson=lazy(()=>import("./EnzymeLesson").then(m=>({default:m.EnzymeLesson})));
 const ProteinFoundationsLesson=lazy(()=>import("./ProteinFoundationsLesson").then(m=>({default:m.ProteinFoundationsLesson})));
 const MetabolicFoundationsLesson=lazy(()=>import("./MetabolicFoundationsLesson").then(m=>({default:m.MetabolicFoundationsLesson})));
@@ -28,7 +29,7 @@ type Props={bookId:string;bookTitle:string;domain:string;chapter:{id:string;numb
 const REVIEW_KEY="bioacademy.chapter-reviews.v1";
 function readReviews():ChapterReviewRecord[]{try{const value=JSON.parse(localStorage.getItem(REVIEW_KEY)||"[]");return Array.isArray(value)?value.filter(isChapterReviewRecord):[];}catch{return [];}}
 export function ChapterLearningPlan({bookId,bookTitle,domain,chapter}:Props){
- const {locale}=useI18n();const en=locale==="en";const deepExtension=metabolicDeepExtensions[chapter.id]??cellularDeepExtensions[chapter.id]??energyDeepExtensions[chapter.id]??fuelCatabolismDeepExtensions[chapter.id]??energyStoragePhotosynthesisDeepExtensions[chapter.id]??biosynthesisHormonesChromosomesDeepExtensions[chapter.id];
+ const {locale}=useI18n();const en=locale==="en";const deepExtension=metabolicDeepExtensions[chapter.id]??cellularDeepExtensions[chapter.id]??energyDeepExtensions[chapter.id]??fuelCatabolismDeepExtensions[chapter.id]??energyStoragePhotosynthesisDeepExtensions[chapter.id]??biosynthesisHormonesChromosomesDeepExtensions[chapter.id]??molecularInformationDeepExtensions[chapter.id];
  const hasAuthoredDraft=chapter.learningStatus==="lesson-draft";
  const hasChapterPractice=practiceCards.some(card=>card.chapterId===chapter.id);
  const plan=useMemo(()=>buildChapterLearningPlan({bookId,bookTitle,domain,chapter}),[bookId,bookTitle,domain,chapter.id]);
