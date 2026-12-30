@@ -27,6 +27,9 @@ test("unauthored catalogue chapters are labelled as a general study framework", 
   await page.getByRole("button", { name: /Eukaryotic Cell Structure/ }).click();
   await expect(page.getByRole("heading", { name: "چارچوب عمومی مطالعه این فصل" })).toBeVisible();
   await expect(page.getByText(/درس تخصصی این فصل هنوز تألیف نشده است/)).toBeVisible();
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("heading", { name: "General study framework" })).toBeVisible();
+  await expect(page.getByText(/chapter-specific lesson has not been authored yet/)).toBeVisible();
 });
 
 test("English switch updates language, direction, and navigation labels", async ({ page }) => {
