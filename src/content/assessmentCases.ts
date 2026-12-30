@@ -1,0 +1,16 @@
+export const enzymeKineticsCase={
+ id:"synthetic-enzyme-kinetics-01",
+ titleFa:"پرونده آموزشی: اثر یک مهارکننده بر سینتیک آنزیم",
+ titleEn:"Teaching case: an inhibitor changes enzyme kinetics",
+ noticeFa:"تمام داده‌های این پرونده ساختگی و صرفاً آموزشی‌اند؛ این داده‌ها از بیمار یا آزمایش واقعی به‌دست نیامده‌اند.",
+ noticeEn:"All values in this case are synthetic and for teaching only; they are not from a patient or a real experiment.",
+ contextFa:"یک آنزیم خالص‌شده در شرایط ثابت بررسی می‌شود. سرعت اولیه در چند غلظت سوبسترا، یک‌بار بدون مهارکننده و یک‌بار با غلظت ثابت مهارکننده اندازه‌گیری شده است. فرض می‌کنیم شرایط پایا، دما و pH یکسان‌اند و مدل مایکلـیس–منتن برای این داده آموزشی مناسب است.",
+ contextEn:"A purified enzyme is studied under controlled conditions. Initial velocity is measured across substrate concentrations, first without inhibitor and then at a fixed inhibitor concentration. Assume steady-state conditions, identical temperature and pH, and a Michaelis–Menten model appropriate for this teaching dataset.",
+ columnsFa:["غلظت سوبسترا (واحد نسبی)","سرعت بدون مهارکننده","سرعت با مهارکننده"],
+ columnsEn:["Substrate concentration (relative units)","Velocity without inhibitor","Velocity with inhibitor"],
+ rows:[[2,20,11],[4,33,20],[8,50,33],[16,67,50],[32,80,67]],
+ questions:[
+ {id:"case-1",topic:"kinetics",promptFa:"کدام پارامتر در حضور مهارکننده تقریباً ثابت می‌ماند؟",promptEn:"Which parameter remains approximately unchanged in the presence of the inhibitor?",choicesFa:["Km ظاهری","Vmax","غلظت سوبسترا","سرعت در همه نقاط"],choicesEn:["Apparent Km","Vmax","Substrate concentration","Velocity at every point"],answer:1,whyFa:"در مدل رقابتی کلاسیک Vmax ثابت می‌ماند، در حالی که Km ظاهری افزایش می‌یابد.",whyEn:"In the classical competitive model, Vmax remains unchanged while apparent Km increases."},
+ {id:"case-2",topic:"kinetics",promptFa:"الگوی داده‌ها با کدام نوع مهار کلاسیک سازگارتر است؟",promptEn:"Which classical inhibition pattern is most consistent with the data?",choicesFa:["رقابتی","نارقابتی خالص","uncompetitive","بدون مهار"],choicesEn:["Competitive","Pure noncompetitive","Uncompetitive","No inhibition"],answer:0,whyFa:"کاهش سرعت در غلظت‌های پایین سوبسترا همراه با نزدیک‌شدن به Vmax مشابه، با افزایش Km ظاهری در مهار رقابتی سازگار است.",whyEn:"Lower velocities at lower substrate concentrations with a similar limiting Vmax are consistent with increased apparent Km in competitive inhibition."},
+ {id:"case-3",topic:"kinetics",promptFa:"برای آزمودن این تفسیر، کدام گام بعدی مفیدتر است؟",promptEn:"Which next step would best test this interpretation?",choicesFa:["اندازه‌گیری سرعت در غلظت‌های بالاتر سوبسترا و چند غلظت مهارکننده","تغییر هم‌زمان pH و دما","حذف تکرارهای آزمایشی","نتیجه‌گیری از یک نقطه منفرد"],choicesEn:["Measure velocities at higher substrate concentrations and several inhibitor concentrations","Change pH and temperature simultaneously","Remove experimental replicates","Conclude from one isolated point"],answer:0,whyFa:"اندازه‌گیری گسترده‌تر با تکرار و کنترل شرایط، امکان برازش مدل و بررسی الگوی وابسته به غلظت مهارکننده را بهتر می‌کند.",whyEn:"Broader replicated measurements under controlled conditions allow model fitting and assessment of inhibitor-concentration dependence."}
+ ]}
