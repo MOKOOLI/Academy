@@ -86,4 +86,11 @@ CI Run **#355** پس از ادغام تغییرات یادگیری، پیش از
 - روش ادغام: squash.
 - merge commit: `94bb906693dbf7953026c1bff9cb291e2c42ac8f`.
 - CI Run #362 روی آخرین head پیش از ادغام سبز شد.
-- این ادغام به معنی انتشار عمومی نیست؛ deployment، privacy notice عمومی، بازبینی علمی مستقل و QA دستی همچنان gateهای جداگانه‌اند.
+- CI Run #364 پس از ادغام روی main با Node.js 20/22/24، تست‌ها، Playwright، audit و build موفق شد. دفتر بازبینی علمی ۲۸ فصل Lehninger نیز در `docs/SCIENTIFIC_REVIEW_LEDGER.md` ایجاد شد؛ هر ۲۸ ردیف در وضعیت not-started باقی مانده‌اند تا بازبین واقعی و شواهد ثبت شوند. این ادغام به معنی انتشار عمومی نیست؛ deployment، privacy notice عمومی، بازبینی علمی مستقل و QA دستی همچنان gateهای جداگانه‌اند.
+
+
+## CI نهایی main — ۳۰ دسامبر ۲۰۲۶
+- Run #364: موفق.
+- Node.js 20، 22 و 24: هر سه job موفق.
+- نصب `npm ci`، TypeScript، 307 تست واحد/رگرسیون، 13 تست Playwright، npm audit و production build: موفق.
+- نتیجه: شاخه main پس از ادغام Batch 24 از نظر CI سبز است.
