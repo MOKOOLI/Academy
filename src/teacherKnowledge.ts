@@ -149,7 +149,7 @@ export type TeacherCitationAudit = {
 
 /** Checks model-generated evidence markers against the exact list supplied to that request. */
 export function auditTeacherCitations(reply: string, evidence: TeacherEvidence[]): TeacherCitationAudit {
-  const cited = [...new Set(Array.from(reply.matchAll(/\\[(E\\d+)\\]/g), (match) => match[1]))];
+  const cited = [...new Set(Array.from(reply.matchAll(/\[(E\d+)\]/g), (match) => match[1]))];
   const allowed = new Set(evidence.map((_item, index) => `E${index + 1}`));
   return {
     cited: cited.filter((id) => allowed.has(id)),
