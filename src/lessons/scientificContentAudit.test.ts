@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { foundationalLessons } from "./foundations";
+import { enzymeLesson } from "./enzymeLesson";
 import { aminoAcidLesson, proteinStructureLesson, proteinFunctionLesson } from "./proteinFoundations";
 import { macromoleculeLessons } from "./macromoleculeFoundations";
 import { metabolicLessons } from "./metabolicFoundations";
@@ -11,6 +12,7 @@ import { biochemicalSignalingLesson } from "./biochemicalSignaling";
 
 const metabolicPacks = [
   ...foundationalLessons,
+  enzymeLesson,
   ...macromoleculeLessons,
   ...metabolicLessons,
   ...integratedMetabolismLessons,
