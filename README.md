@@ -27,15 +27,15 @@ The bilingual privacy notice is available as a repository draft at [docs/PRIVACY
 Requires Node.js 20+ and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 npm run typecheck
 npm test
 npm run build
-npm audit
+npm audit --audit-level=high
 ```
 
-CI verifies Node.js 20, 22 and 24 using npm 11 for consistent dependency resolution. It currently uses `npm install` because a committed lockfile has not yet been generated and validated; dependency-tree reproducibility remains an open release-hardening item.
+CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The lockfile was generated with package lifecycle scripts disabled, then CI was migrated to clean, reproducible installs. A fresh post-migration CI run is required before this change is considered fully verified.
 
 ## Project documentation
 
@@ -47,7 +47,8 @@ CI verifies Node.js 20, 22 and 24 using npm 11 for consistent dependency resolut
 - [Chapter registry](data/book_chapters.json)
 - [1,000-task roadmap](docs/ROADMAP_1000.md)
 - [Implementation status](docs/STATUS_REPORT.md)
-- [Comprehensive audit](docs/COMPREHENSIVE_AUDIT_2026-12-29.md)
+- [Comprehensive audit (29 Dec)](docs/COMPREHENSIVE_AUDIT_2026-12-29.md)
+- [Comprehensive audit (30 Dec)](docs/COMPREHENSIVE_AUDIT_2026-12-30.md)
 - [Reference sources](docs/REFERENCE_SOURCES.md)
 - [Copyright policy](docs/COPYRIGHT_POLICY.md)
 
