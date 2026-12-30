@@ -223,3 +223,22 @@ test("privacy center passes automated WCAG 2.1 A/AA checks", async ({ page }) =>
     .analyze();
   expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
 });
+
+test("foundations and water chapter pages expose deep bilingual learning content", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+  await nav.getByRole("button", { name: /کتابخانه علمی/ }).click();
+  await page.getByRole("button", { name: /The Foundations of Biochemistry/ }).click();
+  await expect(page.getByRole("heading", { name: "واژگان، معادلات و تحلیل عمیق" })).toBeVisible();
+  await expect(page.getByText("ΔG = ΔH − TΔS")).toBeVisible();
+  await expect(page.getByText("مثال‌های حل‌شده")).toBeVisible();
+
+  await page.getByRole("button", { name: /Water, the Solvent of Life/ }).click();
+  await expect(page.getByText("اثر آب‌گریزی")).toBeVisible();
+  await expect(page.getByText("فشار اسمزی")).toBeVisible();
+
+  await page.getByRole("button", { name: /English/ }).click();
+  await expect(page.getByRole("heading", { name: "Vocabulary, equations, and deeper analysis" })).toBeVisible();
+  await expect(page.getByText("Hydrogen bond")).toBeVisible();
+  await expect(page.getByText("Π = iCRT")).toBeVisible();
+});
