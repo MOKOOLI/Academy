@@ -24,9 +24,12 @@ BioAcademy در محدوده فعلی یک برنامه آموزشی وبِ بد
 
 ## جست‌وجوی پژوهش و مربی سقراطی
 - Research Radar فقط پس از اقدام صریح کاربر جست‌وجو می‌کند. عبارت جست‌وجو برای منبع یا منابع انتخاب‌شده ارسال می‌شود: Europe PMC، PubMed، Crossref، OpenAlex و/یا ClinicalTrials.gov. اگر گزینه «هر پنج منبع» انتخاب شود، عبارت جست‌وجو به هر پنج ارائه‌دهنده فرستاده می‌شود.
-- درخواست جست‌وجو شامل پاسخ‌های مربی، یادداشت‌های یادگیرنده، رکوردهای پیشرفت یا شناسه حساب BioAcademy نیست. ارائه‌دهندگان بیرونی ممکن است فراداده فنی درخواست و عبارت جست‌وجو را طبق شرایط و سیاست‌های خود پردازش کنند؛ سیاست هر ارائه‌دهنده باید جداگانه بررسی شود.
+- درخواست Research Radar شامل پاسخ‌های مربی، یادداشت‌های یادگیرنده، رکوردهای پیشرفت یا شناسه حساب BioAcademy نیست. ارائه‌دهندگان بیرونی ممکن است فراداده فنی درخواست و عبارت جست‌وجو را طبق شرایط و سیاست‌های خود پردازش کنند؛ سیاست هر ارائه‌دهنده باید جداگانه بررسی شود.
 - فراداده و چکیده‌های دریافت‌شده ممکن است تا شش ساعت در فضای ذخیره‌سازی همان مرورگر cache شوند. cache و زمان آخرین درخواست برای هر ارائه‌دهنده جداگانه نگهداری می‌شوند. جست‌وجوی خودکار یا زمان‌بندی‌شده در پس‌زمینه انجام نمی‌شود.
-- بازاندیشی‌های مربی سقراطی و یادداشت‌های زمان‌دار ویدئو در مرورگر محلی ذخیره و در فایل پشتیبان معتبر قرار می‌گیرند. رکوردهای بازبینی علمی و یادداشت‌های بازبین در فایل پشتیبان پیشرفت قرار نمی‌گیرند.
+- بازاندیشی‌های مربی سقراطی و یادداشت‌های زمان‌دار ویدئو در مرورگر محلی ذخیره و در فایل پشتیبان معتبر قرار می‌گیرند.
+- اگر کاربر صریحاً مدل محلی را متصل و پرسش را ارسال کند، موضوع، پاسخ فعلی، زبان و راهنمای بازآموزی فقط به Ollama روی همان دستگاه در نشانی 127.0.0.1:11434 ارسال می‌شود؛ BioAcademy از API هوش مصنوعی ابری استفاده نمی‌کند.
+- پردازشگر محلی Ollama ممکن است طبق تنظیمات خودش داده‌ها را در حافظه یا گزارش‌های محلی نگهداری کند؛ این رفتار خارج از کنترل BioAcademy است.
+- رکوردهای بازبینی علمی و یادداشت‌های بازبین در فایل پشتیبان پیشرفت قرار نمی‌گیرند.
 - رکورد ClinicalTrials.gov ثبت کارآزمایی است و به‌خودی‌خود اثبات اثربخشی نیست. نشان دسترسی آزاد نیز به‌تنهایی مجوز بازنشر محتوا نیست.
 
 ## پشتیبان‌گیری و بازیابی
@@ -78,9 +81,12 @@ If you follow external links to publishers, libraries, or research sources, your
 
 ## Research search and Socratic tutor
 - Research Radar searches only after an explicit user action. The search phrase is sent to the selected provider or providers: Europe PMC, PubMed, Crossref, OpenAlex, and/or ClinicalTrials.gov. Selecting “All five sources” sends the phrase to all five providers.
-- Search requests do not include tutor answers, learner notes, learning-progress records, or a BioAcademy account identifier. External providers may process the search phrase and technical request data under their own terms and privacy practices; review each provider's policy separately.
+- Research Radar search requests do not include tutor answers, learner notes, learning-progress records, or a BioAcademy account identifier. External providers may process the search phrase and technical request data under their own terms and privacy practices; review each provider's policy separately.
 - Returned metadata and abstracts may be cached in this browser for up to six hours. Cache and last-request timestamps are stored separately per provider. No automatic or scheduled background search runs.
-- Socratic tutor reflections and timestamped video-study notes are stored locally and included in the validated progress backup. Scientific-review records and reviewer notes are not included in that backup.
+- Socratic tutor reflections and timestamped video-study notes are stored locally and included in the validated progress backup.
+- If the user explicitly connects and submits a prompt to the local AI teacher, the current topic, answer, language, and remediation hint are sent only to Ollama on the same device at 127.0.0.1:11434. BioAcademy does not call a cloud AI API.
+- The local Ollama runtime may retain data in its own memory or local logs according to its configuration; this is outside the product's control.
+- Scientific-review records and reviewer notes are not included in that backup.
 - ClinicalTrials.gov records are registry entries, not proof of efficacy. An open-access label does not itself grant reuse rights.
 
 ## Backups and restores
