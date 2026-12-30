@@ -75,6 +75,13 @@ If you follow external links to publishers, libraries, or research sources, your
 - Europe PMC processes search requests under its own terms and privacy practices.
 
 
+## Research search and Socratic tutor
+- When you manually run a Research Radar search, the search phrase is sent to Europe PMC to retrieve bibliographic metadata and abstracts. Tutor reflections, learner answers, and a BioAcademy account identifier are not included in the request.
+- Search results are cached in this browser for up to six hours. No automatic or scheduled background search runs.
+- Socratic tutor reflections are stored locally and included in the recognized progress backup in this release.
+- Europe PMC processes search requests under its own terms and privacy practices.
+
+
 ## Backups and restores
 A backup file may contain learning data and notes you entered. Treat it as a personal document: store it securely, do not share it unless you choose to, and avoid keeping unnecessary copies. Restoring an unknown or modified file may change application data; restore only files whose origin you trust.
 
