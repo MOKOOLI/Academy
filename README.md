@@ -9,6 +9,7 @@ A Persian-first, bilingual (Persian/English) learning environment for life scien
 - 28 Lehninger 8th-edition chapter lesson drafts, in Persian and English. They are original educational drafts, not peer-reviewed or publication-approved content.
 - Cumulative retrieval assessment: 56 questions across 28 Lehninger chapters.
 - Spaced review, learner self-assessment rubric, chapter dashboard, explainable daily study plan, mechanism-map workspace, and validated local progress backup/restore.
+- Adaptive practice sequencing prioritizes overdue and weak topics from local mastery history while preserving the initial foundation sequence and interleaving domains.
 - Research Radar currently documents candidate sources; live literature retrieval, caching and scheduling are not implemented.
 - No paid APIs, subscriptions, telemetry, cloud sync or external account infrastructure by default.
 
@@ -42,6 +43,7 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Product brief](docs/PRODUCT_BRIEF.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Learning design](docs/LEARNING_ENGINE.md)
+- [Batch 25 — adaptive practice sequencing](docs/LEARNING_ENGINE_BATCH_25.md)
 - [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
 - [Scientific review ledger — 28 Lehninger lessons](docs/SCIENTIFIC_REVIEW_LEDGER.md)
 - [Book catalogue](data/books.json)
