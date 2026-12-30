@@ -35,7 +35,10 @@ test("English switch updates language, direction, and navigation labels", async 
 
 test("skip link moves keyboard users to the main content", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "رفتن به محتوای اصلی" }).click();
+  const skipLink = page.getByRole("link", { name: "رفتن به محتوای اصلی" });
+  await page.keyboard.press("Tab");
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#main-content$/);
   await expect(page.locator("#main-content")).toBeVisible();
 });
