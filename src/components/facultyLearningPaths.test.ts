@@ -1,20 +1,8 @@
-import {describe,it,expect} from "vitest";
-import {facultyCatalog} from "./FacultiesPage";
-import {learningPathCatalog} from "./LearningPathsPage";
+import{describe,it,expect}from"vitest";import{facultyCatalog}from"./FacultiesPage";import{learningPathCatalog}from"./LearningPathsPage";import books from "../../data/books.json";
 describe("bilingual faculty and learning-path catalogues",()=>{
- it("keeps every faculty uniquely identified and bilingual",()=>{
-  expect(new Set(facultyCatalog.map(x=>x.id)).size).toBe(facultyCatalog.length);
-  for(const item of facultyCatalog){expect(item.fa.trim().length).toBeGreaterThan(0);expect(item.en.trim().length).toBeGreaterThan(0);expect(item.descFa.trim().length).toBeGreaterThan(0);expect(item.descEn.trim().length).toBeGreaterThan(0);expect(item.statusFa.trim().length).toBeGreaterThan(0);expect(item.statusEn.trim().length).toBeGreaterThan(0);}
- });
- it("marks only the biochemistry faculty as currently active",()=>{
-  expect(facultyCatalog.filter(x=>x.active).map(x=>x.id)).toEqual(["bio"]);
-  expect(facultyCatalog.find(x=>x.id==="bio")?.chapters).toBe(28);
- });
- it("keeps every pathway uniquely identified and bilingual",()=>{
-  expect(new Set(learningPathCatalog.map(x=>x.id)).size).toBe(learningPathCatalog.length);
-  for(const item of learningPathCatalog){expect(item.fa.trim().length).toBeGreaterThan(0);expect(item.en.trim().length).toBeGreaterThan(0);expect(item.descFa.trim().length).toBeGreaterThan(0);expect(item.descEn.trim().length).toBeGreaterThan(0);expect(item.phasesFa.length).toBe(item.phasesEn.length);expect(item.phasesFa.length).toBeGreaterThan(0);for(const phase of [...item.phasesFa,...item.phasesEn])expect(phase.trim().length).toBeGreaterThan(0);}
- });
- it("does not present roadmap-only pathways as released courses",()=>{
-  expect(learningPathCatalog.filter(x=>x.active).map(x=>x.id)).toEqual(["biochem-core"]);
- });
+ it("keeps twelve faculties uniquely identified and bilingual",()=>{expect(facultyCatalog).toHaveLength(12);expect(new Set(facultyCatalog.map(x=>x.id)).size).toBe(facultyCatalog.length);for(const item of facultyCatalog){expect(item.fa.trim().length).toBeGreaterThan(0);expect(item.en.trim().length).toBeGreaterThan(0);expect(item.descFa.trim().length).toBeGreaterThan(0);expect(item.descEn.trim().length).toBeGreaterThan(0);expect(item.statusFa.trim().length).toBeGreaterThan(0);expect(item.statusEn.trim().length).toBeGreaterThan(0);}});
+ it("marks only the biochemistry faculty as currently active",()=>{expect(facultyCatalog.filter(x=>x.active).map(x=>x.id)).toEqual(["bio"]);expect(facultyCatalog.find(x=>x.id==="bio")?.chapters).toBe(28);});
+ it("keeps every pathway uniquely identified and bilingual",()=>{expect(learningPathCatalog).toHaveLength(12);expect(new Set(learningPathCatalog.map(x=>x.id)).size).toBe(learningPathCatalog.length);for(const item of learningPathCatalog){expect(item.fa.trim().length).toBeGreaterThan(0);expect(item.en.trim().length).toBeGreaterThan(0);expect(item.descFa.trim().length).toBeGreaterThan(0);expect(item.descEn.trim().length).toBeGreaterThan(0);expect(item.phasesFa.length).toBe(item.phasesEn.length);expect(item.phasesFa.length).toBeGreaterThan(0);for(const phase of [...item.phasesFa,...item.phasesEn])expect(phase.trim().length).toBeGreaterThan(0);}});
+ it("provides prerequisites, lesson modules, practice, capstone, assessment, references, and completion criteria for every pathway",()=>{const ids=new Set(books.books.map(book=>book.id));for(const path of learningPathCatalog){expect(path.prerequisitesFa.length,path.id).toBeGreaterThan(0);expect(path.prerequisitesEn.length,path.id).toBe(path.prerequisitesFa.length);expect(path.modulesFa.length,path.id).toBeGreaterThan(0);expect(path.modulesEn.length,path.id).toBe(path.modulesFa.length);expect(path.practiceFa.length,path.id).toBeGreaterThan(0);expect(path.practiceEn.length,path.id).toBe(path.practiceFa.length);expect(path.assessmentFa.length,path.id).toBeGreaterThan(0);expect(path.assessmentEn.length,path.id).toBe(path.assessmentFa.length);expect(path.capstoneFa.trim().length,path.id).toBeGreaterThan(0);expect(path.capstoneEn.trim().length,path.id).toBeGreaterThan(0);expect(path.completionFa.trim().length,path.id).toBeGreaterThan(0);expect(path.completionEn.trim().length,path.id).toBeGreaterThan(0);expect(path.referenceBookIds.length,path.id).toBeGreaterThan(0);for(const id of path.referenceBookIds)expect(ids.has(id),`${path.id}: ${id}`).toBe(true);}});
+ it("does not present blueprint-only pathways as released courses",()=>{expect(learningPathCatalog.filter(x=>x.active).map(x=>x.id)).toEqual(["biochem-core"]);});
 });
