@@ -401,3 +401,21 @@ BioAcademy is **not yet production-ready**. A green CI run establishes repositor
 - Added tests for mixed workloads, long review backlogs, deterministic ordering, invalid data, and every supported time budget.
 - Main CI Run #52800969145 passed on Node 20/22/24: 53 test files, 396 unit/regression tests, 26 Chromium E2E tests, TypeScript, build, and zero reported npm audit vulnerabilities.
 - This change improves scheduling; it does not provide semantic grading, AI diagnosis, or expert verification.
+
+
+## Six-pillar implementation update — 30 December 2026
+
+- PR #52 merged: local video preview, SRT/WebVTT import/search/timestamp navigation, timestamped notes with validated backup/restore, prerequisite graph sequencing, balanced adaptive assessment, and the first bilingual synthetic kinetics case.
+- PR #53 merged: optional generative Socratic feedback through a user-managed local Ollama runtime (explicit user action only; no cloud AI API), a second bilingual synthetic oxidative-phosphorylation case, and adaptive assessment coverage across three domains.
+- Batch 50's balanced spaced-review/remediation planner remains in main.
+- Main commit: `625bc4ad9531fd3fdde1f714708cac221b4d0561`.
+- Post-merge main CI Run #52808838043 passed on Node 20, 22, and 24: 60 test files, 426 unit/regression tests, 28 Chromium E2E tests, TypeScript, production build, and npm audit with zero reported vulnerabilities.
+
+## Remaining release blockers
+- Video speech-to-text, slide OCR, and generated video summaries are not implemented.
+- Local AI requires the user to install/run Ollama and a model, and configure the exact app origin in `OLLAMA_ORIGINS`; model output is not scientifically verified.
+- The prerequisite engine validates and sequences graphs, but not every pathway phase is connected to verified lesson and assessment completion evidence.
+- The new cases are synthetic teaching data and still require expert scientific review; most of the wider catalogue remains blueprint/draft content.
+- Public hosting/domain verification, published privacy notice and legal sign-off, live provider testing from the production origin, manual accessibility/device QA, monitoring, and rollback rehearsal remain open.
+
+**Release decision remains: not production-ready.** Automated CI success is not scientific, legal, or deployment approval.
