@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {buildInterleavedSequence,confidenceCalibration,dueReviewRecords,scheduleLearningReview,scoreTeachBack} from "./learningScience";
+import {buildInterleavedSequence,confidenceCalibration,dueReviewRecords,rubricToRetrievalGrade,scheduleLearningReview,scoreTeachBack} from "./learningScience";
 import type {MasteryRecord} from "./engine";
 const base:MasteryRecord={topic:"beta",attempts:2,correct:1,confidence:3,lastSeen:"2026-01-01T00:00:00.000Z",dueAt:"2026-01-02T00:00:00.000Z",intervalDays:4};
 describe("learning science engine",()=>{
@@ -19,9 +19,19 @@ describe("learning science engine",()=>{
  it("selects only due records",()=>expect(dueReviewRecords([base,{...base,topic:"later",dueAt:"2099-01-01T00:00:00.000Z"}],new Date("2026-01-03")).map(x=>x.topic)).toEqual(["beta"]));
 });
 
-import {rubricToRetrievalGrade} from "./learningScience";
 describe("accuracy-gated retrieval grading",()=>{
  it("does not count a response as successful when scientific accuracy is zero",()=>expect(rubricToRetrievalGrade({accuracy:0,causalReasoning:2,mechanismSequence:2,transfer:2})).toBe(0));
  it("caps partially accurate explanations at partial retrieval",()=>expect(rubricToRetrievalGrade({accuracy:1,causalReasoning:2,mechanismSequence:2,transfer:2})).toBe(2));
  it("allows a fully accurate and complete explanation to reach the top grade",()=>expect(rubricToRetrievalGrade({accuracy:2,causalReasoning:2,mechanismSequence:2,transfer:2})).toBe(4));
+});
+
+describe("runtime validation at learning-engine boundaries",()=>{
+ it("rejects out-of-range retrieval grades",()=>expect(()=>scheduleLearningReview(base,5 as never,3,false,new Date("2026-01-01"))).toThrow(/grade/i));
+ it("rejects invalid confidence before scheduling",()=>expect(()=>scheduleLearningReview(base,3,0,false,new Date("2026-01-01"))).toThrow(/confidence/i));
+ it("rejects corrupted attempt counters",()=>expect(()=>scheduleLearningReview({...base,correct:3},3,3,false,new Date("2026-01-01"))).toThrow(/counts/i));
+ it("rejects non-finite review intervals",()=>expect(()=>scheduleLearningReview({...base,intervalDays:Number.NaN},3,3,false,new Date("2026-01-01"))).toThrow(/interval/i));
+ it("rejects invalid review timestamps",()=>expect(()=>scheduleLearningReview(base,3,3,false,new Date("invalid"))).toThrow(/date/i));
+ it("rejects non-boolean hint flags",()=>expect(()=>scheduleLearningReview(base,3,3,1 as never,new Date("2026-01-01"))).toThrow(/boolean/i));
+ it("rejects invalid teach-back rubric input before grading",()=>expect(()=>rubricToRetrievalGrade({accuracy:2,causalReasoning:4,mechanismSequence:1,transfer:1})).toThrow(/rubric/i));
+ it("rejects non-boolean correctness in confidence calibration",()=>expect(()=>confidenceCalibration("yes" as never,4)).toThrow(/boolean/i));
 });
