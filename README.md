@@ -40,7 +40,7 @@ npm run build
 npm audit --audit-level=high
 ```
 
-CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The latest post-restore main-branch run #52797171355 passed on Node.js 20, 22 and 24: 53 test files, 394 unit/regression tests, 26 Chromium E2E tests, TypeScript, production build, and npm audit reporting zero vulnerabilities.
+CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committed npm lockfile. The latest full-code main-branch run before documentation-only PR #49, #52797171355, passed on Node.js 20, 22 and 24: 53 test files, 394 unit/regression tests, 26 Chromium E2E tests, TypeScript, production build, and npm audit reporting zero vulnerabilities.
 
 ## Project documentation
 
