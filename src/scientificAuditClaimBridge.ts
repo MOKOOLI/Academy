@@ -1,4 +1,4 @@
-import { validateScientificAuditCandidate, type ScientificAuditCandidate } from "./scientificContentAudit";
+import { extractScientificAuditCandidates, validateScientificAuditCandidate, type ScientificAuditCandidate } from "./scientificContentAudit";
 import { registerScientificClaim, type ScientificProvenanceLedger } from "./scientificProvenance";
 
 /**
@@ -11,8 +11,8 @@ export function createPendingClaimFromAuditCandidate(
   actor: string,
   at: string,
 ): { ledger: ScientificProvenanceLedger; claimId: string } {
-  if (!validateScientificAuditCandidate(candidate)) {
-    throw new Error("Only a valid candidate from the current authored lesson revision can become a claim.");
+  if (!validateScientificAuditCandidate(candidate) || !extractScientificAuditCandidates().some((current) => current.candidateId === candidate.candidateId && current.lessonId === candidate.lessonId && current.lessonRevision === candidate.lessonRevision && current.sourcePath === candidate.sourcePath && current.textFa === candidate.textFa && current.textEn === candidate.textEn)) {
+    throw new Error("Only an exact candidate from the current authored lesson revision can become a claim.");
   }
   if (!actor.trim() || !Number.isFinite(Date.parse(at))) {
     throw new Error("A reviewer reference and valid timestamp are required to record the conversion.");
