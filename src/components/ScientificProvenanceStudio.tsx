@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { useI18n } from "../i18n";
+import { ScientificContentAuditPanel } from "./ScientificContentAuditPanel";
 import { authoredLessonInventory, buildLessonProvenanceCoverage, buildLegacyBibliographyCandidates } from "../lessons/authoredLessonInventory";
 import {
   SCIENTIFIC_PROVENANCE_STORAGE_KEY, assessScientificClaim, createScientificProvenanceLedger,
@@ -52,6 +53,7 @@ export function ScientificProvenanceStudio(){
   <div className="scientific-review-warning" role="note">{en?"New sources are unverified by default. A DOI, URL, database record, automated test, or self-declared reviewer does not prove that the cited passage supports a claim. No existing lesson references were auto-imported or marked verified.":"منابع جدید به‌طور پیش‌فرض راستی‌آزمایی‌نشده‌اند. DOI، URL، رکورد پایگاه داده، تست خودکار یا خوداظهاری بازبین ثابت نمی‌کند که متن منبع واقعاً ادعا را پشتیبانی می‌کند. هیچ ارجاع موجودی خودکار وارد یا تأیید نشده است."}</div>
   {!storageValid&&<p role="alert" className="scientific-review-message">{en?"Stored provenance data is malformed. Editing is disabled to avoid overwriting it.":"داده ذخیره‌شده خراب یا نامعتبر است؛ برای جلوگیری از بازنویسی، ویرایش غیرفعال شده است."}</p>}
   <div className="scientific-review-summary"><article><b>{stats.sources}</b><span>{en?"Sources":"منابع"}</span></article><article><b>{stats.verified}</b><span>{en?"Verified versions":"نسخه راستی‌آزمایی‌شده"}</span></article><article><b>{stats.claims}</b><span>{en?"Bilingual claims":"ادعای دوزبانه"}</span></article><article><b>{stats.pending}</b><span>{en?"Pending assessment":"در انتظار ارزیابی"}</span></article><article><b>{stats.conflicts}</b><span>{en?"Open contradictions":"تعارض باز"}</span></article></div>
+  <ScientificContentAuditPanel />
   <section className="scientific-review-section"><h4>{en?"0. Authored lesson coverage audit":"۰. ممیزی پوشش درس‌های تألیف‌شده"}</h4>
    <p>{en?"Inventory is read from the authored lesson catalogue. Existing bibliography strings are counted only; they are not imported as verified sources or claim-level evidence.":"این فهرست مستقیماً از کاتالوگ درس‌های تألیف‌شده خوانده می‌شود. ارجاعات کتاب‌شناختی فعلی فقط شمارش می‌شوند و به‌عنوان منبع تأییدشده یا شاهد ادعای علمی وارد نمی‌شوند."}</p>
    <div className="scientific-review-summary"><article><b>{coverageStats.lessons}</b><span>{en?"Authored lessons":"درس تألیف‌شده"}</span></article><article><b>{coverageStats.withClaims}</b><span>{en?"With claims":"دارای ادعای ثبت‌شده"}</span></article><article><b>{coverageStats.withoutClaims}</b><span>{en?"No claims yet":"بدون ادعای ثبت‌شده"}</span></article><article><b>{coverageStats.bibliography}</b><span>{en?"Legacy bibliography entries":"ارجاع کتاب‌شناختی موجود"}</span></article><article><b>{coverageStats.linked}/{stats.claims}</b><span>{en?"Claims with source links":"ادعاهای دارای پیوند منبع"}</span></article></div>
