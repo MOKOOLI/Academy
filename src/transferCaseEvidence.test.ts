@@ -1,0 +1,10 @@
+import{describe,expect,it}from"vitest";
+import{buildTransferCaseEvidence,persistTransferCaseEvidence}from"./transferCaseEvidence";
+import{bacterialFlagellarTransferCase}from"./content/transferCases";
+import{LEARNING_EVIDENCE_KEY}from"./learningEvidenceStore";
+describe("cross-system transfer evidence",()=>{
+ it("records transfer only for the authored novel-system items",()=>{const r=buildTransferCaseEvidence(bacterialFlagellarTransferCase,[{questionId:bacterialFlagellarTransferCase.id+":flag-1",selectedIndex:0},{questionId:bacterialFlagellarTransferCase.id+":flag-2",selectedIndex:0}],"transfer-session-1","2026-12-31T12:00:00.000Z");expect(r.skippedQuestionIds).toEqual([]);expect(r.events).toHaveLength(2);expect(r.events.every(e=>e.dimension==="transfer"&&e.mode==="transfer_case"&&e.transfer)).toBe(true);expect(r.events.every(e=>e.score===1)).toBe(true);});
+ it("rejects unknown, duplicate and invalid answers",()=>{const r=buildTransferCaseEvidence(bacterialFlagellarTransferCase,[{questionId:"unknown",selectedIndex:0},{questionId:bacterialFlagellarTransferCase.id+":flag-1",selectedIndex:0},{questionId:bacterialFlagellarTransferCase.id+":flag-1",selectedIndex:0},{questionId:bacterialFlagellarTransferCase.id+":flag-2",selectedIndex:9}],"transfer-session-2","2026-12-31T12:00:00.000Z");expect(r.events).toHaveLength(1);expect(r.skippedQuestionIds).toHaveLength(3);});
+ it("requires synthetic-data disclosure",()=>{const r=buildTransferCaseEvidence({...bacterialFlagellarTransferCase,noticeEn:"Illustrative data."},[],"s","2026-12-31T12:00:00.000Z");expect(r.events).toHaveLength(0);});
+ it("persists transfer evidence as a complete batch",()=>{const values=new Map<string,string>();const store={getItem:(k:string)=>values.get(k)??null,setItem:(k:string,v:string)=>{values.set(k,v);}};const r=persistTransferCaseEvidence(store,bacterialFlagellarTransferCase,[{questionId:bacterialFlagellarTransferCase.id+":flag-1",selectedIndex:0}],"transfer-session-3","2026-12-31T12:00:00.000Z");expect(r.events).toHaveLength(1);expect(JSON.parse(values.get(LEARNING_EVIDENCE_KEY)??"[]")[0].dimension).toBe("transfer");});
+});
