@@ -43,7 +43,7 @@ it("rejects malformed or dangling scientific provenance ledgers in backups",()=>
 
 it("backs up and restores append-only scientific audit reviews",()=>{
  const source=new MemoryStore();
- const reviews=[{reviewId:"audit-review-1",candidateId:"candidate-1",lessonId:"lehninger-01",lessonRevision:"revision-1",status:"reviewed",reviewer:"reviewer-a",reviewedAt:"2026-12-31T12:30:00.000Z",rationale:"Reviewed the exact bilingual content and lesson context.",reviewedDimensions:["factual_accuracy","source_support","scope_qualification","mechanistic_accuracy","quantitative_precision","bilingual_equivalence","pedagogical_simplification"]}];
+ const reviews=[{reviewId:"audit-review-1",candidateId:"candidate-1",lessonId:"lehninger-01",lessonRevision:"revision-1",status:"reviewed",reviewer:"reviewer-a",reviewedAt:"2026-12-31T12:30:00.000Z",rationale:"Reviewed the exact bilingual content and lesson context.",reviewedDimensions:["factual_accuracy","source_support","scope_qualification","mechanistic_accuracy","quantitative_precision","bilingual_equivalence","pedagogical_simplification"],linkedClaimId:null}];
  source.setItem(SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY,JSON.stringify(reviews));
  const backup=parseProgressBackup(serializeProgressBackup(createProgressBackup(source)));
  expect(backup.entries.some(entry=>entry.key===SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY)).toBe(true);
