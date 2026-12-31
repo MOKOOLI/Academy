@@ -3,6 +3,7 @@ import {useI18n} from "../i18n";
 import {loadLearningEvidence} from "../learningEvidenceStore";
 import {createUnscoredReasoningEvent,isPendingReasoningReviewEvent,persistHumanReasoningReview,persistUnscoredReasoningEvent,type ReasoningRubric,type ReasoningPrompt} from "../structuredReasoningEvidence";
 import {appendIndependentReasoningReview,createIndependentReasoningReview,listIndependentReasoningReviews,summarizeReviewAgreement} from "../multiRaterReasoningReview";
+import {appendReasoningAdjudication,createReasoningAdjudication,listReasoningAdjudications,type ReasoningAdjudication} from "../reasoningAdjudication";
 import type {EvidenceEvent} from "../learningEvidenceEngine";
 
 const RUBRIC_ID="socratic-four-stage-human-review";
@@ -31,12 +32,18 @@ export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
  const[independentReviewerReference,setIndependentReviewerReference]=useState("");
  const[independentRatings,setIndependentRatings]=useState<Record<string,number>>({});
  const[blindnessConfirmed,setBlindnessConfirmed]=useState(false);
+ const[adjudicatorReference,setAdjudicatorReference]=useState("");
+ const[adjudicationOutcome,setAdjudicationOutcome]=useState<"resolved"|"unresolved">("resolved");
+ const[adjudicationRationaleReference,setAdjudicationRationaleReference]=useState("");
+ const[adjudicationRatings,setAdjudicationRatings]=useState<Record<string,number>>({});
+ const[adjudicationCriterionRefs,setAdjudicationCriterionRefs]=useState<Record<string,string>>({});
  const[message,setMessage]=useState("");
  const[storageIssue,setStorageIssue]=useState(false);
  const selected=pending.find(e=>e.id===selectedId)??pending[0];
  const selectedCompleted=completed.find(e=>e.id===selectedCompletedId)??completed[0];
  const independentReviews=(()=>{try{return selectedCompleted?listIndependentReasoningReviews(window.localStorage,selectedCompleted.id):[];}catch{return[];}})();
  const agreement=selectedCompleted?summarizeReviewAgreement(selectedCompleted,independentReviews):null;
+ const adjudications=(()=>{try{return selectedCompleted?listReasoningAdjudications(window.localStorage,selectedCompleted.id):[];}catch{return[];}})();
  const refresh=()=>{try{const loaded=loadLearningEvidence(window.localStorage);setPending(loaded.events.filter(e=>isPendingReasoningReviewEvent(e,RUBRIC_ID,RUBRIC_VERSION)));setCompleted(loaded.events.filter(isCurrentReviewedEvent).slice(-5).reverse());setStorageIssue(loaded.corrupt||loaded.rejected>0||loaded.duplicateIds.length>0);}catch{setStorageIssue(true);}};
  const record=()=>{try{
   if(!canRecord)throw new Error(en?"Complete all four Socratic stages first.":"ابتدا هر چهار مرحله مربی سقراطی را کامل کن.");
@@ -75,6 +82,22 @@ export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
   setMessage(en?"Independent review saved separately; the original score was not changed.":"بازبینی مستقل جداگانه ذخیره شد؛ نمره اصلی تغییری نکرد.");
   setIndependentReviewerReference("");setIndependentRatings({});setBlindnessConfirmed(false);
  }catch(error){setMessage(error instanceof Error?error.message:(en?"Independent review could not be saved.":"ذخیره بازبینی مستقل انجام نشد."));}};
+ const submitAdjudication=()=>{try{
+  if(!selectedCompleted)throw new Error(en?"Select a reviewed artifact.":"یک مستند ارزیابی‌شده انتخاب کن.");
+  if(independentReviews.length<1)throw new Error(en?"At least one independent follow-up review is required.":"حداقل یک بازبینی مستقل تکمیلی لازم است.");
+  if(adjudicatorReference.trim().length<3||adjudicationRationaleReference.trim().length<4)throw new Error(en?"Enter a distinct adjudicator reference and a decision-record reference.":"شناسه داور متمایز و ارجاع مستند تصمیم را وارد کن.");
+  if(adjudicationOutcome==="resolved"&&criteria.some(c=>!Number.isInteger(adjudicationRatings[c.id])||adjudicationRatings[c.id]<0||adjudicationRatings[c.id]>c.maxScore||!adjudicationCriterionRefs[c.id]?.trim()))throw new Error(en?"Resolve every criterion with a 0–4 score and rationale reference.":"برای هر معیار امتیاز ۰ تا ۴ و ارجاع توجیه تصمیم ثبت کن.");
+  const ref=selectedCompleted.sourceIds.find(x=>x.startsWith("rubric-review:"))?.slice("rubric-review:".length);
+  if(!ref)throw new Error(en?"The artifact has no rubric review provenance.":"این مستند منشأ بازبینی روبریک ندارد.");
+  const result=createReasoningAdjudication(selectedCompleted,independentReviews,{
+   adjudicationId:newId("adjudication"),adjudicatorReference:adjudicatorReference.trim(),adjudicatedAt:new Date().toISOString(),
+   outcome:adjudicationOutcome,rationaleReference:adjudicationRationaleReference.trim(),
+   decisions:adjudicationOutcome==="resolved"?criteria.map(c=>({criterionId:c.id,score:adjudicationRatings[c.id],maxScore:c.maxScore,rationaleReference:adjudicationCriterionRefs[c.id].trim()})):[]
+  });
+  appendReasoningAdjudication(window.localStorage,result);
+  setMessage(en?"Adjudication saved as a separate audit record. Original learner and reviewer scores remain unchanged.":"داوری به‌صورت رکورد مستقل ثبت شد؛ امتیاز اصلی یادگیرنده و ارزیاب‌ها بدون تغییر ماند.");
+  setAdjudicatorReference("");setAdjudicationRationaleReference("");setAdjudicationRatings({});setAdjudicationCriterionRefs({});
+ }catch(error){setMessage(error instanceof Error?error.message:(en?"Adjudication could not be saved.":"ثبت داوری انجام نشد."));}};
  return <section className="structured-reasoning-review" dir={en?"ltr":"rtl"}>
   <header><div><small>STRUCTURED REASONING · HUMAN REVIEW</small><h3>{en?"Reasoning evidence & assessor queue":"شواهد استدلال و صف ارزیابی انسانی"}</h3><p>{en?"A local-only workflow. No learner response text is copied into the evidence store.":"گردش‌کار کاملاً محلی؛ متن پاسخ یادگیرنده وارد مخزن شواهد نمی‌شود."}</p></div><b>{pending.length} {en?"pending":"در انتظار"}</b></header>
   <aside className="reasoning-review-warning">{en?"Important: the rubric reference must point to a real independent review record. This app cannot verify that record, reviewer identity, qualifications, or rubric validity. The four criteria are a pilot rubric, not psychometrically validated. Keep the learner response in an approved separate location and enter only its reference here.":"مهم: ارجاع روبریک باید به رکورد واقعی بازبینی مستقل اشاره کند. برنامه نمی‌تواند وجود آن رکورد، هویت و صلاحیت بازبین یا اعتبار روبریک را راستی‌آزمایی کند. چهار معیار فعلی روبریک آزمایشی‌اند و اعتبارسنجی روان‌سنجی نشده‌اند. پاسخ یادگیرنده را در محل جداگانه و مجاز نگه دار و فقط شناسه آن را اینجا وارد کن."}</aside>
@@ -108,6 +131,17 @@ export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
     <button type="button" onClick={submitIndependentReview} disabled={storageIssue||!blindnessConfirmed||!independentReviewerReference.trim()||criteria.some(c=>!Number.isInteger(independentRatings[c.id])||independentRatings[c.id]<0||independentRatings[c.id]>4)}>{en?"Save separate review":"ثبت بازبینی جداگانه"}</button>
     {agreement&&<p className="reasoning-artifact-ref">{agreement.state==="insufficient_raters"?(en?"Agreement summary unavailable: fewer than three distinct reviewers or insufficient shared rubric criteria.":"خلاصه توافق در دسترس نیست: کمتر از سه بازبین متمایز یا معیار مشترک ناکافی است."):(en?"Descriptive only · "+agreement.reviewerCount+" reviewers · exact agreement "+Math.round((agreement.exactAgreementRate??0)*100)+"% · within-quarter-scale "+Math.round((agreement.withinQuarterScaleRate??0)*100)+"% · mean normalized difference "+(agreement.meanAbsoluteNormalizedDifference??0).toFixed(2):"توصیفی · "+agreement.reviewerCount+" بازبین · توافق دقیق "+Math.round((agreement.exactAgreementRate??0)*100)+"٪ · در محدوده یک‌چهارم مقیاس "+Math.round((agreement.withinQuarterScaleRate??0)*100)+"٪ · میانگین اختلاف نرمال‌شده "+(agreement.meanAbsoluteNormalizedDifference??0).toFixed(2))}</p>}
     <small>{en?"Blindness is a self-attestation, not technically enforced. Descriptive agreement is not a validated reliability statistic and never changes the original learner score.":"کوربودن ارزیابی خوداظهاری است و از نظر فنی تضمین نمی‌شود. توافق توصیفی شاخص پایایی اعتبارسنجی‌شده نیست و هرگز نمره اصلی یادگیرنده را تغییر نمی‌دهد."}</small>
+    <div className="reasoning-review-create">
+     <h4>{en?"Third-party adjudication":"داوری مستقل اختلاف‌ها"}</h4>
+     <p className="reasoning-artifact-ref">{en?"Separate adjudication records: ":"تعداد رکوردهای داوری مستقل: "}{adjudications.length}</p>
+     <label>{en?"Adjudicator reference (must differ from all reviewers)":"شناسه داور (باید با همه ارزیاب‌ها متفاوت باشد)"}<input value={adjudicatorReference} maxLength={120} onChange={e=>setAdjudicatorReference(e.target.value)}/></label>
+     <label>{en?"Decision record reference":"ارجاع مستند تصمیم"}<input value={adjudicationRationaleReference} maxLength={240} onChange={e=>setAdjudicationRationaleReference(e.target.value)}/></label>
+     <label>{en?"Adjudication result":"نتیجه داوری"}<select value={adjudicationOutcome} onChange={e=>setAdjudicationOutcome(e.target.value as "resolved"|"unresolved")}><option value="resolved">{en?"Resolved with criterion decisions":"حل اختلاف با تصمیم معیاربه‌معیار"}</option><option value="unresolved">{en?"Unresolved — retain disagreement":"حل‌نشده — حفظ اختلاف"}</option></select></label>
+     {adjudicationOutcome==="resolved"&&<div className="reasoning-rating-list">{criteria.map(c=><label key={c.id}><span><b>{en?c.labelEn:c.labelFa}</b><small>{en?"Adjudicated score 0–4":"امتیاز نهایی داوری ۰ تا ۴"}</small><input value={adjudicationCriterionRefs[c.id]??""} maxLength={180} placeholder={en?"Criterion rationale reference":"ارجاع توجیه این معیار"} onChange={e=>setAdjudicationCriterionRefs(old=>({...old,[c.id]:e.target.value}))}/></span><select value={adjudicationRatings[c.id]??""} onChange={e=>setAdjudicationRatings(old=>({...old,[c.id]:e.target.value===""?NaN:Number(e.target.value)}))}><option value="">{en?"Score":"امتیاز"}</option>{[0,1,2,3,4].map(n=><option key={n} value={n}>{n}</option>)}</select></label>)}</div>}
+     <button type="button" onClick={submitAdjudication} disabled={storageIssue||!independentReviews.length||!adjudicatorReference.trim()||!adjudicationRationaleReference.trim()}>{en?"Save append-only adjudication":"ثبت داوری مستقل و غیرقابل‌بازنویسی"}</button>
+     {adjudications.length>0&&<ol>{adjudications.map((item:ReasoningAdjudication)=><li key={item.adjudicationId}><b>{item.outcome==="resolved"?(en?"Resolved":"حل‌شده"):(en?"Unresolved":"حل‌نشده")}</b> · {item.adjudicatorReference} · {new Date(item.adjudicatedAt).toLocaleString(en?"en-US":"fa-IR")}<small>{en?"Compared reviews: ":"بازبینی‌های مبنا: "}{item.comparedReviewRefs.join(", ")}</small>{item.decisions.length>0&&<ul>{item.decisions.map(d=><li key={d.criterionId}>{d.criterionId}: {d.score}/{d.maxScore} · {d.rationaleReference}</li>)}</ul>}</li>)}</ol>}
+     <small>{en?"Adjudication is a separate human decision record, not an objective truth or validated score. It never overwrites the original attempt, first review, or independent reviews.":"داوری یک رکورد تصمیم انسانی مستقل است، نه حقیقت عینی یا نمره اعتبارسنجی‌شده. این فرایند تلاش اولیه، ارزیابی اول یا بازبینی‌های مستقل را بازنویسی نمی‌کند."}</small>
+    </div>
    </div>}
   </div>
   {message&&<p className="reasoning-review-message" role="status">{message}</p>}
