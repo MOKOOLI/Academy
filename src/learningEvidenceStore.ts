@@ -58,9 +58,12 @@ export function replaceUnscoredReasoningEvidence(store: EvidenceStorage, reviewe
   if (!isEvidenceEvent(reviewed) || reviewed.status !== "scored" || reviewed.mode !== "teach_back" || typeof reviewed.score !== "number") {
     throw new Error("A valid human-scored teach-back event is required.");
   }
+  const reviewTimes = reviewed.sourceIds.filter(source => source.startsWith("human-reviewed-at:"));
   if (!reviewed.sourceIds.some(source => source.startsWith("human-review:") && source.length > "human-review:".length)
-    || !reviewed.sourceIds.some(source => source.startsWith("rubric-rating:") && source.length > "rubric-rating:".length)) {
-    throw new Error("A human reviewer reference and rubric rating fingerprint are required.");
+    || !reviewed.sourceIds.some(source => source.startsWith("rubric-rating:") && source.length > "rubric-rating:".length)
+    || reviewTimes.length !== 1
+    || !Number.isFinite(Date.parse(reviewTimes[0].slice("human-reviewed-at:".length)))) {
+    throw new Error("A human reviewer reference, review timestamp, and rubric rating fingerprint are required.");
   }
   const current = loadLearningEvidence(store);
   if (current.corrupt || current.rejected > 0 || current.duplicateIds.length > 0) {
@@ -74,11 +77,11 @@ export function replaceUnscoredReasoningEvidence(store: EvidenceStorage, reviewe
   }
   const immutableKeys: (keyof EvidenceEvent)[] = [
     "schemaVersion", "id", "lessonId", "lessonRevision", "itemId", "itemRevision",
-    "dimension", "mode", "sessionId", "transfer"
+    "dimension", "mode", "sessionId", "occurredAt", "transfer"
   ];
   if (immutableKeys.some(key => original[key] !== reviewed[key])
     || original.sourceIds.some(sourceId => !reviewed.sourceIds.includes(sourceId))
-    || Date.parse(reviewed.occurredAt) < Date.parse(original.occurredAt)) {
+    || Date.parse(reviewTimes[0].slice("human-reviewed-at:".length)) < Date.parse(original.occurredAt)) {
     throw new Error("A human review cannot change original provenance or predate the reasoning attempt.");
   }
   const events = current.events.slice();
