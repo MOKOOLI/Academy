@@ -11,6 +11,7 @@ export type TeacherInsightStore = {
   readonly length: number;
   key(index: number): string | null;
   getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
 };
 
 export type ChapterLearningInsight = {
@@ -127,6 +128,7 @@ export function buildTeacherLearningInsights(
     const percent = Math.round(correct / questions * 100);
     const recent = entries.slice(-2);
     const delta = recent.length < 2 ? 0 : Math.round(recent[1].correct / recent[1].total * 100) - Math.round(recent[0].correct / recent[0].total * 100);
+    const trend: ObjectiveQuizSignal["trend"] = recent.length < 2 ? "insufficient-data" : delta >= 5 ? "improving" : delta <= -5 ? "declining" : "stable";
     return {
       chapterId,
       title: entries[entries.length - 1].title,
@@ -135,7 +137,7 @@ export function buildTeacherLearningInsights(
       correct,
       percent,
       weakAttempts: entries.filter(item => item.weak).length,
-      trend: recent.length < 2 ? "insufficient-data" : delta >= 5 ? "improving" : delta <= -5 ? "declining" : "stable",
+      trend,
     };
   }).sort((a, b) => a.percent - b.percent || b.weakAttempts - a.weakAttempts || a.chapterId.localeCompare(b.chapterId));
   const latestScores = priorities.map((item) => item.latest.score);
