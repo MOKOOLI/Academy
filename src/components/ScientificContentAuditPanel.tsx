@@ -125,7 +125,7 @@ export function ScientificContentAuditPanel() {
               {candidate.triageFlags.length > 0 && <small>{en ? "Triage flags" : "نشانگرهای بررسی"}: {candidate.triageFlags.map((flag) => triageFlagLabel(flag, en)).join(" · ")}</small>}
               <p>{candidate.textFa}</p>
               <p dir="ltr">{candidate.textEn}</p>
-              <small>{prior ? (en ? "Latest human status" : "آخرین وضعیت انسانی") + ": " + prior.status : (en ? "Pending human review · candidate only" : "در انتظار بررسی انسانی · صرفاً نامزد")}</small>
+              <small>{prior ? (en ? "Latest human status" : "آخرین وضعیت انسانی") + ": " + reviewStatusLabel(prior.status, en) : (en ? "Pending human review · candidate only" : "در انتظار بررسی انسانی · صرفاً نامزد")}</small>
             </article>;
           })}
         </details>;
