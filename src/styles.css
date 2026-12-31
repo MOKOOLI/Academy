@@ -327,3 +327,59 @@
 .tutor-insights li>p{margin:5px 0 0;color:#b9d8ca;font-size:9px;line-height:1.8}
 
 .tutor-insights li>button{margin-top:7px;font-size:9px;padding:5px 9px}
+
+.scientific-review-studio{display:grid;gap:14px;color:var(--text,#e5eee9)}
+.scientific-review-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:18px;border:1px solid #6e9b8a44;border-radius:14px;background:linear-gradient(135deg,#102b2c,#17293a)}
+.scientific-review-header small{font-size:9px;letter-spacing:.12em;color:#a4d8c2}
+.scientific-review-header h2{margin:6px 0;font-size:20px}
+.scientific-review-header p{margin:0;color:#aec5bd;font-size:11px;line-height:1.8}
+.scientific-review-header>span{flex:none;border:1px solid #7bb89b66;border-radius:20px;padding:6px 10px;color:#b6e3c9;font-size:9px}
+.scientific-review-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scientific-review-summary article{display:grid;gap:4px;padding:12px;border:1px solid #678c7b33;border-radius:10px;background:#10232b}
+.scientific-review-summary b{font-size:19px;color:#a9e2c8}
+.scientific-review-summary span{font-size:9px;color:#a6bdb5;line-height:1.6}
+.scientific-review-layout{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,2fr);gap:12px;align-items:start}
+.scientific-review-chapters,.scientific-review-detail{border:1px solid #668c7b33;border-radius:12px;background:#0f2028;padding:12px;min-width:0}
+.scientific-review-chapters h3,.scientific-review-detail h3{margin:0 0 10px;font-size:13px}
+.scientific-review-chapters{max-height:760px;overflow:auto}
+.scientific-review-chapters>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start;padding:9px;border:0;border-radius:8px;background:transparent;color:#d8e8e0;cursor:pointer}
+.scientific-review-chapters>button.selected{background:#1c3b3b;outline:1px solid #75b89a66}
+.scientific-review-chapters>button span{display:grid;gap:3px;min-width:0}
+.scientific-review-chapters>button b{font-size:10px;line-height:1.5}
+.scientific-review-chapters>button small{font-size:8px;color:#88aaa0}
+.scientific-review-chapters>button i{font-style:normal;font-size:8px;color:#a5c9b8;text-align:end;max-width:90px}
+.scientific-review-detail{display:grid;gap:12px}
+.scientific-review-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.scientific-review-detail-head small{font-size:9px;color:#9dcdb7}
+.scientific-review-detail-head h3{margin:3px 0;font-size:16px}
+.scientific-review-detail-head p{margin:0;color:#92aaa1;font-size:10px}
+.scientific-review-detail-head>span{font-size:9px;padding:6px 8px;border-radius:8px;background:#1a3838;color:#bde5cf}
+.scientific-review-warning{padding:10px;border-radius:8px;background:#3a3020;color:#f0d5a4;font-size:10px;line-height:1.9}
+.scientific-review-section{display:grid;gap:9px;padding:12px;border:1px solid #668c7b2e;border-radius:9px}
+.scientific-review-section h4{margin:0;color:#b8e4d1;font-size:12px}
+.scientific-review-section>p,.scientific-review-section>small{margin:0;color:#a5bdb3;font-size:10px;line-height:1.8}
+.scientific-review-section ul,.scientific-review-section ol{display:grid;gap:7px;margin:0;padding-inline-start:20px}
+.scientific-review-section li{color:#d9e8e1;font-size:10px;line-height:1.8}
+.scientific-review-section li a{display:block;overflow-wrap:anywhere;color:#8fd6c0;font-size:9px}
+.scientific-review-section li p{margin:2px 0;color:#9bb7ac}
+.scientific-review-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.scientific-review-form label,.scientific-review-reviewer{display:grid;gap:4px;color:#a9c3b8;font-size:9px}
+.scientific-review-form label:has(textarea){grid-column:1/-1}
+.scientific-review-form input,.scientific-review-form textarea,.scientific-review-form select,.scientific-review-reviewer input,.scientific-review-reviewer textarea,.scientific-review-dimensions select,.scientific-review-issue input{width:100%;min-width:0;padding:8px;border:1px solid #6e958366;border-radius:7px;background:#0b1920;color:#e3eee8;font:inherit;font-size:10px}
+.scientific-review-form button,.scientific-review-section>button,.scientific-review-issue button{justify-self:start;padding:7px 11px;border:1px solid #77b89a66;border-radius:7px;background:#1a4540;color:#d9f2e6;font-size:10px;cursor:pointer}
+.scientific-review-form button:disabled,.scientific-review-section>button:disabled,.scientific-review-issue button:disabled{opacity:.45;cursor:not-allowed}
+.scientific-review-dimensions{display:grid;gap:6px}
+.scientific-review-dimensions>label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-radius:7px;background:#132a31}
+.scientific-review-dimensions>label span{display:grid;gap:3px}
+.scientific-review-dimensions b{font-size:10px;color:#d5e8df}
+.scientific-review-dimensions small{font-size:8px;color:#91aea3}
+.scientific-review-dimensions select,.scientific-review-dimensions i{width:auto;min-width:110px;font-style:normal;font-size:9px;color:#bde5cf}
+.scientific-review-issue{display:grid;gap:5px;padding:9px;border:1px solid #d4a15b44;border-radius:8px;background:#2b281f}
+.scientific-review-issue>b{font-size:9px;color:#f1d39a}
+.scientific-review-issue p{margin:0;color:#e2d6bd;font-size:10px}
+.scientific-review-issue>span{font-size:9px;color:#c2b69d}
+.scientific-review-issue>div{display:flex;gap:6px}
+.scientific-review-issue>div input{flex:1}
+.scientific-review-message{margin:0;padding:9px;border-radius:7px;background:#183d35;color:#c8ead9;font-size:10px}
+@media(max-width:850px){.scientific-review-layout{grid-template-columns:1fr}.scientific-review-chapters{max-height:300px}.scientific-review-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.scientific-review-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.scientific-review-form{grid-template-columns:1fr}.scientific-review-form label:has(textarea){grid-column:auto}.scientific-review-header{display:grid}.scientific-review-detail-head{display:grid}}
