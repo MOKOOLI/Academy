@@ -50,6 +50,38 @@ export function appendLearningEvidence(store: EvidenceStorage, event: EvidenceEv
   return appendLearningEvidenceBatch(store, [event]);
 }
 
+/**
+ * Replaces an unscored teach-back metadata event with its human-reviewed scored form.
+ * Identity and learning provenance are immutable; corrupt stores and repeated reviews fail closed.
+ */
+export function replaceUnscoredReasoningEvidence(store: EvidenceStorage, reviewed: EvidenceEvent): EvidenceLoadResult {
+  if (!isEvidenceEvent(reviewed) || reviewed.status !== "scored" || reviewed.mode !== "teach_back" || typeof reviewed.score !== "number") {
+    throw new Error("A valid human-scored teach-back event is required.");
+  }
+  const current = loadLearningEvidence(store);
+  if (current.corrupt || current.rejected > 0 || current.duplicateIds.length > 0) {
+    throw new Error("Learning evidence storage needs recovery before a review can be applied.");
+  }
+  const index = current.events.findIndex(event => event.id === reviewed.id);
+  if (index < 0) throw new Error("The unscored reasoning event was not found.");
+  const original = current.events[index];
+  if (original.status !== "unscored" || original.mode !== "teach_back") {
+    throw new Error("Only an unscored teach-back event can be reviewed once.");
+  }
+  const immutableKeys: (keyof EvidenceEvent)[] = [
+    "schemaVersion", "id", "lessonId", "lessonRevision", "itemId", "itemRevision",
+    "dimension", "mode", "sessionId", "transfer"
+  ];
+  if (immutableKeys.some(key => original[key] !== reviewed[key])
+    || original.sourceIds.some(sourceId => !reviewed.sourceIds.includes(sourceId))) {
+    throw new Error("A human review cannot change the original event identity or provenance.");
+  }
+  const events = current.events.slice();
+  events[index] = reviewed;
+  store.setItem(LEARNING_EVIDENCE_KEY, JSON.stringify(events));
+  return { events, rejected: 0, duplicateIds: [], corrupt: false };
+}
+
 /** Marks an event invalid without deleting the historical record. */
 export function invalidateLearningEvidence(store: EvidenceStorage, eventId: string): EvidenceLoadResult {
   if (!eventId.trim()) throw new Error("Evidence event ID is required.");
