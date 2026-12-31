@@ -187,14 +187,23 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
         : true))) return false;
   if (new Set(sources.map((s) => sourceKey(s.sourceId, s.version))).size !== sources.length) return false;
   const sourceExists = (id: string, version: string) => sources.some((s) => s.sourceId === id && s.version === version);
-  if (!claims.every((c) => c && nonEmpty(c.claimId) && nonEmpty(c.lessonId) && nonEmpty(c.lessonRevision) && nonEmpty(c.claimFa)
-    && nonEmpty(c.claimEn) && nonEmpty(c.domain) && assessments.includes(c.assessment) && Array.isArray(c.links)
-    && c.links.every((l) => l && sourceExists(l.sourceId, l.sourceVersion) && relations.includes(l.relation) && nonEmpty(l.locator) && nonEmpty(l.note))
-    && new Set(c.links.map((l) => l.sourceId + "@" + l.sourceVersion + "#" + l.locator)).size === c.links.length
-    && (c.reviewedBy === null ? c.reviewedAt === null && c.reviewNote === null : nonEmpty(c.reviewedBy) && dateOk(c.reviewedAt) && nonEmpty(c.reviewNote))
-    && (c.assessment !== "supported" || (c.links.some((l) => (l.relation === "direct" || l.relation === "indirect")
-      && sources.some((s) => s.sourceId === l.sourceId && s.version === l.sourceVersion && s.sourceState === "verified"))
-      && !contradictions.some((item) => item.claimId === c.claimId && (item.state === "open" || item.state === "acknowledged"))))) return false;
+  const validClaim = (c: ScientificClaim): boolean => {
+    if (!c || typeof c !== "object" || !nonEmpty(c.claimId) || !nonEmpty(c.lessonId) || !nonEmpty(c.lessonRevision)
+      || !nonEmpty(c.claimFa) || !nonEmpty(c.claimEn) || !nonEmpty(c.domain) || !assessments.includes(c.assessment)
+      || !Array.isArray(c.links)) return false;
+    if (!c.links.every((l) => l && sourceExists(l.sourceId, l.sourceVersion) && relations.includes(l.relation) && nonEmpty(l.locator) && nonEmpty(l.note))) return false;
+    if (new Set(c.links.map((l) => l.sourceId + "@" + l.sourceVersion + "#" + l.locator)).size !== c.links.length) return false;
+    if (c.reviewedBy === null ? c.reviewedAt !== null || c.reviewNote !== null
+      : !nonEmpty(c.reviewedBy) || !dateOk(c.reviewedAt) || !nonEmpty(c.reviewNote)) return false;
+    if (c.assessment === "supported") {
+      const hasVerifiedSupport = c.links.some((link) => (link.relation === "direct" || link.relation === "indirect")
+        && sources.some((source) => source.sourceId === link.sourceId && source.version === link.sourceVersion && source.sourceState === "verified"));
+      const hasUnresolvedConflict = contradictions.some((item) => item.claimId === c.claimId && (item.state === "open" || item.state === "acknowledged"));
+      if (!hasVerifiedSupport || hasUnresolvedConflict) return false;
+    }
+    return true;
+  };
+  if (!claims.every(validClaim)) return false;
   if (new Set(claims.map((c) => c.claimId)).size !== claims.length) return false;
   if (!contradictions.every((c) => c && nonEmpty(c.contradictionId) && claims.some((claim) => claim.claimId === c.claimId)
     && nonEmpty(c.description) && nonEmpty(c.openedBy) && dateOk(c.openedAt) && Array.isArray(c.sourceRefs) && c.sourceRefs.length >= 2
