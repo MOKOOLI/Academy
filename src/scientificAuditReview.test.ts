@@ -14,7 +14,7 @@ const allDimensions = [
 const review = (reviewId: string): Omit<ScientificAuditReviewEvent, "candidateId" | "lessonId" | "lessonRevision"> => ({
   reviewId, status: "reviewed", reviewer: "reviewer-a", reviewedAt: at,
   rationale: "Reviewed the complete paired passage and exact lesson context.",
-  reviewedDimensions: [...allDimensions],
+  reviewedDimensions: [...allDimensions], linkedClaimId: null,
 });
 
 describe("append-only scientific audit review ledger", () => {
