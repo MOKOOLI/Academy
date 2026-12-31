@@ -40,8 +40,8 @@ function assertBackupEntryRelationships(entries:BackupEntry[]):void{
  const evidenceEntry=entries.find(entry=>entry.key==="bioacademy.learning-evidence.v1");
  const auditReviewEntry=entries.find(entry=>entry.key==="bioacademy.scientific-audit-reviews.v1");
  if(auditReviewEntry){
-  const auditReviews=JSON.parse(auditReviewEntry.value) as {linkedClaimId:string|null;lessonId:string;lessonRevision:string}[];
-  const linkedReviews=auditReviews.filter(review=>review.linkedClaimId!==null);
+  const auditReviews=JSON.parse(auditReviewEntry.value) as {linkedClaimId?:string|null;lessonId:string;lessonRevision:string}[];
+  const linkedReviews=auditReviews.filter(review=>review.linkedClaimId!=null);
   if(linkedReviews.length){
    const provenanceEntry=entries.find(entry=>entry.key==="bioacademy.scientific-provenance.v1");
    if(!provenanceEntry)throw new Error("Audit reviews linked to provenance claims require the scientific provenance ledger in the same backup.");
