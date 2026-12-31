@@ -45,9 +45,10 @@ function assertBackupEntryRelationships(entries:BackupEntry[]):void{
   if(linkedReviews.length){
    const provenanceEntry=entries.find(entry=>entry.key==="bioacademy.scientific-provenance.v1");
    if(!provenanceEntry)throw new Error("Audit reviews linked to provenance claims require the scientific provenance ledger in the same backup.");
-   const provenance=JSON.parse(provenanceEntry.value) as {claims?:{claimId:string;lessonId:string;lessonRevision:string}[]};
+   const provenanceBatch=JSON.parse(provenanceEntry.value) as {claims?:{claimId:string;lessonId:string;lessonRevision:string}[]}[];
+   const provenance=provenanceBatch[0];
    for(const review of linkedReviews){
-    const claim=provenance.claims?.find(candidate=>candidate.claimId===review.linkedClaimId);
+    const claim=provenance?.claims?.find(candidate=>candidate.claimId===review.linkedClaimId);
     if(!claim||claim.lessonId!==review.lessonId||claim.lessonRevision!==review.lessonRevision)throw new Error("An audit review's linked provenance claim must match its exact lesson ID and content revision.");
    }
   }
