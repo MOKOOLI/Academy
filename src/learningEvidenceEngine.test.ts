@@ -4,7 +4,9 @@ import {
   summarizeDimension, validateEvidenceBatch, type EvidenceEvent
 } from "./learningEvidenceEngine";
 
-const DAY_FOR_TEST = 24 * 60 * 60 * 1000;\n\nconst event = (overrides: Partial<EvidenceEvent> = {}): EvidenceEvent => ({
+const DAY_FOR_TEST = 24 * 60 * 60 * 1000;
+
+const event = (overrides: Partial<EvidenceEvent> = {}): EvidenceEvent => ({
   schemaVersion: 1, id: "e1", lessonId: "bio-1", lessonRevision: "r2",
   itemId: "q1", itemRevision: "q1-r1", dimension: "causal", mode: "recall",
   sessionId: "s1", occurredAt: "2026-12-01T10:00:00.000Z", status: "scored",
