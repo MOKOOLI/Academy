@@ -15,6 +15,14 @@ export interface ScientificAuditCandidate {
   dimensions: readonly AuditDimension[];
   extractionNote: string;
 }
+export interface ScientificAuditLanguageGap {
+  lessonId: string;
+  lessonRevision: string;
+  sourcePath: string;
+  missingLanguage: "fa" | "en" | "array_length";
+  availableText: string;
+  note: string;
+}
 export interface ScientificAuditLessonReport {
   lessonId: string;
   titleFa: string;
@@ -23,6 +31,7 @@ export interface ScientificAuditLessonReport {
   candidateCount: number;
   byKind: Record<AuditCandidateKind, number>;
   pendingCount: number;
+  possibleBilingualGapCount: number;
   notice: string;
 }
 type RecordValue = Record<string, unknown>;
@@ -47,6 +56,67 @@ const stableId = (value: string): string => {
   for (let i = 0; i < value.length; i += 1) hash = Math.imul(hash ^ value.charCodeAt(i), 0x01000193);
   return "audit-candidate-" + (hash >>> 0).toString(16).padStart(8, "0");
 };
+
+/** Detects possible missing or misaligned language pairs; this is a warning, not a translation-quality judgment. */
+export function extractScientificAuditLanguageGaps(
+  content: unknown,
+  lessonId: string,
+  lessonRevision: string,
+): ScientificAuditLanguageGap[] {
+  const gaps: ScientificAuditLanguageGap[] = [];
+  const visit = (value: unknown, path: string): void => {
+    if (Array.isArray(value)) {
+      value.forEach((entry, index) => visit(entry, path + "[" + index + "]"));
+      return;
+    }
+    const record = asRecord(value);
+    if (!record) return;
+    for (const key of Object.keys(record)) {
+      const isFa = key.endsWith("Fa");
+      const isEn = key.endsWith("En");
+      if (!isFa && !isEn) continue;
+      const base = key.slice(0, -2);
+      const counterpart = record[base + (isFa ? "En" : "Fa")];
+      const current = record[key];
+      const sourcePath = (path ? path + "." : "") + base;
+      const missingLanguage = isFa ? "en" as const : "fa" as const;
+      if (typeof current === "string" && current.trim().length >= 45
+        && !(typeof counterpart === "string" && counterpart.trim().length >= 45)) {
+        gaps.push({ lessonId, lessonRevision, sourcePath, missingLanguage, availableText: current.trim(),
+          note: "Possible missing or too-short paired language text; human confirmation required." });
+      } else if (Array.isArray(current)) {
+        if (!Array.isArray(counterpart)) {
+          const availableText = current.find((item) => isText(item));
+          if (typeof availableText === "string") gaps.push({
+            lessonId, lessonRevision, sourcePath, missingLanguage, availableText: availableText.trim(),
+            note: "A bilingual text array has no matching array in the other language.",
+          });
+        } else if (isFa && current.length !== counterpart.length) {
+          gaps.push({
+            lessonId, lessonRevision, sourcePath, missingLanguage: "array_length",
+            availableText: "Persian items: " + current.length + "; English items: " + counterpart.length,
+            note: "Paired language arrays have different lengths; item alignment needs human review.",
+          });
+        } else if (Array.isArray(counterpart)) {
+          for (let index = 0; index < Math.max(current.length, counterpart.length); index += 1) {
+            const currentText = current[index];
+            const pairedText = counterpart[index];
+            if (isText(currentText) && !isText(pairedText)) gaps.push({
+              lessonId, lessonRevision, sourcePath: sourcePath + "[" + index + "]", missingLanguage,
+              availableText: currentText.trim(), note: "A text item has no sufficiently long paired translation at the same index.",
+            });
+          }
+        }
+      }
+    }
+    for (const [key, child] of Object.entries(record)) {
+      if (key.endsWith("Fa") || key.endsWith("En")) continue;
+      visit(child, path ? path + "." + key : key);
+    }
+  };
+  visit(content, "");
+  return gaps;
+}
 
 /**
  * Extracts bilingual review candidates from authored lesson data.
@@ -140,6 +210,7 @@ export function buildScientificAuditReports(
       candidateCount: rows.length,
       byKind,
       pendingCount: rows.length,
+      possibleBilingualGapCount: extractScientificAuditLanguageGaps(authoredLessonContent.find((item) => item.lessonId === lesson.lessonId)?.content, lesson.lessonId, lesson.contentRevision).length,
       notice: "Automated extraction only. No scientific correctness, citation support, or bilingual equivalence has been established.",
     };
   });
