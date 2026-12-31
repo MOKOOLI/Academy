@@ -69,7 +69,18 @@ export function isEvidenceEvent(value: unknown): value is EvidenceEvent {
     && typeof e.transfer === "boolean"
     && Array.isArray(e.sourceIds) && e.sourceIds.length <= 30
     && e.sourceIds.every(x => typeof x === "string" && x.trim().length > 0)
-    && (e.humanReview === undefined || isHumanReviewEvidence(e.humanReview, e.status, e.mode));
+    && (e.humanReview === undefined || (isHumanReviewEvidence(e.humanReview, e.status, e.mode) && hasHumanReviewProvenance(e.sourceIds, e.humanReview)));
+}
+
+
+function hasHumanReviewProvenance(sourceIds: unknown, value: unknown): boolean {
+  if (!Array.isArray(sourceIds) || !value || typeof value !== "object") return false;
+  const review = value as HumanReviewEvidence;
+  return sourceIds.includes("human-review:" + review.reviewerReference)
+    && sourceIds.includes("human-reviewed-at:" + review.reviewedAt)
+    && sourceIds.includes("rubric:" + review.rubricId + "@" + review.rubricVersion)
+    && sourceIds.includes("rubric-review:" + review.rubricReviewReference)
+    && sourceIds.some(source => typeof source === "string" && source.startsWith("rubric-rating:") && source.length > "rubric-rating:".length);
 }
 
 function isHumanReviewEvidence(value: unknown, status: unknown, mode: unknown): value is HumanReviewEvidence {
