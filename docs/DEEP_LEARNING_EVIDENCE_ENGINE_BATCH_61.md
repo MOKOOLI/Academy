@@ -48,7 +48,7 @@ Track independent dimensions per concept:
 
 A chapter-level aggregate is a navigation aid, not a scientific certificate. A high multiple-choice score cannot compensate for absent mechanism or transfer evidence. Confidence must be plotted beside performance, not folded into correctness.
 
-A dimension may move to provisional only after at least two valid, non-identical retrieval events in separate sessions. A dimension may move to strong evidence only after three or more valid events, including at least one delayed retrieval and one transfer/data interpretation task. These are initial product thresholds and must be calibrated through pilot data; they are not validated psychometric cut scores.
+A dimension may move to provisional only after at least two valid, non-identical retrieval events in separate sessions. A dimension may move to strong evidence only after at least three valid events across at least three distinct sessions, a delayed interval between events from different sessions, an explicitly authored transfer item, and a mean scored performance of at least 0.8. Multiple attempts within one session cannot satisfy delayed retrieval. A low mean score routes the learner to review rather than stronger-evidence labeling. These are conservative initial product thresholds and must be calibrated through pilot data; they are not validated psychometric cut scores.
 
 Use states rather than false precision:
 - not observed
