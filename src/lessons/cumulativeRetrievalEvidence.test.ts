@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { assessmentAttemptToEvidence, persistAssessmentEvidenceAttempt } from "../assessmentEvidenceAdapter";
 import { createCumulativeAssessmentAttempt } from "../assessmentHistory";
+import type { EvidenceEvent } from "../learningEvidenceEngine";
 import {
   buildAdaptiveInterleavedSet,
   cumulativeAssessmentEvidenceMappings,
+  currentCumulativeAssessmentEvidenceMappings,
+  filterCurrentCumulativeAssessmentEvidence,
   gradeInterleavedSet
 } from "./cumulativeRetrieval";
 
@@ -43,6 +46,21 @@ describe("cumulative assessment evidence provenance", () => {
     const mapped = new Set(Object.keys(mappings));
     expect(items.some(item => item.chapterId !== "lehninger-07" && mapped.has(item.id))).toBe(false);
     expect(items.some(item => item.chapterId !== "lehninger-07" && !mapped.has(item.id))).toBe(true);
+  });
+
+
+  it("filters out evidence tied to superseded lesson and item revisions", () => {
+    const mapping = currentCumulativeAssessmentEvidenceMappings()["lehninger-07:anomer"];
+    const event: EvidenceEvent = {
+      schemaVersion: 1, id: "revision-check", lessonId: mapping.lessonId,
+      lessonRevision: mapping.lessonRevision, itemId: "lehninger-07:anomer",
+      itemRevision: mapping.itemRevision, dimension: "retrieval", mode: "single_choice",
+      sessionId: "session-1", occurredAt: "2026-12-31T10:00:00.000Z",
+      status: "scored", score: 1, transfer: false, sourceIds: [...mapping.sourceIds]
+    };
+    const staleLesson = { ...event, id: "stale-lesson", lessonRevision: "old-lesson-revision" };
+    const staleItem = { ...event, id: "stale-item", itemRevision: "old-item-revision" };
+    expect(filterCurrentCumulativeAssessmentEvidence([event, staleLesson, staleItem])).toEqual([event]);
   });
 
   it("persists only mapped outcomes from a real cumulative assessment attempt", () => {
