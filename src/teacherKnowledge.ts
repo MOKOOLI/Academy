@@ -147,9 +147,15 @@ export function retrieveTeacherEvidence(
   if (!Number.isInteger(limit) || limit < 1 || limit > 8) throw new Error("Evidence limit must be between 1 and 8.");
   if (!Number.isInteger(minOverlap) || minOverlap < 1) throw new Error("Minimum evidence overlap must be a positive integer.");
 
+  // Search both language variants so scientific terms may be entered in English
+  // while the interface remains Persian (or vice versa). Return only the chosen UI language.
+  const alternateLanguage = language === "fa" ? "en" : "fa";
+  const alternateById = new Map(buildEvidence(alternateLanguage).map((item) => [item.id, item]));
   return buildEvidence(language)
     .map((item) => {
-      const passageTokens = tokens(`${item.title} ${item.text}`);
+      const alternate = alternateById.get(item.id);
+      const searchableText = [item.title, item.text, alternate?.title, alternate?.text].filter(Boolean).join(" ");
+      const passageTokens = tokens(searchableText);
       const overlap = [...queryTokens].filter((token) => passageTokens.has(token)).length;
       return { item, overlap };
     })
