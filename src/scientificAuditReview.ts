@@ -1,0 +1,101 @@
+import type { AuditDimension, ScientificAuditCandidate } from "./scientificContentAudit";
+
+export const SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY = "bioacademy.scientific-audit-reviews.v1";
+export const MAX_SCIENTIFIC_AUDIT_REVIEWS = 10000;
+export type ScientificAuditReviewStatus = "reviewed" | "needs_revision" | "not_a_claim";
+export interface ScientificAuditReviewEvent {
+  reviewId: string;
+  candidateId: string;
+  lessonId: string;
+  lessonRevision: string;
+  status: ScientificAuditReviewStatus;
+  reviewer: string;
+  reviewedAt: string;
+  rationale: string;
+  reviewedDimensions: AuditDimension[];
+}
+export interface AuditReviewStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+}
+const dimensions: readonly AuditDimension[] = [
+  "factual_accuracy", "source_support", "scope_qualification", "mechanistic_accuracy",
+  "quantitative_precision", "bilingual_equivalence", "pedagogical_simplification",
+];
+const statuses: readonly ScientificAuditReviewStatus[] = ["reviewed", "needs_revision", "not_a_claim"];
+const nonEmpty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
+const dateOk = (value: unknown): value is string => typeof value === "string" && Number.isFinite(Date.parse(value));
+
+export function isValidScientificAuditReviewBatch(value: unknown): value is ScientificAuditReviewEvent[] {
+  if (!Array.isArray(value) || value.length > MAX_SCIENTIFIC_AUDIT_REVIEWS) return false;
+  const ids = new Set<string>();
+  return value.every((item) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+    const row = item as Record<string, unknown>;
+    if (!nonEmpty(row.reviewId) || ids.has(row.reviewId) || !nonEmpty(row.candidateId)
+      || !nonEmpty(row.lessonId) || !nonEmpty(row.lessonRevision) || !statuses.includes(row.status as ScientificAuditReviewStatus)
+      || !nonEmpty(row.reviewer) || !dateOk(row.reviewedAt) || !nonEmpty(row.rationale)
+      || !Array.isArray(row.reviewedDimensions)
+      || !row.reviewedDimensions.every((dimension) => dimensions.includes(dimension as AuditDimension))
+      || new Set(row.reviewedDimensions).size !== row.reviewedDimensions.length) return false;
+    if (row.status === "reviewed" && dimensions.some((dimension) => !row.reviewedDimensions.includes(dimension))) return false;
+    if (row.status === "needs_revision" && row.reviewedDimensions.length === 0) return false;
+    ids.add(row.reviewId);
+    return true;
+  });
+}
+
+export function appendScientificAuditReview(
+  existing: readonly ScientificAuditReviewEvent[],
+  candidate: ScientificAuditCandidate,
+  review: Omit<ScientificAuditReviewEvent, "candidateId" | "lessonId" | "lessonRevision">,
+): ScientificAuditReviewEvent[] {
+  if (existing.length >= MAX_SCIENTIFIC_AUDIT_REVIEWS || !isValidScientificAuditReviewBatch([...existing])) {
+    throw new Error("The existing scientific audit review ledger is invalid or full.");
+  }
+  if (!nonEmpty(review.reviewId) || existing.some((item) => item.reviewId === review.reviewId)
+    || !statuses.includes(review.status) || !nonEmpty(review.reviewer) || !dateOk(review.reviewedAt)
+    || !nonEmpty(review.rationale) || !Array.isArray(review.reviewedDimensions)
+    || !review.reviewedDimensions.every((dimension) => dimensions.includes(dimension))
+    || new Set(review.reviewedDimensions).size !== review.reviewedDimensions.length) {
+    throw new Error("A scientific audit review needs unique identity, reviewer, date, rationale, status, and valid dimensions.");
+  }
+  if (review.status === "reviewed" && dimensions.some((dimension) => !review.reviewedDimensions.includes(dimension))) {
+    throw new Error("A reviewed candidate requires all seven review dimensions.");
+  }
+  if (review.status === "needs_revision" && review.reviewedDimensions.length === 0) {
+    throw new Error("A revision request must identify at least one reviewed dimension.");
+  }
+  const event: ScientificAuditReviewEvent = {
+    ...review,
+    candidateId: candidate.candidateId,
+    lessonId: candidate.lessonId,
+    lessonRevision: candidate.lessonRevision,
+    reviewer: review.reviewer.trim(),
+    rationale: review.rationale.trim(),
+    reviewedDimensions: [...review.reviewedDimensions],
+  };
+  const next = [...existing, event];
+  if (!isValidScientificAuditReviewBatch(next)) throw new Error("The scientific audit review event failed validation.");
+  return next;
+}
+
+export function loadScientificAuditReviews(storage: AuditReviewStorage): ScientificAuditReviewEvent[] | null {
+  try {
+    const raw = storage.getItem(SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY);
+    if (raw === null) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return isValidScientificAuditReviewBatch(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+export function saveScientificAuditReviews(storage: AuditReviewStorage, reviews: readonly ScientificAuditReviewEvent[]): boolean {
+  if (!isValidScientificAuditReviewBatch(reviews)) return false;
+  try {
+    storage.setItem(SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY, JSON.stringify(reviews));
+    return true;
+  } catch {
+    return false;
+  }
+}
