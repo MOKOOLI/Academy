@@ -1,4 +1,5 @@
 import {isCumulativeAssessmentAttempt} from "./assessmentHistory";
+import {isMasteryAttempt} from "./chapterMastery";
 export const BACKUP_SCHEMA="bioacademy-progress-backup";
 export const BACKUP_VERSION=1;
 export const MAX_BACKUP_BYTES=5*1024*1024;
@@ -17,7 +18,7 @@ function validateValue(key:string,value:unknown):boolean{
  if(key==="bioacademy.cumulative-assessments.v1")return Array.isArray(parsed)&&parsed.length<=50&&parsed.every(isCumulativeAssessmentAttempt);
  if(key==="bioacademy.chapter-learning.v1"){const p=parsed as {completed?:unknown};return !!p&&typeof p==="object"&&Array.isArray(p.completed)&&p.completed.every(x=>typeof x==="string");}
  if(key==="bioacademy.chapter-reviews.v1")return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&typeof x.chapterId==="string"&&Number.isInteger(x.lastGrade)&&x.lastGrade>=0&&x.lastGrade<=4&&typeof x.dueAt==="string"&&Number.isFinite(Date.parse(x.dueAt)));
- if(key.startsWith("bioacademy.mastery.v1:"))return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&x.chapterId===key.slice("bioacademy.mastery.v1:".length)&&typeof x.answer==="string"&&Number.isFinite(x.score));
+ if(key.startsWith("bioacademy.mastery.v1:"))return Array.isArray(parsed)&&parsed.length<=20&&parsed.every(x=>isMasteryAttempt(x,key.slice("bioacademy.mastery.v1:".length)));
  if(key.startsWith("bioacademy.mechanism-map.v1:")){if(!parsed||typeof parsed!=="object")return false;const map=parsed as Record<string,unknown>;return map.chapterId===key.slice("bioacademy.mechanism-map.v1:".length)&&Array.isArray(map.nodes)&&Array.isArray(map.edges);}
  if(key.startsWith("bioacademy.protein-quiz.v1:")||key.startsWith("bioacademy.enzyme-quiz.v1:"))return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&typeof x.chapterId==="string"&&Number.isFinite(x.percent));
  if(key.startsWith("bioacademy.socratic-tutor.v1:")){if(!parsed||typeof parsed!=="object")return false;const p=parsed as Record<string,unknown>,r=p.responses;if(typeof p.updatedAt!=="string"||!Number.isFinite(Date.parse(p.updatedAt))||!r||typeof r!=="object"||Array.isArray(r))return false;const answers=r as Record<string,unknown>;return Object.entries(answers).every(([stage,v])=>["clarify","mechanism","counterfactual","transfer"].includes(stage)&&typeof v==="string"&&v.length<=5000);}
