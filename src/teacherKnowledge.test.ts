@@ -25,8 +25,8 @@ describe("offline evidence retrieval for the local teacher", () => {
     expect(en.length).toBeGreaterThan(0);
     expect(fa.every((item) => item.language === "fa")).toBe(true);
     expect(en.every((item) => item.language === "en")).toBe(true);
-    expect(fa.some((item) => item.id.includes("lehninger-10:"))).toBe(true);
-    expect(en.some((item) => item.id.includes("lehninger-10:"))).toBe(true);
+    expect(fa.some((item) => item.id.includes("lipid-metabolism-foundations:beta"))).toBe(true);
+    expect(en.some((item) => item.id.includes("lipid-metabolism-foundations:beta"))).toBe(true);
   });
 
   it("returns no evidence for an unrelated or empty query instead of fabricating a match", () => {
