@@ -99,7 +99,7 @@ describe("local learning evidence store", () => {
     const pending: EvidenceEvent = { ...makeEvent("reasoning-1"), mode: "teach_back", status: "unscored", score: undefined, sourceIds: ["prompt:enzyme"] };
     appendLearningEvidence(store, pending);
     const forged: EvidenceEvent = { ...pending, status: "scored", score: 1, sourceIds: ["prompt:enzyme"] };
-    expect(() => replaceUnscoredReasoningEvidence(store, forged)).toThrow(/criterion-level human review/);
+    expect(() => replaceUnscoredReasoningEvidence(store, forged)).toThrow(/human-scored teach-back/);
     expect(loadLearningEvidence(store).events[0].status).toBe("unscored");
   });
   it("does not modify corrupt storage during a review transition", () => {
