@@ -90,7 +90,8 @@ export function cumulativeAssessmentEvidenceMappings(items: InterleavedItem[]): 
     if (!sectionId) continue;
     const pack = packs.find(candidate => candidate.chapterId === item.chapterId);
     const section = pack?.sections.find(candidate => candidate.id === sectionId);
-    if (!pack || !section || !pack.questions.some(question => question.id === item.question.id)) continue;
+    const authoredQuestion = pack?.questions.find(question => question.id === item.question.id);
+    if (!pack || !section || !authoredQuestion || JSON.stringify(authoredQuestion) !== JSON.stringify(item.question)) continue;
     mappings[item.id] = {
       lessonId: pack.chapterId,
       lessonRevision: revisionFingerprint({
