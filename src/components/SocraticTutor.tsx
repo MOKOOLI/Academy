@@ -8,6 +8,7 @@ import{askLocalTeacher,listLocalOllamaModels}from"../localAiTeacher";
 import{auditTeacherCitations,retrieveTeacherEvidence,type TeacherEvidence,type TeacherCitationAudit}from"../teacherKnowledge";
 import registry from "../../data/book_chapters.json";
 import{useI18n}from"../i18n";
+import{StructuredReasoningReviewPanel}from"./StructuredReasoningReviewPanel";
 type Saved={responses:Partial<Record<TutorStage,string>>;updatedAt:string;chapterId?:string};
 type Chapter={id:string;title:string};
 const chapters=(registry as{books:{title:string;chapters:Chapter[]}[]}).books.flatMap(b=>b.chapters.map(c=>({id:c.id,title:c.title+" · "+b.title})));
@@ -72,6 +73,7 @@ export function SocraticTutor(){
    </section>}
    <footer><button type="button" className="secondary" disabled={step===0} onClick={()=>{setStep(s=>s-1);setHint(false);clearLocalFeedback();}}>← {en?"Previous":"قبلی"}</button><button type="button" disabled={!validateTutorResponse(answer)} onClick={()=>{if(step<3){setStep(s=>s+1);setHint(false);clearLocalFeedback();}else save();}}>{step<3?(en?"Continue":"ادامه"):(en?"Save reflection":"ذخیره بازاندیشی")}</button><button type="button" className="secondary" onClick={()=>{setStep(0);setAnswers({});setSaved(false);setHint(false);setReflectionScores({});setReflectionConfidence(undefined);setReflectionResult(null);setReflectionError("");clearLocalFeedback();}}>{en?"New session":"جلسه تازه"}</button></footer>{saved&&<p className="tutor-saved" role="status">{en?"Saved in this browser only.":"فقط در همین مرورگر ذخیره شد."}</p>}
   </article>
+  <StructuredReasoningReviewPanel canRecord={allStagesComplete}/>
   <p className="tutor-privacy">{en?"Do not enter patient, personal, or confidential research data. The offline coach uses local chapter rubrics. If you explicitly connect and ask a local model, the current topic, answer, language, remediation hint, and matched bundled lesson passages are sent to Ollama on your own device only.":"اطلاعات بیمار، شخصی یا محرمانه پژوهشی وارد نکن. مربی آفلاین از روبریک‌های محلی فصل استفاده می‌کند. اگر مدل محلی را متصل و پرسش را ارسال کنی، موضوع، پاسخ فعلی، زبان، راهنمای بازآموزی و بخش‌های مرتبط درس همراه برنامه فقط به Ollama روی دستگاه خودت فرستاده می‌شوند."}</p>
  </section>;
 }
