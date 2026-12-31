@@ -4,7 +4,7 @@ import {
   summarizeDimension, validateEvidenceBatch, type EvidenceEvent
 } from "./learningEvidenceEngine";
 
-const event = (overrides: Partial<EvidenceEvent> = {}): EvidenceEvent => ({
+const DAY_FOR_TEST = 24 * 60 * 60 * 1000;\n\nconst event = (overrides: Partial<EvidenceEvent> = {}): EvidenceEvent => ({
   schemaVersion: 1, id: "e1", lessonId: "bio-1", lessonRevision: "r2",
   itemId: "q1", itemRevision: "q1-r1", dimension: "causal", mode: "recall",
   sessionId: "s1", occurredAt: "2026-12-01T10:00:00.000Z", status: "scored",
@@ -60,6 +60,20 @@ describe("revision-aware learning evidence engine", () => {
   it("flags evidence older than the deterministic recheck window", () => {
     const old = event({ occurredAt: "2025-01-01T00:00:00.000Z" });
     expect(summarizeDimension([old], "causal", 86400000, new Date("2026-12-01T00:00:00.000Z")).state).toBe("needs_recheck");
+  });
+
+  it("does not force recheck when old evidence is followed by fresh valid evidence", () => {
+    const old = event({ id: "old", sessionId: "s-old", occurredAt: "2025-01-01T00:00:00.000Z" });
+    const fresh = event({ id: "fresh", sessionId: "s-fresh", occurredAt: "2026-11-30T00:00:00.000Z" });
+    const summary = summarizeDimension([old, fresh], "causal", DAY_FOR_TEST, new Date("2026-12-01T00:00:00.000Z"));
+    expect(summary.state).toBe("provisional");
+    expect(summary.latestAt).toBe(fresh.occurredAt);
+  });
+
+  it("requests recheck when the latest valid evidence is stale", () => {
+    const old = event({ id: "old", sessionId: "s-old", occurredAt: "2025-01-01T00:00:00.000Z" });
+    const freshButStale = event({ id: "fresh-stale", sessionId: "s-new", occurredAt: "2026-01-01T00:00:00.000Z" });
+    expect(summarizeDimension([old, freshButStale], "causal", 86400000, new Date("2026-12-01T00:00:00.000Z")).state).toBe("needs_recheck");
   });
 
   it("recommends collecting evidence for the first unobserved dimension", () => {
