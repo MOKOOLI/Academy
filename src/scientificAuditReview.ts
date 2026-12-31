@@ -13,6 +13,7 @@ export interface ScientificAuditReviewEvent {
   reviewedAt: string;
   rationale: string;
   reviewedDimensions: AuditDimension[];
+  linkedClaimId: string | null;
 }
 export interface AuditReviewStorage {
   getItem(key: string): string | null;
@@ -36,6 +37,7 @@ export function isValidScientificAuditReviewBatch(value: unknown): value is Scie
     if (!nonEmpty(row.reviewId) || ids.has(row.reviewId) || !nonEmpty(row.candidateId)
       || !nonEmpty(row.lessonId) || !nonEmpty(row.lessonRevision) || !statuses.includes(row.status as ScientificAuditReviewStatus)
       || !nonEmpty(row.reviewer) || !dateOk(row.reviewedAt) || !nonEmpty(row.rationale)
+      || (row.linkedClaimId !== null && !nonEmpty(row.linkedClaimId))
       || !Array.isArray(reviewedDimensions)
       || !reviewedDimensions.every((dimension) => dimensions.includes(dimension as AuditDimension))
       || new Set(reviewedDimensions).size !== reviewedDimensions.length) return false;
@@ -58,6 +60,7 @@ export function appendScientificAuditReview(
   if (!nonEmpty(review.reviewId) || existing.some((item) => item.reviewId === review.reviewId)
     || !statuses.includes(review.status) || !nonEmpty(review.reviewer) || !dateOk(review.reviewedAt)
     || !nonEmpty(review.rationale) || !Array.isArray(review.reviewedDimensions)
+    || (review.linkedClaimId !== null && !nonEmpty(review.linkedClaimId))
     || !review.reviewedDimensions.every((dimension) => dimensions.includes(dimension))
     || new Set(review.reviewedDimensions).size !== review.reviewedDimensions.length) {
     throw new Error("A scientific audit review needs unique identity, reviewer, date, rationale, status, and valid dimensions.");
