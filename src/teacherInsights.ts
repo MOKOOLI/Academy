@@ -1,7 +1,6 @@
 import {
   isMasteryAttempt,
   masteryDimensions,
-  masteryHistoryKey,
   masteryTrend,
   type MasteryAttempt,
   type MasteryDimension,
