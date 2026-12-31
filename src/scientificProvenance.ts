@@ -167,35 +167,39 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
   if (ledger.schemaVersion !== SCIENTIFIC_PROVENANCE_SCHEMA || !Array.isArray(ledger.sources) || !Array.isArray(ledger.claims)
     || !Array.isArray(ledger.contradictions) || !Array.isArray(ledger.events)
     || ledger.sources.length > MAX_PROVENANCE_SOURCES || ledger.claims.length > MAX_PROVENANCE_CLAIMS || ledger.events.length > 50000) return false;
+  const sources = ledger.sources;
+  const claims = ledger.claims;
+  const contradictions = ledger.contradictions;
+  const events = ledger.events;
   const sourceKey = (id: string, version: string) => id + "@" + version;
-  if (!ledger.sources.every((s) => s && nonEmpty(s.sourceId) && nonEmpty(s.version) && sourceKinds.includes(s.kind) && nonEmpty(s.title)
+  if (!sources.every((s) => s && nonEmpty(s.sourceId) && nonEmpty(s.version) && sourceKinds.includes(s.kind) && nonEmpty(s.title)
     && nonEmpty(s.authors) && nonEmpty(s.publisher) && /^https:\/\//i.test(s.url) && sourceStates.includes(s.sourceState)
     && (s.doi === null || nonEmpty(s.doi)) && (s.pmid === null || /^\d+$/.test(s.pmid))
     && (s.publicationYear === null || (Number.isInteger(s.publicationYear) && s.publicationYear >= 1500 && s.publicationYear <= 2200))
     && (s.sourceState === "unverified" ? s.verifiedBy === null && s.verifiedAt === null && s.verificationNote === null
       : s.sourceState === "verified" ? nonEmpty(s.verifiedBy) && dateOk(s.verifiedAt) && nonEmpty(s.verificationNote)
         : true))) return false;
-  if (new Set(ledger.sources.map((s) => sourceKey(s.sourceId, s.version))).size !== ledger.sources.length) return false;
-  const sourceExists = (id: string, version: string) => ledger.sources.some((s) => s.sourceId === id && s.version === version);
-  if (!ledger.claims.every((c) => c && nonEmpty(c.claimId) && nonEmpty(c.lessonId) && nonEmpty(c.lessonRevision) && nonEmpty(c.claimFa)
+  if (new Set(sources.map((s) => sourceKey(s.sourceId, s.version))).size !== ledger.sources.length) return false;
+  const sourceExists = (id: string, version: string) => sources.some((s) => s.sourceId === id && s.version === version);
+  if (!claims.every((c) => c && nonEmpty(c.claimId) && nonEmpty(c.lessonId) && nonEmpty(c.lessonRevision) && nonEmpty(c.claimFa)
     && nonEmpty(c.claimEn) && nonEmpty(c.domain) && assessments.includes(c.assessment) && Array.isArray(c.links)
     && c.links.every((l) => l && sourceExists(l.sourceId, l.sourceVersion) && relations.includes(l.relation) && nonEmpty(l.locator) && nonEmpty(l.note))
     && new Set(c.links.map((l) => l.sourceId + "@" + l.sourceVersion + "#" + l.locator)).size === c.links.length
     && (c.reviewedBy === null ? c.reviewedAt === null && c.reviewNote === null : nonEmpty(c.reviewedBy) && dateOk(c.reviewedAt) && nonEmpty(c.reviewNote))
     && (c.assessment !== "supported" || (c.links.some((l) => l.relation === "direct" || l.relation === "indirect")
-      && c.links.every((l) => ledger.sources.some((s) => s.sourceId === l.sourceId && s.version === l.sourceVersion && s.sourceState === "verified")))))) return false;
-  if (new Set(ledger.claims.map((c) => c.claimId)).size !== ledger.claims.length) return false;
-  if (!ledger.contradictions.every((c) => c && nonEmpty(c.contradictionId) && ledger.claims.some((claim) => claim.claimId === c.claimId)
+      && c.links.every((l) => sources.some((s) => s.sourceId === l.sourceId && s.version === l.sourceVersion && s.sourceState === "verified")))))) return false;
+  if (new Set(claims.map((c) => c.claimId)).size !== ledger.claims.length) return false;
+  if (!contradictions.every((c) => c && nonEmpty(c.contradictionId) && claims.some((claim) => claim.claimId === c.claimId)
     && nonEmpty(c.description) && nonEmpty(c.openedBy) && dateOk(c.openedAt) && Array.isArray(c.sourceRefs) && c.sourceRefs.length >= 2
     && new Set(c.sourceRefs.map((r) => sourceKey(r.sourceId, r.sourceVersion))).size === c.sourceRefs.length
-    && c.sourceRefs.every((r) => sourceExists(r.sourceId, r.sourceVersion) && ledger.claims.some((claim) => claim.claimId === c.claimId && claim.links.some((l) => l.sourceId === r.sourceId && l.sourceVersion === r.sourceVersion)))
+    && c.sourceRefs.every((r) => sourceExists(r.sourceId, r.sourceVersion) && claims.some((claim) => claim.claimId === c.claimId && claim.links.some((l) => l.sourceId === r.sourceId && l.sourceVersion === r.sourceVersion)))
     && ["open", "resolved", "acknowledged"].includes(c.state)
     && (c.state === "open" ? c.resolution === null && c.resolvedBy === null && c.resolvedAt === null
       : nonEmpty(c.resolution) && nonEmpty(c.resolvedBy) && dateOk(c.resolvedAt)))) return false;
-  if (new Set(ledger.contradictions.map((c) => c.contradictionId)).size !== ledger.contradictions.length) return false;
+  if (new Set(contradictions.map((c) => c.contradictionId)).size !== ledger.contradictions.length) return false;
   const eventTypes = ["source-added", "source-verified", "source-state-changed", "claim-added", "claim-source-linked", "claim-assessed", "contradiction-opened", "contradiction-resolved", "contradiction-acknowledged"];
-  if (!ledger.events.every((e) => e && nonEmpty(e.eventId) && eventTypes.includes(e.type) && dateOk(e.at) && nonEmpty(e.actor) && nonEmpty(e.entityId) && typeof e.note === "string")
-    || new Set(ledger.events.map((e) => e.eventId)).size !== ledger.events.length) return false;
+  if (!events.every((e) => e && nonEmpty(e.eventId) && eventTypes.includes(e.type) && dateOk(e.at) && nonEmpty(e.actor) && nonEmpty(e.entityId) && typeof e.note === "string")
+    || new Set(events.map((e) => e.eventId)).size !== ledger.events.length) return false;
   return true;
 }
 export function isValidScientificProvenanceBatch(value: unknown): boolean {
