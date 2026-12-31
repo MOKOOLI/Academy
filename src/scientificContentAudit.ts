@@ -67,6 +67,24 @@ export function extractScientificAuditCandidates(): ScientificAuditCandidate[] {
       for (const key of keys) {
         if (!key.endsWith("Fa")) continue;
         const base = key.slice(0, -2);
+        const faArray = record[key];
+        const enArray = record[base + "En"];
+        if (Array.isArray(faArray) && Array.isArray(enArray)) {
+          for (let index = 0; index < Math.min(faArray.length, enArray.length); index += 1) {
+            const fa = faArray[index];
+            const en = enArray[index];
+            if (!isText(fa) || !isText(en)) continue;
+            const sourcePath = (path ? path + "." : "") + base + "[" + index + "]";
+            const textFa = fa.trim();
+            const textEn = en.trim();
+            const identity = [lesson.lessonId, lesson.contentRevision, sourcePath, textFa, textEn].join("|");
+            output.push({ candidateId: stableId(identity), lessonId: lesson.lessonId, lessonRevision: lesson.contentRevision, sourcePath, kind: kindForPath(sourcePath), textFa, textEn, status: "pending", dimensions, extractionNote: "Paired bilingual array item extracted for human triage; not yet classified as an independently testable scientific claim." });
+          }
+        }
+      }
+      for (const key of keys) {
+        if (!key.endsWith("Fa")) continue;
+        const base = key.slice(0, -2);
         const englishKey = base + "En";
         const fa = record[key];
         const en = record[englishKey];
