@@ -151,8 +151,8 @@ export function openSourceContradiction(ledger: ScientificProvenanceLedger, cont
     || ledger.contradictions.some((item) => item.contradictionId === contradiction.contradictionId)) {
     throw new Error("A contradiction needs two or more distinct, existing source versions linked to the same claim.");
   }
-  return { ...ledger, contradictions: [...ledger.contradictions, { ...contradiction, state: "open", resolution: null, resolvedBy: null, resolvedAt: null }],
-    events: [...ledger.events, { eventId: "contradiction:" + contradiction.contradictionId, type: "contradiction-opened", at: contradiction.openedAt, actor: contradiction.openedBy, entityId: contradiction.claimId, note: contradiction.description }] };
+  const next = { ...ledger, contradictions: [...ledger.contradictions, { ...contradiction, state: "open" as const, resolution: null, resolvedBy: null, resolvedAt: null }] };
+  return appendEvent(next, { eventId: "contradiction:" + contradiction.contradictionId, type: "contradiction-opened", at: contradiction.openedAt, actor: contradiction.openedBy, entityId: contradiction.claimId, note: contradiction.description });
 }
 export function resolveSourceContradiction(ledger: ScientificProvenanceLedger, contradictionId: string, state: "resolved" | "acknowledged", actor: string, at: string, eventId: string, rationale: string): ScientificProvenanceLedger {
   const contradiction = ledger.contradictions.find((item) => item.contradictionId === contradictionId);
