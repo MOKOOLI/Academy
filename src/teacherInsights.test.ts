@@ -66,6 +66,7 @@ describe("local teacher learning insights", () => {
       get length(): number { throw new Error("storage blocked"); },
       key: () => null,
       getItem: () => null,
+      setItem: () => undefined,
     };
     expect(buildTeacherLearningInsights(denied).chapterCount).toBe(0);
     expect(buildTeacherLearningInsights(denied).averageLatestScore).toBeNull();
