@@ -123,10 +123,12 @@ describe("local teacher learning insights", () => {
     expect(result.mostMissedQuestions[0]).toMatchObject({
       questionId: lesson.chapterId + ":" + missed.id,
       chapterId: lesson.chapterId,
+      chapterTitle: lesson.titleEn,
       prompt: missed.promptEn,
       feedback: missed.feedbackEn,
       attempts: 1, correct: 0, missed: 1, percent: 0,
     });
+    expect(buildTeacherLearningInsights(store, {}, "fa").mostMissedQuestions[0].chapterTitle).toBe(lesson.titleFa);
   });
 
   it("returns a truthful empty state when no validated self-assessments exist", () => {
