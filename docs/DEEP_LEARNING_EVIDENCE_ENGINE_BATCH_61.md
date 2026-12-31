@@ -251,3 +251,12 @@ The local tutor review panel now allows a completed first-reviewed teach-back ar
 The panel displays a descriptive agreement summary only after the three-reviewer/two-criterion threshold is met. It also shows the limitations beside the control. The review queue and follow-up panel remain local-browser workflows; no raw learner response is copied, no external reviewer identity is authenticated, and no blind assignment, adjudication, or validated reliability statistic is provided.
 
 The independent-review sidecar is also included in the existing versioned local progress backup allowlist. Export and import validate the full record schema, duplicate review IDs, duplicate reviewer/event identities, and rubric-version consistency before restore; it remains local-only and subject to the existing 5 MB backup-file limit.
+
+
+## 14. Verification record — multi-rater and backup batch
+
+- CI run: [52943339997](https://github.com/MOKOOLI/Academy/actions/runs/52943339997).
+- Tested PR head: `417e7f8cf3d08d531d90bcad95141558d2597527`.
+- Node 20, Node 22, and Node 24 jobs completed successfully.
+- Node 22 browser end-to-end tests passed; all three jobs passed TypeScript, unit/regression tests, dependency audit, and production build.
+- This verifies engineering behavior only. It does not validate the pilot rubric, reviewer qualifications, blinded assignment, inter-rater reliability, learning efficacy, or scientific correctness of lesson content.
