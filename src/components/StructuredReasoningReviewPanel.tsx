@@ -15,7 +15,8 @@ const criteria:ReasoningRubric["criteria"]=[
 ];
 function newId(prefix:string){return prefix+"-"+(typeof crypto!=="undefined"&&"randomUUID"in crypto?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));}
 function readPending():EvidenceEvent[]{try{if(typeof window==="undefined")return[];return loadLearningEvidence(window.localStorage).events.filter(e=>isPendingReasoningReviewEvent(e,RUBRIC_ID,RUBRIC_VERSION));}catch{return[];}}
-function isCurrentReviewedEvent(e:EvidenceEvent):boolean{return e.mode==="teach_back"&&e.status==="scored"&&!!e.humanReview&&e.humanReview.rubricId===RUBRIC_ID&&e.humanReview.rubricVersion===RUBRIC_VERSION&&e.sourceIds.includes("rubric:"+RUBRIC_ID+"@"+RUBRIC_VERSION);}\nfunction readReviewed():EvidenceEvent[]{try{if(typeof window==="undefined")return[];return loadLearningEvidence(window.localStorage).events.filter(isCurrentReviewedEvent).slice(-5).reverse();}catch{return[];}}
+function isCurrentReviewedEvent(e:EvidenceEvent):boolean{return e.mode==="teach_back"&&e.status==="scored"&&!!e.humanReview&&e.humanReview.rubricId===RUBRIC_ID&&e.humanReview.rubricVersion===RUBRIC_VERSION&&e.sourceIds.includes("rubric:"+RUBRIC_ID+"@"+RUBRIC_VERSION);}
+function readReviewed():EvidenceEvent[]{try{if(typeof window==="undefined")return[];return loadLearningEvidence(window.localStorage).events.filter(isCurrentReviewedEvent).slice(-5).reverse();}catch{return[];}}
 export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
  const{locale}=useI18n(),en=locale==="en";
  const[dimension,setDimension]=useState<ReasoningPrompt["dimension"]>("mechanism");
