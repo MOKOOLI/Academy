@@ -7,7 +7,7 @@ import {
 } from "../scientificContentAudit";
 import {
   appendScientificAuditReview, buildScientificAuditReviewConsensus, loadScientificAuditReviews, saveScientificAuditReviews,
-  type ScientificAuditReviewStatus, type ScientificAuditReviewConsensusOutcome,
+  type ScientificAuditReviewStatus, type ScientificAuditReviewConsensus, type ScientificAuditReviewConsensusOutcome,
 } from "../scientificAuditReview";
 import { loadScientificProvenanceLedger } from "../scientificProvenance";
 
@@ -57,7 +57,7 @@ export function ScientificContentAuditPanel() {
   const flaggedTotal = reports.reduce((sum, report) => sum + report.flaggedCandidateCount, 0);
   const selectedCandidate = candidates.find((candidate) => candidate.candidateId === selectedCandidateId);
   const consensusSummaries = useMemo(() => buildScientificAuditReviewConsensus(reviews), [reviews]);
-  const consensusByCandidate = useMemo(() => new Map(consensusSummaries.map((summary) => [summary.candidateId, summary])), [consensusSummaries]);
+  const consensusByCandidate = useMemo(() => new Map<string, ScientificAuditReviewConsensus>(consensusSummaries.map((summary) => [summary.candidateId, summary])), [consensusSummaries]);
   const latestReviewByCandidate = useMemo(() => {
     const latest = new Map<string, (typeof reviews)[number]>();
     for (const review of reviews) latest.set(review.candidateId, review);
@@ -179,6 +179,7 @@ export function ScientificContentAuditPanel() {
         <button type="submit" disabled={!storageValid || !selectedCandidate || !reviewer.trim() || !rationale.trim()}>{en ? "Append review event locally" : "ثبت رویداد بررسی به‌صورت محلی"}</button>
       </form>
       {message && <p role="status" className="scientific-review-message">{message}</p>}
+      <small>{en ? "Agreement is descriptive only and uses the latest self-declared reviewer outcome. It is not an inter-rater reliability statistic." : "هم‌سویی فقط توصیفی است و بر اساس آخرین نتیجه بازبینان خوداظهاری محاسبه می‌شود؛ این شاخص، آمار اعتبار بین‌ارزیاب نیست."}</small>
       <div className="scientific-review-issues">
         {[...reviews].slice(-10).reverse().map((review) => <article className="scientific-review-issue" key={review.reviewId}>
           <b>{reviewStatusLabel(review.status, en)} · {review.lessonId} · {review.reviewer}</b>
