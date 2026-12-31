@@ -77,7 +77,7 @@ describe("local learning evidence store", () => {
     const store = memoryStore();
     const pending: EvidenceEvent = { ...makeEvent("reasoning-1"), mode: "teach_back", status: "unscored", score: undefined, sourceIds: ["prompt:enzyme", "rubric:r1"] };
     appendLearningEvidence(store, pending);
-    const reviewed: EvidenceEvent = { ...pending, status: "scored", score: 0.75, occurredAt: "2026-12-31T11:00:00.000Z", sourceIds: [...pending.sourceIds, "human-review:reviewer-1", "rubric-rating:fnv1a-12345678"] };
+    const reviewed: EvidenceEvent = { ...pending, status: "scored", score: 0.75, sourceIds: [...pending.sourceIds, "human-review:reviewer-1", "human-reviewed-at:2026-12-31T11:00:00.000Z", "rubric-rating:fnv1a-12345678"] };
     const result = replaceUnscoredReasoningEvidence(store, reviewed);
     expect(result.events).toHaveLength(1);
     expect(result.events[0]).toEqual(reviewed);
@@ -86,7 +86,7 @@ describe("local learning evidence store", () => {
     const store = memoryStore();
     const pending: EvidenceEvent = { ...makeEvent("reasoning-1"), mode: "teach_back", status: "unscored", score: undefined, sourceIds: ["prompt:enzyme"] };
     appendLearningEvidence(store, pending);
-    const reviewed: EvidenceEvent = { ...pending, status: "scored", score: 0.75, sourceIds: ["prompt:enzyme", "human-review:r", "rubric-rating:fnv1a-12345678"] };
+    const reviewed: EvidenceEvent = { ...pending, status: "scored", score: 0.75, sourceIds: ["prompt:enzyme", "human-review:r", "human-reviewed-at:2026-12-31T11:00:00.000Z", "rubric-rating:fnv1a-12345678"] };
     replaceUnscoredReasoningEvidence(store, reviewed);
     expect(() => replaceUnscoredReasoningEvidence(store, reviewed)).toThrow(/Only an unscored/);
     const altered = memoryStore();
@@ -104,7 +104,7 @@ describe("local learning evidence store", () => {
   });
   it("does not modify corrupt storage during a review transition", () => {
     const store = memoryStore({ [LEARNING_EVIDENCE_KEY]: "not-json" });
-    const reviewed: EvidenceEvent = { ...makeEvent("e"), mode: "teach_back", sourceIds: ["human-review:r", "rubric-rating:fnv1a-12345678"] };
+    const reviewed: EvidenceEvent = { ...makeEvent("e"), mode: "teach_back", sourceIds: ["human-review:r", "human-reviewed-at:2026-12-31T11:00:00.000Z", "rubric-rating:fnv1a-12345678"] };
     expect(() => replaceUnscoredReasoningEvidence(store, reviewed)).toThrow(/recovery/);
     expect(store.values.get(LEARNING_EVIDENCE_KEY)).toBe("not-json");
   });
