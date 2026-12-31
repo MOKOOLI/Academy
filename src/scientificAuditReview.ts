@@ -32,14 +32,15 @@ export function isValidScientificAuditReviewBatch(value: unknown): value is Scie
   return value.every((item) => {
     if (!item || typeof item !== "object" || Array.isArray(item)) return false;
     const row = item as Record<string, unknown>;
+    const reviewedDimensions = row.reviewedDimensions;
     if (!nonEmpty(row.reviewId) || ids.has(row.reviewId) || !nonEmpty(row.candidateId)
       || !nonEmpty(row.lessonId) || !nonEmpty(row.lessonRevision) || !statuses.includes(row.status as ScientificAuditReviewStatus)
       || !nonEmpty(row.reviewer) || !dateOk(row.reviewedAt) || !nonEmpty(row.rationale)
-      || !Array.isArray(row.reviewedDimensions)
-      || !row.reviewedDimensions.every((dimension) => dimensions.includes(dimension as AuditDimension))
-      || new Set(row.reviewedDimensions).size !== row.reviewedDimensions.length) return false;
-    if (row.status === "reviewed" && dimensions.some((dimension) => !row.reviewedDimensions.includes(dimension))) return false;
-    if (row.status === "needs_revision" && row.reviewedDimensions.length === 0) return false;
+      || !Array.isArray(reviewedDimensions)
+      || !reviewedDimensions.every((dimension) => dimensions.includes(dimension as AuditDimension))
+      || new Set(reviewedDimensions).size !== reviewedDimensions.length) return false;
+    if (row.status === "reviewed" && dimensions.some((dimension) => !reviewedDimensions.includes(dimension))) return false;
+    if (row.status === "needs_revision" && reviewedDimensions.length === 0) return false;
     ids.add(row.reviewId);
     return true;
   });
