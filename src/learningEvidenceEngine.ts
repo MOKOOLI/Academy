@@ -1,6 +1,14 @@
 export type EvidenceDimension = "retrieval" | "causal" | "mechanism" | "quantitative" | "data_interpretation" | "transfer" | "calibration";
 export type EvidenceMode = "recall" | "single_choice" | "numeric" | "mechanism_map" | "data_case" | "transfer_case" | "teach_back";
 export type EvidenceStatus = "scored" | "unscored" | "invalidated" | "superseded";
+export type HumanReviewEvidence = {
+  reviewerReference: string;
+  reviewedAt: string;
+  rubricId: string;
+  rubricVersion: string;
+  rubricReviewReference: string;
+  ratings: { criterionId: string; score: number; maxScore: number; weight: number; feedbackReference?: string }[];
+};
 export type EvidenceEvent = {
   schemaVersion: 1;
   id: string;
@@ -16,6 +24,7 @@ export type EvidenceEvent = {
   score?: number;
   transfer: boolean;
   sourceIds: string[];
+  humanReview?: HumanReviewEvidence;
 };
 export type EvidenceState = "not_observed" | "emerging" | "provisional" | "strong_evidence" | "needs_recheck";
 export type DimensionSummary = {
@@ -59,7 +68,31 @@ export function isEvidenceEvent(value: unknown): value is EvidenceEvent {
     && (e.score === undefined || (typeof e.score === "number" && Number.isFinite(e.score) && e.score >= 0 && e.score <= 1))
     && typeof e.transfer === "boolean"
     && Array.isArray(e.sourceIds) && e.sourceIds.length <= 30
-    && e.sourceIds.every(x => typeof x === "string" && x.trim().length > 0);
+    && e.sourceIds.every(x => typeof x === "string" && x.trim().length > 0)
+    && (e.humanReview === undefined || isHumanReviewEvidence(e.humanReview, e.status, e.mode));
+}
+
+function isHumanReviewEvidence(value: unknown, status: unknown, mode: unknown): value is HumanReviewEvidence {
+  if (status !== "scored" || mode !== "teach_back" || !value || typeof value !== "object") return false;
+  const review = value as Record<string, unknown>;
+  if (typeof review.reviewerReference !== "string" || !review.reviewerReference.trim()
+    || typeof review.reviewedAt !== "string" || !Number.isFinite(Date.parse(review.reviewedAt))
+    || typeof review.rubricId !== "string" || !review.rubricId.trim()
+    || typeof review.rubricVersion !== "string" || !review.rubricVersion.trim()
+    || typeof review.rubricReviewReference !== "string" || !review.rubricReviewReference.trim()
+    || !Array.isArray(review.ratings) || review.ratings.length === 0) return false;
+  const seen = new Set<string>();
+  for (const candidate of review.ratings) {
+    if (!candidate || typeof candidate !== "object") return false;
+    const rating = candidate as Record<string, unknown>;
+    if (typeof rating.criterionId !== "string" || !rating.criterionId.trim() || seen.has(rating.criterionId)
+      || typeof rating.score !== "number" || !Number.isFinite(rating.score) || rating.score < 0
+      || typeof rating.maxScore !== "number" || !Number.isFinite(rating.maxScore) || rating.maxScore <= 0 || rating.score > rating.maxScore
+      || typeof rating.weight !== "number" || !Number.isFinite(rating.weight) || rating.weight <= 0
+      || (rating.feedbackReference !== undefined && (typeof rating.feedbackReference !== "string" || !rating.feedbackReference.trim()))) return false;
+    seen.add(rating.criterionId);
+  }
+  return true;
 }
 
 export function validateEvidenceBatch(events: unknown[]): { valid: EvidenceEvent[]; rejected: number; duplicateIds: string[] } {
