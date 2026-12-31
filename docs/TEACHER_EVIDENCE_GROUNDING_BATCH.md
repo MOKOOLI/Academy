@@ -47,3 +47,5 @@
 - Up to three highest-priority chapters are shown with their latest learner-reported status, score, attempt count, weakest self-rated dimension, and chronological trend.
 - Corrupt, invalid, cross-chapter, unrelated, or inaccessible storage entries are ignored. The overview is computed from existing local history and does not create a new record or network request.
 - Every panel labels these as learner self-ratings; it must not be interpreted as objective grading, scientific correctness, or expert review.
+
+- The learning overview also reads the existing cumulative authored-quiz history as a separate evidence stream. It reports attempted questions, correct answers, per-chapter accuracy, weak-chapter flags, and a cautious trend separately from learner self-ratings. Multiple-choice correctness is objective relative to the authored answer key, but it measures only sampled items and is not proof of broad or durable mastery.
