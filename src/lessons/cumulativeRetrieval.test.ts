@@ -58,6 +58,20 @@ describe("cumulative assessment history",()=>{
   expect(adaptiveFocusQuestions([bad,bad])).toContain(target.id);
   expect(adaptiveFocusQuestions([bad,recovered])).not.toContain(target.id);
  });
+ it("prioritizes recent repeated question misses and enforces a bounded focus list",()=>{
+  const items=buildInterleavedSet(0,1),older=items[0],recent=items[1];
+  const make=(target:typeof older,seed:number,time:number)=>{
+   const answers=Object.fromEntries(items.map(item=>[item.id,item.id===target.id?(item.question.answer+1)%item.question.optionsFa.length:item.question.answer]));
+   const result=gradeInterleavedSet(items,answers);
+   return createCumulativeAssessmentAttempt(items,result,seed,answers,new Date(time));
+  };
+  const history=[make(older,1,1000),make(recent,2,2000),make(recent,3,3000)];
+  expect(adaptiveFocusQuestions(history)[0]).toBe(recent.id);
+  expect(adaptiveFocusQuestions(history,5,1)).toHaveLength(1);
+  expect(adaptiveFocusQuestions([])).toEqual([]);
+  expect(()=>adaptiveFocusQuestions(history,0)).toThrow();
+  expect(()=>adaptiveFocusQuestions(history,5,0)).toThrow();
+ });
  it("reserves a slot for a prioritized missed question without duplicating a question",()=>{
   const target=buildInterleavedSet(0,1)[0].id;
   const next=buildAdaptiveInterleavedSet({seed:1,perChapter:1,focusQuestionIds:[target]});
