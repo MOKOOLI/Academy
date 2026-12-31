@@ -41,7 +41,7 @@ export function applyHumanReasoningReview(event:EvidenceEvent,rubric:ReasoningRu
  for(const rating of review.ratings){const criterion=rubric.criteria.find(c=>c.id===rating.criterionId);if(!criterion||seen.has(rating.criterionId)||!Number.isFinite(rating.score)||rating.score<0||rating.score>criterion.maxScore)throw new Error("Human ratings contain an unknown, duplicate, or out-of-range criterion score.");if(rating.feedbackReference!==undefined&&!rating.feedbackReference.trim())throw new Error("Feedback references must be non-empty when supplied.");seen.add(rating.criterionId);}
  const totalWeight=rubric.criteria.reduce((sum,c)=>sum+c.weight,0);
  const normalized=review.ratings.reduce((sum,r)=>{const c=rubric.criteria.find(x=>x.id===r.criterionId)!;return sum+c.weight*(r.score/c.maxScore);},0)/totalWeight;
- const reviewed:EvidenceEvent={...event,status:"scored",score:normalized,occurredAt:review.reviewedAt,sourceIds:[...event.sourceIds,"human-review:"+review.reviewerReference,"rubric-rating:"+fingerprint(review.ratings)]};
+ const reviewed:EvidenceEvent={...event,status:"scored",score:normalized,sourceIds:[...event.sourceIds,"human-review:"+review.reviewerReference,"human-reviewed-at:"+review.reviewedAt,"rubric-rating:"+fingerprint(review.ratings)]};
  if(!isEvidenceEvent(reviewed))throw new Error("Human-reviewed reasoning event failed evidence validation.");
  return reviewed;
 }
