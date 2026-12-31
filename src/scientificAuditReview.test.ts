@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { extractScientificAuditCandidates } from "./scientificContentAudit";
 import {
-  appendScientificAuditReview, isValidScientificAuditReviewBatch, loadScientificAuditReviews,
+  appendScientificAuditReview, buildScientificAuditReviewConsensus, isValidScientificAuditReviewBatch, loadScientificAuditReviews,
   saveScientificAuditReviews, SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY, type ScientificAuditReviewEvent,
 } from "./scientificAuditReview";
 
@@ -15,6 +15,37 @@ const review = (reviewId: string): Omit<ScientificAuditReviewEvent, "candidateId
   reviewId, status: "reviewed", reviewer: "reviewer-a", reviewedAt: at,
   rationale: "Reviewed the complete paired passage and exact lesson context.",
   reviewedDimensions: [...allDimensions], linkedClaimId: null,
+});
+
+describe("descriptive audit review agreement", () => {
+  it("compares the latest event per distinct self-declared reviewer", () => {
+    const first = appendScientificAuditReview([], candidate, review("review-a"));
+    const second = appendScientificAuditReview(first, candidate, {
+      ...review("review-b"), reviewer: "Reviewer B",
+    });
+    const revised = appendScientificAuditReview(second, candidate, {
+      ...review("review-a2"), reviewer: "REVIEWER-A", status: "needs_revision",
+      reviewedDimensions: ["source_support"], rationale: "Latest review requests source clarification.",
+    });
+    const summary = buildScientificAuditReviewConsensus(revised)[0];
+    expect(summary.distinctReviewers).toBe(2);
+    expect(summary.latestReviewCount).toBe(2);
+    expect(summary.outcome).toBe("divergent");
+    expect(summary.statusCounts).toEqual({ reviewed: 1, needs_revision: 1, not_a_claim: 0 });
+  });
+
+  it("does not claim consensus from one reviewer and reports unanimous status descriptively", () => {
+    const one = appendScientificAuditReview([], candidate, review("one-review"));
+    expect(buildScientificAuditReviewConsensus(one)[0].outcome).toBe("single_reviewer");
+    const two = appendScientificAuditReview(one, candidate, {
+      ...review("second-review"), reviewer: "Reviewer B",
+    });
+    expect(buildScientificAuditReviewConsensus(two)[0].outcome).toBe("unanimous");
+  });
+
+  it("rejects malformed ledgers instead of computing agreement", () => {
+    expect(() => buildScientificAuditReviewConsensus([{ ...review("bad"), candidateId: "c", lessonId: "l", lessonRevision: "r" } as ScientificAuditReviewEvent])).toThrow();
+  });
 });
 
 describe("append-only scientific audit review ledger", () => {
