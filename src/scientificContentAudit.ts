@@ -1,4 +1,5 @@
 import { authoredLessonContent, authoredLessonInventory, buildLessonProvenanceCoverage } from "./lessons/authoredLessonInventory";
+import type { ScientificProvenanceLedger } from "./scientificProvenance";
 
 export type AuditCandidateKind = "section" | "objective" | "question" | "explanation" | "misconception" | "case" | "other";
 export type AuditDimension = "factual_accuracy" | "source_support" | "scope_qualification" | "mechanistic_accuracy" | "quantitative_precision" | "bilingual_equivalence" | "pedagogical_simplification";
@@ -259,6 +260,12 @@ export interface ScientificAuditLessonExport {
   candidateCount: number;
   candidates: ScientificAuditCandidate[];
   possibleBilingualGaps: ScientificAuditLanguageGap[];
+  provenance: {
+    claims: ScientificProvenanceLedger["claims"];
+    sources: ScientificProvenanceLedger["sources"];
+    contradictions: ScientificProvenanceLedger["contradictions"];
+    events: ScientificProvenanceLedger["events"];
+  };
   provenanceCoverage: {
     claimCount: number; linkedClaimCount: number; pendingClaimCount: number; supportedClaimCount: number;
     staleClaimCount: number; revisionMismatchCount: number;
@@ -276,7 +283,7 @@ export function buildScientificAuditLessonExport(
   candidates: readonly ScientificAuditCandidate[] = extractScientificAuditCandidates(),
   reviews: readonly ScientificAuditLessonExport["reviewEvents"][number][] = [],
   generatedAt = new Date().toISOString(),
-  provenanceClaims: readonly { claimId?: string; lessonId: string; lessonRevision?: string; claimFa?: string; claimEn?: string; domain?: string; assessment: string; links: readonly unknown[] }[] = [],
+  provenanceLedger?: Pick<ScientificProvenanceLedger, "claims" | "sources" | "contradictions" | "events">,
 ): ScientificAuditLessonExport {
   const lesson = authoredLessonInventory.find((item) => item.lessonId === lessonId);
   if (!lesson) throw new Error("The requested authored lesson does not exist in the current inventory.");
@@ -287,7 +294,16 @@ export function buildScientificAuditLessonExport(
   const lessonReviews = reviews.filter((review) => review.lessonId === lessonId
     && review.lessonRevision === lesson.contentRevision && candidateIds.has(review.candidateId));
   const content = authoredLessonContent.find((item) => item.lessonId === lessonId)?.content;
-  const provenanceCoverage = buildLessonProvenanceCoverage(provenanceClaims).find((item) => item.lessonId === lessonId);
+  const lessonClaims = provenanceLedger?.claims.filter((claim) => claim.lessonId === lessonId) ?? [];
+  const claimIds = new Set(lessonClaims.map((claim) => claim.claimId));
+  const sourceRefs = new Set(lessonClaims.flatMap((claim) => claim.links.map((link) => link.sourceId + "@" + link.sourceVersion)));
+  const lessonSources = provenanceLedger?.sources.filter((source) => sourceRefs.has(source.sourceId + "@" + source.version)) ?? [];
+  const sourceIds = new Set(lessonSources.map((source) => source.sourceId));
+  const lessonContradictions = provenanceLedger?.contradictions.filter((item) => claimIds.has(item.claimId)) ?? [];
+  const contradictionIds = new Set(lessonContradictions.map((item) => item.contradictionId));
+  const relatedEntities = new Set([...claimIds, ...sourceIds, ...contradictionIds]);
+  const lessonEvents = provenanceLedger?.events.filter((event) => relatedEntities.has(event.entityId)) ?? [];
+  const provenanceCoverage = buildLessonProvenanceCoverage(provenanceLedger?.claims ?? []).find((item) => item.lessonId === lessonId);
   return {
     schemaVersion: 1,
     generatedAt,
@@ -295,6 +311,7 @@ export function buildScientificAuditLessonExport(
     candidateCount: currentCandidates.length,
     candidates: currentCandidates,
     possibleBilingualGaps: extractScientificAuditLanguageGaps(content, lessonId, lesson.contentRevision),
+    provenance: { claims: lessonClaims, sources: lessonSources, contradictions: lessonContradictions, events: lessonEvents },
     provenanceCoverage: {
       claimCount: provenanceCoverage?.claimCount ?? 0,
       linkedClaimCount: provenanceCoverage?.linkedClaimCount ?? 0,
