@@ -22,7 +22,7 @@ export function loadLearningEvidence(store: EvidenceStorage): EvidenceLoadResult
   catch { return { events: [], rejected: 0, duplicateIds: [], corrupt: true }; }
   if (!Array.isArray(parsed)) return { events: [], rejected: 0, duplicateIds: [], corrupt: true };
   const result = validateEvidenceBatch(parsed.slice(-MAX_LEARNING_EVIDENCE_EVENTS));
-  return { ...result, corrupt: false };
+  return { events: result.valid, rejected: result.rejected, duplicateIds: result.duplicateIds, corrupt: false };
 }
 
 /** Append is explicit and bounded. Existing malformed records are not silently discarded. */
