@@ -137,6 +137,48 @@ test("Socratic tutor guides a learner through mechanism reasoning without automa
   expect(localCalls).toBe(0);
 });
 
+test("Socratic tutor records bilingual chapter self-assessment locally after all reasoning stages", async ({ page }) => {
+  let localCalls = 0;
+  await page.route("http://127.0.0.1:11434/**", async route => { localCalls++; await route.abort(); });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /مربی سقراطی/ }).click();
+  await page.getByLabel("مفهومی که می‌خواهی بررسی کنی").fill("تنظیم آلوستریک آنزیم");
+  await page.getByLabel("اتصال ارزیابی یک فصل (اختیاری)").selectOption("lehninger-01");
+
+  const answers = [
+    "تنظیم آلوستریک با اتصال مولکول تنظیم‌کننده به جایگاهی جدا از جایگاه فعال آغاز می‌شود و ساختار آنزیم را تغییر می‌دهد.",
+    "این تغییر ساختاری می‌تواند میل اتصال سوبسترا یا سرعت کاتالیز را تغییر دهد و اثر آن به نوع تنظیم‌کننده بستگی دارد.",
+    "اگر تنظیم‌کننده مهاری حذف شود، پیش‌بینی می‌کنم فعالیت آنزیم در شرایط یکسان افزایش پیدا کند.",
+    "برای آزمون فرضیه، غلظت تنظیم‌کننده را تغییر می‌دهم و سرعت اولیه را در چند غلظت سوبسترا اندازه می‌گیرم.",
+  ];
+  for (let index = 0; index < answers.length; index++) {
+    await page.getByLabel("استدلال تو").fill(answers[index]);
+    if (index < answers.length - 1) {
+      await page.getByRole("button", { name: "ادامه" }).click();
+    }
+  }
+
+  await expect(page.getByText("بازاندیشی تسلط بر فصل")).toBeVisible();
+  for (const [label, value] of [
+    ["دقت علمی", "4"],
+    ["استدلال علّی", "3"],
+    ["بازسازی مکانیسم", "3"],
+    ["انتقال به مسئله تازه", "2"],
+    ["وضوح توضیح", "4"],
+  ]) {
+    await page.getByLabel(label).selectOption(value);
+  }
+  await page.getByLabel("اطمینان به خودارزیابی").selectOption("4");
+  await page.getByRole("button", { name: "ذخیره خودارزیابی فصل" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "نتیجه خودارزیابی تو" })).toBeVisible();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("bioacademy.mastery.v1:lehninger-01") || "[]"));
+  expect(saved).toHaveLength(1);
+  expect(saved[0].scores.transfer).toBe(2);
+  expect(saved[0].status).toBe("developing");
+  expect(localCalls).toBe(0);
+});
+
 test("key desktop learning views meet WCAG 2.1 A/AA automated checks", async ({ page }) => {
   const { default: AxeBuilder } = await import("@axe-core/playwright");
   await page.goto("/");
