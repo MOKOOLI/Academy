@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {buildInterleavedSet,buildAdaptiveInterleavedSet,gradeInterleavedSet} from "./cumulativeRetrieval";
+import {buildInterleavedSet,buildAdaptiveInterleavedSet,gradeInterleavedSet,cumulativeLessonPacks} from "./cumulativeRetrieval";
 import {adaptiveFocusChapters,adaptiveFocusQuestions,assessmentTrend,createCumulativeAssessmentAttempt,readCumulativeAssessmentHistory,saveCumulativeAssessmentAttempt} from "../assessmentHistory";
 import type {AssessmentStorage} from "../assessmentHistory";
 function store():AssessmentStorage&{data:Record<string,string>}{const data:Record<string,string>={};return {data,getItem:k=>data[k]??null,setItem:(k,v)=>{data[k]=v;}};}
@@ -10,6 +10,12 @@ describe("cumulative interleaved retrieval",()=>{
  it("grades total and chapter-level performance",()=>{const set=buildInterleavedSet();const answers=Object.fromEntries(set.map((x,i)=>[x.id,i%2===0?x.question.answer:(x.question.answer+1)%x.question.optionsFa.length]));const result=gradeInterleavedSet(set,answers);expect(result.total).toBe(56);expect(result.byChapter).toHaveLength(28);});
  it("rejects duplicate, empty, missing, and unknown answers",()=>{expect(()=>buildInterleavedSet(-1)).toThrow();expect(()=>buildInterleavedSet(0,5)).toThrow();expect(()=>gradeInterleavedSet([],{})).toThrow();const set=buildInterleavedSet();expect(()=>gradeInterleavedSet([set[0],set[0]],{})).toThrow();expect(()=>gradeInterleavedSet(set,{})).toThrow();expect(()=>gradeInterleavedSet(set,{unknown:1})).toThrow();});
  it("adds a bounded number of focused questions without duplicates",()=>{const base=buildInterleavedSet(),focused=buildAdaptiveInterleavedSet({focusChapterIds:[base[0].chapterId],extraFocusedQuestions:1});expect(focused.length).toBeGreaterThanOrEqual(base.length);expect(new Set(focused.map(x=>x.id)).size).toBe(focused.length);expect(focused.filter(x=>x.chapterId===base[0].chapterId).length).toBeGreaterThan(base.filter(x=>x.chapterId===base[0].chapterId).length);});
+ it("reserves the highest-priority missed question when several belong to one chapter",()=>{
+  const pack=cumulativeLessonPacks.find(item=>item.questions.length>=4)!;
+  const preferred=[pack.questions[3],pack.questions[2]];
+  const set=buildAdaptiveInterleavedSet({seed:0,perChapter:1,focusQuestionIds:preferred.map(question=>pack.chapterId+":"+question.id)});
+  expect(set.find(item=>item.chapterId===pack.chapterId)?.id).toBe(pack.chapterId+":"+preferred[0].id);
+ });
  it("never repeats a question when a chapter has fewer questions than requested",()=>{const set=buildAdaptiveInterleavedSet({perChapter:4,extraFocusedQuestions:2,focusChapterIds:["lehninger-07"]});expect(new Set(set.map(x=>x.id)).size).toBe(set.length);});
  it("rejects invalid adaptive parameters",()=>{expect(()=>buildAdaptiveInterleavedSet({extraFocusedQuestions:3})).toThrow();});
 });
