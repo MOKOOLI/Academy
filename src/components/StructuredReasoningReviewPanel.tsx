@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {useI18n} from "../i18n";
 import {loadLearningEvidence} from "../learningEvidenceStore";
-import {createUnscoredReasoningEvent,persistHumanReasoningReview,persistUnscoredReasoningEvent,type ReasoningRubric,type ReasoningPrompt} from "../structuredReasoningEvidence";
+import {createUnscoredReasoningEvent,isPendingReasoningReviewEvent,persistHumanReasoningReview,persistUnscoredReasoningEvent,type ReasoningRubric,type ReasoningPrompt} from "../structuredReasoningEvidence";
 import type {EvidenceEvent} from "../learningEvidenceEngine";
 
 const RUBRIC_ID="socratic-four-stage-human-review";
@@ -13,7 +13,7 @@ const criteria:ReasoningRubric["criteria"]=[
  {id:"transfer",weight:1,maxScore:4,labelFa:"کاربرد در مسئله تازه و بیان محدودیت‌ها",labelEn:"Transfer to a new problem and limitations"}
 ];
 function newId(prefix:string){return prefix+"-"+(typeof crypto!=="undefined"&&"randomUUID"in crypto?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));}
-function readPending():EvidenceEvent[]{try{if(typeof window==="undefined")return[];return loadLearningEvidence(window.localStorage).events.filter(e=>e.mode==="teach_back"&&e.status==="unscored"&&e.sourceIds.some(x=>x.startsWith("response-artifact:")));}catch{return[];}}
+function readPending():EvidenceEvent[]{try{if(typeof window==="undefined")return[];return loadLearningEvidence(window.localStorage).events.filter(e=>isPendingReasoningReviewEvent(e,RUBRIC_ID,RUBRIC_VERSION));}catch{return[];}}
 export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
  const{locale}=useI18n(),en=locale==="en";
  const[dimension,setDimension]=useState<ReasoningPrompt["dimension"]>("mechanism");
@@ -26,7 +26,7 @@ export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
  const[message,setMessage]=useState("");
  const[storageIssue,setStorageIssue]=useState(false);
  const selected=pending.find(e=>e.id===selectedId)??pending[0];
- const refresh=()=>{try{const loaded=loadLearningEvidence(window.localStorage);setPending(loaded.events.filter(e=>e.mode==="teach_back"&&e.status==="unscored"&&e.sourceIds.some(x=>x.startsWith("response-artifact:"))));setStorageIssue(loaded.corrupt||loaded.rejected>0||loaded.duplicateIds.length>0);}catch{setStorageIssue(true);}};
+ const refresh=()=>{try{const loaded=loadLearningEvidence(window.localStorage);setPending(loaded.events.filter(e=>isPendingReasoningReviewEvent(e,RUBRIC_ID,RUBRIC_VERSION)));setStorageIssue(loaded.corrupt||loaded.rejected>0||loaded.duplicateIds.length>0);}catch{setStorageIssue(true);}};
  const record=()=>{try{
   if(!canRecord)throw new Error(en?"Complete all four Socratic stages first.":"ابتدا هر چهار مرحله مربی سقراطی را کامل کن.");
   if(rubricReference.trim().length<6)throw new Error(en?"Enter the reference to a real, independently reviewed rubric record.":"ارجاع به رکورد واقعیِ بازبینی مستقل روبریک را وارد کن.");
