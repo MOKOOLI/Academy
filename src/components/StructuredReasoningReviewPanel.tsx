@@ -60,7 +60,7 @@ export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
    <label>{en?"Independent rubric review record reference":"ارجاع رکورد بازبینی مستقل روبریک"}<input value={rubricReference} maxLength={180} onChange={e=>setRubricReference(e.target.value)} placeholder={en?"e.g. internal review record ID":"شناسه رکورد بازبینی واقعی"}/></label>
    <label>{en?"Separate learner-response artifact reference":"ارجاع جداگانه به مستند پاسخ یادگیرنده"}<input value={artifactReference} maxLength={240} onChange={e=>setArtifactReference(e.target.value)} placeholder={en?"Private document / controlled record ID":"شناسه سند خصوصی یا رکورد کنترل‌شده"}/></label>
    <button type="button" onClick={record} disabled={!canRecord}>{en?"Save unscored metadata":"ثبت فراداده بدون نمره"}</button>
-   <small>{en?"Only event metadata, selected dimension, rubric reference, and response-artifact reference are saved. No answer text or topic text is saved.":"فقط فراداده رویداد، بُعد انتخابی و ارجاع روبریک و پاسخ ذخیره می‌شوند؛ متن پاسخ یا موضوع وارد مخزن نمی‌شود."}</small>
+   <small>{en?"Only event metadata, selected dimension, rubric reference, and response-artifact reference are added to the evidence store. The separate “Save reflection” action in the tutor may store answers locally in this browser.":"فقط فراداده رویداد، بُعد انتخابی و ارجاع روبریک و پاسخ وارد مخزن شواهد می‌شوند. دکمه جداگانه «ذخیره بازاندیشی» در مربی سقراطی ممکن است پاسخ‌ها را در همین مرورگر ذخیره کند."}</small>
   </div>}
   <div className="reasoning-review-queue">
    <div className="reasoning-review-queue-head"><h4>{en?"Pending human reviews":"موارد در انتظار ارزیابی انسانی"}</h4><button type="button" className="secondary" onClick={refresh}>{en?"Refresh":"به‌روزرسانی"}</button></div>
