@@ -24,6 +24,7 @@ describe("revision-aware learning evidence engine", () => {
     const humanReview = { reviewerReference: "reviewer-1", reviewedAt: "2026-12-02T10:00:00.000Z", rubricId: "rubric-a", rubricVersion: "1", rubricReviewReference: "review-record-1", ratings: [{ criterionId: "mechanism", score: 3, maxScore: 4, weight: 2 }] };
     const reviewed = event({ mode: "teach_back", humanReview, sourceIds: ["prompt:tutor", "rubric:rubric-a@1", "rubric-review:review-record-1", "human-review:reviewer-1", "human-reviewed-at:2026-12-02T10:00:00.000Z", "rubric-rating:fnv1a-12345678"] });
     expect(isEvidenceEvent(reviewed)).toBe(true);
+    expect(isEvidenceEvent(event({ mode: "teach_back" }))).toBe(false);
     expect(isEvidenceEvent({ ...reviewed, sourceIds: ["prompt:tutor"] })).toBe(false);
     expect(isEvidenceEvent({ ...reviewed, humanReview: { ...humanReview, ratings: [{ criterionId: "mechanism", score: 5, maxScore: 4, weight: 2 }] } })).toBe(false);
     expect(isEvidenceEvent({ ...reviewed, mode: "recall" })).toBe(false);
