@@ -38,7 +38,8 @@ export function buildAdaptiveInterleavedSet({seed=0,perChapter=2,focusChapterIds
   const offset=seed%pack.questions.length;
   const selected=Array.from({length:count},(_,i)=>{const sourceIndex=(offset+i)%pack.questions.length;const question=pack.questions[sourceIndex];return {id:pack.chapterId+":"+question.id,chapterId:pack.chapterId,chapterTitleFa:pack.titleFa,chapterTitleEn:pack.titleEn,question,sourceIndex};});
   // Reserve one slot for the highest-priority missed question in this chapter.
-  const preferred=pack.questions.find(question=>questionFocus.has(pack.chapterId+":"+question.id));
+  const preferredId=focusQuestionIds.find(id=>id.startsWith(pack.chapterId+":")&&pack.questions.some(question=>pack.chapterId+":"+question.id===id));
+  const preferred=pack.questions.find(question=>pack.chapterId+":"+question.id===preferredId);
   if(preferred&&!selected.some(item=>item.id===pack.chapterId+":"+preferred.id)&&selected.length){
    const sourceIndex=pack.questions.indexOf(preferred);
    selected[selected.length-1]={id:pack.chapterId+":"+preferred.id,chapterId:pack.chapterId,chapterTitleFa:pack.titleFa,chapterTitleEn:pack.titleEn,question:preferred,sourceIndex};
