@@ -126,3 +126,13 @@ export function buildLegacyBibliographyCandidates(
     occurrenceCount: lessonIds.size,
   })).sort((a, b) => b.occurrenceCount - a.occurrenceCount || a.citation.localeCompare(b.citation));
 }
+
+/** Raw authored packs are exposed read-only to deterministic audit tooling. */
+export const authoredLessonContent = authoredLessonInventory.map((lesson) => ({
+  lessonId: lesson.lessonId,
+  contentRevision: lesson.contentRevision,
+  content: authored.find((value) => {
+    const item = record(value);
+    return (stringValue(item.chapterId) || stringValue(item.id)) === lesson.lessonId;
+  }),
+}));
