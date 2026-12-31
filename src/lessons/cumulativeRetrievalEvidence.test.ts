@@ -19,8 +19,13 @@ describe("cumulative assessment evidence provenance", () => {
       "lehninger-07:anomer",
       "lehninger-07:cellulose",
       "lehninger-07:glycan",
-      "lehninger-07:linkage"
-    ]);
+      "lehninger-07:linkage",
+      "lehninger-06:q1",
+      "lehninger-06:q2",
+      "lehninger-06:q3",
+      "lehninger-06:q4",
+      "lehninger-06:q5"
+    ].sort());
     expect(mappings["lehninger-07:anomer"].sourceIds).toEqual([
       "lesson:lehninger-07#section:stereochemistry"
     ]);
@@ -33,6 +38,11 @@ describe("cumulative assessment evidence provenance", () => {
     expect(mappings["lehninger-07:glycan"].sourceIds).toEqual([
       "lesson:lehninger-07#section:glycobiology"
     ]);
+    expect(mappings["lehninger-06:q1"].sourceIds).toEqual(["lesson:lehninger-06#section:enzyme-0"]);
+    expect(mappings["lehninger-06:q2"].sourceIds).toEqual(["lesson:lehninger-06#section:enzyme-1"]);
+    expect(mappings["lehninger-06:q3"].sourceIds).toEqual(["lesson:lehninger-06#section:enzyme-3"]);
+    expect(mappings["lehninger-06:q4"].sourceIds).toEqual(["lesson:lehninger-06#section:enzyme-3"]);
+    expect(mappings["lehninger-06:q5"].sourceIds).toEqual(["lesson:lehninger-06#section:enzyme-2"]);
     expect(Object.values(mappings).every(mapping =>
       mapping.dimension === "retrieval" && mapping.mode === "single_choice"
       && mapping.lessonRevision.startsWith("fnv1a32-")
@@ -44,8 +54,8 @@ describe("cumulative assessment evidence provenance", () => {
     const items = buildAdaptiveInterleavedSet({ seed: 0, perChapter: 4 });
     const mappings = cumulativeAssessmentEvidenceMappings(items);
     const mapped = new Set(Object.keys(mappings));
-    expect(items.some(item => item.chapterId !== "lehninger-07" && mapped.has(item.id))).toBe(false);
-    expect(items.some(item => item.chapterId !== "lehninger-07" && !mapped.has(item.id))).toBe(true);
+    expect(items.some(item => !["lehninger-07","lehninger-06"].includes(item.chapterId) && mapped.has(item.id))).toBe(false);
+    expect(items.some(item => !["lehninger-07","lehninger-06"].includes(item.chapterId) && !mapped.has(item.id))).toBe(true);
   });
 
 
