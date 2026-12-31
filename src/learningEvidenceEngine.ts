@@ -117,7 +117,7 @@ export function recommendNextEvidence(events: EvidenceEvent[], delayedAfterMs = 
   const priority: EvidenceDimension[] = ["retrieval", "causal", "mechanism", "quantitative", "data_interpretation", "transfer", "calibration"];
   const needs = summaries.filter(s => s.state === "not_observed" || s.state === "emerging" || s.state === "needs_recheck" || s.state === "provisional");
   const chosen = needs.sort((a, b) => {
-    const rank = (s: DimensionSummary) => s.state === "needs_recheck" ? 0 : s.state === "not_observed" ? 1 : s.state === "emerging" ? 2 : 3;
+    const rank = (s: DimensionSummary) => s.state === "needs_recheck" ? 0 : s.state === "emerging" ? 1 : s.state === "provisional" ? 2 : 3;
     return rank(a) - rank(b) || priority.indexOf(a.dimension) - priority.indexOf(b.dimension);
   })[0];
   if (!chosen) return { action: "transfer", dimension: "transfer", reason: "All tracked dimensions have strong evidence; collect a new transfer task to test generalization.", basedOnEventIds: events.filter(e => e.status === "scored").slice(-5).map(e => e.id) };
