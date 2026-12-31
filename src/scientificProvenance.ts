@@ -179,7 +179,7 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
     && (s.sourceState === "unverified" ? s.verifiedBy === null && s.verifiedAt === null && s.verificationNote === null
       : s.sourceState === "verified" ? nonEmpty(s.verifiedBy) && dateOk(s.verifiedAt) && nonEmpty(s.verificationNote)
         : true))) return false;
-  if (new Set(sources.map((s) => sourceKey(s.sourceId, s.version))).size !== ledger.sources.length) return false;
+  if (new Set(sources.map((s) => sourceKey(s.sourceId, s.version))).size !== sources.length) return false;
   const sourceExists = (id: string, version: string) => sources.some((s) => s.sourceId === id && s.version === version);
   if (!claims.every((c) => c && nonEmpty(c.claimId) && nonEmpty(c.lessonId) && nonEmpty(c.lessonRevision) && nonEmpty(c.claimFa)
     && nonEmpty(c.claimEn) && nonEmpty(c.domain) && assessments.includes(c.assessment) && Array.isArray(c.links)
@@ -188,7 +188,7 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
     && (c.reviewedBy === null ? c.reviewedAt === null && c.reviewNote === null : nonEmpty(c.reviewedBy) && dateOk(c.reviewedAt) && nonEmpty(c.reviewNote))
     && (c.assessment !== "supported" || (c.links.some((l) => l.relation === "direct" || l.relation === "indirect")
       && c.links.every((l) => sources.some((s) => s.sourceId === l.sourceId && s.version === l.sourceVersion && s.sourceState === "verified")))))) return false;
-  if (new Set(claims.map((c) => c.claimId)).size !== ledger.claims.length) return false;
+  if (new Set(claims.map((c) => c.claimId)).size !== claims.length) return false;
   if (!contradictions.every((c) => c && nonEmpty(c.contradictionId) && claims.some((claim) => claim.claimId === c.claimId)
     && nonEmpty(c.description) && nonEmpty(c.openedBy) && dateOk(c.openedAt) && Array.isArray(c.sourceRefs) && c.sourceRefs.length >= 2
     && new Set(c.sourceRefs.map((r) => sourceKey(r.sourceId, r.sourceVersion))).size === c.sourceRefs.length
@@ -196,10 +196,10 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
     && ["open", "resolved", "acknowledged"].includes(c.state)
     && (c.state === "open" ? c.resolution === null && c.resolvedBy === null && c.resolvedAt === null
       : nonEmpty(c.resolution) && nonEmpty(c.resolvedBy) && dateOk(c.resolvedAt)))) return false;
-  if (new Set(contradictions.map((c) => c.contradictionId)).size !== ledger.contradictions.length) return false;
+  if (new Set(contradictions.map((c) => c.contradictionId)).size !== contradictions.length) return false;
   const eventTypes = ["source-added", "source-verified", "source-state-changed", "claim-added", "claim-source-linked", "claim-assessed", "contradiction-opened", "contradiction-resolved", "contradiction-acknowledged"];
   if (!events.every((e) => e && nonEmpty(e.eventId) && eventTypes.includes(e.type) && dateOk(e.at) && nonEmpty(e.actor) && nonEmpty(e.entityId) && typeof e.note === "string")
-    || new Set(events.map((e) => e.eventId)).size !== ledger.events.length) return false;
+    || new Set(events.map((e) => e.eventId)).size !== events.length) return false;
   return true;
 }
 export function isValidScientificProvenanceBatch(value: unknown): boolean {
