@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { authoredLessonInventory } from "./lessons/authoredLessonInventory";
 import {
-  buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps, identifyAuditTriageFlags, validateScientificAuditCandidate,
+  buildScientificAuditLessonExport, buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps, identifyAuditTriageFlags, validateScientificAuditCandidate,
 } from "./scientificContentAudit";
 
 describe("scientific content audit candidate extraction", () => {
@@ -70,5 +70,35 @@ describe("lexical audit triage flags", () => {
       .toEqual(["quantitative", "causal_language", "absolute_scope", "mechanistic_language"]);
     expect(identifyAuditTriageFlags("یک مشاهده محدود در شرایط مشخص.", "A limited observation under defined conditions.")).toEqual([]);
     expect(identifyAuditTriageFlags("جمله اول. جمله دوم. جمله سوم.", "Sentence one. Sentence two. Sentence three.")).toContain("compound_passage");
+  });
+});
+
+describe("per-lesson scientific audit export", () => {
+  it("exports only current-revision candidates, gaps, and matching review events", () => {
+    const candidates = extractScientificAuditCandidates();
+    const candidate = candidates[0];
+    const reviews = [{
+      reviewId: "export-review", candidateId: candidate.candidateId, lessonId: candidate.lessonId,
+      lessonRevision: candidate.lessonRevision, status: "needs_revision", reviewer: "reviewer-a",
+      reviewedAt: "2026-12-31T13:00:00.000Z", rationale: "The source scope needs clarification.",
+      reviewedDimensions: ["source_support"], linkedClaimId: null,
+    }, {
+      reviewId: "stale-review", candidateId: "old-candidate", lessonId: candidate.lessonId,
+      lessonRevision: "old-revision", status: "reviewed", reviewer: "reviewer-b",
+      reviewedAt: "2026-12-30T13:00:00.000Z", rationale: "Historical review.",
+      reviewedDimensions: ["factual_accuracy"], linkedClaimId: null,
+    }];
+    const report = buildScientificAuditLessonExport(candidate.lessonId, candidates, reviews, "2026-12-31T14:00:00.000Z");
+    expect(report.schemaVersion).toBe(1);
+    expect(report.lesson.revision).toBe(candidate.lessonRevision);
+    expect(report.candidates.every((row) => row.lessonRevision === report.lesson.revision)).toBe(true);
+    expect(report.reviewEvents.map((row) => row.reviewId)).toEqual(["export-review"]);
+    expect(report.candidateCount).toBe(report.candidates.length);
+    expect(report.limitations.some((item) => item.includes("not scientific validation"))).toBe(true);
+  });
+
+  it("rejects unknown lessons and invalid export timestamps", () => {
+    expect(() => buildScientificAuditLessonExport("unknown-lesson")).toThrow(/does not exist/i);
+    expect(() => buildScientificAuditLessonExport("lehninger-01", [], [], "invalid-date")).toThrow(/timestamp/i);
   });
 });
