@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {assertBackupFileSize,createProgressBackup,parseProgressBackup,restoreProgressBackup,serializeProgressBackup,isExportableProgressKey,MAX_BACKUP_BYTES} from "./progressBackup";
+import {BACKUP_SCHEMA,assertBackupFileSize,createProgressBackup,parseProgressBackup,restoreProgressBackup,serializeProgressBackup,isExportableProgressKey,MAX_BACKUP_BYTES} from "./progressBackup";
 import {evaluateChapterMastery} from "./chapterMastery";
 import {MULTI_RATER_REVIEW_KEY} from "./multiRaterReasoningReview";
 import type {EvidenceEvent} from "./learningEvidenceEngine";
