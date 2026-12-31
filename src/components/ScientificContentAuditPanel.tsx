@@ -67,7 +67,7 @@ export function ScientificContentAuditPanel() {
     return latest;
   }, [reviews]);
   const exportLesson = (lessonId: string) => {
-    const report = buildScientificAuditLessonExport(lessonId, candidates, reviews, undefined, provenanceLedger?.claims ?? []);
+    const report = buildScientificAuditLessonExport(lessonId, candidates, reviews, undefined, provenanceLedger ?? undefined);
     const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
