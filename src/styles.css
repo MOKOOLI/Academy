@@ -369,7 +369,7 @@
 .scientific-review-form button,.scientific-review-section>button,.scientific-review-issue button{justify-self:start;padding:7px 11px;border:1px solid #77b89a66;border-radius:7px;background:#1a4540;color:#d9f2e6;font-size:10px;cursor:pointer}
 .scientific-review-form button:disabled,.scientific-review-section>button:disabled,.scientific-review-issue button:disabled{opacity:.45;cursor:not-allowed}
 .scientific-review-dimensions{display:grid;gap:6px}
-.scientific-review-dimensions>label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-radius:7px;background:#132a31}
+.scientific-review-dimensions>.scientific-review-dimension{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-radius:7px;background:#132a31}
 .scientific-review-dimensions>label span{display:grid;gap:3px}
 .scientific-review-dimensions b{font-size:10px;color:#d5e8df}
 .scientific-review-dimensions small{font-size:8px;color:#91aea3}
