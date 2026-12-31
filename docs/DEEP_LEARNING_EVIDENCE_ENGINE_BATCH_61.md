@@ -380,3 +380,15 @@ The adjudication sidecar is included in local progress backup. Export/import req
 - The first export test fixture exposed a TypeScript literal-widening issue for reviewed dimensions; the fixture was narrowed with readonly tuples.
 - The final exact code head passed TypeScript, unit/regression tests, dependency audit, browser E2E, and production build on all three Node versions.
 - Documentation-only commits follow the verified code head; exact latest-head CI is pending.
+
+## Batch 70 — claim-level provenance coverage and evidence trail in exports
+- Per-lesson audit views and JSON exports now include provenance claim coverage counts.
+- Exports include all claims for the lesson (including stale revisions), exact source records and versions referenced by claim links, related contradictions, and relevant provenance events.
+- Current-revision support counts remain distinct from stale and revision-mismatched claims.
+- Export and claim linking are disabled if the provenance ledger is malformed, preventing incomplete reports.
+- Exact code head 2f989f821bd94a53e817b72e09fe6e39cd913da6 passed CI run 52964894991 across Node 20/22/24, including browser E2E, TypeScript, unit/regression tests, dependency audit, and production build.
+- Documentation-only commits follow the verified code head; exact latest-head CI is pending.
+
+### Batch 70 limitations
+- Exported source verification metadata reflects the local ledger; it is not independently re-verified by the export process.
+- Bibliography text is preserved verbatim and is not automatically mapped to source identities.
