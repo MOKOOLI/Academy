@@ -57,3 +57,6 @@
 - The local teacher aggregates repeated misses and displays the corresponding bundled bilingual prompt and authored feedback in the selected UI language. This is deterministic retrieval from the bundled lesson bank, not generated scientific advice.
 - Question recurrence is a formative signal. A multiple-choice item samples a narrow fact or relationship and cannot establish mechanism-level mastery by itself.
 - Question-level outcome records remain inside the existing cumulative-assessment local-storage key and its existing validated backup/deletion flow.
+
+- The next cumulative retrieval set reserves a slot for the highest-priority recurring missed authored question in each eligible chapter. Question focus is recency-weighted over the last five saved attempts; a later correct retrieval cools the priority. Chapter-level focus remains separate. Legacy attempts without question outcomes continue to contribute only chapter-level signals.
+- Selecting “Explore this gap with the Socratic tutor” transfers the authored prompt and chapter to the four-stage local-first tutor, clears stale answers/feedback, and makes no network request. The learner must still explicitly choose whether to use their local Ollama model.
