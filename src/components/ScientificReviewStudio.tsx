@@ -159,10 +159,10 @@ export function ScientificReviewStudio() {
           <h4>{en ? "2. Eight mandatory review dimensions" : "۲. هشت بُعد اجباری بازبینی"}</h4>
           <label className="scientific-review-reviewer">{en ? "Real reviewer name (self-declared)" : "نام واقعی بازبین (خوداظهاری)"}<input value={reviewer} onChange={event => setReviewer(event.target.value)} placeholder={en ? "Enter the assigned reviewer" : "نام بازبین مسئول را وارد کن"} /></label>
           <div className="scientific-review-dimensions">
-            {REVIEW_DIMENSIONS.map(dimension => <label key={dimension}>
+            {REVIEW_DIMENSIONS.map(dimension => <div className="scientific-review-dimension" key={dimension}>
               <span><b>{en ? dimensionLabels[dimension].en : dimensionLabels[dimension].fa}</b><small>{en ? dimensionLabels[dimension].helpEn : dimensionLabels[dimension].helpFa}</small></span>
               {activeReview ? <select aria-label={en ? dimensionLabels[dimension].en : dimensionLabels[dimension].fa} value={record.dimensions[dimension]} onChange={event => act(() => updateReviewDimension(record, dimension, event.target.value as ReviewDimensionStatus, reviewer, new Date().toISOString(), makeId("dimension")))}><option value="pending">{dimensionStatusLabel("pending", en)}</option><option value="pass">{dimensionStatusLabel("pass", en)}</option><option value="issue">{dimensionStatusLabel("issue", en)}</option></select> : <i data-state={record.dimensions[dimension]}>{dimensionStatusLabel(record.dimensions[dimension], en)}</i>}
-            </label>)}
+            </div>)}
           </div>
           {record.status === "draft" || record.status === "revision-requested" ? <button type="button" disabled={!reviewer.trim() || !record.evidence.length} onClick={() => act(() => submitForReview(record, "editor", new Date().toISOString(), makeId("submit")))}>{en ? "Submit this revision for review" : "ارسال این نسخه برای بازبینی"}</button> : null}
           {record.status === "ready-for-review" && <button type="button" disabled={!reviewer.trim()} onClick={() => act(() => startScientificReview(record, reviewer, new Date().toISOString(), makeId("start")))}>{en ? "Start assigned review" : "شروع بازبینی توسط بازبین مسئول"}</button>}
