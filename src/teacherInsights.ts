@@ -169,7 +169,7 @@ export function buildTeacherLearningInsights(
   const mostMissedQuestions: QuestionLearningSignal[] = [...questionTotals.entries()]
     .flatMap(([questionId, totals]) => {
       const metadata = questionLookup.get(questionId);
-      if (!metadata || !totals.attempts) return [];
+      if (!metadata || !totals.attempts || totals.attempts - totals.correct < 2) return [];
       return [{
         questionId,
         ...metadata,
