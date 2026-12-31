@@ -87,8 +87,8 @@ export function activeEvidenceForRevision(events: EvidenceEvent[], lessonId: str
   );
 }
 
-export function summarizeDimension(events: EvidenceEvent[], dimension: EvidenceDimension, delayedAfterMs = DAY): DimensionSummary {
-  if (!Number.isFinite(delayedAfterMs) || delayedAfterMs < 0) throw new Error("Delayed retrieval interval must be non-negative.");
+export function summarizeDimension(events: EvidenceEvent[], dimension: EvidenceDimension, delayedAfterMs = DAY, now = new Date()): DimensionSummary {
+  if (!Number.isFinite(delayedAfterMs) || delayedAfterMs < 0 || !Number.isFinite(now.getTime())) throw new Error("Delayed interval and evaluation clock must be valid.");
   const valid = events.filter(e => e.dimension === dimension && e.status === "scored" && typeof e.score === "number")
     .slice().sort((a, b) => Date.parse(a.occurredAt) - Date.parse(b.occurredAt));
   const sessions = new Set(valid.map(e => e.sessionId));
@@ -100,20 +100,20 @@ export function summarizeDimension(events: EvidenceEvent[], dimension: EvidenceD
   if (valid.length) state = "emerging";
   if (valid.length >= 2 && sessions.size >= 2) state = "provisional";
   if (valid.length >= 3 && sessions.size >= 3 && hasDelayedRetrieval && hasTransfer) state = "strong_evidence";
-  if (valid.some(e => Date.now() - Date.parse(e.occurredAt) > 180 * DAY)) state = "needs_recheck";
+  if (valid.some(e => now.getTime() - Date.parse(e.occurredAt) > 180 * DAY)) state = "needs_recheck";
   return {
     dimension, state, validAttempts: valid.length, distinctSessions: sessions.size,
     latestAt: valid.at(-1)?.occurredAt, meanScore, hasDelayedRetrieval, hasTransfer
   };
 }
 
-export function summarizeAllDimensions(events: EvidenceEvent[], delayedAfterMs = DAY): DimensionSummary[] {
-  return EVIDENCE_DIMENSIONS.map(dimension => summarizeDimension(events, dimension, delayedAfterMs));
+export function summarizeAllDimensions(events: EvidenceEvent[], delayedAfterMs = DAY, now = new Date()): DimensionSummary[] {
+  return EVIDENCE_DIMENSIONS.map(dimension => summarizeDimension(events, dimension, delayedAfterMs, now));
 }
 
 /** A deterministic, explainable next-step policy. It never grades free text or invents a misconception. */
-export function recommendNextEvidence(events: EvidenceEvent[], delayedAfterMs = DAY): EvidenceRecommendation {
-  const summaries = summarizeAllDimensions(events, delayedAfterMs);
+export function recommendNextEvidence(events: EvidenceEvent[], delayedAfterMs = DAY, now = new Date()): EvidenceRecommendation {
+  const summaries = summarizeAllDimensions(events, delayedAfterMs, now);
   const priority: EvidenceDimension[] = ["retrieval", "causal", "mechanism", "quantitative", "data_interpretation", "transfer", "calibration"];
   const needs = summaries.filter(s => s.state === "not_observed" || s.state === "emerging" || s.state === "needs_recheck" || s.state === "provisional");
   const chosen = needs.sort((a, b) => {
