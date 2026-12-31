@@ -137,6 +137,7 @@ export function buildTeacherLearningInsights(
     const recent = entries.slice(-2);
     const delta = recent.length < 2 ? 0 : Math.round(recent[1].correct / recent[1].total * 100) - Math.round(recent[0].correct / recent[0].total * 100);
     const trend: ObjectiveQuizSignal["trend"] = recent.length < 2 ? "insufficient-data" : delta >= 5 ? "improving" : delta <= -5 ? "declining" : "stable";
+    const trend: ObjectiveQuizSignal["trend"] = recent.length < 2 ? "insufficient-data" : delta >= 5 ? "improving" : delta <= -5 ? "declining" : "stable";
     return {
       chapterId,
       title: entries[entries.length - 1].title,
