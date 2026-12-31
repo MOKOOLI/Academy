@@ -69,5 +69,6 @@ describe("lexical audit triage flags", () => {
     expect(identifyAuditTriageFlags("در pH برابر ۷ این مکانیسم باعث تغییر می‌شود و همیشه رخ می‌دهد.", "At pH 7 this mechanism causes a change and always occurs."))
       .toEqual(["quantitative", "causal_language", "absolute_scope", "mechanistic_language"]);
     expect(identifyAuditTriageFlags("یک مشاهده محدود در شرایط مشخص.", "A limited observation under defined conditions.")).toEqual([]);
+    expect(identifyAuditTriageFlags("جمله اول. جمله دوم. جمله سوم.", "Sentence one. Sentence two. Sentence three.")).toContain("compound_passage");
   });
 });
