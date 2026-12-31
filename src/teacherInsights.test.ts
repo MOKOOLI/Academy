@@ -106,6 +106,10 @@ describe("local teacher learning insights", () => {
       repairCount: 0,
       developingCount: 0,
       averageLatestScore: null,
+      objectiveAttemptCount: 0,
+      objectiveQuestionCount: 0,
+      objectiveAveragePercent: null,
+      objectivePriorities: [],
       priorities: [],
     });
   });
