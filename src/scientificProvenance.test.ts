@@ -81,3 +81,16 @@ describe("scientific claim provenance ledger", () => {
     expect(validateScientificProvenanceLedger({ ...ledger, events: [...ledger.events, ledger.events[0]] })).toBe(false);
   });
 });
+
+it("loads an empty ledger and round-trips validated local provenance records", async () => {
+  const {loadScientificProvenanceLedger,saveScientificProvenanceLedger,SCIENTIFIC_PROVENANCE_STORAGE_KEY}=await import("./scientificProvenance");
+  const data=new Map<string,string>();
+  const storage={getItem:(key:string)=>data.get(key)??null,setItem:(key:string,value:string)=>{data.set(key,value);}};
+  const empty=loadScientificProvenanceLedger(storage);
+  expect(empty).not.toBeNull();
+  expect(saveScientificProvenanceLedger(empty!,storage)).toBe(true);
+  expect(data.has(SCIENTIFIC_PROVENANCE_STORAGE_KEY)).toBe(true);
+  expect(loadScientificProvenanceLedger(storage)).toEqual(empty);
+  data.set(SCIENTIFIC_PROVENANCE_STORAGE_KEY,"not-json");
+  expect(loadScientificProvenanceLedger(storage)).toBeNull();
+});
