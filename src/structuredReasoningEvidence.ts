@@ -1,4 +1,4 @@
-import {isEvidenceEvent,type EvidenceEvent} from "./learningEvidenceEngine";
+import {isEvidenceEvent,type EvidenceEvent,type HumanReviewEvidence} from "./learningEvidenceEngine";
 import {appendLearningEvidence,type EvidenceStorage,replaceUnscoredReasoningEvidence} from "./learningEvidenceStore";
 
 export type ReasoningCriterion={id:string;weight:number;maxScore:number;labelFa:string;labelEn:string};
@@ -41,7 +41,8 @@ export function applyHumanReasoningReview(event:EvidenceEvent,rubric:ReasoningRu
  for(const rating of review.ratings){const criterion=rubric.criteria.find(c=>c.id===rating.criterionId);if(!criterion||seen.has(rating.criterionId)||!Number.isFinite(rating.score)||rating.score<0||rating.score>criterion.maxScore)throw new Error("Human ratings contain an unknown, duplicate, or out-of-range criterion score.");if(rating.feedbackReference!==undefined&&!rating.feedbackReference.trim())throw new Error("Feedback references must be non-empty when supplied.");seen.add(rating.criterionId);}
  const totalWeight=rubric.criteria.reduce((sum,c)=>sum+c.weight,0);
  const normalized=review.ratings.reduce((sum,r)=>{const c=rubric.criteria.find(x=>x.id===r.criterionId)!;return sum+c.weight*(r.score/c.maxScore);},0)/totalWeight;
- const reviewed:EvidenceEvent={...event,status:"scored",score:normalized,sourceIds:[...event.sourceIds,"human-review:"+review.reviewerReference,"human-reviewed-at:"+review.reviewedAt,"rubric-rating:"+fingerprint(review.ratings)]};
+ const humanReview:HumanReviewEvidence={reviewerReference:review.reviewerReference,reviewedAt:review.reviewedAt,rubricId:rubric.id,rubricVersion:rubric.version,rubricReviewReference:rubric.reviewReference!,ratings:review.ratings.map(r=>{const criterion=rubric.criteria.find(c=>c.id===r.criterionId)!;return{criterionId:r.criterionId,score:r.score,maxScore:criterion.maxScore,weight:criterion.weight,...(r.feedbackReference?{feedbackReference:r.feedbackReference}:{})};})};
+ const reviewed:EvidenceEvent={...event,status:"scored",score:normalized,humanReview,sourceIds:[...event.sourceIds,"human-review:"+review.reviewerReference,"human-reviewed-at:"+review.reviewedAt,"rubric-rating:"+fingerprint(review.ratings)]};
  if(!isEvidenceEvent(reviewed))throw new Error("Human-reviewed reasoning event failed evidence validation.");
  return reviewed;
 }
