@@ -267,7 +267,7 @@ test("scientific review workbench enforces evidence, reviewer, eight dimensions,
   await expect(page.getByRole("button", { name: "ارسال این نسخه برای بازبینی" })).toBeDisabled();
   await page.getByLabel("نام واقعی بازبین (خوداظهاری)").fill("E2E Qualified Reviewer");
   await page.getByRole("button", { name: "ارسال این نسخه برای بازبینی" }).click();
-  await expect(page.getByText("در صف بازبینی")).toBeVisible();
+  await expect(page.getByText("در صف بازبینی").first()).toBeVisible();
   await page.getByRole("button", { name: "شروع بازبینی توسط بازبین مسئول" }).click();
   const dimensions = [
     "ادعاهای علمی و مفاهیم پایه", "محتوای کمی و محاسبات", "استدلال مکانیسمی",
@@ -278,7 +278,7 @@ test("scientific review workbench enforces evidence, reviewer, eight dimensions,
   for (const dimension of dimensions) await page.getByLabel(dimension).selectOption("pass");
   await page.getByLabel("یادداشت تأیید نهایی").fill("E2E-only sign-off; no production lesson is approved by this test.");
   await page.getByRole("button", { name: "تأیید این نسخه بازبینی‌شده" }).click();
-  await expect(page.getByText("تأییدشده برای همین نسخه")).toBeVisible();
+  await expect(page.getByText("تأییدشده برای همین نسخه").first()).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("bioacademy.scientific-review.v1") || "[]"));
   expect(saved).toHaveLength(1);
   expect(saved[0].status).toBe("approved");
