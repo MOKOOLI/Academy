@@ -37,22 +37,28 @@ function reviewerKey(value: string): string {
   return value.trim().toLocaleLowerCase("en-US");
 }
 
+export function isValidIndependentReasoningReviewBatch(value: unknown): value is IndependentReasoningReview[] {
+  if (!Array.isArray(value) || value.length > MAX_MULTI_RATER_REVIEWS || !value.every(isIndependentReasoningReview)) return false;
+  const ids = new Set<string>();
+  const reviewerPairs = new Set<string>();
+  const eventRubrics = new Map<string, string>();
+  for (const review of value) {
+    const pair = review.eventId + "::" + reviewerKey(review.reviewerReference);
+    const rubric = review.rubricId + "@" + review.rubricVersion + "::" + review.rubricReviewReference;
+    if (ids.has(review.reviewId) || reviewerPairs.has(pair) || (eventRubrics.has(review.eventId) && eventRubrics.get(review.eventId) !== rubric)) return false;
+    ids.add(review.reviewId);
+    reviewerPairs.add(pair);
+    eventRubrics.set(review.eventId, rubric);
+  }
+  return true;
+}
+
 function parseReviews(storage: MultiRaterStorage): IndependentReasoningReview[] {
   const raw = storage.getItem(MULTI_RATER_REVIEW_KEY);
   if (raw === null) return [];
   let parsed: unknown;
   try { parsed = JSON.parse(raw); } catch { throw new Error("Multi-rater review storage is corrupt; writes are blocked."); }
-  if (!Array.isArray(parsed) || parsed.length > MAX_MULTI_RATER_REVIEWS || !parsed.every(isIndependentReasoningReview)) {
-    throw new Error("Multi-rater review storage is invalid; writes are blocked.");
-  }
-  const ids = new Set<string>();
-  const reviewerPairs = new Set<string>();
-  for (const review of parsed) {
-    const pair = review.eventId + "::" + reviewerKey(review.reviewerReference);
-    if (ids.has(review.reviewId) || reviewerPairs.has(pair)) throw new Error("Multi-rater review storage contains duplicate identities.");
-    ids.add(review.reviewId);
-    reviewerPairs.add(pair);
-  }
+  if (!isValidIndependentReasoningReviewBatch(parsed)) throw new Error("Multi-rater review storage is invalid; writes are blocked.");
   return parsed;
 }
 
