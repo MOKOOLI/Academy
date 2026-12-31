@@ -28,14 +28,22 @@ const packs:MetabolicLesson[]=[...foundationalLessons,...proteinLessons,enzymeRe
 
 /** Shared, bundled bilingual lesson corpus used by cumulative review and the offline teacher. */
 export const cumulativeLessonPacks: readonly MetabolicLesson[] = packs;
-export type AdaptiveSetOptions={seed?:number;perChapter?:number;focusChapterIds?:string[];extraFocusedQuestions?:number};
-export function buildAdaptiveInterleavedSet({seed=0,perChapter=2,focusChapterIds=[],extraFocusedQuestions=1}:AdaptiveSetOptions={}):InterleavedItem[]{
+export type AdaptiveSetOptions={seed?:number;perChapter?:number;focusChapterIds?:string[];focusQuestionIds?:string[];extraFocusedQuestions?:number};
+export function buildAdaptiveInterleavedSet({seed=0,perChapter=2,focusChapterIds=[],focusQuestionIds=[],extraFocusedQuestions=1}:AdaptiveSetOptions={}):InterleavedItem[]{
  if(!Number.isInteger(seed)||seed<0||!Number.isInteger(perChapter)||perChapter<1||perChapter>4||!Number.isInteger(extraFocusedQuestions)||extraFocusedQuestions<0||extraFocusedQuestions>2)throw new Error("Invalid adaptive-set parameters.");
- const focus=new Set(focusChapterIds);
+ if(!Array.isArray(focusQuestionIds)||focusQuestionIds.some(id=>typeof id!=="string"||!id.trim()))throw new Error("Focused question IDs must be non-empty strings.");
+ const focus=new Set(focusChapterIds),questionFocus=new Set(focusQuestionIds);
  return packs.flatMap(pack=>{
   const count=Math.min(pack.questions.length,perChapter+(focus.has(pack.chapterId)?extraFocusedQuestions:0));
   const offset=seed%pack.questions.length;
-  return Array.from({length:count},(_,i)=>{const sourceIndex=(offset+i)%pack.questions.length;const question=pack.questions[sourceIndex];return {id:pack.chapterId+":"+question.id,chapterId:pack.chapterId,chapterTitleFa:pack.titleFa,chapterTitleEn:pack.titleEn,question,sourceIndex};});
+  const selected=Array.from({length:count},(_,i)=>{const sourceIndex=(offset+i)%pack.questions.length;const question=pack.questions[sourceIndex];return {id:pack.chapterId+":"+question.id,chapterId:pack.chapterId,chapterTitleFa:pack.titleFa,chapterTitleEn:pack.titleEn,question,sourceIndex};});
+  // Reserve one slot for the highest-priority missed question in this chapter.
+  const preferred=pack.questions.find(question=>questionFocus.has(pack.chapterId+":"+question.id));
+  if(preferred&&!selected.some(item=>item.id===pack.chapterId+":"+preferred.id)&&selected.length){
+   const sourceIndex=pack.questions.indexOf(preferred);
+   selected[selected.length-1]={id:pack.chapterId+":"+preferred.id,chapterId:pack.chapterId,chapterTitleFa:pack.titleFa,chapterTitleEn:pack.titleEn,question:preferred,sourceIndex};
+  }
+  return selected;
  });
 }
 export function buildInterleavedSet(seed=0,perChapter=2):InterleavedItem[]{return buildAdaptiveInterleavedSet({seed,perChapter});}
