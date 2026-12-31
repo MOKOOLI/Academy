@@ -41,8 +41,19 @@ export function buildTeacherLearningInsights(
   titles: Record<string, string> = {},
 ): TeacherLearningInsights {
   const histories = new Map<string, MasteryAttempt[]>();
-  for (let index = 0; index < store.length; index += 1) {
-    const key = store.key(index);
+  let storageLength: number;
+  try {
+    storageLength = store.length;
+  } catch {
+    return { chapterCount: 0, attemptCount: 0, repairCount: 0, developingCount: 0, averageLatestScore: null, priorities: [] };
+  }
+  for (let index = 0; index < storageLength; index += 1) {
+    let key: string | null;
+    try {
+      key = store.key(index);
+    } catch {
+      continue;
+    }
     if (!key?.startsWith("bioacademy.mastery.v1:")) continue;
     const chapterId = key.slice("bioacademy.mastery.v1:".length);
     if (!chapterId) continue;
