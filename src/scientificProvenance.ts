@@ -5,7 +5,7 @@ export const MAX_PROVENANCE_CLAIMS = 20000;
 
 export type ScientificSourceKind = "primary" | "secondary" | "textbook" | "guideline" | "database";
 export type ScientificSourceState = "unverified" | "verified" | "superseded" | "retracted" | "withdrawn";
-export type ClaimAssessment = "pending" | "supported" | "contested" | "uncertain" | "rejected";
+export type ClaimAssessment = "pending" | "supported" | "contested" | "uncertain" | "rejected" | "stale";
 export type ClaimLinkRelation = "direct" | "indirect" | "background" | "contradicts";
 export type ContradictionState = "open" | "resolved" | "acknowledged";
 
@@ -59,7 +59,7 @@ export interface SourceContradiction {
 }
 export interface ProvenanceEvent {
   eventId: string;
-  type: "source-added" | "source-verified" | "source-state-changed" | "claim-added" | "claim-source-linked" | "claim-assessed" | "contradiction-opened" | "contradiction-resolved" | "contradiction-acknowledged";
+  type: "source-added" | "source-verified" | "source-state-changed" | "claim-added" | "claim-source-linked" | "claim-assessed" | "claim-invalidated" | "contradiction-opened" | "contradiction-resolved" | "contradiction-acknowledged";
   at: string;
   actor: string;
   entityId: string;
@@ -77,7 +77,7 @@ const nonEmpty = (v: unknown): v is string => typeof v === "string" && v.trim().
 const dateOk = (v: unknown): v is string => typeof v === "string" && Number.isFinite(Date.parse(v));
 const sourceKinds: ScientificSourceKind[] = ["primary", "secondary", "textbook", "guideline", "database"];
 const sourceStates: ScientificSourceState[] = ["unverified", "verified", "superseded", "retracted", "withdrawn"];
-const assessments: ClaimAssessment[] = ["pending", "supported", "contested", "uncertain", "rejected"];
+const assessments: ClaimAssessment[] = ["pending", "supported", "contested", "uncertain", "rejected", "stale"];
 const relations: ClaimLinkRelation[] = ["direct", "indirect", "background", "contradicts"];
 
 export function createScientificProvenanceLedger(): ScientificProvenanceLedger {
@@ -110,9 +110,13 @@ export function verifyScientificSource(ledger: ScientificProvenanceLedger, sourc
 }
 export function changeScientificSourceState(ledger: ScientificProvenanceLedger, sourceId: string, version: string, state: Exclude<ScientificSourceState, "unverified" | "verified">, actor: string, at: string, eventId: string, reason: string): ScientificProvenanceLedger {
   const source = ledger.sources.find((item) => item.sourceId === sourceId && item.version === version);
-  if (!source || !["superseded", "retracted", "withdrawn"].includes(state) || !nonEmpty(reason)) throw new Error("A known source version and reason are required.");
-  const next = { ...ledger, sources: ledger.sources.map((item) => item === source ? { ...item, sourceState: state } : item) };
-  return appendEvent(next, { eventId, type: "source-state-changed", at, actor, entityId: sourceId + "@" + version, note: reason });
+  if (!source || !["superseded", "retracted", "withdrawn"].includes(state) || source.sourceState === "retracted" || source.sourceState === "withdrawn" || source.sourceState === state || !nonEmpty(reason)) throw new Error("A valid source-state transition and reason are required.");
+  const invalidated = ledger.claims.filter((claim) => claim.assessment === "supported" && claim.links.some((link) => link.sourceId === sourceId && link.sourceVersion === version && (link.relation === "direct" || link.relation === "indirect")));
+  let next: ScientificProvenanceLedger = { ...ledger, sources: ledger.sources.map((item) => item === source ? { ...item, sourceState: state } : item),
+    claims: ledger.claims.map((claim) => invalidated.some((item) => item.claimId === claim.claimId) ? { ...claim, assessment: "stale" as const } : claim) };
+  next = appendEvent(next, { eventId, type: "source-state-changed", at, actor, entityId: sourceId + "@" + version, note: reason });
+  for (const claim of invalidated) next = appendEvent(next, { eventId: eventId + ":claim:" + claim.claimId, type: "claim-invalidated", at, actor, entityId: claim.claimId, note: "Previous support marked stale because source " + sourceId + "@" + version + " became " + state + ": " + reason });
+  return next;
 }
 export function registerScientificClaim(ledger: ScientificProvenanceLedger, claim: Omit<ScientificClaim, "assessment" | "links" | "reviewedBy" | "reviewedAt" | "reviewNote">, actor: string, at: string, eventId: string): ScientificProvenanceLedger {
   if (ledger.claims.length >= MAX_PROVENANCE_CLAIMS) throw new Error("Claim ledger limit reached.");
@@ -136,8 +140,8 @@ export function assessScientificClaim(ledger: ScientificProvenanceLedger, claimI
   const claim = ledger.claims.find((item) => item.claimId === claimId);
   if (!claim || !assessments.includes(assessment) || !nonEmpty(reviewer) || !dateOk(at) || !nonEmpty(note)) throw new Error("Claim assessment requires an existing claim, reviewer, timestamp, and rationale.");
   if (!claim.links.length) throw new Error("A claim cannot be assessed without claim-level source links.");
-  if (assessment === "supported" && !claim.links.some((link) => link.relation === "direct" || link.relation === "indirect")) throw new Error("Support requires at least one direct or indirect source link.");
-  if (assessment === "supported" && claim.links.some((link) => ledger.sources.some((source) => source.sourceId === link.sourceId && source.version === link.sourceVersion && source.sourceState !== "verified"))) throw new Error("Support cannot be approved while any linked source version is unverified, superseded, retracted, or withdrawn.");
+  if (assessment === "supported" && !claim.links.some((link) => (link.relation === "direct" || link.relation === "indirect") && ledger.sources.some((source) => source.sourceId === link.sourceId && source.version === link.sourceVersion && source.sourceState === "verified"))) throw new Error("Support requires at least one verified direct or indirect source version.");
+  if (assessment === "supported" && ledger.contradictions.some((item) => item.claimId === claimId && (item.state === "open" || item.state === "acknowledged"))) throw new Error("An open or acknowledged source contradiction prevents a supported assessment.");
   const next = { ...ledger, claims: ledger.claims.map((item) => item === claim ? { ...item, assessment, reviewedBy: reviewer.trim(), reviewedAt: at, reviewNote: note.trim() } : item) };
   return appendEvent(next, { eventId, type: "claim-assessed", at, actor: reviewer, entityId: claimId, note: assessment + ": " + note });
 }
@@ -151,7 +155,9 @@ export function openSourceContradiction(ledger: ScientificProvenanceLedger, cont
     || ledger.contradictions.some((item) => item.contradictionId === contradiction.contradictionId)) {
     throw new Error("A contradiction needs two or more distinct, existing source versions linked to the same claim.");
   }
-  const next = { ...ledger, contradictions: [...ledger.contradictions, { ...contradiction, state: "open" as const, resolution: null, resolvedBy: null, resolvedAt: null }] };
+  let next: ScientificProvenanceLedger = { ...ledger, contradictions: [...ledger.contradictions, { ...contradiction, state: "open" as const, resolution: null, resolvedBy: null, resolvedAt: null }],
+    claims: ledger.claims.map((item) => item.claimId === contradiction.claimId ? { ...item, assessment: "contested" as const, reviewedBy: contradiction.openedBy, reviewedAt: contradiction.openedAt, reviewNote: "Source contradiction recorded: " + contradiction.description } : item) };
+  next = appendEvent(next, { eventId: "claim-contested:" + contradiction.contradictionId, type: "claim-assessed", at: contradiction.openedAt, actor: contradiction.openedBy, entityId: contradiction.claimId, note: "Claim marked contested because conflicting source versions were recorded." });
   return appendEvent(next, { eventId: "contradiction:" + contradiction.contradictionId, type: "contradiction-opened", at: contradiction.openedAt, actor: contradiction.openedBy, entityId: contradiction.claimId, note: contradiction.description });
 }
 export function resolveSourceContradiction(ledger: ScientificProvenanceLedger, contradictionId: string, state: "resolved" | "acknowledged", actor: string, at: string, eventId: string, rationale: string): ScientificProvenanceLedger {
@@ -186,8 +192,9 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
     && c.links.every((l) => l && sourceExists(l.sourceId, l.sourceVersion) && relations.includes(l.relation) && nonEmpty(l.locator) && nonEmpty(l.note))
     && new Set(c.links.map((l) => l.sourceId + "@" + l.sourceVersion + "#" + l.locator)).size === c.links.length
     && (c.reviewedBy === null ? c.reviewedAt === null && c.reviewNote === null : nonEmpty(c.reviewedBy) && dateOk(c.reviewedAt) && nonEmpty(c.reviewNote))
-    && (c.assessment !== "supported" || (c.links.some((l) => l.relation === "direct" || l.relation === "indirect")
-      && c.links.every((l) => sources.some((s) => s.sourceId === l.sourceId && s.version === l.sourceVersion && s.sourceState === "verified")))))) return false;
+    && (c.assessment !== "supported" || (c.links.some((l) => (l.relation === "direct" || l.relation === "indirect")
+      && sources.some((s) => s.sourceId === l.sourceId && s.version === l.sourceVersion && s.sourceState === "verified"))
+      && !contradictions.some((item) => item.claimId === c.claimId && (item.state === "open" || item.state === "acknowledged)))))) return false;
   if (new Set(claims.map((c) => c.claimId)).size !== claims.length) return false;
   if (!contradictions.every((c) => c && nonEmpty(c.contradictionId) && claims.some((claim) => claim.claimId === c.claimId)
     && nonEmpty(c.description) && nonEmpty(c.openedBy) && dateOk(c.openedAt) && Array.isArray(c.sourceRefs) && c.sourceRefs.length >= 2
@@ -197,7 +204,7 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
     && (c.state === "open" ? c.resolution === null && c.resolvedBy === null && c.resolvedAt === null
       : nonEmpty(c.resolution) && nonEmpty(c.resolvedBy) && dateOk(c.resolvedAt)))) return false;
   if (new Set(contradictions.map((c) => c.contradictionId)).size !== contradictions.length) return false;
-  const eventTypes = ["source-added", "source-verified", "source-state-changed", "claim-added", "claim-source-linked", "claim-assessed", "contradiction-opened", "contradiction-resolved", "contradiction-acknowledged"];
+  const eventTypes = ["source-added", "source-verified", "source-state-changed", "claim-added", "claim-source-linked", "claim-assessed", "claim-invalidated", "contradiction-opened", "contradiction-resolved", "contradiction-acknowledged"];
   if (!events.every((e) => e && nonEmpty(e.eventId) && eventTypes.includes(e.type) && dateOk(e.at) && nonEmpty(e.actor) && nonEmpty(e.entityId) && typeof e.note === "string")
     || new Set(events.map((e) => e.eventId)).size !== events.length) return false;
   return true;

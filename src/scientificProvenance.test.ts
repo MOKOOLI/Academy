@@ -49,18 +49,21 @@ describe("scientific claim provenance ledger", () => {
     expect(ledger.claims[0].assessment).toBe("supported");
     expect(validateScientificProvenanceLedger(ledger)).toBe(true);
   });
-  it("does not let source deprecation silently preserve a supported claim", () => {
+  it("invalidates prior support when a cited source is retracted without corrupting the ledger", () => {
     let ledger = base();
     ledger = assessScientificClaim(ledger, "claim-1", "supported", "reviewer", at, "assess", "Evidence evaluated.");
-    expect(() => changeScientificSourceState(ledger, "paper-a", "v1", "retracted", "editor", at, "retract", "Publisher retraction notice.")).not.toThrow();
-    const changed = changeScientificSourceState(ledger, "paper-a", "v1", "retracted", "editor", at, "retract-again", "Duplicate call.");
-    expect(validateScientificProvenanceLedger(changed)).toBe(false);
+    const changed = changeScientificSourceState(ledger, "paper-a", "v1", "retracted", "editor", at, "retract", "Publisher retraction notice.");
+    expect(changed.claims[0].assessment).toBe("stale");
+    expect(changed.events.some((event) => event.type === "claim-invalidated" && event.entityId === "claim-1")).toBe(true);
+    expect(validateScientificProvenanceLedger(changed)).toBe(true);
+    expect(() => changeScientificSourceState(changed, "paper-a", "v1", "retracted", "editor", at, "retract-again", "Duplicate call.")).toThrow();
   });
   it("records contradictions explicitly without silently resolving the claim", () => {
     let ledger = base();
     ledger = assessScientificClaim(ledger, "claim-1", "contested", "reviewer", at, "assess", "Results differ across sources.");
     ledger = openSourceContradiction(ledger, { contradictionId: "conflict-1", claimId: "claim-1", sourceRefs: [{ sourceId: "paper-a", sourceVersion: "v1" }, { sourceId: "paper-b", sourceVersion: "v1" }], description: "Different experimental conditions yield divergent results.", openedBy: "reviewer", openedAt: at });
     expect(ledger.contradictions[0].state).toBe("open");
+    expect(ledger.claims[0].assessment).toBe("contested");
     expect(ledger.claims[0].assessment).toBe("contested");
     ledger = resolveSourceContradiction(ledger, "conflict-1", "acknowledged", "reviewer", at, "acknowledge", "Differences are retained with context.");
     expect(ledger.contradictions[0].state).toBe("acknowledged");

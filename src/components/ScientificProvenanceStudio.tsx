@@ -16,7 +16,7 @@ const relations:ClaimLinkRelation[]=["direct","indirect","background","contradic
 const labels={
   primary:["پژوهش اولیه","Primary research"],secondary:["مرور / پژوهش ثانویه","Review / secondary"],textbook:["کتاب درسی","Textbook"],guideline:["راهنما","Guideline"],database:["پایگاه داده","Database"],
   unverified:["راستی‌آزمایی‌نشده","Unverified"],verified:["منبع راستی‌آزمایی‌شده","Source verified"],superseded:["جایگزین‌شده","Superseded"],retracted:["پس‌گرفته‌شده","Retracted"],withdrawn:["پس‌گرفته / خارج‌شده","Withdrawn"],
-  pending:["در انتظار ارزیابی","Pending"],supported:["پشتیبانی‌شده","Supported"],contested:["مورد اختلاف","Contested"],uncertain:["نامطمئن","Uncertain"],rejected:["ردشده","Rejected"],
+  pending:["در انتظار ارزیابی","Pending"],supported:["پشتیبانی‌شده","Supported"],contested:["مورد اختلاف","Contested"],uncertain:["نامطمئن","Uncertain"],rejected:["ردشده","Rejected"],stale:["نیازمند ارزیابی مجدد","Needs reassessment"],
   direct:["مستقیم","Direct"],indirect:["غیرمستقیم","Indirect"],background:["زمینه‌ای","Background"],contradicts:["در تعارض","Contradicts"],
 } as const;
 export function ScientificProvenanceStudio(){
