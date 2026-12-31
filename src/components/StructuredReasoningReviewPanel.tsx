@@ -14,6 +14,7 @@ const criteria:ReasoningRubric["criteria"]=[
 ];
 function newId(prefix:string){return prefix+"-"+(typeof crypto!=="undefined"&&"randomUUID"in crypto?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));}
 function readPending():EvidenceEvent[]{try{if(typeof window==="undefined")return[];return loadLearningEvidence(window.localStorage).events.filter(e=>isPendingReasoningReviewEvent(e,RUBRIC_ID,RUBRIC_VERSION));}catch{return[];}}
+function readReviewed():EvidenceEvent[]{try{if(typeof window==="undefined")return[];return loadLearningEvidence(window.localStorage).events.filter(e=>e.mode==="teach_back"&&e.status==="scored"&&!!e.humanReview).slice(-5).reverse();}catch{return[];}}
 export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
  const{locale}=useI18n(),en=locale==="en";
  const[dimension,setDimension]=useState<ReasoningPrompt["dimension"]>("mechanism");
@@ -23,10 +24,11 @@ export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
  const[ratings,setRatings]=useState<Record<string,number>>({});
  const[selectedId,setSelectedId]=useState("");
  const[pending,setPending]=useState<EvidenceEvent[]>(readPending);
+ const[completed,setCompleted]=useState<EvidenceEvent[]>(readReviewed);
  const[message,setMessage]=useState("");
  const[storageIssue,setStorageIssue]=useState(false);
  const selected=pending.find(e=>e.id===selectedId)??pending[0];
- const refresh=()=>{try{const loaded=loadLearningEvidence(window.localStorage);setPending(loaded.events.filter(e=>isPendingReasoningReviewEvent(e,RUBRIC_ID,RUBRIC_VERSION)));setStorageIssue(loaded.corrupt||loaded.rejected>0||loaded.duplicateIds.length>0);}catch{setStorageIssue(true);}};
+ const refresh=()=>{try{const loaded=loadLearningEvidence(window.localStorage);setPending(loaded.events.filter(e=>isPendingReasoningReviewEvent(e,RUBRIC_ID,RUBRIC_VERSION)));setCompleted(loaded.events.filter(e=>e.mode==="teach_back"&&e.status==="scored"&&!!e.humanReview).slice(-5).reverse());setStorageIssue(loaded.corrupt||loaded.rejected>0||loaded.duplicateIds.length>0);}catch{setStorageIssue(true);}};
  const record=()=>{try{
   if(!canRecord)throw new Error(en?"Complete all four Socratic stages first.":"ابتدا هر چهار مرحله مربی سقراطی را کامل کن.");
   if(rubricReference.trim().length<6)throw new Error(en?"Enter the reference to a real, independently reviewed rubric record.":"ارجاع به رکورد واقعیِ بازبینی مستقل روبریک را وارد کن.");
@@ -73,6 +75,7 @@ export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
      <button type="button" onClick={submitReview} disabled={storageIssue||!reviewerReference.trim()||criteria.some(c=>!Number.isInteger(ratings[c.id])||ratings[c.id]<0||ratings[c.id]>4)}>{en?"Submit human review":"ثبت بازبینی انسانی"}</button>
     </>}
    </>}
+   {completed.length>0&&<div className="reasoning-completed-list"><h4>{en?"Recently reviewed artifacts":"مستندهای تازه ارزیابی‌شده"}</h4>{completed.map(event=><article key={event.id}><b>{event.dimension} · {event.id}</b><span>{en?"Reviewer: ":"بازبین: "}{event.humanReview!.reviewerReference} · {Math.round((event.score??0)*100)}%</span><small>{new Date(event.humanReview!.reviewedAt).toLocaleString(en?"en-US":"fa-IR")}</small><ul>{event.humanReview!.ratings.map(rating=>{const criterion=criteria.find(c=>c.id===rating.criterionId);return <li key={rating.criterionId}>{en?criterion?.labelEn:criterion?.labelFa}: {rating.score}/{rating.maxScore}</li>;})}</ul></article>)}</div>}
   </div>
   {message&&<p className="reasoning-review-message" role="status">{message}</p>}
   <p className="reasoning-review-boundary">{en?"A score summarizes one review against this pilot rubric. It is not an objective grade, consensus score, expert credential, or proof of mastery. Multiple independent reviewers and agreement analysis are not implemented.":"امتیاز فقط خلاصه یک بازبینی بر اساس روبریک آزمایشی است؛ نه نمره عینی، اجماع چند ارزیاب، گواهی صلاحیت متخصص یا اثبات تسلط. چندارزیابی مستقل و تحلیل توافق هنوز پیاده‌سازی نشده‌اند."}</p>
