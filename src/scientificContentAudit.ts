@@ -1,4 +1,4 @@
-import { authoredLessonContent, authoredLessonInventory } from "./lessons/authoredLessonInventory";
+import { authoredLessonContent, authoredLessonInventory, buildLessonProvenanceCoverage } from "./lessons/authoredLessonInventory";
 
 export type AuditCandidateKind = "section" | "objective" | "question" | "explanation" | "misconception" | "case" | "other";
 export type AuditDimension = "factual_accuracy" | "source_support" | "scope_qualification" | "mechanistic_accuracy" | "quantitative_precision" | "bilingual_equivalence" | "pedagogical_simplification";
@@ -259,6 +259,11 @@ export interface ScientificAuditLessonExport {
   candidateCount: number;
   candidates: ScientificAuditCandidate[];
   possibleBilingualGaps: ScientificAuditLanguageGap[];
+  provenanceCoverage: {
+    claimCount: number; linkedClaimCount: number; pendingClaimCount: number; supportedClaimCount: number;
+    staleClaimCount: number; revisionMismatchCount: number;
+    revisionMismatches: { claimId: string; previousRevision: string; claimFa: string; claimEn: string; domain: string; assessment: string }[];
+  };
   reviewEvents: {
     reviewId: string; candidateId: string; lessonId: string; lessonRevision: string;
     status: string; reviewer: string; reviewedAt: string; rationale: string;
@@ -271,6 +276,7 @@ export function buildScientificAuditLessonExport(
   candidates: readonly ScientificAuditCandidate[] = extractScientificAuditCandidates(),
   reviews: readonly ScientificAuditLessonExport["reviewEvents"][number][] = [],
   generatedAt = new Date().toISOString(),
+  provenanceClaims: readonly { claimId?: string; lessonId: string; lessonRevision?: string; claimFa?: string; claimEn?: string; domain?: string; assessment: string; links: readonly unknown[] }[] = [],
 ): ScientificAuditLessonExport {
   const lesson = authoredLessonInventory.find((item) => item.lessonId === lessonId);
   if (!lesson) throw new Error("The requested authored lesson does not exist in the current inventory.");
@@ -281,6 +287,7 @@ export function buildScientificAuditLessonExport(
   const lessonReviews = reviews.filter((review) => review.lessonId === lessonId
     && review.lessonRevision === lesson.contentRevision && candidateIds.has(review.candidateId));
   const content = authoredLessonContent.find((item) => item.lessonId === lessonId)?.content;
+  const provenanceCoverage = buildLessonProvenanceCoverage(provenanceClaims).find((item) => item.lessonId === lessonId);
   return {
     schemaVersion: 1,
     generatedAt,
@@ -288,6 +295,15 @@ export function buildScientificAuditLessonExport(
     candidateCount: currentCandidates.length,
     candidates: currentCandidates,
     possibleBilingualGaps: extractScientificAuditLanguageGaps(content, lessonId, lesson.contentRevision),
+    provenanceCoverage: {
+      claimCount: provenanceCoverage?.claimCount ?? 0,
+      linkedClaimCount: provenanceCoverage?.linkedClaimCount ?? 0,
+      pendingClaimCount: provenanceCoverage?.pendingClaimCount ?? 0,
+      supportedClaimCount: provenanceCoverage?.supportedClaimCount ?? 0,
+      staleClaimCount: provenanceCoverage?.staleClaimCount ?? 0,
+      revisionMismatchCount: provenanceCoverage?.revisionMismatchCount ?? 0,
+      revisionMismatches: provenanceCoverage?.revisionMismatches ?? [],
+    },
     reviewEvents: lessonReviews,
     limitations: [
       "Automated extraction and lexical flags are triage aids, not scientific validation.",
