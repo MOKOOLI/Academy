@@ -86,6 +86,44 @@ export function appendScientificAuditReview(
   return next;
 }
 
+export type ScientificAuditReviewConsensusOutcome = "single_reviewer" | "unanimous" | "divergent";
+export interface ScientificAuditReviewConsensus {
+  candidateId: string;
+  distinctReviewers: number;
+  latestReviewCount: number;
+  outcome: ScientificAuditReviewConsensusOutcome;
+  statusCounts: Record<ScientificAuditReviewStatus, number>;
+}
+/** Descriptive agreement from latest self-declared reviewer records; not a reliability statistic. */
+export function buildScientificAuditReviewConsensus(
+  events: readonly ScientificAuditReviewEvent[],
+): ScientificAuditReviewConsensus[] {
+  if (!isValidScientificAuditReviewBatch([...events])) throw new Error("The scientific audit review ledger is invalid.");
+  const grouped = new Map<string, Map<string, ScientificAuditReviewEvent>>();
+  for (const event of events) {
+    const reviewerKey = event.reviewer.trim().toLocaleLowerCase("en-US");
+    const reviewers = grouped.get(event.candidateId) ?? new Map<string, ScientificAuditReviewEvent>();
+    const previous = reviewers.get(reviewerKey);
+    if (!previous || Date.parse(event.reviewedAt) >= Date.parse(previous.reviewedAt)) reviewers.set(reviewerKey, event);
+    grouped.set(event.candidateId, reviewers);
+  }
+  return [...grouped.entries()].map(([candidateId, reviewers]) => {
+    const latest = [...reviewers.values()];
+    const statusCounts: Record<ScientificAuditReviewStatus, number> = {
+      reviewed: 0, needs_revision: 0, not_a_claim: 0,
+    };
+    latest.forEach((review) => { statusCounts[review.status] += 1; });
+    const distinctStatuses = Object.values(statusCounts).filter((count) => count > 0).length;
+    return {
+      candidateId,
+      distinctReviewers: reviewers.size,
+      latestReviewCount: latest.length,
+      outcome: reviewers.size < 2 ? "single_reviewer" : distinctStatuses === 1 ? "unanimous" : "divergent",
+      statusCounts,
+    };
+  }).sort((a, b) => a.candidateId.localeCompare(b.candidateId));
+}
+
 export function loadScientificAuditReviews(storage: AuditReviewStorage): ScientificAuditReviewEvent[] | null {
   try {
     const raw = storage.getItem(SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY);
