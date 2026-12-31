@@ -136,3 +136,23 @@ Do not claim efficacy from app engagement, lesson completion, satisfaction, or i
 ## 10. Explicit unresolved work
 
 This specification does not implement event sourcing, calibrated mastery thresholds, validated free-response grading, blinded human rating, or a prospective pilot. Those require separate code, tests, human reviewers, and empirical evidence. Until then, keep the UI language conservative: “practice evidence” and “self-assessment,” not “certified mastery.”
+
+## 11. Current cumulative-assessment evidence pilot
+
+The first learner-flow adapter is intentionally narrow. It maps only nine exact question/lesson-section pairs from the bundled bilingual lesson corpus:
+
+| Question ID | Local lesson section | Evidence elicited |
+|---|---|---|
+| `lehninger-07:anomer` | `lehninger-07#stereochemistry` | carbohydrate stereochemistry recall |
+| `lehninger-07:linkage` | `lehninger-07#linkages` | glycosidic linkage recall |
+| `lehninger-07:cellulose` | `lehninger-07#polymers` | polysaccharide structure recall |
+| `lehninger-07:glycan` | `lehninger-07#glycobiology` | glycan function recall |
+| `lehninger-06:q1` | `lehninger-06#enzyme-0` | catalytic activation-energy concept |
+| `lehninger-06:q2` | `lehninger-06#enzyme-1` | Michaelis–Menten half-maximal velocity |
+| `lehninger-06:q3` | `lehninger-06#enzyme-3` | competitive inhibition pattern |
+| `lehninger-06:q4` | `lehninger-06#enzyme-3` | uncompetitive inhibition pattern |
+| `lehninger-06:q5` | `lehninger-06#enzyme-2` | catalytic efficiency at low substrate |
+
+These are local section locators into the authored lesson pack, not external bibliographic page locators. The lesson packs carry their own reference lists; this mapping does not assert independent expert review of those references or claims. At runtime, the adapter verifies the exact authored question payload and computes content-derived lesson/item fingerprints. All other cumulative questions remain unmapped and are excluded from evidence aggregation until a reviewer verifies their exact passage and revision.
+
+The current learner-facing dashboard reports only the retrieval dimension for this pilot. It does not imply that the other six dimensions have been assessed by these multiple-choice items.
