@@ -114,11 +114,12 @@ export function buildScientificAuditReviewConsensus(
     };
     latest.forEach((review) => { statusCounts[review.status] += 1; });
     const distinctStatuses = Object.values(statusCounts).filter((count) => count > 0).length;
+    const outcome: ScientificAuditReviewConsensusOutcome = reviewers.size < 2 ? "single_reviewer" : distinctStatuses === 1 ? "unanimous" : "divergent";
     return {
       candidateId,
       distinctReviewers: reviewers.size,
       latestReviewCount: latest.length,
-      outcome: reviewers.size < 2 ? "single_reviewer" : distinctStatuses === 1 ? "unanimous" : "divergent",
+      outcome,
       statusCounts,
     };
   }).sort((a, b) => a.candidateId.localeCompare(b.candidateId));
