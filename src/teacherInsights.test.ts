@@ -60,6 +60,16 @@ describe("local teacher learning insights", () => {
     expect(result.priorities[0].chapterId).toBe("c1");
   });
 
+  it("returns an empty summary when browser storage access is denied", () => {
+    const denied = {
+      get length(): number { throw new Error("storage blocked"); },
+      key: () => null,
+      getItem: () => null,
+    };
+    expect(buildTeacherLearningInsights(denied).chapterCount).toBe(0);
+    expect(buildTeacherLearningInsights(denied).averageLatestScore).toBeNull();
+  });
+
   it("returns a truthful empty state when no validated self-assessments exist", () => {
     const result = buildTeacherLearningInsights(new MemoryStore());
     expect(result).toEqual({
