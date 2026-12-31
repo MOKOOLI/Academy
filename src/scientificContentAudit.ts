@@ -3,7 +3,7 @@ import { authoredLessonContent, authoredLessonInventory } from "./lessons/author
 export type AuditCandidateKind = "section" | "objective" | "question" | "explanation" | "misconception" | "case" | "other";
 export type AuditDimension = "factual_accuracy" | "source_support" | "scope_qualification" | "mechanistic_accuracy" | "quantitative_precision" | "bilingual_equivalence" | "pedagogical_simplification";
 export type AuditStatus = "pending" | "reviewed" | "needs_revision" | "not_a_claim";
-export type AuditTriageFlag = "quantitative" | "causal_language" | "absolute_scope" | "mechanistic_language";
+export type AuditTriageFlag = "quantitative" | "causal_language" | "absolute_scope" | "mechanistic_language" | "compound_passage";
 export interface ScientificAuditCandidate {
   candidateId: string;
   lessonId: string;
@@ -67,6 +67,9 @@ export function identifyAuditTriageFlags(textFa: string, textEn: string): AuditT
     || /\b(all|always|never|only|completely|certainly|necessarily|without exception)\b/.test(en)) flags.push("absolute_scope");
   if (/(مکانیسم|سازوکار|مسیر|زنجیره|کمپلکس|انتقال الکترون|فسفریلاسیون)/.test(fa)
     || /\b(mechanism|pathway|chain|complex|electron transport|phosphorylation)\b/.test(en)) flags.push("mechanistic_language");
+  const faSentences = textFa.split(/[.!?؟۔]+/).filter((part) => part.trim().length > 0).length;
+  const enSentences = textEn.split(/[.!?]+/).filter((part) => part.trim().length > 0).length;
+  if (faSentences >= 3 || enSentences >= 3 || textFa.length + textEn.length > 900) flags.push("compound_passage");
   return flags;
 }
 const stableId = (value: string): string => {
@@ -261,5 +264,5 @@ export function validateScientificAuditCandidate(value: unknown): value is Scien
     && ["section", "objective", "question", "explanation", "misconception", "case", "other"].includes(String(row.kind))
     && row.status === "pending" && Array.isArray(candidateDimensions) && candidateDimensions.length === dimensions.length
     && dimensions.every((dimension) => candidateDimensions.includes(dimension))
-    && Array.isArray(row.triageFlags) && row.triageFlags.every((flag) => ["quantitative", "causal_language", "absolute_scope", "mechanistic_language"].includes(String(flag)));
+    && Array.isArray(row.triageFlags) && row.triageFlags.every((flag) => ["quantitative", "causal_language", "absolute_scope", "mechanistic_language", "compound_passage"].includes(String(flag)));
 }
