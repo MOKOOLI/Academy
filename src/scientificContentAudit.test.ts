@@ -88,13 +88,22 @@ describe("per-lesson scientific audit export", () => {
       reviewedAt: "2026-12-30T13:00:00.000Z", rationale: "Historical review.",
       reviewedDimensions: ["factual_accuracy"] as const, linkedClaimId: null,
     }];
-    const report = buildScientificAuditLessonExport(candidate.lessonId, candidates, reviews, "2026-12-31T14:00:00.000Z");
+    const provenanceClaims = [{
+      claimId: "claim-current", lessonId: candidate.lessonId, lessonRevision: candidate.lessonRevision,
+      claimFa: "ادعای در انتظار بررسی برای درس جاری.", claimEn: "Pending claim for the current lesson revision.",
+      domain: "biochemistry", assessment: "pending", links: [],
+    }, {
+      claimId: "claim-stale", lessonId: candidate.lessonId, lessonRevision: "old-revision",
+      claimFa: "ادعای قدیمی.", claimEn: "Historical claim.", domain: "biochemistry", assessment: "supported", links: ["source:old"],
+    }];
+    const report = buildScientificAuditLessonExport(candidate.lessonId, candidates, reviews, "2026-12-31T14:00:00.000Z", provenanceClaims);
     expect(report.schemaVersion).toBe(1);
     expect(report.lesson.revision).toBe(candidate.lessonRevision);
     expect(report.candidates.every((row) => row.lessonRevision === report.lesson.revision)).toBe(true);
     expect(report.reviewEvents.map((row) => row.reviewId)).toEqual(["export-review"]);
     expect(report.candidateCount).toBe(report.candidates.length);
     expect(report.lesson.bibliographyEntries).toEqual(authoredLessonInventory.find((lesson) => lesson.lessonId === candidate.lessonId)?.bibliographyEntries);
+    expect(report.provenanceCoverage).toMatchObject({ claimCount: 2, pendingClaimCount: 1, supportedClaimCount: 0, staleClaimCount: 1, revisionMismatchCount: 1 });
     expect(report.limitations.some((item) => item.includes("not scientific validation"))).toBe(true);
   });
 
