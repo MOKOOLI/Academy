@@ -84,6 +84,7 @@ export function buildTeacherLearningInsights(
     const priority = (latest.status === "repair" ? 300 : latest.status === "developing" ? 200 : 0)
       + (latest.misconceptions.includes("confidence-overreach") ? 50 : 0)
       + (weak ? 20 - latest.scores[weak.key] : 0);
+    const trend: ChapterLearningInsight["trend"] = masteryTrend(history);
     return {
       chapterId,
       title: titles[chapterId] || chapterId,
