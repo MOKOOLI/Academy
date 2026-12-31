@@ -202,3 +202,6 @@ The human-review path now supports a single atomic state transition in the local
 5. Re-review, review of a missing event, mismatched provenance, and writes to corrupt/rejected storage fail closed. No second scored event is appended and no partial update is written.
 
 The store still contains metadata and criterion-score provenance only; it does not contain the learner's response text. This is a persistence/API foundation, not yet a learner-facing assessor queue, reviewer identity system, blinded multi-rater workflow, adjudication process, or validated rubric library. The lightweight rating fingerprint is an audit aid, not a cryptographic signature or tamper-proof proof of reviewer identity. Independent scientific and psychometric review remains necessary.
+
+
+The storage boundary additionally requires explicit `human-review:` and `rubric-rating:` provenance markers on the scored event and rejects a review timestamp earlier than the original attempt. These markers are integrity checks within the local application, not authentication or cryptographic proof of reviewer identity.
