@@ -72,7 +72,7 @@ export function buildTeacherLearningInsights(
 
   const priorities: ChapterLearningInsight[] = [...histories.entries()].map(([chapterId, history]) => {
     const latest = history[history.length - 1];
-    const trend: ReturnType<typeof masteryTrend> = masteryTrend(history);
+    const trend: ChapterLearningInsight["trend"] = masteryTrend(history);
     const weak = masteryDimensions
       .filter((dimension) => latest.scores[dimension.key] <= 2)
       .sort((a, b) => latest.scores[a.key] - latest.scores[b.key])[0];
@@ -84,7 +84,6 @@ export function buildTeacherLearningInsights(
     const priority = (latest.status === "repair" ? 300 : latest.status === "developing" ? 200 : 0)
       + (latest.misconceptions.includes("confidence-overreach") ? 50 : 0)
       + (weak ? 20 - latest.scores[weak.key] : 0);
-    const trend: ChapterLearningInsight["trend"] = masteryTrend(history);
     return {
       chapterId,
       title: titles[chapterId] || chapterId,
