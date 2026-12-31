@@ -25,6 +25,9 @@ const enzymeRetrievalLesson:MetabolicLesson={
 };
 export type InterleavedItem={id:string;chapterId:string;chapterTitleFa:string;chapterTitleEn:string;question:MetabolicQuestion;sourceIndex:number};
 const packs:MetabolicLesson[]=[...foundationalLessons,...proteinLessons,enzymeRetrievalLesson,...metabolicLessons,...macromoleculeLessons,...integratedMetabolismLessons,...advancedMetabolismLessons,...synthesisAndIntegrationLessons,...molecularInformationLessons,biochemicalSignalingLesson];
+
+/** Shared, bundled bilingual lesson corpus used by cumulative review and the offline teacher. */
+export const cumulativeLessonPacks: readonly MetabolicLesson[] = packs;
 export type AdaptiveSetOptions={seed?:number;perChapter?:number;focusChapterIds?:string[];extraFocusedQuestions?:number};
 export function buildAdaptiveInterleavedSet({seed=0,perChapter=2,focusChapterIds=[],extraFocusedQuestions=1}:AdaptiveSetOptions={}):InterleavedItem[]{
  if(!Number.isInteger(seed)||seed<0||!Number.isInteger(perChapter)||perChapter<1||perChapter>4||!Number.isInteger(extraFocusedQuestions)||extraFocusedQuestions<0||extraFocusedQuestions>2)throw new Error("Invalid adaptive-set parameters.");
