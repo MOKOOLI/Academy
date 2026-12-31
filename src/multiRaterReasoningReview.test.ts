@@ -105,7 +105,8 @@ describe("independent multi-rater reasoning reviews", () => {
         reviewerReference: "assessor-a", reviewedAt: "2026-12-31T11:00:00.000Z",
         rubricId: rubric.id, rubricVersion: rubric.version, rubricReviewReference: rubric.reviewReference!,
         ratings: [{ criterionId: "mechanism", score: 3, maxScore: 4, weight: 2 }, { criterionId: "evidence", score: 1, maxScore: 2, weight: 1 }]
-      }
+      },
+      sourceIds: [...event.sourceIds, "human-review:assessor-a", "human-reviewed-at:2026-12-31T11:00:00.000Z", "rubric-rating:fnv1a-test"]
     };
     expect(() => createIndependentReasoningReview(first, rubric, review(" Assessor-A ", 4, 2), "r2")).toThrow(/original reviewer/);
   });
