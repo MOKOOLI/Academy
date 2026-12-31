@@ -41,3 +41,24 @@
 - No new network request or cloud processor is introduced. The existing local Ollama boundary remains explicit and opt-in.
 
 - Follow-up retrieval improvement: query matching now indexes both Persian and English variants of each bundled passage, so mixed-language scientific terms can match across locales while the displayed/sent passage remains in the selected interface language. This remains deterministic and fully local.
+
+## Local learning-insights follow-up
+- The Socratic tutor now summarizes validated chapter self-assessment histories into a local learning overview: tracked chapters, attempt count, mean of each chapter's latest self-rating, and counts of chapters marked repair/developing.
+- Up to three highest-priority chapters are shown with their latest learner-reported status, score, attempt count, weakest self-rated dimension, and chronological trend.
+- Corrupt, invalid, cross-chapter, unrelated, or inaccessible storage entries are ignored. The overview is computed from existing local history and does not create a new record or network request.
+- Every panel labels these as learner self-ratings; it must not be interpreted as objective grading, scientific correctness, or expert review.
+
+- The learning overview also reads the existing cumulative authored-quiz history as a separate evidence stream. It reports attempted questions, correct answers, per-chapter accuracy, weak-chapter flags, and a cautious trend separately from learner self-ratings. Multiple-choice correctness is objective relative to the authored answer key, but it measures only sampled items and is not proof of broad or durable mastery.
+
+
+## Question-level formative diagnostics (follow-up)
+- New cumulative retrieval attempts retain one minimal outcome per authored question: stable question ID, chapter ID, and whether the selected answer matched the authored key. They do not retain the selected option, typed response, or free-text explanation.
+- Existing saved attempts without question-level outcomes remain valid and readable; they simply do not contribute to per-question recurrence analytics.
+- The local teacher aggregates repeated misses and displays the corresponding bundled bilingual prompt and authored feedback in the selected UI language. This is deterministic retrieval from the bundled lesson bank, not generated scientific advice.
+- Question recurrence is a formative signal. A multiple-choice item samples a narrow fact or relationship and cannot establish mechanism-level mastery by itself.
+- Question-level outcome records remain inside the existing cumulative-assessment local-storage key and its existing validated backup/deletion flow.
+
+- The next cumulative retrieval set reserves a slot for the highest-priority recurring missed authored question in each eligible chapter. Question focus is recency-weighted over the last five saved attempts; a later correct retrieval cools the priority. Chapter-level focus remains separate. Legacy attempts without question outcomes continue to contribute only chapter-level signals.
+- Selecting “Explore this gap with the Socratic tutor” transfers the authored prompt and chapter to the four-stage local-first tutor, clears stale answers/feedback, and makes no network request. The learner must still explicitly choose whether to use their local Ollama model.
+
+- Recurring question-level misses now receive a recency-weighted priority, and the next cumulative retrieval set reserves a question slot for the highest-priority missed authored item in each affected chapter. A correct later retrieval cools down that question's priority. The selected set remains bounded and duplicate-free.

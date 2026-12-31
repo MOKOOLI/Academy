@@ -54,4 +54,5 @@ export function appendMasteryAttempt(store:{getItem(key:string):string|null;setI
  try{const parsed=JSON.parse(store.getItem(key)||"[]");if(Array.isArray(parsed))history=parsed.filter(x=>isMasteryAttempt(x,attempt.chapterId));}catch{}
  history.push(attempt);history=history.slice(-20);store.setItem(key,JSON.stringify(history));return history;
 }
-export function masteryTrend(history:MasteryAttempt[]){if(history.length<2)return "insufficient-data";const delta=history[history.length-1].score-history[history.length-2].score;return delta>=5?"improving":delta<=-5?"declining":"stable";}
+export type MasteryTrend = "insufficient-data" | "improving" | "declining" | "stable";
+export function masteryTrend(history:MasteryAttempt[]):MasteryTrend{if(history.length<2)return "insufficient-data";const delta=history[history.length-1].score-history[history.length-2].score;return delta>=5?"improving":delta<=-5?"declining":"stable";}

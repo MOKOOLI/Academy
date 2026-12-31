@@ -172,6 +172,8 @@ test("Socratic tutor records bilingual chapter self-assessment locally after all
   await page.getByLabel("اطمینان به خودارزیابی").selectOption("4");
   await page.getByRole("button", { name: "ذخیره خودارزیابی فصل" }).click();
   await expect(page.getByRole("status").filter({ hasText: "نتیجه خودارزیابی تو" })).toBeVisible();
+  await expect(page.getByText("نمای کلی پیشرفت یادگیری")).toBeVisible();
+  await expect(page.getByText(/در حال شکل‌گیری · 80% · 1 تلاش/)).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("bioacademy.mastery.v1:lehninger-01") || "[]"));
   expect(saved).toHaveLength(1);
   expect(saved[0].scores.transfer).toBe(2);
@@ -215,6 +217,38 @@ test("English Socratic self-assessment is accessible, chapter-scoped, and local-
   await page.getByRole("button", { name: "Save chapter self-assessment" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Your self-reported reflection" })).toBeVisible();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("bioacademy.mastery.v1:lehninger-01") || "[]"))).toHaveLength(1);
+  expect(localCalls).toBe(0);
+});
+
+test("recurring authored question misses open a chapter-scoped Socratic exploration locally", async ({ page }) => {
+  let localCalls = 0;
+  await page.route("http://127.0.0.1:11434/**", async route => { localCalls++; await route.abort(); });
+  await page.addInitScript(() => {
+    localStorage.setItem("bioacademy.cumulative-assessments.v1", JSON.stringify([{
+      id: "e2e-question-gap-1", createdAt: "2026-12-31T00:00:00.000Z", seed: 1,
+      total: 1, correct: 0, percent: 0,
+      byChapter: [{ chapterId: "lehninger-01", chapterTitleFa: "بنیادهای بیوشیمی", chapterTitleEn: "Foundations of Biochemistry", correct: 0, total: 1, percent: 0 }],
+      missedQuestionIds: ["lehninger-01:open-system"],
+      weakChapterIds: ["lehninger-01"],
+      questionOutcomes: [{ questionId: "lehninger-01:open-system", chapterId: "lehninger-01", correct: false }]
+    }, {
+      id: "e2e-question-gap-2", createdAt: "2026-12-31T00:01:00.000Z", seed: 2,
+      total: 1, correct: 0, percent: 0,
+      byChapter: [{ chapterId: "lehninger-01", chapterTitleFa: "بنیادهای بیوشیمی", chapterTitleEn: "Foundations of Biochemistry", correct: 0, total: 1, percent: 0 }],
+      missedQuestionIds: ["lehninger-01:open-system"],
+      weakChapterIds: ["lehninger-01"],
+      questionOutcomes: [{ questionId: "lehninger-01:open-system", chapterId: "lehninger-01", correct: false }]
+    }]));
+  });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /مربی سقراطی/ }).click();
+  await expect(page.getByText("مفاهیم نیازمند بازبینی بر اساس خطاهای تکرارشده")).toBeVisible();
+  await expect(page.getByText("چرا سلول برای حفظ نظم درونی به تبادل با محیط نیاز دارد؟")).toBeVisible();
+  await page.getByRole("button", { name: "کاوش این شکاف با مربی سقراطی" }).click();
+  await expect(page.getByLabel("مفهومی که می‌خواهی بررسی کنی"))
+    .toHaveValue("چرا سلول برای حفظ نظم درونی به تبادل با محیط نیاز دارد؟");
+  await expect(page.getByLabel("اتصال ارزیابی یک فصل (اختیاری)")).toHaveValue("lehninger-01");
   expect(localCalls).toBe(0);
 });
 
