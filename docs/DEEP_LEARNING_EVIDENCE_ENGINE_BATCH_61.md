@@ -342,3 +342,29 @@ The adjudication sidecar is included in local progress backup. Export/import req
 - Automated extraction, lexical flags, and software tests do not establish scientific correctness or citation validity.
 - Reviewer identity and qualifications remain self-declared and unauthenticated.
 - Human review events document the review process; they do not automatically promote scientific claims to supported or lessons to approved.
+
+## Batch 66 — compound-passage triage
+- Added a deterministic warning for paired passages with three or more sentence-like units or unusually long text.
+- Added bilingual labels recommending atomic-claim decomposition before source-level review.
+- The heuristic does not split passages, infer the number of claims, or approve content.
+
+## Batch 67 — provenance-claim linkage
+- Added an optional provenance claim ID to human audit review events.
+- The UI checks exact claim ID, lesson ID, and content revision before recording a link.
+- Backup import requires and cross-validates the provenance ledger for linked review events.
+- Pre-linking review events remain valid as historical unlinked records.
+
+## Batch 68 — descriptive reviewer agreement
+- Summarizes the latest event per distinct, case-normalized self-declared reviewer and candidate.
+- Displays single-reviewer, unanimous latest status, or divergent latest status outcomes.
+- This is descriptive status agreement only; it is not a validated inter-rater reliability statistic.
+
+## Batch 66–68 verification
+- Exact code head 971bdb1ab95b0f538b8384ca0e6303a7a2ffadef passed GitHub Actions run 52963238217 across Node 20, Node 22, and Node 24.
+- Node 22 browser E2E, TypeScript, unit/regression tests, dependency audit, and production build passed.
+- Documentation commits for these batches follow the verified code head; their exact latest-head CI is pending.
+
+### Continuing limitations
+- Reviewer identity and qualifications remain self-declared and unauthenticated.
+- Human agreement summaries do not prove correctness, reliability, or consensus truth.
+- No review event automatically certifies a scientific claim or lesson.
