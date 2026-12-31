@@ -2,7 +2,10 @@ import{useMemo,useState}from"react";
 import{questions,questionsEn}from"../engine";
 import{buildAdaptiveAssessment,gradeAdaptiveAssessment,type AssessmentResponse}from"../adaptiveAssessment";
 import{enzymeKineticsCase,oxidativePhosphorylationCase}from"../content/assessmentCases";
-import{buildSyntheticCaseEvidence}from"../caseAssessmentEvidence";\nimport{bacterialFlagellarTransferCase}from"../content/transferCases";\nimport{buildTransferCaseEvidence}from"../transferCaseEvidence";\nimport{appendLearningEvidenceBatch}from"../learningEvidenceStore";
+import{buildSyntheticCaseEvidence}from"../caseAssessmentEvidence";
+import{bacterialFlagellarTransferCase}from"../content/transferCases";
+import{buildTransferCaseEvidence}from"../transferCaseEvidence";
+import{appendLearningEvidenceBatch}from"../learningEvidenceStore";
 import{useI18n}from"../i18n";
 type TeachingCase={id:string;titleFa:string;titleEn:string;noticeFa:string;noticeEn:string;contextFa:string;contextEn:string;columnsFa:string[];columnsEn:string[];rows:Array<Array<string|number>>};
 function caseQuestions(cases:typeof enzymeKineticsCase.questions,en:boolean,domain:string,caseId:string){return cases.map(q=>({id:caseId+":"+q.id,topic:q.topic,prompt:en?q.promptEn:q.promptFa,choices:en?q.choicesEn:q.choicesFa,answer:q.answer,why:en?q.whyEn:q.whyFa,domain}));}
