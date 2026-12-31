@@ -275,7 +275,7 @@ test("scientific review workbench enforces evidence, reviewer, eight dimensions,
     "طراحی یادگیری", "حقوق محتوا و ارجاع‌دهی",
   ];
   await expect(page.getByRole("button", { name: "تأیید این نسخه بازبینی‌شده" })).toBeDisabled();
-  for (const dimension of dimensions) await page.getByLabel(dimension).selectOption("pass");
+  for (const dimension of dimensions) await page.getByLabel(dimension, { exact: true }).selectOption("pass");
   await page.getByLabel("یادداشت تأیید نهایی").fill("E2E-only sign-off; no production lesson is approved by this test.");
   await page.getByRole("button", { name: "تأیید این نسخه بازبینی‌شده" }).click();
   await expect(page.getByText("تأییدشده برای همین نسخه").first()).toBeVisible();
