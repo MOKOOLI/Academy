@@ -62,6 +62,8 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Current verified release status — 30 Dec 2026](docs/CURRENT_RELEASE_STATUS_2026-12-30.md)
 - [Scientific content review protocol](docs/SCIENTIFIC_CONTENT_REVIEW.md)
 - [Scientific review ledger — 28 Lehninger lessons](docs/SCIENTIFIC_REVIEW_LEDGER.md)
+- [Batch 61 — deep learning evidence engine contract](docs/DEEP_LEARNING_EVIDENCE_ENGINE_BATCH_61.md)
+- [Batch 61 — scientific tutor evaluation and claim provenance](docs/SCIENTIFIC_TUTOR_EVALUATION_BATCH_61.md)
 - [Book catalogue](data/books.json)
 - [Chapter registry](data/book_chapters.json)
 - [1,000-task roadmap](docs/ROADMAP_1000.md)
