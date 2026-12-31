@@ -107,3 +107,35 @@ export function cumulativeAssessmentEvidenceMappings(items: InterleavedItem[]): 
   }
   return mappings;
 }
+
+import type { EvidenceEvent } from "../learningEvidenceEngine";
+
+/** Returns the currently authored mappings, independent of which questions a learner saw. */
+export function currentCumulativeAssessmentEvidenceMappings(): Record<string, AssessmentEvidenceMapping> {
+  const items: InterleavedItem[] = [];
+  for (const [id] of Object.entries(QUESTION_EVIDENCE_SOURCES)) {
+    const separator = id.indexOf(":");
+    const chapterId = id.slice(0, separator);
+    const questionId = id.slice(separator + 1);
+    const pack = packs.find(candidate => candidate.chapterId === chapterId);
+    const question = pack?.questions.find(candidate => candidate.id === questionId);
+    if (!pack || !question) continue;
+    items.push({
+      id, chapterId, chapterTitleFa: pack.titleFa, chapterTitleEn: pack.titleEn,
+      question, sourceIndex: pack.questions.indexOf(question)
+    });
+  }
+  return cumulativeAssessmentEvidenceMappings(items);
+}
+
+/** Excludes evidence from any lesson or item revision that is no longer current. */
+export function filterCurrentCumulativeAssessmentEvidence(events: EvidenceEvent[]): EvidenceEvent[] {
+  const mappings = currentCumulativeAssessmentEvidenceMappings();
+  return events.filter(event => {
+    const mapping = mappings[event.itemId];
+    return !!mapping
+      && event.lessonId === mapping.lessonId
+      && event.lessonRevision === mapping.lessonRevision
+      && event.itemRevision === mapping.itemRevision;
+  });
+}
