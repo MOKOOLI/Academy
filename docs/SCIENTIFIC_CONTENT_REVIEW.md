@@ -95,3 +95,17 @@ sign_off: null
 ```
 
 Never populate reviewer identity, review dates, evidence, or sign-off unless the work was actually completed.
+
+
+## In-app review workbench
+The application now exposes a bilingual Scientific Review workspace for the 28 registered lessons. It operates on the existing local scientific-review state machine and provides:
+- a per-chapter review ledger and status counts;
+- source/evidence attachment before submission;
+- named reviewer assignment and the eight mandatory review dimensions;
+- issue severity, resolution notes, revision requests, and an audit event history;
+- an approval control gated by all dimensions passing, traceable evidence, resolved issues, and a non-empty sign-off note;
+- explicit revision creation after approval, with prior sign-off retained only for the old revision.
+
+The workbench stores records in `bioacademy.scientific-review.v1` in the current browser. These records are intentionally not part of the learning-progress backup; they are included in the local privacy deletion controls. The application does not verify reviewer identity, credentials, or independence. The workflow UI does not itself confer expert status: only a real qualified reviewer can truthfully enter the review and sign-off. Automated tests exercise the state machine using isolated test data and do not approve any production lesson.
+
+**Current editorial state remains unchanged:** no real reviewer sign-off has been entered by this implementation. All lessons without a genuine review record remain draft/not-started.
