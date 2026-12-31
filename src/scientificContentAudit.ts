@@ -3,6 +3,7 @@ import { authoredLessonContent, authoredLessonInventory } from "./lessons/author
 export type AuditCandidateKind = "section" | "objective" | "question" | "explanation" | "misconception" | "case" | "other";
 export type AuditDimension = "factual_accuracy" | "source_support" | "scope_qualification" | "mechanistic_accuracy" | "quantitative_precision" | "bilingual_equivalence" | "pedagogical_simplification";
 export type AuditStatus = "pending" | "reviewed" | "needs_revision" | "not_a_claim";
+export type AuditTriageFlag = "quantitative" | "causal_language" | "absolute_scope" | "mechanistic_language";
 export interface ScientificAuditCandidate {
   candidateId: string;
   lessonId: string;
@@ -13,6 +14,7 @@ export interface ScientificAuditCandidate {
   textEn: string;
   status: "pending";
   dimensions: readonly AuditDimension[];
+  triageFlags: readonly AuditTriageFlag[];
   extractionNote: string;
 }
 export interface ScientificAuditLanguageGap {
@@ -32,6 +34,8 @@ export interface ScientificAuditLessonReport {
   byKind: Record<AuditCandidateKind, number>;
   pendingCount: number;
   possibleBilingualGapCount: number;
+  flaggedCandidateCount: number;
+  flagCounts: Record<AuditTriageFlag, number>;
   notice: string;
 }
 type RecordValue = Record<string, unknown>;
@@ -51,6 +55,20 @@ const kindForPath = (path: string): AuditCandidateKind => {
 const asRecord = (value: unknown): RecordValue | null =>
   value !== null && typeof value === "object" && !Array.isArray(value) ? value as RecordValue : null;
 const isText = (value: unknown): value is string => typeof value === "string" && value.trim().length >= 45;
+/** Lexical triage only: flags language patterns for review and never decides whether a statement is true. */
+export function identifyAuditTriageFlags(textFa: string, textEn: string): AuditTriageFlag[] {
+  const fa = textFa.toLocaleLowerCase();
+  const en = textEn.toLocaleLowerCase();
+  const flags: AuditTriageFlag[] = [];
+  if (/(\\d+(?:[.,]\\d+)?\\s*(?:%|درصد|mmol|mol|µm|um|nm|°c|kcal|kj|mg|µg|ug|ph|pka)|δg|δg°|km|vmax)/i.test(textFa + " " + textEn)) flags.push("quantitative");
+  if (/(باعث|سبب|منجر|در نتیجه|بنابراین|مهار می‌کند|فعال می‌کند|منجر به)/.test(fa)
+    || /\\b(cause|causes|caused|lead to|leads to|result in|results in|therefore|because|inhibits?|activates?)\\b/.test(en)) flags.push("causal_language");
+  if (/(همه|همیشه|هرگز|تنها|فقط|کاملاً|قطعاً|الزاماً|بدون استثنا)/.test(fa)
+    || /\\b(all|always|never|only|completely|certainly|necessarily|without exception)\\b/.test(en)) flags.push("absolute_scope");
+  if (/(مکانیسم|سازوکار|مسیر|زنجیره|کمپلکس|انتقال الکترون|فسفریلاسیون)/.test(fa)
+    || /\\b(mechanism|pathway|chain|complex|electron transport|phosphorylation)\\b/.test(en)) flags.push("mechanistic_language");
+  return flags;
+}
 const stableId = (value: string): string => {
   let hash = 0x811c9dc5;
   for (let i = 0; i < value.length; i += 1) hash = Math.imul(hash ^ value.charCodeAt(i), 0x01000193);
@@ -148,7 +166,7 @@ export function extractScientificAuditCandidates(): ScientificAuditCandidate[] {
             const textFa = fa.trim();
             const textEn = en.trim();
             const identity = [lesson.lessonId, lesson.contentRevision, sourcePath, textFa, textEn].join("|");
-            output.push({ candidateId: stableId(identity), lessonId: lesson.lessonId, lessonRevision: lesson.contentRevision, sourcePath, kind: kindForPath(sourcePath), textFa, textEn, status: "pending", dimensions, extractionNote: "Paired bilingual array item extracted for human triage; not yet classified as an independently testable scientific claim." });
+            output.push({ candidateId: stableId(identity), lessonId: lesson.lessonId, lessonRevision: lesson.contentRevision, sourcePath, kind: kindForPath(sourcePath), textFa, textEn, status: "pending", dimensions, triageFlags: identifyAuditTriageFlags(textFa, textEn), extractionNote: "Paired bilingual array item extracted for human triage; not yet classified as an independently testable scientific claim." });
           }
         }
       }
@@ -211,6 +229,13 @@ export function buildScientificAuditReports(
       byKind,
       pendingCount: rows.length,
       possibleBilingualGapCount: extractScientificAuditLanguageGaps(authoredLessonContent.find((item) => item.lessonId === lesson.lessonId)?.content, lesson.lessonId, lesson.contentRevision).length,
+      flaggedCandidateCount: rows.filter((row) => row.triageFlags.length > 0).length,
+      flagCounts: {
+        quantitative: rows.filter((row) => row.triageFlags.includes("quantitative")).length,
+        causal_language: rows.filter((row) => row.triageFlags.includes("causal_language")).length,
+        absolute_scope: rows.filter((row) => row.triageFlags.includes("absolute_scope")).length,
+        mechanistic_language: rows.filter((row) => row.triageFlags.includes("mechanistic_language")).length,
+      },
       notice: "Automated extraction only. No scientific correctness, citation support, or bilingual equivalence has been established.",
     };
   });
@@ -228,5 +253,6 @@ export function validateScientificAuditCandidate(value: unknown): value is Scien
     && typeof row.textEn === "string" && row.textEn.trim().length >= 45
     && ["section", "objective", "question", "explanation", "misconception", "case", "other"].includes(String(row.kind))
     && row.status === "pending" && Array.isArray(candidateDimensions) && candidateDimensions.length === dimensions.length
-    && dimensions.every((dimension) => candidateDimensions.includes(dimension));
+    && dimensions.every((dimension) => candidateDimensions.includes(dimension))
+    && Array.isArray(row.triageFlags) && row.triageFlags.every((flag) => ["quantitative", "causal_language", "absolute_scope", "mechanistic_language"].includes(String(flag)));
 }
