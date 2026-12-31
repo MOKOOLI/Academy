@@ -194,7 +194,7 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
     && (c.reviewedBy === null ? c.reviewedAt === null && c.reviewNote === null : nonEmpty(c.reviewedBy) && dateOk(c.reviewedAt) && nonEmpty(c.reviewNote))
     && (c.assessment !== "supported" || (c.links.some((l) => (l.relation === "direct" || l.relation === "indirect")
       && sources.some((s) => s.sourceId === l.sourceId && s.version === l.sourceVersion && s.sourceState === "verified"))
-      && !contradictions.some((item) => item.claimId === c.claimId && (item.state === "open" || item.state === "acknowledged)))))) return false;
+      && !contradictions.some((item) => item.claimId === c.claimId && (item.state === "open" || item.state === "acknowledged"))))) return false;
   if (new Set(claims.map((c) => c.claimId)).size !== claims.length) return false;
   if (!contradictions.every((c) => c && nonEmpty(c.contradictionId) && claims.some((claim) => claim.claimId === c.claimId)
     && nonEmpty(c.description) && nonEmpty(c.openedBy) && dateOk(c.openedAt) && Array.isArray(c.sourceRefs) && c.sourceRefs.length >= 2
