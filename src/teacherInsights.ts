@@ -59,6 +59,8 @@ export function buildTeacherLearningInsights(
   titles: Record<string, string> = {},
   language: "fa" | "en" = "fa",
 ): TeacherLearningInsights {
+  const bundledTitles = new Map(cumulativeLessonPacks.map(lesson => [lesson.chapterId, language === "fa" ? lesson.titleFa : lesson.titleEn] as const));
+  const titleFor = (chapterId: string, fallback = "") => titles[chapterId] || bundledTitles.get(chapterId) || fallback || chapterId;
   const histories = new Map<string, MasteryAttempt[]>();
   let storageLength: number;
   try {
@@ -105,7 +107,7 @@ export function buildTeacherLearningInsights(
       + (weak ? 20 - latest.scores[weak.key] : 0);
     return {
       chapterId,
-      title: titles[chapterId] || chapterId,
+      title: titleFor(chapterId),
       attempts: history.length,
       latest,
       trend,
@@ -126,7 +128,7 @@ export function buildTeacherLearningInsights(
       correct: chapter.correct,
       total: chapter.total,
       weak: attempt.weakChapterIds.includes(chapter.chapterId),
-      title: titles[chapter.chapterId] || chapter.chapterTitleFa || chapter.chapterTitleEn || chapter.chapterId,
+      title: titleFor(chapter.chapterId, chapter.chapterTitleFa || chapter.chapterTitleEn),
     });
     quizByChapter.set(chapter.chapterId, entries);
   }
@@ -152,7 +154,7 @@ export function buildTeacherLearningInsights(
     lesson.chapterId + ":" + question.id,
     {
       chapterId: lesson.chapterId,
-      chapterTitle: titles[lesson.chapterId] || (language === "fa" ? lesson.titleFa : lesson.titleEn),
+      chapterTitle: titleFor(lesson.chapterId, language === "fa" ? lesson.titleFa : lesson.titleEn),
       prompt: language === "fa" ? question.promptFa : question.promptEn,
       feedback: language === "fa" ? question.feedbackFa : question.feedbackEn,
     },
