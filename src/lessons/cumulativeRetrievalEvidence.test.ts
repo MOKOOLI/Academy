@@ -11,9 +11,11 @@ import {
 } from "./cumulativeRetrieval";
 
 describe("cumulative assessment evidence provenance", () => {
-  it("maps only the four explicitly reviewed carbohydrate questions to exact lesson sections", () => {
-    const items = buildAdaptiveInterleavedSet({ seed: 0, perChapter: 4 })
-      .filter(item => item.chapterId === "lehninger-07");
+  it("maps only explicitly reviewed carbohydrate and enzyme questions to exact lesson sections", () => {
+    const items = [
+      ...buildAdaptiveInterleavedSet({ seed: 0, perChapter: 4 }),
+      ...buildAdaptiveInterleavedSet({ seed: 1, perChapter: 4 })
+    ].filter(item => ["lehninger-07","lehninger-06"].includes(item.chapterId));
     const mappings = cumulativeAssessmentEvidenceMappings(items);
     expect(Object.keys(mappings).sort()).toEqual([
       "lehninger-07:anomer",
