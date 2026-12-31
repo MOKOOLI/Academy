@@ -191,6 +191,7 @@ export function extractScientificAuditCandidates(): ScientificAuditCandidate[] {
             textEn,
             status: "pending",
             dimensions,
+            triageFlags: identifyAuditTriageFlags(textFa, textEn),
             extractionNote: "Paired Persian/English instructional text extracted for human triage; not yet classified as an independently testable scientific claim.",
           });
         }
