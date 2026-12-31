@@ -60,13 +60,13 @@ export function identifyAuditTriageFlags(textFa: string, textEn: string): AuditT
   const fa = textFa.toLocaleLowerCase();
   const en = textEn.toLocaleLowerCase();
   const flags: AuditTriageFlag[] = [];
-  if (/(\\d+(?:[.,]\\d+)?\\s*(?:%|درصد|mmol|mol|µm|um|nm|°c|kcal|kj|mg|µg|ug|ph|pka)|δg|δg°|km|vmax)/i.test(textFa + " " + textEn)) flags.push("quantitative");
+  if (/(\d+(?:[.,]\d+)?\\s*(?:%|درصد|mmol|mol|µm|um|nm|°c|kcal|kj|mg|µg|ug|ph|pka)|δg|δg°|km|vmax)/i.test(textFa + " " + textEn)) flags.push("quantitative");
   if (/(باعث|سبب|منجر|در نتیجه|بنابراین|مهار می‌کند|فعال می‌کند|منجر به)/.test(fa)
-    || /\\b(cause|causes|caused|lead to|leads to|result in|results in|therefore|because|inhibits?|activates?)\\b/.test(en)) flags.push("causal_language");
+    || /\b(cause|causes|caused|lead to|leads to|result in|results in|therefore|because|inhibits?|activates?)\b/.test(en)) flags.push("causal_language");
   if (/(همه|همیشه|هرگز|تنها|فقط|کاملاً|قطعاً|الزاماً|بدون استثنا)/.test(fa)
-    || /\\b(all|always|never|only|completely|certainly|necessarily|without exception)\\b/.test(en)) flags.push("absolute_scope");
+    || /\b(all|always|never|only|completely|certainly|necessarily|without exception)\b/.test(en)) flags.push("absolute_scope");
   if (/(مکانیسم|سازوکار|مسیر|زنجیره|کمپلکس|انتقال الکترون|فسفریلاسیون)/.test(fa)
-    || /\\b(mechanism|pathway|chain|complex|electron transport|phosphorylation)\\b/.test(en)) flags.push("mechanistic_language");
+    || /\b(mechanism|pathway|chain|complex|electron transport|phosphorylation)\b/.test(en)) flags.push("mechanistic_language");
   return flags;
 }
 const stableId = (value: string): string => {
