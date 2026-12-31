@@ -33,6 +33,7 @@ const reviewStatuses: { id: ScientificAuditReviewStatus; fa: string; en: string 
   { id: "not_a_claim", fa: "ادعای علمی مستقل نیست", en: "Not an independent claim" },
 ];
 const makeReviewId = () => "audit-review-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+const reviewStatusLabel = (status: ScientificAuditReviewStatus, en: boolean) => reviewStatuses.find((item) => item.id === status)?.[en ? "en" : "fa"] ?? status;
 
 export function ScientificContentAuditPanel() {
   const { locale } = useI18n();
@@ -176,7 +177,7 @@ export function ScientificContentAuditPanel() {
       {message && <p role="status" className="scientific-review-message">{message}</p>}
       <div className="scientific-review-issues">
         {[...reviews].slice(-10).reverse().map((review) => <article className="scientific-review-issue" key={review.reviewId}>
-          <b>{review.status} · {review.lessonId} · {review.reviewer}</b>
+          <b>{reviewStatusLabel(review.status, en)} · {review.lessonId} · {review.reviewer}</b>
           <p>{review.rationale}</p>
           {review.linkedClaimId && <small>{en ? "Linked provenance claim" : "ادعای پیوندشده"}: {review.linkedClaimId}</small>}
           <small>{review.reviewedAt} · {review.reviewedDimensions.length}/7 {en ? "dimensions" : "بُعد بررسی‌شده"}</small>
