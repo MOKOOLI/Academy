@@ -227,3 +227,6 @@ The assessor queue predicate now additionally requires the exact rubric ID/versi
 
 
 Human review is now retained as a structured, validated sub-record on the scored evidence event: reviewer reference, separate review timestamp, rubric ID/version/review reference, and every criterion's score, maximum score, weight, and optional feedback reference. The evidence event also retains the normalized aggregate score for dimension summaries. Loading validates the criterion records and their matching provenance markers; malformed or mismatched review records are rejected. The rating fingerprint remains an audit aid, not a cryptographic signature.
+
+
+A scored `teach_back` event is now invalid unless it carries a complete human-review sub-record whose reviewer, timestamp, rubric, and review-reference fields agree with the event's provenance markers. This prevents an unreviewed or forged scored teach-back event from entering summaries as ordinary scored evidence. Unscored teach-back metadata remains valid without a human-review record.
