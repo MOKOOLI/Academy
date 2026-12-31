@@ -91,7 +91,13 @@ export function createIndependentReasoningReview(
   if (!isEvidenceEvent(event) || event.mode !== "teach_back" || !["unscored", "scored"].includes(event.status)) {
     throw new Error("Independent reviews require a valid teach-back evidence event.");
   }
-  if (rubric.reviewState !== "reviewed" || !rubric.id.trim() || !rubric.version.trim() || !rubric.reviewReference?.trim()\n    || !Array.isArray(rubric.criteria) || !rubric.criteria.length\n    || rubric.criteria.some(c => !c.id.trim() || !c.labelFa.trim() || !c.labelEn.trim() || !Number.isFinite(c.weight) || c.weight <= 0 || !Number.isFinite(c.maxScore) || c.maxScore <= 0)\n    || new Set(rubric.criteria.map(c => c.id)).size !== rubric.criteria.length) {\n    throw new Error("A versioned, reviewed rubric with unique bilingual criteria is required.");\n  }\n  if (event.sourceIds.includes("rubric:" + rubric.id + "@" + rubric.version) === false
+  if (rubric.reviewState !== "reviewed" || !rubric.id.trim() || !rubric.version.trim() || !rubric.reviewReference?.trim()
+    || !Array.isArray(rubric.criteria) || !rubric.criteria.length
+    || rubric.criteria.some(c => !c.id.trim() || !c.labelFa.trim() || !c.labelEn.trim() || !Number.isFinite(c.weight) || c.weight <= 0 || !Number.isFinite(c.maxScore) || c.maxScore <= 0)
+    || new Set(rubric.criteria.map(c => c.id)).size !== rubric.criteria.length) {
+    throw new Error("A versioned, reviewed rubric with unique bilingual criteria is required.");
+  }
+  if (event.sourceIds.includes("rubric:" + rubric.id + "@" + rubric.version) === false
     || !event.sourceIds.includes("rubric-review:" + (rubric.reviewReference ?? ""))) {
     throw new Error("The independent review rubric does not match the artifact's recorded rubric version.");
   }
