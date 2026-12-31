@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   auditTeacherCitations,
   formatTeacherEvidenceContext,
+  getTeacherEvidenceCoverage,
   retrieveTeacherEvidence,
   validateTeacherEvidence,
 } from "./teacherKnowledge";
@@ -56,4 +57,32 @@ describe("offline evidence retrieval for the local teacher", () => {
     });
     expect(auditTeacherCitations("No source marker here.", evidence).missing).toBe(true);
   });
+  it("retrieves across the cumulative course registry, not only the initial two lessons", () => {
+    const dna = retrieveTeacherEvidence("PCR primers amplification sequencing", "en");
+    const signaling = retrieveTeacherEvidence("GPCR cAMP PKA receptor signaling", "en");
+    const urea = retrieveTeacherEvidence("urea cycle nitrogen ammonia", "en");
+    const photosynthesis = retrieveTeacherEvidence("photosynthesis Calvin cycle NADPH", "en");
+
+    expect(dna.some((item) => item.id.startsWith("lehninger-09:"))).toBe(true);
+    expect(signaling.some((item) => item.id.startsWith("lehninger-12:"))).toBe(true);
+    expect(urea.some((item) => item.id.startsWith("lehninger-18:"))).toBe(true);
+    expect(photosynthesis.some((item) => item.id.startsWith("lehninger-20:"))).toBe(true);
+  });
+
+  it("indexes deep-learning glossaries, mechanisms, examples, and misconceptions", () => {
+    const evidence = retrieveTeacherEvidence("histone octamer nucleosome telomere", "en");
+    expect(evidence.some((item) => item.id.includes(":deep-glossary-"))).toBe(true);
+    expect(evidence.every((item) => item.text.length > 0)).toBe(true);
+  });
+
+  it("reports bilingual corpus coverage without exposing lesson text", () => {
+    const fa = getTeacherEvidenceCoverage("fa");
+    const en = getTeacherEvidenceCoverage("en");
+    expect(fa.chapterIds).toEqual(en.chapterIds);
+    expect(fa.chapterIds.length).toBeGreaterThan(15);
+    expect(fa.passageCount).toBeGreaterThan(100);
+    expect(en.passageCount).toBe(fa.passageCount);
+    expect(fa.deepPassageCount).toBeGreaterThan(0);
+  });
+
 });
