@@ -58,3 +58,23 @@ export function assessmentTrend(history:CumulativeAssessmentAttempt[]):"insuffic
  const delta=history[history.length-1].percent-history[history.length-2].percent;
  return delta>=5?"improving":delta<=-5?"declining":"stable";
 }
+
+/** Selects recurring missed authored questions using a recency-weighted local history window. */
+export function adaptiveFocusQuestions(history:CumulativeAssessmentAttempt[],windowSize=5,limit=8):string[]{
+ if(!Number.isInteger(windowSize)||windowSize<1||windowSize>MAX_CUMULATIVE_ATTEMPTS)throw new Error("Invalid question-focus history window.");
+ if(!Number.isInteger(limit)||limit<1||limit>16)throw new Error("Question-focus limit must be between 1 and 16.");
+ const recent=history.slice(-windowSize),scores=new Map<string,{weighted:number;misses:number;attempts:number}>();
+ recent.forEach((attempt,index)=>{
+  const recency=index+1;
+  for(const outcome of attempt.questionOutcomes??[]){
+   const score=scores.get(outcome.questionId)||{weighted:0,misses:0,attempts:0};
+   score.attempts++;
+   if(outcome.correct)score.weighted-=recency*0.5;
+   else{score.weighted+=recency;score.misses++;}
+   scores.set(outcome.questionId,score);
+  }
+ });
+ return [...scores.entries()].filter(([,score])=>score.weighted>0&&score.misses>0)
+  .sort((a,b)=>b[1].weighted-a[1].weighted||b[1].misses-a[1].misses||a[0].localeCompare(b[0]))
+  .slice(0,limit).map(([questionId])=>questionId);
+}
