@@ -141,6 +141,7 @@ describe("local teacher learning insights", () => {
       objectiveQuestionCount: 0,
       objectiveAveragePercent: null,
       objectivePriorities: [],
+      mostMissedQuestions: [],
       priorities: [],
     });
   });
