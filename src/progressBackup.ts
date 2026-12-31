@@ -1,12 +1,13 @@
 import {isCumulativeAssessmentAttempt} from "./assessmentHistory";
 import {isMasteryAttempt} from "./chapterMastery";
+import {isEvidenceEvent} from "./learningEvidenceEngine";
 export const BACKUP_SCHEMA="bioacademy-progress-backup";
 export const BACKUP_VERSION=1;
 export const MAX_BACKUP_BYTES=5*1024*1024;
 export type BackupEntry={key:string;value:string};
 export type ProgressBackup={schema:typeof BACKUP_SCHEMA;version:1;createdAt:string;entries:BackupEntry[]};
 export interface StorageLike{length:number;key(index:number):string|null;getItem(key:string):string|null;setItem(key:string,value:string):void;removeItem(key:string):void;}
-const exactKeys=["bioacademy.progress.v1","bioacademy.chapter-learning.v1","bioacademy.chapter-reviews.v1","bioacademy.locale.v1","bioacademy.cumulative-assessments.v1","bioacademy.video-learning.notes.v1"];
+const exactKeys=["bioacademy.progress.v1","bioacademy.chapter-learning.v1","bioacademy.chapter-reviews.v1","bioacademy.locale.v1","bioacademy.cumulative-assessments.v1","bioacademy.video-learning.notes.v1","bioacademy.learning-evidence.v1"];
 const prefixes=["bioacademy.mastery.v1:","bioacademy.mechanism-map.v1:","bioacademy.protein-quiz.v1:","bioacademy.enzyme-quiz.v1:","bioacademy.socratic-tutor.v1:"];
 export function isExportableProgressKey(key:string):boolean{return exactKeys.includes(key)||prefixes.some(prefix=>key.startsWith(prefix)&&key.length>prefix.length);}
 export function assertBackupFileSize(size:number):void{if(!Number.isSafeInteger(size)||size<0||size>MAX_BACKUP_BYTES)throw new Error("Backup file is too large or invalid.");}
@@ -16,6 +17,7 @@ function validateValue(key:string,value:unknown):boolean{
  if(key==="bioacademy.video-learning.notes.v1"){return Array.isArray(parsed)&&parsed.length<=200&&parsed.every(x=>!!x&&typeof x==="object"&&!Array.isArray(x)&&typeof x.id==="string"&&x.id.length>0&&Number.isFinite(x.atMs)&&x.atMs>=0&&typeof x.text==="string"&&x.text.trim().length>0&&x.text.length<=2000&&typeof x.createdAt==="string"&&Number.isFinite(Date.parse(x.createdAt)));}
  if(key==="bioacademy.progress.v1"){if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))return false;const p=parsed as Record<string,unknown>;return Array.isArray(p.completed)&&p.completed.length<=10000&&p.completed.every(x=>typeof x==="string"&&x.length<=300)&&Array.isArray(p.mastery)&&p.mastery.length<=10000&&p.mastery.every(x=>!!x&&typeof x==="object"&&typeof (x as Record<string,unknown>).topic==="string"&&Number.isInteger((x as Record<string,unknown>).attempts)&&Number((x as Record<string,unknown>).attempts)>=0&&Number.isInteger((x as Record<string,unknown>).correct)&&Number((x as Record<string,unknown>).correct)>=0&&Number((x as Record<string,unknown>).correct)<=Number((x as Record<string,unknown>).attempts)&&Number.isInteger((x as Record<string,unknown>).confidence)&&Number((x as Record<string,unknown>).confidence)>=1&&Number((x as Record<string,unknown>).confidence)<=5&&typeof (x as Record<string,unknown>).lastSeen==="string"&&typeof (x as Record<string,unknown>).dueAt==="string"&&Number.isFinite((x as Record<string,unknown>).intervalDays))&&!!p.confidence&&typeof p.confidence==="object"&&!Array.isArray(p.confidence)&&typeof p.updatedAt==="string"&&Number.isFinite(Date.parse(p.updatedAt));}
  if(key==="bioacademy.cumulative-assessments.v1")return Array.isArray(parsed)&&parsed.length<=50&&parsed.every(isCumulativeAssessmentAttempt);
+ if(key==="bioacademy.learning-evidence.v1")return Array.isArray(parsed)&&parsed.length<=10000&&parsed.every(isEvidenceEvent);
  if(key==="bioacademy.chapter-learning.v1"){const p=parsed as {completed?:unknown};return !!p&&typeof p==="object"&&Array.isArray(p.completed)&&p.completed.every(x=>typeof x==="string");}
  if(key==="bioacademy.chapter-reviews.v1")return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&typeof x.chapterId==="string"&&Number.isInteger(x.lastGrade)&&x.lastGrade>=0&&x.lastGrade<=4&&typeof x.dueAt==="string"&&Number.isFinite(Date.parse(x.dueAt)));
  if(key.startsWith("bioacademy.mastery.v1:"))return Array.isArray(parsed)&&parsed.length<=20&&parsed.every(x=>isMasteryAttempt(x,key.slice("bioacademy.mastery.v1:".length)));
