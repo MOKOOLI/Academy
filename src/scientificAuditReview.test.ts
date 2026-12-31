@@ -44,7 +44,7 @@ describe("descriptive audit review agreement", () => {
   });
 
   it("rejects malformed ledgers instead of computing agreement", () => {
-    expect(() => buildScientificAuditReviewConsensus([{ ...review("bad"), candidateId: "c", lessonId: "l", lessonRevision: "r" } as ScientificAuditReviewEvent])).toThrow();
+    expect(() => buildScientificAuditReviewConsensus([{ ...review("bad"), candidateId: "c", lessonId: "l", lessonRevision: "r", reviewedAt: "bad" } as ScientificAuditReviewEvent])).toThrow();
   });
 });
 
