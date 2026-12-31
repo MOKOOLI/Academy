@@ -34,9 +34,9 @@ describe("authored lesson provenance inventory", () => {
 describe("legacy bibliography migration queue", () => {
   it("groups verbatim bibliography entries by shared lesson use without certifying them", () => {
     const candidates = buildLegacyBibliographyCandidates([
-      { lessonId: "lesson-a", titleFa: "الف", titleEn: "A", sectionCount: 1, bibliographyEntryCount: 1, bibliographyEntries: ["  Example Source.  "], assessmentItemCount: 1 },
-      { lessonId: "lesson-b", titleFa: "ب", titleEn: "B", sectionCount: 1, bibliographyEntryCount: 1, bibliographyEntries: ["example source."], assessmentItemCount: 1 },
-      { lessonId: "lesson-c", titleFa: "ج", titleEn: "C", sectionCount: 1, bibliographyEntryCount: 1, bibliographyEntries: ["Another Source."], assessmentItemCount: 1 },
+      { lessonId: "lesson-a", contentRevision: "rev-a", titleFa: "الف", titleEn: "A", sectionCount: 1, bibliographyEntryCount: 1, bibliographyEntries: ["  Example Source.  "], assessmentItemCount: 1 },
+      { lessonId: "lesson-b", contentRevision: "rev-b", titleFa: "ب", titleEn: "B", sectionCount: 1, bibliographyEntryCount: 1, bibliographyEntries: ["example source."], assessmentItemCount: 1 },
+      { lessonId: "lesson-c", contentRevision: "rev-c", titleFa: "ج", titleEn: "C", sectionCount: 1, bibliographyEntryCount: 1, bibliographyEntries: ["Another Source."], assessmentItemCount: 1 },
     ]);
     expect(candidates).toHaveLength(2);
     expect(candidates[0].occurrenceCount).toBe(2);
