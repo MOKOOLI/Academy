@@ -1,0 +1,140 @@
+import { authoredLessonContent, authoredLessonInventory } from "./lessons/authoredLessonInventory";
+
+export type AuditCandidateKind = "section" | "objective" | "question" | "explanation" | "misconception" | "case" | "other";
+export type AuditDimension = "factual_accuracy" | "source_support" | "scope_qualification" | "mechanistic_accuracy" | "quantitative_precision" | "bilingual_equivalence" | "pedagogical_simplification";
+export type AuditStatus = "pending" | "reviewed" | "needs_revision" | "not_a_claim";
+export interface ScientificAuditCandidate {
+  candidateId: string;
+  lessonId: string;
+  lessonRevision: string;
+  sourcePath: string;
+  kind: AuditCandidateKind;
+  textFa: string;
+  textEn: string;
+  status: "pending";
+  dimensions: readonly AuditDimension[];
+  extractionNote: string;
+}
+export interface ScientificAuditLessonReport {
+  lessonId: string;
+  titleFa: string;
+  titleEn: string;
+  revision: string;
+  candidateCount: number;
+  byKind: Record<AuditCandidateKind, number>;
+  pendingCount: number;
+  notice: string;
+}
+type RecordValue = Record<string, unknown>;
+const dimensions: readonly AuditDimension[] = [
+  "factual_accuracy", "source_support", "scope_qualification", "mechanistic_accuracy",
+  "quantitative_precision", "bilingual_equivalence", "pedagogical_simplification",
+];
+const kindForPath = (path: string): AuditCandidateKind => {
+  if (/sections?\[|\.sections\./i.test(path)) return "section";
+  if (/objectives?/i.test(path)) return "objective";
+  if (/questions?|items?\[/i.test(path)) return "question";
+  if (/misconception/i.test(path)) return "misconception";
+  if (/case|context|dataset/i.test(path)) return "case";
+  if (/why|feedback|explanation|rationale|correction|takeaway/i.test(path)) return "explanation";
+  return "other";
+};
+const asRecord = (value: unknown): RecordValue | null =>
+  value !== null && typeof value === "object" && !Array.isArray(value) ? value as RecordValue : null;
+const isText = (value: unknown): value is string => typeof value === "string" && value.trim().length >= 45;
+const stableId = (value: string): string => {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < value.length; i += 1) hash = Math.imul(hash ^ value.charCodeAt(i), 0x01000193);
+  return "audit-candidate-" + (hash >>> 0).toString(16).padStart(8, "0");
+};
+
+/**
+ * Extracts bilingual review candidates from authored lesson data.
+ * These are not certified scientific claims: extraction only identifies paired
+ * instructional text that merits human triage.
+ */
+export function extractScientificAuditCandidates(): ScientificAuditCandidate[] {
+  const output: ScientificAuditCandidate[] = [];
+  for (const lesson of authoredLessonContent) {
+    const visit = (value: unknown, path: string): void => {
+      if (Array.isArray(value)) {
+        value.forEach((entry, index) => visit(entry, path + "[" + index + "]"));
+        return;
+      }
+      const record = asRecord(value);
+      if (!record) return;
+      const keys = Object.keys(record);
+      for (const key of keys) {
+        if (!key.endsWith("Fa")) continue;
+        const base = key.slice(0, -2);
+        const englishKey = base + "En";
+        const fa = record[key];
+        const en = record[englishKey];
+        if (isText(fa) && isText(en)) {
+          const sourcePath = path ? path + "." + base : base;
+          const textFa = fa.trim();
+          const textEn = en.trim();
+          const identity = [lesson.lessonId, lesson.contentRevision, sourcePath, textFa, textEn].join("|");
+          output.push({
+            candidateId: stableId(identity),
+            lessonId: lesson.lessonId,
+            lessonRevision: lesson.contentRevision,
+            sourcePath,
+            kind: kindForPath(sourcePath),
+            textFa,
+            textEn,
+            status: "pending",
+            dimensions,
+            extractionNote: "Paired Persian/English instructional text extracted for human triage; not yet classified as an independently testable scientific claim.",
+          });
+        }
+      }
+      for (const [key, child] of Object.entries(record)) {
+        if (key.endsWith("Fa") || key.endsWith("En")) continue;
+        visit(child, path ? path + "." + key : key);
+      }
+    };
+    visit(lesson.content, "");
+  }
+  const seen = new Set<string>();
+  return output.filter((candidate) => {
+    if (seen.has(candidate.candidateId)) return false;
+    seen.add(candidate.candidateId);
+    return true;
+  }).sort((a, b) => a.lessonId.localeCompare(b.lessonId) || a.sourcePath.localeCompare(b.sourcePath));
+}
+
+export function buildScientificAuditReports(
+  candidates: readonly ScientificAuditCandidate[] = extractScientificAuditCandidates(),
+): ScientificAuditLessonReport[] {
+  return authoredLessonInventory.map((lesson) => {
+    const rows = candidates.filter((candidate) => candidate.lessonId === lesson.lessonId
+      && candidate.lessonRevision === lesson.contentRevision);
+    const byKind: Record<AuditCandidateKind, number> = {
+      section: 0, objective: 0, question: 0, explanation: 0, misconception: 0, case: 0, other: 0,
+    };
+    rows.forEach((row) => { byKind[row.kind] += 1; });
+    return {
+      lessonId: lesson.lessonId,
+      titleFa: lesson.titleFa,
+      titleEn: lesson.titleEn,
+      revision: lesson.contentRevision,
+      candidateCount: rows.length,
+      byKind,
+      pendingCount: rows.length,
+      notice: "Automated extraction only. No scientific correctness, citation support, or bilingual equivalence has been established.",
+    };
+  });
+}
+
+export function validateScientificAuditCandidate(value: unknown): value is ScientificAuditCandidate {
+  const row = asRecord(value);
+  return !!row && typeof row.candidateId === "string" && row.candidateId.length > 0
+    && typeof row.lessonId === "string" && row.lessonId.length > 0
+    && typeof row.lessonRevision === "string" && row.lessonRevision.length > 0
+    && typeof row.sourcePath === "string" && row.sourcePath.length > 0
+    && typeof row.textFa === "string" && row.textFa.trim().length >= 45
+    && typeof row.textEn === "string" && row.textEn.trim().length >= 45
+    && row.status === "pending" && Array.isArray(row.dimensions)
+    && dimensions.every((dimension) => row.dimensions.includes(dimension));
+}
