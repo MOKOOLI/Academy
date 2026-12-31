@@ -127,7 +127,7 @@ export function createIndependentReasoningReview(
   return {
     schemaVersion: 1, reviewId, eventId: event.id, reviewerReference: review.reviewerReference.trim(),
     reviewedAt: review.reviewedAt, rubricId: rubric.id, rubricVersion: rubric.version,
-    rubricReviewReference: rubric.reviewReference!, ratings, blindedWorkflow: true
+    rubricReviewReference: rubric.reviewReference!, ratings, blindnessAttestation: "self_declared"
   };
 }
 
