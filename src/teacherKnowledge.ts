@@ -150,7 +150,7 @@ export function retrieveTeacherEvidence(
   // Search both language variants so scientific terms may be entered in English
   // while the interface remains Persian (or vice versa). Return only the chosen UI language.
   const alternateLanguage = language === "fa" ? "en" : "fa";
-  const alternateById = new Map(buildEvidence(alternateLanguage).map((item) => [item.id, item]));
+  const alternateById = new Map(buildEvidence(alternateLanguage).map((item) => [item.id, item] as const));
   return buildEvidence(language)
     .map((item) => {
       const alternate = alternateById.get(item.id);
