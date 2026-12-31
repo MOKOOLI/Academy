@@ -70,10 +70,16 @@ export function identifyAuditTriageFlags(textFa: string, textEn: string): AuditT
   return flags;
 }
 const stableId = (value: string): string => {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < value.length; i += 1) hash = Math.imul(hash ^ value.charCodeAt(i), 0x01000193);
-  return "audit-candidate-" + (hash >>> 0).toString(16).padStart(8, "0");
-};
+  let first = 0x811c9dc5;
+  let second = 0x9e3779b9;
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    first = Math.imul(first ^ code, 0x01000193);
+    second = Math.imul(second ^ code, 0x85ebca6b);
+  }
+  const hex = (number: number) => (number >>> 0).toString(16).padStart(8, "0");
+  return "audit-candidate-" + hex(first) + hex(second);
+}
 
 /** Detects possible missing or misaligned language pairs; this is a warning, not a translation-quality judgment. */
 export function extractScientificAuditLanguageGaps(
