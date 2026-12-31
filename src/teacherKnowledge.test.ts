@@ -70,7 +70,7 @@ describe("offline evidence retrieval for the local teacher", () => {
   });
 
   it("indexes deep-learning glossaries, mechanisms, examples, and misconceptions", () => {
-    const evidence = retrieveTeacherEvidence("histone octamer nucleosome telomere", "en");
+    const evidence = retrieveTeacherEvidence("Gibbs free energy chemical equilibrium reaction coupling", "en");
     expect(evidence.some((item) => item.id.includes(":deep-glossary-"))).toBe(true);
     expect(evidence.every((item) => item.text.length > 0)).toBe(true);
   });
