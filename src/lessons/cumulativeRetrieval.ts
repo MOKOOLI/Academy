@@ -69,7 +69,12 @@ const QUESTION_EVIDENCE_SOURCES: Record<string, string> = {
   "lehninger-07:anomer": "stereochemistry",
   "lehninger-07:linkage": "linkages",
   "lehninger-07:cellulose": "polymers",
-  "lehninger-07:glycan": "glycobiology"
+  "lehninger-07:glycan": "glycobiology",
+  "lehninger-06:q1": "enzyme-0",
+  "lehninger-06:q2": "enzyme-1",
+  "lehninger-06:q3": "enzyme-3",
+  "lehninger-06:q4": "enzyme-3",
+  "lehninger-06:q5": "enzyme-2"
 };
 
 function revisionFingerprint(value: unknown): string {
