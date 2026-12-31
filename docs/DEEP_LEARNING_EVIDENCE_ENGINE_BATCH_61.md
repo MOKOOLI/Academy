@@ -189,3 +189,16 @@ Conversion to a scored event requires all of the following:
 - exactly one in-range rating for every rubric criterion.
 
 The resulting score is the weighted normalized criterion score. The event records the reviewer and rubric provenance, but does not store the response text or claim that the rubric itself is psychometrically validated. This pathway is a technical boundary for future human-reviewed assessment, not an active automated grading feature.
+
+
+## 16. Guarded human-review persistence transition
+
+The human-review path now supports a single atomic state transition in the local evidence store:
+
+1. A teach-back attempt is appended as an unscored metadata event.
+2. A reviewer submits a complete criterion-rating set against the exact rubric ID, version, and review-record reference attached to that event.
+3. The review timestamp must not predate the original attempt.
+4. The store replaces that exact unscored event with its scored form in one storage write. Event ID, lesson/item identity and revisions, dimension, mode, session, transfer semantics, and original source IDs are immutable.
+5. Re-review, review of a missing event, mismatched provenance, and writes to corrupt/rejected storage fail closed. No second scored event is appended and no partial update is written.
+
+The store still contains metadata and criterion-score provenance only; it does not contain the learner's response text. This is a persistence/API foundation, not yet a learner-facing assessor queue, reviewer identity system, blinded multi-rater workflow, adjudication process, or validated rubric library. The lightweight rating fingerprint is an audit aid, not a cryptographic signature or tamper-proof proof of reviewer identity. Independent scientific and psychometric review remains necessary.
