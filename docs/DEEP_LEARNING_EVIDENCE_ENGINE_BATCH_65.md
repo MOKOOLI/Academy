@@ -20,4 +20,4 @@
 
 ## Verification
 - The first CI attempt found a TypeScript narrowing issue in review-dimension validation; the validator was corrected to narrow the dimensions array before membership checks.
-- Exact-head CI is pending for the combined Batch 64/65 changes.
+- Exact current head e4391b3993ddf9e2c5208852701da5cf66ef1e73 passed GitHub Actions run 52961368655: Node 20, Node 22, and Node 24 all succeeded. Node 22 browser E2E, TypeScript, unit/regression tests, dependency audit, and production build passed.
