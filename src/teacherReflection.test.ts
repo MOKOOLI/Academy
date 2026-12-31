@@ -45,7 +45,7 @@ describe("local Socratic teacher self-reflection", () => {
     const result = recordTeacherReflection(memory(), {
       chapterId: "lehninger-02",
       answer,
-      scores: { ...high, causal: 1, transfer: 2 },
+      scores: { accuracy: 1, causal: 1, mechanism: 1, transfer: 1, explanation: 1 },
       confidence: 5,
     });
     expect(result.attempt.misconceptions).toContain("causal-gap");
