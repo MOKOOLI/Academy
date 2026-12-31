@@ -166,8 +166,13 @@ export function summarizeReviewAgreement(
   const criterionIds = reviewers.length ? reviewers[0].ratings.map(r => r.criterionId) : [];
   const consistent = reviewers.every(r => r.rubricId === reviewers[0]?.rubricId
     && r.rubricVersion === reviewers[0]?.rubricVersion
+    && r.rubricReviewReference === reviewers[0]?.rubricReviewReference
     && r.ratings.length === criterionIds.length
-    && criterionIds.every(id => r.ratings.some(x => x.criterionId === id)));
+    && criterionIds.every(id => {
+      const candidate = r.ratings.find(x => x.criterionId === id);
+      const baseline = reviewers[0].ratings.find(x => x.criterionId === id);
+      return !!candidate && !!baseline && candidate.maxScore === baseline.maxScore && candidate.weight === baseline.weight;
+    }));
   if (reviewers.length < 3 || !consistent || criterionIds.length < 2) {
     return {
       state: "insufficient_raters", reviewerCount: reviewers.length, criterionCount: criterionIds.length,
