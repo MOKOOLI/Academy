@@ -21,7 +21,9 @@ export function isCumulativeAssessmentAttempt(value:unknown):value is Cumulative
   if(!a.questionOutcomes.every(raw=>{if(!raw||typeof raw!=="object")return false;const q=raw as Record<string,unknown>;return typeof q.questionId==="string"&&q.questionId.trim().length>0&&typeof q.chapterId==="string"&&q.chapterId.trim().length>0&&typeof q.correct==="boolean";}))return false;
   const outcomes=a.questionOutcomes as CumulativeQuestionOutcome[];
   if(new Set(outcomes.map(q=>q.questionId)).size!==outcomes.length)return false;
-  if(outcomes.some(q=>!((a.byChapter as InterleavedResult["byChapter"]).some(c=>c.chapterId===q.chapterId))))return false;
+  if(outcomes.some(q=>!((a.byChapter as InterleavedResult["byChapter"]).some(c=>c.chapterId===q.chapterId))||!q.questionId.startsWith(q.chapterId+":")))return false;
+  const chapters=a.byChapter as InterleavedResult["byChapter"];
+  if(chapters.some(chapter=>{const chapterOutcomes=outcomes.filter(q=>q.chapterId===chapter.chapterId);return chapterOutcomes.length!==chapter.total||chapterOutcomes.filter(q=>q.correct).length!==chapter.correct;}))return false;
   const missed=outcomes.filter(q=>!q.correct).map(q=>q.questionId).sort();
   if(JSON.stringify(missed)!==JSON.stringify([...(a.missedQuestionIds as string[])].sort()))return false;
   if(outcomes.filter(q=>q.correct).length!==Number(a.correct))return false;
