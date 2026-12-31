@@ -224,3 +224,6 @@ The UI explicitly warns that rubric-review references and reviewer references ar
 
 
 The assessor queue predicate now additionally requires the exact rubric ID/version, a non-empty independent rubric-review reference, and a non-empty separate response-artifact reference. Other teach-back events are not presented in this pilot queue. Regression tests cover rubric-version mismatch, missing artifact references, and already-scored events.
+
+
+Human review is now retained as a structured, validated sub-record on the scored evidence event: reviewer reference, separate review timestamp, rubric ID/version/review reference, and every criterion's score, maximum score, weight, and optional feedback reference. The evidence event also retains the normalized aggregate score for dimension summaries. Loading validates the criterion records and their matching provenance markers; malformed or mismatched review records are rejected. The rating fingerprint remains an audit aid, not a cryptographic signature.
