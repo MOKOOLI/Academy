@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { assessmentAttemptToEvidence, persistAssessmentEvidenceAttempt } from "../assessmentEvidenceAdapter";
+import { createCumulativeAssessmentAttempt } from "../assessmentHistory";
 import {
   buildAdaptiveInterleavedSet,
   cumulativeAssessmentEvidenceMappings
@@ -42,7 +44,28 @@ describe("cumulative assessment evidence provenance", () => {
     expect(items.some(item => item.chapterId !== "lehninger-07" && !mapped.has(item.id))).toBe(true);
   });
 
-  it("refuses to map a question payload that differs from the authored source", () => {
+  it("persists only mapped outcomes from a real cumulative assessment attempt", () => {
+    const items = buildAdaptiveInterleavedSet({ seed: 0, perChapter: 2 });
+    const answers = Object.fromEntries(items.map(item => [item.id, item.question.answer]));
+    const graded = gradeInterleavedSet(items, answers);
+    const attempt = createCumulativeAssessmentAttempt(items, graded, 0, answers, new Date("2026-12-31T10:00:00.000Z"));
+    const mappings = cumulativeAssessmentEvidenceMappings(items);
+    const converted = assessmentAttemptToEvidence(attempt, mappings);
+    expect(converted.events.length).toBeGreaterThan(0);
+    expect(converted.events.every(event => event.sourceIds.length === 1 && event.dimension === "retrieval")).toBe(true);
+    expect(converted.unmappedQuestionIds.length).toBeGreaterThan(0);
+
+    const values = new Map<string, string>();
+    const store = {
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => { values.set(key, value); }
+    };
+    const persisted = persistAssessmentEvidenceAttempt(store, attempt, mappings);
+    expect(persisted.events.map(event => event.id)).toEqual(converted.events.map(event => event.id));
+    expect(JSON.parse(values.get("bioacademy.learning-evidence.v1") ?? "[]")).toHaveLength(converted.events.length);
+  });
+
+  it("refuses to map a question payload that differs from the authored source", () =>
     const item = buildAdaptiveInterleavedSet({ seed: 0, perChapter: 4 })
       .find(candidate => candidate.id === "lehninger-07:anomer")!;
     const original = cumulativeAssessmentEvidenceMappings([item])[item.id];
