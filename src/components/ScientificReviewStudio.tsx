@@ -182,6 +182,15 @@ export function ScientificReviewStudio() {
           <button type="button" disabled={!isReviewReady(record) || !signOffNote.trim()} onClick={() => act(() => approveScientificReview(record, reviewer, new Date().toISOString(), makeId("approve"), signOffNote))}>{en ? "Approve this reviewed revision" : "تأیید این نسخه بازبینی‌شده"}</button>
           <small>{en ? unresolved.length + " unresolved findings block approval." : unresolved.length + " یافته رفع‌نشده مانع تأیید نهایی است."}</small>
         </section>}
+        {record.status === "revision-requested" && record.issues.some(issue => !issue.resolved) && <section className="scientific-review-section">
+          <h4>{en ? "Resolve findings before resubmission" : "رفع یافته‌ها پیش از ارسال دوباره"}</h4>
+          {record.issues.filter(issue => !issue.resolved).map(issue => <article className="scientific-review-issue" key={issue.id}>
+            <b>{issue.severity.toUpperCase()} · {en ? dimensionLabels[issue.dimension].en : dimensionLabels[issue.dimension].fa}</b>
+            <p>{issue.description}</p>
+            <input aria-label={en ? "Resolution note" : "یادداشت رفع ایراد"} value={resolutionNote} onChange={event => setResolutionNote(event.target.value)} />
+            <button type="button" disabled={!resolutionNote.trim() || !reviewer.trim()} onClick={() => { act(() => resolveReviewIssue(record, issue.id, reviewer, new Date().toISOString(), makeId("resolve"), resolutionNote)); setResolutionNote(""); }}>{en ? "Record resolution" : "ثبت رفع ایراد"}</button>
+          </article>)}
+        </section>}
         {record.status === "approved" && <section className="scientific-review-section">
           <h4>{en ? "Approved revision" : "نسخه تأییدشده"}</h4>
           <p>{en ? "Approval applies only to revision " + record.approvedRevision + " and does not automatically approve later edits." : "تأیید فقط برای نسخه " + record.approvedRevision + " معتبر است و نسخه‌های بعدی را خودکار تأیید نمی‌کند."}</p>
