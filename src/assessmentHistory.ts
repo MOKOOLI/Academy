@@ -31,7 +31,7 @@ export function isCumulativeAssessmentAttempt(value:unknown):value is Cumulative
  if(a.missedQuestionIds.length!==Number(a.total)-Number(a.correct)||!a.missedQuestionIds.every(x=>typeof x==="string")||new Set(a.missedQuestionIds).size!==a.missedQuestionIds.length)return false;
  return a.weakChapterIds.every(x=>typeof x==="string"&&chapterIds.includes(x))&&new Set(a.weakChapterIds).size===a.weakChapterIds.length;
 }
-export function readCumulativeAssessmentHistory(store:AssessmentStorage):CumulativeAssessmentAttempt[]{
+export function readCumulativeAssessmentHistory(store:Pick<AssessmentStorage,"getItem">):CumulativeAssessmentAttempt[]{
  try{const raw=store.getItem(CUMULATIVE_ASSESSMENT_KEY);if(!raw)return [];const parsed:unknown=JSON.parse(raw);return Array.isArray(parsed)?parsed.filter(isCumulativeAssessmentAttempt).slice(-MAX_CUMULATIVE_ATTEMPTS):[];}catch{return [];}
 }
 export function createCumulativeAssessmentAttempt(items:InterleavedItem[],result:InterleavedResult,seed:number,answers:Record<string,number>,now=new Date()):CumulativeAssessmentAttempt{
