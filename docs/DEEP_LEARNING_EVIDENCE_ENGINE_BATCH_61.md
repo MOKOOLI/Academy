@@ -271,3 +271,12 @@ Adjudication records are stored separately from learner evidence and both review
 The UI and data model never overwrite the learner's original score, the first human review, or any independent review. A resolved adjudication is an auditable human decision, not an objective truth, consensus statistic, credential, validated score, or automatic mastery update. Identity and qualifications remain unauthenticated; references are self-declared.
 
 The adjudication sidecar is included in local progress backup. Export/import require the original scored teach-back event and independent-review sidecar, validate the complete comparison-reference chain and rubric consistency, and ensure resolved decisions cover the original rubric criteria. Dangling or mismatched adjudication records fail closed. The existing backup size limit remains 5 MB.
+
+
+## 16. Verification record — adjudication pilot
+
+- CI run: [52944962288](https://github.com/MOKOOLI/Academy/actions/runs/52944962288).
+- Tested code head: `c23d74e4bf32c267412795c63d0af03fd73e707e`.
+- Node 20, Node 22, and Node 24 completed successfully.
+- Node 22 browser end-to-end tests passed; all three jobs passed TypeScript, unit/regression tests, dependency audit, and production build.
+- The documentation-only clarification in section 15 follows this tested code head. The verification covers software behavior, not adjudicator qualifications, the validity of human decisions, rubric validity, psychometric reliability, or learning efficacy.
