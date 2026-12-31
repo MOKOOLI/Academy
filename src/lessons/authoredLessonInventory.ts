@@ -11,6 +11,7 @@ import { biochemicalSignalingLesson } from "./biochemicalSignaling";
 
 export interface AuthoredLessonInventoryItem {
   lessonId: string;
+  contentRevision: string;
   titleFa: string;
   titleEn: string;
   sectionCount: number;
@@ -42,6 +43,20 @@ const countEntries = (...values: unknown[]): number =>
 const countQuestions = (item: Record<string, unknown>): number =>
   Math.max(0, arrayValue(item.questionsFa).length, arrayValue(item.questionsEn).length, arrayValue(item.questions).length, arrayValue(item.items).length);
 
+/** Deterministic content identity only; not a cryptographic integrity or authenticity proof. */
+export function createLessonContentRevision(value: unknown): string {
+  const input = JSON.stringify(value) ?? "null";
+  let first = 0x811c9dc5;
+  let second = 0x9e3779b9;
+  for (let index = 0; index < input.length; index += 1) {
+    const code = input.charCodeAt(index);
+    first = Math.imul(first ^ code, 0x01000193);
+    second = Math.imul(second ^ code, 0x85ebca6b);
+  }
+  const hex = (number: number) => (number >>> 0).toString(16).padStart(8, "0");
+  return "content-fnv1a64-v1-" + hex(first) + hex(second);
+}
+
 export const authoredLessonInventory: readonly AuthoredLessonInventoryItem[] = authored.map((value) => {
   const item = record(value);
   const lessonId = stringValue(item.chapterId) || stringValue(item.id);
@@ -49,6 +64,7 @@ export const authoredLessonInventory: readonly AuthoredLessonInventoryItem[] = a
   const englishVariant = record(item.en);
   return {
     lessonId,
+    contentRevision: createLessonContentRevision(value),
     titleFa: stringValue(item.titleFa) || stringValue(item.title) || stringValue(firstSection.titleFa) || lessonId,
     titleEn: stringValue(item.titleEn) || stringValue(englishVariant.title) || stringValue(firstSection.titleEn) || lessonId,
     sectionCount: arrayValue(item.sections).length,

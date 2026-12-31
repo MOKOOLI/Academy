@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { authoredLessonInventory, buildLessonProvenanceCoverage, buildLegacyBibliographyCandidates } from "./authoredLessonInventory";
+import { authoredLessonInventory, buildLessonProvenanceCoverage, buildLegacyBibliographyCandidates, createLessonContentRevision } from "./authoredLessonInventory";
 
 describe("authored lesson provenance inventory", () => {
   it("indexes exactly the authored bilingual lesson packs without inventing claim records", () => {
     expect(authoredLessonInventory).toHaveLength(28);
     expect(new Set(authoredLessonInventory.map((lesson) => lesson.lessonId)).size).toBe(28);
     expect(authoredLessonInventory.every((lesson) => lesson.titleFa.trim() && lesson.titleEn.trim())).toBe(true);
+    expect(authoredLessonInventory.every((lesson) => /^content-fnv1a64-v1-[a-f0-9]{16}$/.test(lesson.contentRevision))).toBe(true);
     expect(authoredLessonInventory.every((lesson) => Number.isInteger(lesson.sectionCount) && lesson.sectionCount >= 0)).toBe(true);
     expect(authoredLessonInventory.every((lesson) => Number.isInteger(lesson.bibliographyEntryCount) && lesson.bibliographyEntryCount >= 0)).toBe(true);
     expect(authoredLessonInventory.every((lesson) => lesson.bibliographyEntryCount === lesson.bibliographyEntries.length)).toBe(true);
@@ -39,5 +40,12 @@ describe("legacy bibliography migration queue", () => {
     expect(candidates[0].occurrenceCount).toBe(2);
     expect(candidates[0].lessonIds).toEqual(["lesson-a", "lesson-b"]);
     expect(candidates[0].citation).toBe("  Example Source.  ");
+  });
+});
+
+describe("lesson content revision fingerprints", () => {
+  it("is deterministic and changes when authored content changes", () => {
+    expect(createLessonContentRevision({ title: "A", sections: [1, 2] })).toBe(createLessonContentRevision({ title: "A", sections: [1, 2] }));
+    expect(createLessonContentRevision({ title: "A", sections: [1, 2] })).not.toBe(createLessonContentRevision({ title: "A", sections: [1, 3] }));
   });
 });
