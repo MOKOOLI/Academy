@@ -33,6 +33,15 @@ describe("cumulative assessment history",()=>{
   const invalid={...attempt,questionOutcomes:attempt.questionOutcomes?.map((x,i)=>i===0?{...x,correct:false}:x)};
   expect(readCumulativeAssessmentHistory({...store(),getItem:key=>key==="bioacademy.cumulative-assessments.v1"?JSON.stringify([invalid]):null})).toHaveLength(0);
  });
+ it("rejects question outcomes assigned to the wrong chapter or chapter totals",()=>{
+  const items=buildInterleavedSet(0,1),answers=Object.fromEntries(items.map(x=>[x.id,x.question.answer])),result=gradeInterleavedSet(items,answers),attempt=createCumulativeAssessmentAttempt(items,result,0,answers,new Date(5000));
+  const first=attempt.questionOutcomes![0];
+  const badPrefix={...attempt,questionOutcomes:attempt.questionOutcomes!.map((q,index)=>index===0?{...q,questionId:"lehninger-99:"+q.questionId.split(":").slice(1).join(":")}:q)};
+  expect(readCumulativeAssessmentHistory({...store(),getItem:key=>key==="bioacademy.cumulative-assessments.v1"?JSON.stringify([badPrefix]):null})).toHaveLength(0);
+  const otherChapter=items.find(item=>item.chapterId!==first.chapterId)!.chapterId;
+  const reassigned={...attempt,questionOutcomes:attempt.questionOutcomes!.map((q,index)=>index===0?{...q,chapterId:otherChapter,questionId:otherChapter+":"+q.questionId.split(":").slice(1).join(":")}:q)};
+  expect(readCumulativeAssessmentHistory({...store(),getItem:key=>key==="bioacademy.cumulative-assessments.v1"?JSON.stringify([reassigned]):null})).toHaveLength(0);
+ });
  it("does not append the same attempt twice",()=>{const s=store(),items=buildInterleavedSet(),result=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,x.question.answer]))),a=createCumulativeAssessmentAttempt(items,result,1,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(1000));saveCumulativeAssessmentAttempt(s,a);saveCumulativeAssessmentAttempt(s,a);expect(readCumulativeAssessmentHistory(s)).toHaveLength(1);});
  it("ranks recurring weak chapters by recency-weighted misses",()=>{const items=buildInterleavedSet(),bad=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,(x.question.answer+1)%x.question.optionsFa.length]))),good=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,x.question.answer])));const a=createCumulativeAssessmentAttempt(items,bad,0,Object.fromEntries(items.map(x=>[x.id,(x.question.answer+1)%x.question.optionsFa.length])),new Date(1000)),b=createCumulativeAssessmentAttempt(items,good,1,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(2000));expect(adaptiveFocusChapters([a,b])).toContain(items[0].chapterId);});
  it("ranks recurring question-level misses and cools down after a correct retrieval",()=>{
