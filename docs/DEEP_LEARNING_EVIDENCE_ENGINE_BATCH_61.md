@@ -233,3 +233,12 @@ A scored `teach_back` event is now invalid unless it carries a complete human-re
 
 
 The Socratic review panel also displays the five most recent completed human reviews from local evidence storage, including reviewer reference, review timestamp, normalized summary, and each criterion's recorded score/max score. This is an audit view of stored self-declared review metadata, not reviewer authentication or a public certification ledger.
+
+
+## 12. Independent multi-rater review ledger — engineering pilot
+
+A separate append-only local sidecar ledger now represents additional independent criterion-level reviews without overwriting the original attempt or its first review. Each record is linked to the exact attempt ID and exact reviewed rubric ID/version/review reference. Duplicate review IDs, duplicate reviewer references for one artifact, malformed scores, and mixed rubric versions are rejected. Corrupt or oversized local data blocks writes rather than silently discarding records.
+
+The agreement summary includes the first embedded human review, when present, plus sidecar reviews. It removes duplicate reviewer references before comparison and requires at least three distinct reviewers and two shared criteria. It then reports only exploratory descriptive quantities: exact normalized-score agreement, proportion within one quarter of the criterion scale, and mean absolute normalized difference across reviewer pairs and criteria.
+
+**Important limitations:** reviewer references remain self-declared and unauthenticated. The `blindnessAttestation` field records a self-declared assertion only; this data model does not technically enforce blinded assignment or prevent reviewers from seeing one another's scores. The descriptive summary is not Cohen/Fleiss kappa, ICC, a validated reliability coefficient, consensus, adjudication, or evidence of reviewer qualification. No aggregate is fed back into learner evidence or used to re-score the attempt. Formal reliability analysis requires a pre-specified study design, adequate sample size, appropriate ordinal/continuous-scale assumptions, reviewer training, and independent methodological review.
