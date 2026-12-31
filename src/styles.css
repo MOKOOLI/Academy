@@ -292,3 +292,18 @@
 .tutor-evidence{display:grid;gap:10px;margin:12px 0;padding:13px;border:1px solid #6b9f8a55;border-radius:10px;background:#10242a;color:#d9e8e2}.tutor-evidence>b{font-size:11px;color:#a9e3c9}.tutor-evidence ol{display:grid;gap:12px;margin:0;padding-inline-start:22px}.tutor-evidence li{padding-inline-start:4px;line-height:1.8}.tutor-evidence li strong{display:block;font-size:10px;color:#d7eee4}.tutor-evidence li small{display:block;color:#9bb4a9;font-size:9px;overflow-wrap:anywhere}.tutor-evidence li a,.tutor-evidence li span{font-size:9px;color:#8ce2c6;overflow-wrap:anywhere}
 
 .tutor-citation-audit{display:block;margin:8px 0;padding:8px;border-radius:7px;background:#26352d;color:#f4d59a;font-size:9px;line-height:1.8}
+
+.tutor-mastery-check{display:grid;gap:12px;margin-top:14px;padding:14px;border:1px solid #7da88b66;border-radius:10px;background:#152a2d}
+.tutor-mastery-check>div:first-child>b,.tutor-mastery-result>b{display:block;color:#b9e9d4;font-size:12px}
+.tutor-mastery-check>div:first-child>p,.tutor-mastery-note{margin:5px 0;color:#adc2bd;font-size:10px;line-height:1.9}
+.tutor-mastery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tutor-mastery-grid>label,.tutor-confidence{display:grid;gap:6px;min-width:0;padding:10px;border:1px solid #ffffff19;border-radius:8px;background:#10232a;color:#d5e6df;font-size:10px}
+.tutor-mastery-grid>label>span{font-weight:700;color:#bce8d5}
+.tutor-mastery-grid>label>small{color:#a2b9b7;font-size:9px;line-height:1.8}
+.tutor-mastery-grid select,.tutor-confidence select{width:100%;min-width:0;padding:8px;border:1px solid #47635e;border-radius:7px;background:#0d1d25;color:#e5f0eb;font:10px inherit}
+.tutor-mastery-check>button{justify-self:start;border:0;border-radius:8px;padding:10px 13px;background:#77d9bb;color:#10252c;font-size:10px;font-weight:700;cursor:pointer}
+.tutor-mastery-check>button:disabled{opacity:.4;cursor:not-allowed}
+.tutor-mastery-result{display:grid;gap:5px;padding:12px;border:1px solid #699b8066;border-radius:8px;background:#102820}
+.tutor-mastery-result>strong{font-size:20px;color:#a9e3c9}
+.tutor-mastery-result>p,.tutor-mastery-result>small{margin:0;color:#b7cec3;font-size:10px;line-height:1.8}
+@media(max-width:620px){.tutor-mastery-grid{grid-template-columns:1fr}}

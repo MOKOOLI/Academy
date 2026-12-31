@@ -107,3 +107,7 @@ If accounts, synchronization, analytics, a new research provider, or any new ext
 
 ## Contact and publication status
 Until an official support contact is added and this notice is published on a public domain, this repository document remains a draft and must not be represented as a publicly published privacy notice. Before public release, the product owner must add a support contact, confirm the actual hosting/processing providers, and obtain legal and jurisdictional review.
+
+
+## Chapter mastery self-assessment
+The optional Socratic tutor chapter reflection lets a learner rate their own explanation across five dimensions (scientific accuracy, causal reasoning, mechanism reconstruction, transfer, and clarity) and record confidence. The app stores the selected chapter ID, the learner's own four-stage explanation, rubric values, confidence, timestamp, a deterministic summary score, and remediation flags in browser-local storage under a chapter-specific BioAcademy key. These values are learner self-reports, not an AI grade, expert review, or proof of scientific correctness. The existing validated progress backup may include these records; the Privacy & Data screen can delete recognized BioAcademy records. No self-assessment data is sent to a cloud service. If the learner separately and explicitly asks the optional local teacher, the current-stage answer and matched bundled passages are sent only to Ollama on the same device as described above.

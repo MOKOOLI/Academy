@@ -30,3 +30,12 @@
 - A coverage function reports chapter IDs and passage counts without returning lesson text. Tests check bilingual parity and broad chapter coverage, plus representative DNA technology, signaling, urea-cycle, photosynthesis, and foundational deep-content retrieval.
 - Retrieval remains bounded to at most eight passages per explicit tutor request. The corpus is bundled in the app; no remote search or file upload was introduced.
 - All indexed material remains marked `lesson-draft`. Registry coverage is not the same as expert review, source verification, or scientific validation. This expansion does not convert drafts into approved teaching material.
+
+
+## Chapter mastery reflection follow-up
+- The final Socratic stage now offers an optional bilingual self-assessment across scientific accuracy, causal reasoning, mechanism reconstruction, transfer, and explanation clarity.
+- Learners must complete all four reasoning stages, select a chapter, rate each dimension, and record confidence before a chapter-specific attempt can be stored.
+- The resulting weighted score, repair/developing/provisional state, misconception flags, and trend are derived from the learner's own rubric selections. The UI explicitly labels them as self-reported and not an objective grade, AI judgment, expert certification, or proof of mastery.
+- A weak self-rated dimension becomes a transparent remediation hint for the optional local teacher. It is not presented as a verified diagnosis of a knowledge gap.
+- Attempts use the existing chapter-scoped local mastery history and are included in the existing validated progress backup. Backup import now validates the complete mastery schema, chapter identity, allowed misconception codes, and the 20-attempt bound.
+- No new network request or cloud processor is introduced. The existing local Ollama boundary remains explicit and opt-in.

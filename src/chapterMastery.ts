@@ -10,8 +10,8 @@ export function isMasteryAttempt(value:unknown,expectedChapterId?:string):value 
   &&!!s&&["accuracy","causal","mechanism","transfer","explanation"].every(k=>Number.isInteger(s[k])&&Number(s[k])>=0&&Number(s[k])<=4)
   &&Number.isInteger(a.confidence)&&Number(a.confidence)>=1&&Number(a.confidence)<=5
   &&typeof a.createdAt==="string"&&Number.isFinite(Date.parse(a.createdAt))
-  &&Number.isFinite(a.score)&&Number(a.score)>=0&&Number(a.score)<=100
-  &&Array.isArray(a.misconceptions)&&a.misconceptions.every(x=>typeof x==="string")
+  &&Number.isInteger(a.score)&&Number(a.score)>=0&&Number(a.score)<=100
+  &&Array.isArray(a.misconceptions)&&a.misconceptions.length<=6&&a.misconceptions.every(x=>["accuracy-gap","causal-gap","sequence-gap","transfer-gap","explanation-gap","confidence-overreach"].includes(String(x)))
   &&["repair","developing","provisional"].includes(String(a.status));
 }
 export const masteryDimensions:{key:MasteryDimension;label:string;question:string;weight:number;repair:string}[]=[

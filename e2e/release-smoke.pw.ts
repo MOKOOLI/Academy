@@ -137,6 +137,87 @@ test("Socratic tutor guides a learner through mechanism reasoning without automa
   expect(localCalls).toBe(0);
 });
 
+test("Socratic tutor records bilingual chapter self-assessment locally after all reasoning stages", async ({ page }) => {
+  let localCalls = 0;
+  await page.route("http://127.0.0.1:11434/**", async route => { localCalls++; await route.abort(); });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /مربی سقراطی/ }).click();
+  await page.getByLabel("مفهومی که می‌خواهی بررسی کنی").fill("تنظیم آلوستریک آنزیم");
+  await page.getByLabel("اتصال ارزیابی یک فصل (اختیاری)").selectOption("lehninger-01");
+
+  const answers = [
+    "تنظیم آلوستریک با اتصال مولکول تنظیم‌کننده به جایگاهی جدا از جایگاه فعال آغاز می‌شود و ساختار آنزیم را تغییر می‌دهد.",
+    "این تغییر ساختاری می‌تواند میل اتصال سوبسترا یا سرعت کاتالیز را تغییر دهد و اثر آن به نوع تنظیم‌کننده بستگی دارد.",
+    "اگر تنظیم‌کننده مهاری حذف شود، پیش‌بینی می‌کنم فعالیت آنزیم در شرایط یکسان افزایش پیدا کند.",
+    "برای آزمون فرضیه، غلظت تنظیم‌کننده را تغییر می‌دهم و سرعت اولیه را در چند غلظت سوبسترا اندازه می‌گیرم.",
+  ];
+  for (let index = 0; index < answers.length; index++) {
+    await page.getByLabel("استدلال تو").fill(answers[index]);
+    if (index < answers.length - 1) {
+      await page.getByRole("button", { name: "ادامه" }).click();
+    }
+  }
+
+  await expect(page.getByText("بازاندیشی تسلط بر فصل")).toBeVisible();
+  for (const [label, value] of [
+    ["دقت علمی", "4"],
+    ["استدلال علّی", "3"],
+    ["بازسازی مکانیسم", "3"],
+    ["انتقال به مسئله تازه", "2"],
+    ["وضوح توضیح", "4"],
+  ]) {
+    await page.getByLabel(label).selectOption(value);
+  }
+  await page.getByLabel("اطمینان به خودارزیابی").selectOption("4");
+  await page.getByRole("button", { name: "ذخیره خودارزیابی فصل" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "نتیجه خودارزیابی تو" })).toBeVisible();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("bioacademy.mastery.v1:lehninger-01") || "[]"));
+  expect(saved).toHaveLength(1);
+  expect(saved[0].scores.transfer).toBe(2);
+  expect(saved[0].status).toBe("developing");
+  expect(localCalls).toBe(0);
+});
+
+test("English Socratic self-assessment is accessible, chapter-scoped, and local-only", async ({ page }) => {
+  let localCalls = 0;
+  await page.route("http://127.0.0.1:11434/**", async route => { localCalls++; await route.abort(); });
+  await page.goto("/");
+  await page.getByRole("button", { name: "English" }).click();
+  await page.getByRole("navigation", { name: "Main navigation" })
+    .getByRole("button", { name: /Socratic tutor/ }).click();
+  await page.getByLabel("Concept to explore").fill("Allosteric enzyme regulation");
+  await page.getByLabel("Connect a chapter assessment (optional)").selectOption("lehninger-01");
+  const answers = [
+    "An allosteric regulator binds at a site distinct from the active site and changes enzyme conformation.",
+    "The conformational change can alter substrate affinity or catalytic activity depending on the regulator.",
+    "Removing an inhibitory regulator should increase initial activity under otherwise identical conditions.",
+    "I would vary regulator concentration and measure initial rates across a substrate concentration series.",
+  ];
+  for (let index = 0; index < answers.length; index++) {
+    await page.getByLabel("Your reasoning").fill(answers[index]);
+    if (index < answers.length - 1) await page.getByRole("button", { name: "Continue" }).click();
+  }
+  await expect(page.getByText("Chapter mastery reflection")).toBeVisible();
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+  for (const [label, value] of [
+    ["Scientific accuracy", "4"],
+    ["Causal reasoning", "4"],
+    ["Mechanism reconstruction", "4"],
+    ["Transfer to a new problem", "4"],
+    ["Explanation clarity", "4"],
+  ]) await page.getByLabel(label).selectOption(value);
+  await page.getByLabel("Self-rating confidence").selectOption("5");
+  await page.getByRole("button", { name: "Save chapter self-assessment" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Your self-reported reflection" })).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("bioacademy.mastery.v1:lehninger-01") || "[]"))).toHaveLength(1);
+  expect(localCalls).toBe(0);
+});
+
 test("key desktop learning views meet WCAG 2.1 A/AA automated checks", async ({ page }) => {
   const { default: AxeBuilder } = await import("@axe-core/playwright");
   await page.goto("/");
