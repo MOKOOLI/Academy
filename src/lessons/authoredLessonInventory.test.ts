@@ -14,13 +14,15 @@ describe("authored lesson provenance inventory", () => {
 
   it("reports bibliography inventory separately from verified claim-level evidence", () => {
     const coverage = buildLessonProvenanceCoverage([
-      { lessonId: authoredLessonInventory[0].lessonId, assessment: "pending", links: [] },
+      { claimId: "old-claim", lessonId: authoredLessonInventory[0].lessonId, lessonRevision: "old-content-revision", claimFa: "ادعای قدیمی", claimEn: "Old claim", domain: "biochemistry", assessment: "pending", links: [] },
       { lessonId: authoredLessonInventory[0].lessonId, assessment: "supported", links: [{ sourceId: "s1" }] },
       { lessonId: authoredLessonInventory[1].lessonId, assessment: "stale", links: [{ sourceId: "s2" }] },
       { lessonId: "not-in-catalog", assessment: "supported", links: [{ sourceId: "s3" }] },
     ]);
     expect(coverage).toHaveLength(28);
     expect(coverage[0].claimCount).toBe(2);
+    expect(coverage[0].revisionMismatchCount).toBe(1);
+    expect(coverage[0].revisionMismatches[0].claimId).toBe("old-claim");
     expect(coverage[0].linkedClaimCount).toBe(1);
     expect(coverage[0].pendingClaimCount).toBe(1);
     expect(coverage[0].supportedClaimCount).toBe(1);

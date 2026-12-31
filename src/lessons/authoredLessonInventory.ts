@@ -20,13 +20,15 @@ export interface AuthoredLessonInventoryItem {
   assessmentItemCount: number;
 }
 export interface LessonProvenanceCoverage extends AuthoredLessonInventoryItem {
+  revisionMismatchCount: number;
+  revisionMismatches: Array<{ claimId: string; previousRevision: string; claimFa: string; claimEn: string; domain: string }>;
   claimCount: number;
   linkedClaimCount: number;
   pendingClaimCount: number;
   supportedClaimCount: number;
   staleClaimCount: number;
 }
-type ClaimCoverageInput = { lessonId: string; assessment: string; links: readonly unknown[] };
+type ClaimCoverageInput = { claimId?: string; lessonId: string; lessonRevision?: string; claimFa?: string; claimEn?: string; domain?: string; assessment: string; links: readonly unknown[] };
 
 const authored: unknown[] = [
   ...foundationalLessons, aminoAcidLesson, proteinStructureLesson, proteinFunctionLesson,
@@ -81,6 +83,14 @@ export function buildLessonProvenanceCoverage(
     const lessonClaims = claims.filter((claim) => claim.lessonId === lesson.lessonId);
     return {
       ...lesson,
+      revisionMismatches: lessonClaims.filter((claim) => !!claim.lessonRevision && claim.lessonRevision !== lesson.contentRevision).map((claim) => ({
+        claimId: claim.claimId ?? "legacy-claim",
+        previousRevision: claim.lessonRevision ?? "",
+        claimFa: claim.claimFa ?? "",
+        claimEn: claim.claimEn ?? "",
+        domain: claim.domain ?? "biochemistry",
+      })),
+      revisionMismatchCount: lessonClaims.filter((claim) => !!claim.lessonRevision && claim.lessonRevision !== lesson.contentRevision).length,
       claimCount: lessonClaims.length,
       linkedClaimCount: lessonClaims.filter((claim) => claim.links.length > 0).length,
       pendingClaimCount: lessonClaims.filter((claim) => claim.assessment === "pending").length,
