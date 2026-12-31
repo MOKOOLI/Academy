@@ -45,10 +45,12 @@ const countQuestions = (item: Record<string, unknown>): number =>
 export const authoredLessonInventory: readonly AuthoredLessonInventoryItem[] = authored.map((value) => {
   const item = record(value);
   const lessonId = stringValue(item.chapterId) || stringValue(item.id);
+  const firstSection = record(arrayValue(item.sections)[0]);
+  const englishVariant = record(item.en);
   return {
     lessonId,
-    titleFa: stringValue(item.titleFa),
-    titleEn: stringValue(item.titleEn),
+    titleFa: stringValue(item.titleFa) || stringValue(item.title) || stringValue(firstSection.titleFa) || lessonId,
+    titleEn: stringValue(item.titleEn) || stringValue(englishVariant.title) || stringValue(firstSection.titleEn) || lessonId,
     sectionCount: arrayValue(item.sections).length,
     bibliographyEntryCount: countEntries(item.references, item.referencesFa, item.referencesEn),
     bibliographyEntries: [...new Set([item.references, item.referencesFa, item.referencesEn].flatMap((value) => arrayValue(value).filter((entry): entry is string => typeof entry === "string").map((entry) => entry.trim()).filter(Boolean))],
