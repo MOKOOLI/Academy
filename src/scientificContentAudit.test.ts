@@ -14,6 +14,9 @@ describe("scientific content audit candidate extraction", () => {
     expect(first.every((row) => row.status === "pending" && row.textFa.trim() && row.textEn.trim())).toBe(true);
     expect(first.every((row) => row.lessonRevision.length > 0 && row.sourcePath.length > 0)).toBe(true);
     expect(first.every(validateScientificAuditCandidate)).toBe(true);
+    expect(first.some((row) => row.kind === "objective")).toBe(true);
+    expect(first.some((row) => row.kind === "section")).toBe(true);
+    expect(first.some((row) => row.kind === "question")).toBe(true);
   });
 
   it("keeps every extracted candidate attached to the exact current lesson revision", () => {
