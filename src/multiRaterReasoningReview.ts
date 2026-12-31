@@ -167,7 +167,8 @@ export function summarizeReviewAgreement(
       rubricVersion: r.rubricVersion, rubricReviewReference: r.rubricReviewReference, ratings: r.ratings
     }))
   ];
-  const unique = new Map(records.map(record => [reviewerKey(record.reviewerReference), record]));
+  const unique = new Map<string, HumanReviewEvidence>();
+  for (const record of records) { const key = reviewerKey(record.reviewerReference); if (!unique.has(key)) unique.set(key, record); }
   const reviewers = [...unique.values()];
   const criterionIds = reviewers.length ? reviewers[0].ratings.map(r => r.criterionId) : [];
   const consistent = reviewers.every(r => r.rubricId === reviewers[0]?.rubricId
