@@ -319,3 +319,26 @@ The adjudication sidecar is included in local progress backup. Export/import req
 - Exact tested head before this documentation update: `612bedda857cc66a4a7b2cff26ba07547f81e2fb`.
 - CI run [52956575822](https://github.com/MOKOOLI/Academy/actions/runs/52956575822) passed Node 20, Node 22, and Node 24. All three jobs passed TypeScript, unit/regression tests, dependency audit, and production build; Node 22 browser end-to-end tests also passed.
 - The subsequent documentation-only commit is not part of that code-test head. The PR remains Draft pending independent scientific review.
+
+## Batch 64 — deterministic scientific content audit queue
+- Exposed authored bilingual lesson packs to audit tooling without modifying lesson content.
+- Extracted paired Persian/English instructional text from scalar fields and parallel language arrays into revision-bound candidates with source paths and deterministic identities.
+- Added per-lesson reports for all 28 authored lessons, including candidate counts by content kind.
+- Detected possible missing/misaligned bilingual pairs and added lexical triage flags for quantitative, causal, absolute-scope, and mechanistic wording. These are human-review prompts, not scientific-error detectors.
+- Integrated the queue into the Scientific Provenance Studio. Every candidate remains pending; no source or claim is auto-verified.
+- Exact Batch 64 head 74d0a81d317f9133204601295a13aafc1aff6f64 passed CI run 52960138981 across Node 20/22/24, including browser E2E.
+
+## Batch 65 — append-only human scientific-audit review ledger
+- Added local append-only review events bound to candidate ID, lesson ID, and exact lesson content revision.
+- Added three distinct outcomes: reviewed, needs revision, and not an independent scientific claim.
+- A completed review requires all seven dimensions; a revision request requires at least one dimension and a rationale.
+- Added reviewer self-declaration, review rationale, dimension checklist, corruption-safe storage, and visible review history in the bilingual audit panel.
+- Added the review ledger to the strict progress-backup allowlist and validated it on import/restore.
+- Added unit tests for schema validation, append-only behavior, incomplete reviews, corruption-safe storage, and backup/restore.
+- Added browser E2E coverage for the seven-dimension gate and local review persistence.
+- Exact current head e4391b3993ddf9e2c5208852701da5cf66ef1e73 passed CI run 52961368655 on Node 20/22/24, including Node 22 browser E2E, TypeScript, unit/regression tests, dependency audit, and production build.
+
+### Cross-batch limitations
+- Automated extraction, lexical flags, and software tests do not establish scientific correctness or citation validity.
+- Reviewer identity and qualifications remain self-declared and unauthenticated.
+- Human review events document the review process; they do not automatically promote scientific claims to supported or lessons to approved.
