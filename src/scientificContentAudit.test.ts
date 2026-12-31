@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { authoredLessonInventory } from "./lessons/authoredLessonInventory";
 import {
-  buildScientificAuditReports, extractScientificAuditCandidates, validateScientificAuditCandidate,
+  buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps, validateScientificAuditCandidate,
 } from "./scientificContentAudit";
 
 describe("scientific content audit candidate extraction", () => {
@@ -40,5 +40,26 @@ describe("scientific content audit candidate extraction", () => {
     expect(validateScientificAuditCandidate({ ...candidate, textEn: "" })).toBe(false);
     expect(validateScientificAuditCandidate({ ...candidate, status: "reviewed" })).toBe(false);
     expect(validateScientificAuditCandidate({ ...candidate, dimensions: [] })).toBe(false);
+  });
+});
+
+describe("bilingual audit gap detection", () => {
+  it("flags missing translations and unequal parallel arrays without judging correctness", () => {
+    const gaps = extractScientificAuditLanguageGaps({
+      titleFa: "این متن فارسی به اندازه کافی بلند است تا در صف بررسی زبان قرار بگیرد.",
+      objectivesFa: ["این هدف آموزشی فارسی به اندازه کافی طولانی است و ترجمه متناظر ندارد."],
+      objectivesEn: [],
+      sections: [{ bodyFa: "این پاراگراف فارسی به اندازه کافی بلند است تا نامزد بررسی هم‌ترازی زبان شود." }],
+    }, "lesson-fixture", "revision-fixture");
+    expect(gaps.some((gap) => gap.sourcePath === "title" && gap.missingLanguage === "en")).toBe(true);
+    expect(gaps.some((gap) => gap.sourcePath === "objectives" && gap.missingLanguage === "array_length")).toBe(true);
+    expect(gaps.some((gap) => gap.sourcePath === "sections[0].body" && gap.missingLanguage === "en")).toBe(true);
+    expect(gaps.every((gap) => gap.note.includes("human") || gap.note.includes("review"))).toBe(true);
+  });
+
+  it("keeps bilingual gap counts separate from scientific claim approval", () => {
+    const reports = buildScientificAuditReports();
+    expect(reports.every((report) => Number.isInteger(report.possibleBilingualGapCount))).toBe(true);
+    expect(reports.every((report) => report.pendingCount === report.candidateCount)).toBe(true);
   });
 });
