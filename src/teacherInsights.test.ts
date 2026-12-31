@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { evaluateChapterMastery, masteryHistoryKey } from "./chapterMastery";
 import { buildTeacherLearningInsights } from "./teacherInsights";
 import { CUMULATIVE_ASSESSMENT_KEY } from "./assessmentHistory";
+import { cumulativeLessonPacks } from "./lessons/cumulativeRetrieval";
 
 const answer = "A regulated input changes the pathway through linked molecular steps and creates a measurable output. I would test the predicted change by controlling one variable.";
 const scores = (value: number) => ({
@@ -97,6 +98,35 @@ describe("local teacher learning insights", () => {
     });
     expect(result.chapterCount).toBe(0);
     expect(result.averageLatestScore).toBeNull();
+  });
+
+  it("surfaces the most-missed authored question with feedback in the selected language", () => {
+    const store = new MemoryStore();
+    const lesson = cumulativeLessonPacks.find(item => item.questions.length >= 2)!;
+    const [missed, correct] = lesson.questions;
+    const quizAttempt = {
+      id: "question-level-quiz", createdAt: "2026-12-31T00:00:00.000Z", seed: 3,
+      total: 2, correct: 1, percent: 50,
+      byChapter: [{
+        chapterId: lesson.chapterId, chapterTitleFa: lesson.titleFa, chapterTitleEn: lesson.titleEn,
+        correct: 1, total: 2, percent: 50,
+      }],
+      missedQuestionIds: [lesson.chapterId + ":" + missed.id],
+      weakChapterIds: [lesson.chapterId],
+      questionOutcomes: [
+        { questionId: lesson.chapterId + ":" + missed.id, chapterId: lesson.chapterId, correct: false },
+        { questionId: lesson.chapterId + ":" + correct.id, chapterId: lesson.chapterId, correct: true },
+      ],
+    };
+    store.setItem(CUMULATIVE_ASSESSMENT_KEY, JSON.stringify([quizAttempt]));
+    const result = buildTeacherLearningInsights(store, {}, "en");
+    expect(result.mostMissedQuestions[0]).toMatchObject({
+      questionId: lesson.chapterId + ":" + missed.id,
+      chapterId: lesson.chapterId,
+      prompt: missed.promptEn,
+      feedback: missed.feedbackEn,
+      attempts: 1, correct: 0, missed: 1, percent: 0,
+    });
   });
 
   it("returns a truthful empty state when no validated self-assessments exist", () => {
