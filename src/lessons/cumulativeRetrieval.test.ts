@@ -50,6 +50,14 @@ describe("cumulative assessment history",()=>{
   expect(new Set(next.map(item=>item.id)).size).toBe(next.length);
   expect(next).toHaveLength(28);
  });
+ it("honors the highest-ranked focused question when several misses share a chapter",()=>{
+  const sameChapter=buildInterleavedSet(0,2).filter(item=>item.chapterId===buildInterleavedSet(0,2)[0].chapterId);
+  expect(sameChapter).toHaveLength(2);
+  const prioritized=sameChapter[1].id,lowerPriority=sameChapter[0].id;
+  const next=buildAdaptiveInterleavedSet({seed:0,perChapter:1,focusQuestionIds:[prioritized,lowerPriority]});
+  expect(next.some(item=>item.id===prioritized)).toBe(true);
+  expect(next.some(item=>item.id===lowerPriority)).toBe(false);
+ });
  it("reports trend only when at least two attempts exist",()=>{const items=buildInterleavedSet(),good=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,x.question.answer]))),a=createCumulativeAssessmentAttempt(items,good,0,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(1000));expect(assessmentTrend([])).toBe("insufficient-data");expect(assessmentTrend([a,a])).toBe("stable");});
  it("validates attempt timestamps and chapter score bounds",()=>{const s=store(),items=buildInterleavedSet(),result=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,x.question.answer]))),a=createCumulativeAssessmentAttempt(items,result,0,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(1000));expect(saveCumulativeAssessmentAttempt(s,{...a,percent:101})).toBe(false);});
  it("stores exact missed question IDs and consistent chapter totals",()=>{const items=buildInterleavedSet(),answers=Object.fromEntries(items.map((x,i)=>[x.id,i===0?(x.question.answer+1)%x.question.optionsFa.length:x.question.answer])),result=gradeInterleavedSet(items,answers),attempt=createCumulativeAssessmentAttempt(items,result,4,answers,new Date(4000));expect(attempt.missedQuestionIds).toEqual([items[0].id]);expect(attempt.correct+attempt.missedQuestionIds.length).toBe(attempt.total);});
