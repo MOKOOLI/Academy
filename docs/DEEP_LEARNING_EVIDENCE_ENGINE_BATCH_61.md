@@ -157,7 +157,6 @@ These are local section locators into the authored lesson pack, not external bib
 
 The current learner-facing dashboard reports only the retrieval dimension for this pilot. It does not imply that the other six dimensions have been assessed by these multiple-choice items.
 
-
 ## 12. Synthetic data-interpretation case pilot
 
 The assessment studio includes two explicitly labeled synthetic datasets: an enzyme-inhibition kinetics case and a mitochondrial oxidative-phosphorylation perturbation case. Only authored multiple-choice outcomes with exact item IDs and answer keys are converted to scored events. They populate `data_interpretation` with mode `data_case`, `transfer=false`, and source IDs that identify the synthetic dataset and item. Dataset and item fingerprints are recorded so changed content can be filtered as stale. Synthetic disclosure is required in both Persian and English. These are instructional examples, not patient data or real experimental observations.
@@ -167,3 +166,14 @@ The assessment studio includes two explicitly labeled synthetic datasets: an enz
 Two separate bilingual tasks now ask learners to apply chemiosmotic principles in distinct contexts: proton-motive-force use by a bacterial flagellar motor, and ATP synthesis across the chloroplast thylakoid. Their explicitly keyed multiple-choice outcomes populate `transfer` with mode `transfer_case` and `transfer=true`, while retaining separate lesson and item revision fingerprints. These are narrow evidence of performance on the authored cross-system items, not proof of generalized transfer competence. Data-interpretation events no longer satisfy the transfer requirement by themselves: the evidence engine recognizes transfer only when the event is explicitly marked transfer or uses the transfer-case mode. The studio combines data-case and transfer-case outcomes into one atomic local evidence batch.
 
 The transfer scenario and all displayed values are synthetic and are labeled as such in both languages. The task's assumptions and rationale are visible; stronger causal conclusions would require additional experimental controls and replication. No human free-text answer is automatically graded.
+
+## 14. Transfer-case authoring validation
+
+Before any transfer-case answer can produce a scored evidence event, the authored case definition is now checked for:
+- non-empty identity, bilingual context, and explicit Persian/English synthetic-data disclosures;
+- matching bilingual table columns and row widths, with non-empty cells and finite numeric values;
+- unique, non-empty question IDs and topics;
+- non-empty bilingual prompts, rationales, and choice labels with matching choice counts;
+- an integer answer key that points to an existing choice.
+
+Malformed case definitions throw before event construction; malformed learner answers continue to be skipped rather than scored. This is structural integrity checking, not independent scientific validation of the scenario or its answer key. Regression tests cover invalid answer-key indices, duplicate question IDs, and malformed table dimensions.
