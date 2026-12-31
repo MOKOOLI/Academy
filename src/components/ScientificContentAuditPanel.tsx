@@ -130,12 +130,13 @@ export function ScientificContentAuditPanel() {
       {reports.map((report) => {
         const rows = candidates.filter((candidate) => candidate.lessonId === report.lessonId && candidate.lessonRevision === report.revision);
         const gaps = extractScientificAuditLanguageGaps(authoredLessonContent.find((item) => item.lessonId === report.lessonId)?.content, report.lessonId, report.revision);
+        const coverage = provenanceCoverage.find((item) => item.lessonId === report.lessonId);
         return <details className="scientific-review-issue" key={report.lessonId}>
           <summary><b>{report.titleFa} · {report.lessonId}</b> — {report.titleEn} · {report.candidateCount} {en ? "candidates" : "نامزد"}</summary>
           <p><small>{en ? "Exact content revision" : "نسخه دقیق محتوا"}: {report.revision}</small></p>
           <button type="button" disabled={!storageValid || !provenanceLedgerValid} onClick={() => exportLesson(report.lessonId)}>{en ? "Export lesson audit JSON" : "خروجی JSON گزارش ممیزی درس"}</button>
           <p>{en ? "Possible bilingual gaps" : "شکاف‌های احتمالی دوزبانگی"}: {report.possibleBilingualGapCount} · {en ? "Lexically flagged candidates" : "نامزدهای دارای نشانگر"}: {report.flaggedCandidateCount}</p>
-          {(() => { const coverage = provenanceCoverage.find((item) => item.lessonId === report.lessonId); return <p>{en ? "Provenance claims" : "ادعاهای دفتر منابع"}: {coverage?.claimCount ?? 0} · {en ? "Linked" : "دارای منبع"}: {coverage?.linkedClaimCount ?? 0} · {en ? "Pending" : "در انتظار"}: {coverage?.pendingClaimCount ?? 0} · {en ? "Supported on current revision" : "پشتیبانی‌شده در نسخه جاری"}: {coverage?.supportedClaimCount ?? 0} · {en ? "Stale / revision mismatch" : "منسوخ / عدم تطابق نسخه"}: {coverage?.staleClaimCount ?? 0}</p>; })()}
+          <p>{en ? "Provenance claims" : "ادعاهای دفتر منابع"}: {coverage?.claimCount ?? 0} · {en ? "Linked" : "دارای منبع"}: {coverage?.linkedClaimCount ?? 0} · {en ? "Pending" : "در انتظار"}: {coverage?.pendingClaimCount ?? 0} · {en ? "Supported on current revision" : "پشتیبانی‌شده در نسخه جاری"}: {coverage?.supportedClaimCount ?? 0} · {en ? "Stale / revision mismatch" : "منسوخ / عدم تطابق نسخه"}: {coverage?.staleClaimCount ?? 0}</p>
           {gaps.map((gap) => <article className="scientific-review-issue" key={gap.sourcePath + gap.missingLanguage}>
             <b>{gap.sourcePath} · {gap.missingLanguage}</b><p>{gap.availableText}</p><small>{gap.note}</small>
           </article>)}
