@@ -177,3 +177,15 @@ Before any transfer-case answer can produce a scored evidence event, the authore
 - an integer answer key that points to an existing choice.
 
 Malformed case definitions throw before event construction; malformed learner answers continue to be skipped rather than scored. This is structural integrity checking, not independent scientific validation of the scenario or its answer key. Regression tests cover invalid answer-key indices, duplicate question IDs, and malformed table dimensions.
+
+## 15. Structured reasoning and human-review boundary
+
+The new reasoning-evidence adapter records a teach-back/structured-reasoning attempt as **unscored metadata**. It does not accept response text, save a learner's prose, send it to a model, or infer a score. The metadata retains lesson/item revision and prompt provenance plus the versioned rubric reference.
+
+Conversion to a scored event requires all of the following:
+- a rubric marked reviewed, with a stable version and review-record reference;
+- unique criteria with bilingual labels and positive finite weights/score ranges;
+- an explicit human reviewer reference and review timestamp;
+- exactly one in-range rating for every rubric criterion.
+
+The resulting score is the weighted normalized criterion score. The event records the reviewer and rubric provenance, but does not store the response text or claim that the rubric itself is psychometrically validated. This pathway is a technical boundary for future human-reviewed assessment, not an active automated grading feature.
