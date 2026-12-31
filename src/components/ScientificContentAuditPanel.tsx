@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { useI18n } from "../i18n";
-import { authoredLessonContent } from "../lessons/authoredLessonInventory";
+import { authoredLessonContent, buildLessonProvenanceCoverage } from "../lessons/authoredLessonInventory";
 import {
   buildScientificAuditLessonExport, buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps,
   type AuditDimension, type AuditTriageFlag,
@@ -44,6 +44,9 @@ export function ScientificContentAuditPanel() {
   const loadedReviews = useMemo(() => typeof window === "undefined" ? [] : loadScientificAuditReviews(window.localStorage), []);
   const [reviews, setReviews] = useState(loadedReviews ?? []);
   const [storageValid] = useState(loadedReviews !== null);
+  const provenanceLedger = useMemo(() => typeof window === "undefined" ? null : loadScientificProvenanceLedger(window.localStorage), []);
+  const provenanceLedgerValid = provenanceLedger !== null;
+  const provenanceCoverage = useMemo(() => buildLessonProvenanceCoverage(provenanceLedger?.claims ?? []), [provenanceLedger]);
   const [selectedCandidateId, setSelectedCandidateId] = useState(candidates[0]?.candidateId ?? "");
   const [reviewStatus, setReviewStatus] = useState<ScientificAuditReviewStatus>("reviewed");
   const [reviewer, setReviewer] = useState("");
@@ -64,7 +67,7 @@ export function ScientificContentAuditPanel() {
     return latest;
   }, [reviews]);
   const exportLesson = (lessonId: string) => {
-    const report = buildScientificAuditLessonExport(lessonId, candidates, reviews);
+    const report = buildScientificAuditLessonExport(lessonId, candidates, reviews, undefined, provenanceLedger?.claims ?? []);
     const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -130,8 +133,9 @@ export function ScientificContentAuditPanel() {
         return <details className="scientific-review-issue" key={report.lessonId}>
           <summary><b>{report.titleFa} · {report.lessonId}</b> — {report.titleEn} · {report.candidateCount} {en ? "candidates" : "نامزد"}</summary>
           <p><small>{en ? "Exact content revision" : "نسخه دقیق محتوا"}: {report.revision}</small></p>
-          <button type="button" onClick={() => exportLesson(report.lessonId)}>{en ? "Export lesson audit JSON" : "خروجی JSON گزارش ممیزی درس"}</button>
+          <button type="button" disabled={!storageValid || !provenanceLedgerValid} onClick={() => exportLesson(report.lessonId)}>{en ? "Export lesson audit JSON" : "خروجی JSON گزارش ممیزی درس"}</button>
           <p>{en ? "Possible bilingual gaps" : "شکاف‌های احتمالی دوزبانگی"}: {report.possibleBilingualGapCount} · {en ? "Lexically flagged candidates" : "نامزدهای دارای نشانگر"}: {report.flaggedCandidateCount}</p>
+          {(() => { const coverage = provenanceCoverage.find((item) => item.lessonId === report.lessonId); return <p>{en ? "Provenance claims" : "ادعاهای دفتر منابع"}: {coverage?.claimCount ?? 0} · {en ? "Linked" : "دارای منبع"}: {coverage?.linkedClaimCount ?? 0} · {en ? "Pending" : "در انتظار"}: {coverage?.pendingClaimCount ?? 0} · {en ? "Supported on current revision" : "پشتیبانی‌شده در نسخه جاری"}: {coverage?.supportedClaimCount ?? 0} · {en ? "Stale / revision mismatch" : "منسوخ / عدم تطابق نسخه"}: {coverage?.staleClaimCount ?? 0}</p>; })()}
           {gaps.map((gap) => <article className="scientific-review-issue" key={gap.sourcePath + gap.missingLanguage}>
             <b>{gap.sourcePath} · {gap.missingLanguage}</b><p>{gap.availableText}</p><small>{gap.note}</small>
           </article>)}
@@ -155,6 +159,7 @@ export function ScientificContentAuditPanel() {
 
     <section className="scientific-review-section">
       <h4>{en ? "2. Append a human review event" : "۲. ثبت رویداد بررسی انسانی"}</h4>
+      {!provenanceLedgerValid && <p role="alert">{en ? "The scientific provenance ledger is malformed. Export and claim linking are disabled to avoid an incomplete report." : "دفتر منابع علمی نامعتبر است؛ برای جلوگیری از گزارش ناقص، خروجی و پیوند ادعا غیرفعال شده است."}</p>}
       {!storageValid && <p role="alert">{en ? "The stored review ledger is malformed. Editing is disabled to protect existing data." : "دفتر بررسی ذخیره‌شده نامعتبر است؛ برای حفاظت از داده‌ها ویرایش غیرفعال شده است."}</p>}
       <form className="scientific-review-form" onSubmit={handleReview}>
         <label>{en ? "Candidate to review" : "نامزد مورد بررسی"}
