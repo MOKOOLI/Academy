@@ -41,3 +41,9 @@
 - No new network request or cloud processor is introduced. The existing local Ollama boundary remains explicit and opt-in.
 
 - Follow-up retrieval improvement: query matching now indexes both Persian and English variants of each bundled passage, so mixed-language scientific terms can match across locales while the displayed/sent passage remains in the selected interface language. This remains deterministic and fully local.
+
+## Local learning-insights follow-up
+- The Socratic tutor now summarizes validated chapter self-assessment histories into a local learning overview: tracked chapters, attempt count, mean of each chapter's latest self-rating, and counts of chapters marked repair/developing.
+- Up to three highest-priority chapters are shown with their latest learner-reported status, score, attempt count, weakest self-rated dimension, and chronological trend.
+- Corrupt, invalid, cross-chapter, unrelated, or inaccessible storage entries are ignored. The overview is computed from existing local history and does not create a new record or network request.
+- Every panel labels these as learner self-ratings; it must not be interpreted as objective grading, scientific correctness, or expert review.
