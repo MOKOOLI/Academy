@@ -38,6 +38,20 @@ function assertBackupEntryRelationships(entries:BackupEntry[]):void{
  const sidecar=entries.find(entry=>entry.key==="bioacademy.multi-rater-reviews.v1");
  const adjudicationEntry=entries.find(entry=>entry.key==="bioacademy.reasoning-adjudications.v1");
  const evidenceEntry=entries.find(entry=>entry.key==="bioacademy.learning-evidence.v1");
+ const auditReviewEntry=entries.find(entry=>entry.key==="bioacademy.scientific-audit-reviews.v1");
+ if(auditReviewEntry){
+  const auditReviews=JSON.parse(auditReviewEntry.value) as {linkedClaimId:string|null;lessonId:string;lessonRevision:string}[];
+  const linkedReviews=auditReviews.filter(review=>review.linkedClaimId!==null);
+  if(linkedReviews.length){
+   const provenanceEntry=entries.find(entry=>entry.key==="bioacademy.scientific-provenance.v1");
+   if(!provenanceEntry)throw new Error("Audit reviews linked to provenance claims require the scientific provenance ledger in the same backup.");
+   const provenance=JSON.parse(provenanceEntry.value) as {claims?:{claimId:string;lessonId:string;lessonRevision:string}[]};
+   for(const review of linkedReviews){
+    const claim=provenance.claims?.find(candidate=>candidate.claimId===review.linkedClaimId);
+    if(!claim||claim.lessonId!==review.lessonId||claim.lessonRevision!==review.lessonRevision)throw new Error("An audit review's linked provenance claim must match its exact lesson ID and content revision.");
+   }
+  }
+ }
  if(!sidecar&&!adjudicationEntry)return;
  if(!evidenceEntry)throw new Error("Independent review and adjudication records require their original learning evidence in the same backup.");
  const events=JSON.parse(evidenceEntry.value) as {id:string;mode:string;status:string;humanReview?:{reviewerReference:string;reviewedAt:string;rubricId:string;rubricVersion:string;rubricReviewReference:string;ratings:{criterionId:string;maxScore:number;weight:number}[]};sourceIds:string[]}[];
