@@ -225,7 +225,14 @@ test("recurring authored question misses open a chapter-scoped Socratic explorat
   await page.route("http://127.0.0.1:11434/**", async route => { localCalls++; await route.abort(); });
   await page.addInitScript(() => {
     localStorage.setItem("bioacademy.cumulative-assessments.v1", JSON.stringify([{
-      id: "e2e-question-gap", createdAt: "2026-12-31T00:00:00.000Z", seed: 1,
+      id: "e2e-question-gap-1", createdAt: "2026-12-31T00:00:00.000Z", seed: 1,
+      total: 1, correct: 0, percent: 0,
+      byChapter: [{ chapterId: "lehninger-01", chapterTitleFa: "بنیادهای بیوشیمی", chapterTitleEn: "Foundations of Biochemistry", correct: 0, total: 1, percent: 0 }],
+      missedQuestionIds: ["lehninger-01:open-system"],
+      weakChapterIds: ["lehninger-01"],
+      questionOutcomes: [{ questionId: "lehninger-01:open-system", chapterId: "lehninger-01", correct: false }]
+    }, {
+      id: "e2e-question-gap-2", createdAt: "2026-12-31T00:01:00.000Z", seed: 2,
       total: 1, correct: 0, percent: 0,
       byChapter: [{ chapterId: "lehninger-01", chapterTitleFa: "بنیادهای بیوشیمی", chapterTitleEn: "Foundations of Biochemistry", correct: 0, total: 1, percent: 0 }],
       missedQuestionIds: ["lehninger-01:open-system"],
