@@ -57,3 +57,52 @@ export function gradeInterleavedSet(items:InterleavedItem[],answers:Record<strin
  const byChapter=[...chapters.entries()].map(([chapterId,c])=>({chapterId,...c,percent:Math.round(c.correct/c.total*100)}));
  return {total:items.length,correct,percent:Math.round(correct/items.length*100),byChapter,missed:[...new Set(missed)]};
 }
+
+import type { AssessmentEvidenceMapping } from "../assessmentEvidenceAdapter";
+
+/**
+ * Reviewed question-to-passage links. These IDs point to the exact local lesson
+ * sections that contain the assessed teaching claim; they are not external citations.
+ * Questions without an explicit entry remain unmapped and never create evidence.
+ */
+const QUESTION_EVIDENCE_SOURCES: Record<string, string> = {
+  "lehninger-07:anomer": "stereochemistry",
+  "lehninger-07:linkage": "linkages",
+  "lehninger-07:cellulose": "polymers",
+  "lehninger-07:glycan": "glycobiology"
+};
+
+function revisionFingerprint(value: unknown): string {
+  const serialized = JSON.stringify(value);
+  let hash = 2166136261;
+  for (let i = 0; i < serialized.length; i++) {
+    hash ^= serialized.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return "fnv1a32-" + (hash >>> 0).toString(16).padStart(8, "0");
+}
+
+/** Produces evidence mappings only for explicitly reviewed question/passage pairs. */
+export function cumulativeAssessmentEvidenceMappings(items: InterleavedItem[]): Record<string, AssessmentEvidenceMapping> {
+  const mappings: Record<string, AssessmentEvidenceMapping> = {};
+  for (const item of items) {
+    const sectionId = QUESTION_EVIDENCE_SOURCES[item.id];
+    if (!sectionId) continue;
+    const pack = packs.find(candidate => candidate.chapterId === item.chapterId);
+    const section = pack?.sections.find(candidate => candidate.id === sectionId);
+    if (!pack || !section || !pack.questions.some(question => question.id === item.question.id)) continue;
+    mappings[item.id] = {
+      lessonId: pack.chapterId,
+      lessonRevision: revisionFingerprint({
+        objectivesFa: pack.objectivesFa, objectivesEn: pack.objectivesEn,
+        sections: pack.sections, references: pack.references
+      }),
+      itemRevision: revisionFingerprint(item.question),
+      dimension: "retrieval",
+      mode: "single_choice",
+      sourceIds: ["lesson:" + pack.chapterId + "#section:" + section.id],
+      transfer: false
+    };
+  }
+  return mappings;
+}
