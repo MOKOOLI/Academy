@@ -18,6 +18,17 @@ describe("offline evidence retrieval for the local teacher", () => {
     expect(fa.every((item) => item.contentStatus === "lesson-draft")).toBe(true);
   });
 
+  it("matches mixed-language scientific terms while returning the selected interface language", () => {
+    const fa = retrieveTeacherEvidence("beta oxidation palmitate CPT-I", "fa");
+    const en = retrieveTeacherEvidence("بتا اکسیداسیون پالمیتات", "en");
+    expect(fa.length).toBeGreaterThan(0);
+    expect(en.length).toBeGreaterThan(0);
+    expect(fa.every((item) => item.language === "fa")).toBe(true);
+    expect(en.every((item) => item.language === "en")).toBe(true);
+    expect(fa.some((item) => item.id.includes("lipid-metabolism-foundations:beta"))).toBe(true);
+    expect(en.some((item) => item.id.includes("lipid-metabolism-foundations:beta"))).toBe(true);
+  });
+
   it("returns no evidence for an unrelated or empty query instead of fabricating a match", () => {
     expect(retrieveTeacherEvidence("", "fa")).toEqual([]);
     expect(retrieveTeacherEvidence("xyzqv 918273", "en")).toEqual([]);

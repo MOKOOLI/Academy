@@ -39,3 +39,5 @@
 - A weak self-rated dimension becomes a transparent remediation hint for the optional local teacher. It is not presented as a verified diagnosis of a knowledge gap.
 - Attempts use the existing chapter-scoped local mastery history and are included in the existing validated progress backup. Backup import now validates the complete mastery schema, chapter identity, allowed misconception codes, and the 20-attempt bound.
 - No new network request or cloud processor is introduced. The existing local Ollama boundary remains explicit and opt-in.
+
+- Follow-up retrieval improvement: query matching now indexes both Persian and English variants of each bundled passage, so mixed-language scientific terms can match across locales while the displayed/sent passage remains in the selected interface language. This remains deterministic and fully local.
