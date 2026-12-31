@@ -25,17 +25,29 @@ export function loadLearningEvidence(store: EvidenceStorage): EvidenceLoadResult
   return { events: result.valid, rejected: result.rejected, duplicateIds: result.duplicateIds, corrupt: false };
 }
 
-/** Append is explicit and bounded. Existing malformed records are not silently discarded. */
-export function appendLearningEvidence(store: EvidenceStorage, event: EvidenceEvent): EvidenceLoadResult {
-  if (!isEvidenceEvent(event)) throw new Error("Learning evidence event is invalid.");
+/** Atomically appends a complete set. Invalid or duplicate input never partially writes. */
+export function appendLearningEvidenceBatch(store: EvidenceStorage, additions: EvidenceEvent[]): EvidenceLoadResult {
+  if (!Array.isArray(additions) || additions.some(event => !isEvidenceEvent(event))) {
+    throw new Error("Learning evidence batch contains an invalid event.");
+  }
+  const incoming = validateEvidenceBatch(additions);
+  if (incoming.rejected > 0 || incoming.duplicateIds.length > 0) {
+    throw new Error("Learning evidence batch contains duplicate event IDs.");
+  }
   const current = loadLearningEvidence(store);
   if (current.corrupt || current.rejected > 0 || current.duplicateIds.length > 0) {
     throw new Error("Learning evidence storage needs recovery before new events can be appended.");
   }
-  if (current.events.some(existing => existing.id === event.id)) throw new Error("Learning evidence event ID already exists.");
-  const events = [...current.events, event].slice(-MAX_LEARNING_EVIDENCE_EVENTS);
+  const existingIds = new Set(current.events.map(event => event.id));
+  if (incoming.valid.some(event => existingIds.has(event.id))) throw new Error("Learning evidence event ID already exists.");
+  const events = [...current.events, ...incoming.valid].slice(-MAX_LEARNING_EVIDENCE_EVENTS);
   store.setItem(LEARNING_EVIDENCE_KEY, JSON.stringify(events));
   return { events, rejected: 0, duplicateIds: [], corrupt: false };
+}
+
+/** Append one explicitly scored event. */
+export function appendLearningEvidence(store: EvidenceStorage, event: EvidenceEvent): EvidenceLoadResult {
+  return appendLearningEvidenceBatch(store, [event]);
 }
 
 /** Marks an event invalid without deleting the historical record. */
