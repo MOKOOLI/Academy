@@ -153,6 +153,7 @@ export function validateScientificAuditCandidate(value: unknown): value is Scien
     && typeof row.sourcePath === "string" && row.sourcePath.length > 0
     && typeof row.textFa === "string" && row.textFa.trim().length >= 45
     && typeof row.textEn === "string" && row.textEn.trim().length >= 45
-    && row.status === "pending" && Array.isArray(row.dimensions)
+    && ["section", "objective", "question", "explanation", "misconception", "case", "other"].includes(String(row.kind))
+    && row.status === "pending" && Array.isArray(row.dimensions) && row.dimensions.length === dimensions.length
     && dimensions.every((dimension) => row.dimensions.includes(dimension));
 }
