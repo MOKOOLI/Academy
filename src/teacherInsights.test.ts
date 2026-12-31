@@ -118,7 +118,7 @@ describe("local teacher learning insights", () => {
         { questionId: lesson.chapterId + ":" + correct.id, chapterId: lesson.chapterId, correct: true },
       ],
     };
-    store.setItem(CUMULATIVE_ASSESSMENT_KEY, JSON.stringify([quizAttempt]));
+    store.setItem(CUMULATIVE_ASSESSMENT_KEY, JSON.stringify([quizAttempt, { ...quizAttempt, id: "quiz-2", createdAt: "2026-12-31T00:01:00.000Z" }]));
     const result = buildTeacherLearningInsights(store, {}, "en");
     expect(result.mostMissedQuestions[0]).toMatchObject({
       questionId: lesson.chapterId + ":" + missed.id,
@@ -126,7 +126,7 @@ describe("local teacher learning insights", () => {
       chapterTitle: lesson.titleEn,
       prompt: missed.promptEn,
       feedback: missed.feedbackEn,
-      attempts: 1, correct: 0, missed: 1, percent: 0,
+      attempts: 2, correct: 0, missed: 2, percent: 0,
     });
     expect(buildTeacherLearningInsights(store, {}, "fa").mostMissedQuestions[0].chapterTitle).toBe(lesson.titleFa);
   });
