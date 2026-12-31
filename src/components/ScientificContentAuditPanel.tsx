@@ -11,13 +11,13 @@ import {
 } from "../scientificAuditReview";
 
 const dimensions: { id: AuditDimension; fa: string; en: string }[] = [
-  { id: "factual_accuracy", fa: "درستی علمی", en: "Factual accuracy" },
-  { id: "source_support", fa: "پشتیبانی منبع", en: "Source support" },
-  { id: "scope_qualification", fa: "دامنه و قیود", en: "Scope and qualifications" },
-  { id: "mechanistic_accuracy", fa: "دقت مکانیسم", en: "Mechanistic accuracy" },
-  { id: "quantitative_precision", fa: "دقت کمی و عددی", en: "Quantitative precision" },
-  { id: "bilingual_equivalence", fa: "هم‌ارزی فارسی و انگلیسی", en: "Persian/English equivalence" },
-  { id: "pedagogical_simplification", fa: "خطر ساده‌سازی آموزشی", en: "Pedagogical simplification risk" },
+  { id: "factual_accuracy", fa: "ممیزی · درستی علمی", en: "Factual accuracy" },
+  { id: "source_support", fa: "ممیزی · پشتیبانی منبع", en: "Source support" },
+  { id: "scope_qualification", fa: "ممیزی · دامنه و قیود", en: "Scope and qualifications" },
+  { id: "mechanistic_accuracy", fa: "ممیزی · دقت مکانیسم", en: "Mechanistic accuracy" },
+  { id: "quantitative_precision", fa: "ممیزی · دقت کمی و عددی", en: "Quantitative precision" },
+  { id: "bilingual_equivalence", fa: "ممیزی · هم‌ارزی فارسی و انگلیسی", en: "Persian/English equivalence" },
+  { id: "pedagogical_simplification", fa: "ممیزی · خطر ساده‌سازی آموزشی", en: "Pedagogical simplification risk" },
 ];
 const reviewStatuses: { id: ScientificAuditReviewStatus; fa: string; en: string }[] = [
   { id: "reviewed", fa: "بررسی کامل شد", en: "Reviewed" },
