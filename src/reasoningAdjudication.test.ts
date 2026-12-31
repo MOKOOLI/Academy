@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { EvidenceEvent } from "./learningEvidenceEngine";
-import { createIndependentReasoningReview, type IndependentReasoningReview } from "./multiRaterReasoningReview";
+import type { IndependentReasoningReview } from "./multiRaterReasoningReview";
 import {
   appendReasoningAdjudication, createReasoningAdjudication, isValidReasoningAdjudicationBatch,
   listReasoningAdjudications, REASONING_ADJUDICATION_KEY, type AdjudicationInput
