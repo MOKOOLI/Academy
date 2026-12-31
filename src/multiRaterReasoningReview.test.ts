@@ -36,7 +36,7 @@ function record(id: string, reviewer: string, mechanism: number, evidence: numbe
 describe("independent multi-rater reasoning reviews", () => {
   it("creates a separate criterion-level record without changing the learner evidence event", () => {
     const result = record("review-1", "assessor-a", 3, 1);
-    expect(result).toMatchObject({ eventId: event.id, reviewerReference: "assessor-a", rubricId: rubric.id, rubricVersion: rubric.version, blindedWorkflow: true });
+    expect(result).toMatchObject({ eventId: event.id, reviewerReference: "assessor-a", rubricId: rubric.id, rubricVersion: rubric.version, blindnessAttestation: "self_declared" });
     expect(result.ratings).toEqual([{ criterionId: "mechanism", score: 3, maxScore: 4, weight: 2 }, { criterionId: "evidence", score: 1, maxScore: 2, weight: 1 }]);
     expect(event.status).toBe("unscored");
     expect(event.humanReview).toBeUndefined();
@@ -94,7 +94,7 @@ describe("independent multi-rater reasoning reviews", () => {
     expect(summary.criterionCount).toBe(2);
     expect(summary.pairwiseComparisons).toBe(6);
     expect(summary.exactAgreementRate).toBeCloseTo(2 / 6);
-    expect(summary.withinQuarterScaleRate).toBe(1);
+    expect(summary.withinQuarterScaleRate).toBeCloseTo(4 / 6);
     expect(summary.note).toMatch(/not a validated reliability coefficient/);
   });
 
