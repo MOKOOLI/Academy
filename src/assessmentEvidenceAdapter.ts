@@ -1,5 +1,6 @@
 import type { CumulativeAssessmentAttempt } from "./assessmentHistory";
 import { isEvidenceEvent, type EvidenceDimension, type EvidenceEvent, type EvidenceMode } from "./learningEvidenceEngine";
+import { appendLearningEvidenceBatch, type EvidenceStorage } from "./learningEvidenceStore";
 
 export type AssessmentEvidenceMapping = {
   lessonId: string;
@@ -56,4 +57,15 @@ export function assessmentAttemptToEvidence(
     events.push(event);
   }
   return { events, unmappedQuestionIds };
+}
+
+/** Persists the mapped portion as one atomic local-storage write; unmapped items remain explicit. */
+export function persistAssessmentEvidenceAttempt(
+  store: EvidenceStorage,
+  attempt: CumulativeAssessmentAttempt,
+  mappings: Record<string, AssessmentEvidenceMapping>
+): AssessmentEvidenceResult {
+  const result = assessmentAttemptToEvidence(attempt, mappings);
+  if (result.events.length) appendLearningEvidenceBatch(store, result.events);
+  return result;
 }
