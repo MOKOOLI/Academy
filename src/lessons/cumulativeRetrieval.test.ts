@@ -16,6 +16,23 @@ describe("cumulative interleaved retrieval",()=>{
 describe("cumulative assessment history",()=>{
  it("persists valid attempt summaries and bounds history",()=>{const s=store(),items=buildInterleavedSet(),answers=Object.fromEntries(items.map(x=>[x.id,x.question.answer])),result=gradeInterleavedSet(items,answers);for(let i=0;i<55;i++){const a=createCumulativeAssessmentAttempt(items,result,i,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(1000+i));expect(saveCumulativeAssessmentAttempt(s,a)).toBe(true);}expect(readCumulativeAssessmentHistory(s)).toHaveLength(50);});
  it("rejects invalid records and ignores malformed storage",()=>{const s=store();s.data["bioacademy.cumulative-assessments.v1"]="not-json";expect(readCumulativeAssessmentHistory(s)).toEqual([]);expect(saveCumulativeAssessmentAttempt(s,{bad:true} as never)).toBe(false);});
+ it("stores per-question correctness without retaining the learner's selected option or answer text",()=>{
+  const items=buildInterleavedSet(3,1),answers=Object.fromEntries(items.map((x,i)=>[x.id,i%2===0?x.question.answer:(x.question.answer+1)%x.question.optionsFa.length]));
+  const result=gradeInterleavedSet(items,answers),attempt=createCumulativeAssessmentAttempt(items,result,3,answers,new Date(3000));
+  expect(attempt.questionOutcomes).toHaveLength(items.length);
+  expect(attempt.questionOutcomes?.every(x=>typeof x.correct==="boolean"&&x.questionId.includes(x.chapterId+":"))).toBe(true);
+  expect(attempt.questionOutcomes?.filter(x=>!x.correct).map(x=>x.questionId).sort()).toEqual([...attempt.missedQuestionIds].sort());
+  expect(JSON.stringify(attempt)).not.toContain("selectedOption");
+  expect(JSON.stringify(attempt)).not.toContain("answerText");
+ });
+ it("rejects inconsistent question-level outcome records while accepting legacy records",()=>{
+  const items=buildInterleavedSet(2,1),answers=Object.fromEntries(items.map(x=>[x.id,x.question.answer])),result=gradeInterleavedSet(items,answers);
+  const attempt=createCumulativeAssessmentAttempt(items,result,2,answers,new Date(4000));
+  const {questionOutcomes: _outcomes,...legacy}=attempt;
+  expect(readCumulativeAssessmentHistory({...store(),getItem:key=>key==="bioacademy.cumulative-assessments.v1"?JSON.stringify([legacy]):null})).toHaveLength(1);
+  const invalid={...attempt,questionOutcomes:attempt.questionOutcomes?.map((x,i)=>i===0?{...x,correct:false}:x)};
+  expect(readCumulativeAssessmentHistory({...store(),getItem:key=>key==="bioacademy.cumulative-assessments.v1"?JSON.stringify([invalid]):null})).toHaveLength(0);
+ });
  it("does not append the same attempt twice",()=>{const s=store(),items=buildInterleavedSet(),result=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,x.question.answer]))),a=createCumulativeAssessmentAttempt(items,result,1,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(1000));saveCumulativeAssessmentAttempt(s,a);saveCumulativeAssessmentAttempt(s,a);expect(readCumulativeAssessmentHistory(s)).toHaveLength(1);});
  it("ranks recurring weak chapters by recency-weighted misses",()=>{const items=buildInterleavedSet(),bad=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,(x.question.answer+1)%x.question.optionsFa.length]))),good=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,x.question.answer])));const a=createCumulativeAssessmentAttempt(items,bad,0,Object.fromEntries(items.map(x=>[x.id,(x.question.answer+1)%x.question.optionsFa.length])),new Date(1000)),b=createCumulativeAssessmentAttempt(items,good,1,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(2000));expect(adaptiveFocusChapters([a,b])).toContain(items[0].chapterId);});
  it("reports trend only when at least two attempts exist",()=>{const items=buildInterleavedSet(),good=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,x.question.answer]))),a=createCumulativeAssessmentAttempt(items,good,0,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(1000));expect(assessmentTrend([])).toBe("insufficient-data");expect(assessmentTrend([a,a])).toBe("stable");});
