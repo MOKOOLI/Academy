@@ -26,7 +26,8 @@ export function SocraticTutor(){
  const[models,setModels]=useState<string[]>([]),[selectedModel,setSelectedModel]=useState(""),[localBusy,setLocalBusy]=useState(false),[localReply,setLocalReply]=useState(""),[localError,setLocalError]=useState(""),[localEvidence,setLocalEvidence]=useState<TeacherEvidence[]>([]),[localCitationAudit,setLocalCitationAudit]=useState<TeacherCitationAudit|null>(null);
  const[reflectionScores,setReflectionScores]=useState<Partial<MasteryScores>>({}),[reflectionConfidence,setReflectionConfidence]=useState<number|undefined>(),[reflectionResult,setReflectionResult]=useState<TeacherReflectionResult|null>(null),[reflectionError,setReflectionError]=useState(""),[masteryRevision,setMasteryRevision]=useState(0);
  const turn=tutorTurns[step],answer=answers[turn.stage]??"",prior=topic.trim().length>1?read(topic):{responses:{},updatedAt:""};
- const evidence=useMemo(()=>chapterId?readLatestTeacherEvidence(localStorage,chapterId):null,[chapterId,masteryRevision]),focus=useMemo(()=>buildTeacherFocus(evidence),[evidence]);\n const insights=useMemo(()=>buildTeacherLearningInsights(localStorage,Object.fromEntries(chapters.map(c=>[c.id,c.title]))),[masteryRevision]);
+ const evidence=useMemo(()=>chapterId?readLatestTeacherEvidence(localStorage,chapterId):null,[chapterId,masteryRevision]),focus=useMemo(()=>buildTeacherFocus(evidence),[evidence]);
+ const insights=useMemo(()=>buildTeacherLearningInsights(localStorage,Object.fromEntries(chapters.map(c=>[c.id,c.title]))),[masteryRevision]);
  const reflectionAnswer=tutorTurns.map(x=>x.stage+": "+(answers[x.stage]??"")).join("\n\n");
  const allStagesComplete=tutorTurns.every(x=>validateTutorResponse(answers[x.stage]??""));
  const allScoresComplete=masteryDimensions.every(x=>Number.isInteger(reflectionScores[x.key]))&&Number.isInteger(reflectionConfidence);
