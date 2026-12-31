@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   appendLearningEvidence, appendLearningEvidenceBatch, invalidateLearningEvidence, LEARNING_EVIDENCE_KEY,
-  loadLearningEvidence
+  loadLearningEvidence, replaceUnscoredReasoningEvidence
 } from "./learningEvidenceStore";
 import type { EvidenceEvent } from "./learningEvidenceEngine";
 
@@ -31,7 +31,6 @@ describe("local learning evidence store", () => {
     expect(result.events.map(e => e.id)).toEqual(["e1"]);
     expect(JSON.parse(store.values.get(LEARNING_EVIDENCE_KEY) ?? "[]")).toHaveLength(1);
   });
-
   it("appends a complete assessment batch in one storage write", () => {
     const store = memoryStore();
     const result = appendLearningEvidenceBatch(store, [makeEvent("e1"), { ...makeEvent("e2"), itemId: "item-2" }]);
@@ -73,5 +72,31 @@ describe("local learning evidence store", () => {
     const store = memoryStore();
     expect(() => appendLearningEvidence(store, { ...makeEvent("bad"), score: 2 })).toThrow(/invalid/i);
     expect(store.values.has(LEARNING_EVIDENCE_KEY)).toBe(false);
+  });
+  it("replaces only a matching unscored teach-back event while preserving its identity", () => {
+    const store = memoryStore();
+    const pending: EvidenceEvent = { ...makeEvent("reasoning-1"), mode: "teach_back", status: "unscored", score: undefined, sourceIds: ["prompt:enzyme", "rubric:r1"] };
+    appendLearningEvidence(store, pending);
+    const reviewed: EvidenceEvent = { ...pending, status: "scored", score: 0.75, occurredAt: "2026-12-31T11:00:00.000Z", sourceIds: [...pending.sourceIds, "human-review:reviewer-1"] };
+    const result = replaceUnscoredReasoningEvidence(store, reviewed);
+    expect(result.events).toHaveLength(1);
+    expect(result.events[0]).toEqual(reviewed);
+  });
+  it("rejects a second review and refuses to change original provenance", () => {
+    const store = memoryStore();
+    const pending: EvidenceEvent = { ...makeEvent("reasoning-1"), mode: "teach_back", status: "unscored", score: undefined, sourceIds: ["prompt:enzyme"] };
+    appendLearningEvidence(store, pending);
+    const reviewed: EvidenceEvent = { ...pending, status: "scored", score: 0.75, sourceIds: ["prompt:enzyme", "human-review:r"] };
+    replaceUnscoredReasoningEvidence(store, reviewed);
+    expect(() => replaceUnscoredReasoningEvidence(store, reviewed)).toThrow(/Only an unscored/);
+    const altered = memoryStore();
+    appendLearningEvidence(altered, pending);
+    expect(() => replaceUnscoredReasoningEvidence(altered, { ...reviewed, lessonRevision: "r2" })).toThrow(/provenance/);
+    expect(loadLearningEvidence(altered).events[0].status).toBe("unscored");
+  });
+  it("does not modify corrupt storage during a review transition", () => {
+    const store = memoryStore({ [LEARNING_EVIDENCE_KEY]: "not-json" });
+    expect(() => replaceUnscoredReasoningEvidence(store, { ...makeEvent("e"), mode: "teach_back" })).toThrow(/recovery/);
+    expect(store.values.get(LEARNING_EVIDENCE_KEY)).toBe("not-json");
   });
 });
