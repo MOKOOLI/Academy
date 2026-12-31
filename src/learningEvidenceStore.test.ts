@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  appendLearningEvidence, invalidateLearningEvidence, LEARNING_EVIDENCE_KEY,
+  appendLearningEvidence, appendLearningEvidenceBatch, invalidateLearningEvidence, LEARNING_EVIDENCE_KEY,
   loadLearningEvidence
 } from "./learningEvidenceStore";
 import type { EvidenceEvent } from "./learningEvidenceEngine";
@@ -30,6 +30,18 @@ describe("local learning evidence store", () => {
     const result = appendLearningEvidence(store, makeEvent("e1"));
     expect(result.events.map(e => e.id)).toEqual(["e1"]);
     expect(JSON.parse(store.values.get(LEARNING_EVIDENCE_KEY) ?? "[]")).toHaveLength(1);
+  });
+
+  it("appends a complete assessment batch in one storage write", () => {
+    const store = memoryStore();
+    const result = appendLearningEvidenceBatch(store, [makeEvent("e1"), { ...makeEvent("e2"), itemId: "item-2" }]);
+    expect(result.events.map(event => event.id)).toEqual(["e1", "e2"]);
+    expect(JSON.parse(store.values.get(LEARNING_EVIDENCE_KEY) ?? "[]")).toHaveLength(2);
+  });
+  it("rejects a batch with duplicate IDs without partially writing", () => {
+    const store = memoryStore();
+    expect(() => appendLearningEvidenceBatch(store, [makeEvent("same"), { ...makeEvent("same"), itemId: "item-2" }])).toThrow(/duplicate/i);
+    expect(store.values.has(LEARNING_EVIDENCE_KEY)).toBe(false);
   });
   it("rejects duplicate event IDs", () => {
     const store = memoryStore();
