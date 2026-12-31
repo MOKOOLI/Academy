@@ -54,6 +54,34 @@ describe("revision-aware learning evidence engine", () => {
     expect(summarizeDimension(events, "causal", 24 * 60 * 60 * 1000, new Date("2026-12-06T00:00:00.000Z")).state).toBe("strong_evidence");
   });
 
+  it("requires the delay to span distinct sessions, not merely separate attempts in one session", () => {
+    const events = [
+      event({ id: "same-1", sessionId: "same", occurredAt: "2026-12-01T10:00:00.000Z" }),
+      event({ id: "same-2", sessionId: "same", occurredAt: "2026-12-04T10:00:00.000Z" }),
+      event({ id: "same-3", sessionId: "same", mode: "transfer_case", transfer: true, occurredAt: "2026-12-05T10:00:00.000Z" })
+    ];
+    const summary = summarizeDimension(events, "causal", DAY_FOR_TEST, new Date("2026-12-06T00:00:00.000Z"));
+    expect(summary.distinctSessions).toBe(1);
+    expect(summary.hasDelayedRetrieval).toBe(false);
+    expect(summary.state).toBe("emerging");
+  });
+
+  it("does not label repeated low-scoring performance as strong evidence", () => {
+    const events = [
+      event({ id: "low-1", sessionId: "low-s1", score: 0.5, occurredAt: "2026-12-01T10:00:00.000Z" }),
+      event({ id: "low-2", sessionId: "low-s2", score: 0.6, occurredAt: "2026-12-03T10:00:00.000Z" }),
+      event({ id: "low-3", sessionId: "low-s3", score: 0.7, mode: "transfer_case", transfer: true, occurredAt: "2026-12-05T10:00:00.000Z" })
+    ];
+    const summary = summarizeDimension(events, "causal", DAY_FOR_TEST, new Date("2026-12-06T00:00:00.000Z"));
+    expect(summary.hasDelayedRetrieval).toBe(true);
+    expect(summary.hasTransfer).toBe(true);
+    expect(summary.meanScore).toBeCloseTo(0.6);
+    expect(summary.state).toBe("provisional");
+    const recommendation = recommendNextEvidence(events, DAY_FOR_TEST, new Date("2026-12-06T00:00:00.000Z"));
+    expect(recommendation.action).toBe("review");
+    expect(recommendation.reason).toContain("0.8");
+  });
+
   it("does not confuse a data-interpretation case with cross-context transfer", () => {
     const dataCase = event({ dimension: "data_interpretation", mode: "data_case", transfer: false });
     expect(summarizeDimension([dataCase], "data_interpretation").hasTransfer).toBe(false);
