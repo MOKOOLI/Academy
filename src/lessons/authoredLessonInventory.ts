@@ -21,7 +21,7 @@ export interface AuthoredLessonInventoryItem {
 }
 export interface LessonProvenanceCoverage extends AuthoredLessonInventoryItem {
   revisionMismatchCount: number;
-  revisionMismatches: Array<{ claimId: string; previousRevision: string; claimFa: string; claimEn: string; domain: string }>;
+  revisionMismatches: Array<{ claimId: string; previousRevision: string; claimFa: string; claimEn: string; domain: string; assessment: string }>;
   claimCount: number;
   linkedClaimCount: number;
   pendingClaimCount: number;
@@ -40,8 +40,8 @@ const record = (value: unknown): Record<string, unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};
 const stringValue = (value: unknown): string => typeof value === "string" ? value : "";
 const arrayValue = (value: unknown): unknown[] => Array.isArray(value) ? value : [];
-const countEntries = (...values: unknown[]): number =>
-  Math.max(0, ...values.map((value) => arrayValue(value).filter((entry) => typeof entry === "string" && entry.trim().length > 0).length));
+const bibliographyEntries = (...values: unknown[]): string[] =>
+  [...new Set(values.flatMap((value) => arrayValue(value).filter((entry): entry is string => typeof entry === "string" && entry.trim().length > 0)))];
 const countQuestions = (item: Record<string, unknown>): number =>
   Math.max(0, arrayValue(item.questionsFa).length, arrayValue(item.questionsEn).length, arrayValue(item.questions).length, arrayValue(item.items).length);
 
@@ -70,8 +70,8 @@ export const authoredLessonInventory: readonly AuthoredLessonInventoryItem[] = a
     titleFa: stringValue(item.titleFa) || stringValue(item.title) || stringValue(firstSection.titleFa) || lessonId,
     titleEn: stringValue(item.titleEn) || stringValue(englishVariant.title) || stringValue(firstSection.titleEn) || lessonId,
     sectionCount: arrayValue(item.sections).length,
-    bibliographyEntryCount: countEntries(item.references, item.referencesFa, item.referencesEn),
-    bibliographyEntries: [...new Set([item.references, item.referencesFa, item.referencesEn].flatMap((value) => arrayValue(value).filter((entry): entry is string => typeof entry === "string" && entry.trim().length > 0)))],
+    bibliographyEntryCount: bibliographyEntries(item.references, item.referencesFa, item.referencesEn).length,
+    bibliographyEntries: bibliographyEntries(item.references, item.referencesFa, item.referencesEn),
     assessmentItemCount: countQuestions(item),
   };
 }).filter((item) => item.lessonId.length > 0).sort((a, b) => a.lessonId.localeCompare(b.lessonId));
@@ -89,6 +89,7 @@ export function buildLessonProvenanceCoverage(
         claimFa: claim.claimFa ?? "",
         claimEn: claim.claimEn ?? "",
         domain: claim.domain ?? "biochemistry",
+        assessment: claim.assessment,
       })),
       revisionMismatchCount: lessonClaims.filter((claim) => !!claim.lessonRevision && claim.lessonRevision !== lesson.contentRevision).length,
       claimCount: lessonClaims.length,
