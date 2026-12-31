@@ -7,7 +7,7 @@ const answer = [
   "The mechanism links molecular events to a measurable output.",
   "If the input is reduced, I predict a lower downstream response.",
   "I would test the prediction by changing one variable and measuring the output.",
-].join("\\n\\n");
+].join("\n\n");
 const high: MasteryScores = {
   accuracy: 4,
   causal: 4,
