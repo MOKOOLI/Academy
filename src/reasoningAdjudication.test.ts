@@ -74,7 +74,7 @@ describe("append-only reasoning adjudication", () => {
   it("requires exact rubric provenance and complete criterion coverage for resolved outcomes", () => {
     expect(() => createReasoningAdjudication(event, [{ ...sidecar, rubricVersion: "2.0" }], input)).toThrow(/same rubric/);
     expect(() => createReasoningAdjudication(event, [sidecar], { ...input, decisions: input.decisions.slice(0, 1) })).toThrow(/every rubric criterion/);
-    expect(() => createReasoningAdjudication(event, [sidecar], { ...input, decisions: [{ ...input.decisions[0], score: 8 }] })).toThrow(/valid scores/);
+    expect(() => createReasoningAdjudication(event, [sidecar], { ...input, decisions: [{ ...input.decisions[0], score: 8 }, input.decisions[1]] })).toThrow(/valid scores/);
   });
 
   it("allows an unresolved decision only without criterion scores", () => {
