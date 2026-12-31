@@ -21,3 +21,12 @@
 - The local model remains optional and user-managed. Model availability, CORS, and local resource use depend on the user's Ollama installation.
 - Expand corpus coverage only with traceable content metadata and a separate review state; do not label drafts as expert-approved.
 - A future evaluator should test citation validity, unsupported-claim refusal, bilingual parity, and misconception handling across multiple local model families.
+
+## Full-course corpus expansion — follow-up batch
+
+- The teacher now reuses the same cumulative bilingual lesson registry as the app's interleaved review engine, rather than maintaining a separate two-lesson allowlist.
+- Every lesson pack registered in `cumulativeLessonPacks` contributes its bilingual section bodies and takeaways to local retrieval.
+- Where a lesson has a matching deep extension, retrieval also indexes its glossary entries, equations with assumptions, mechanisms, worked examples, misconception corrections, and concept-map relationships.
+- A coverage function reports chapter IDs and passage counts without returning lesson text. Tests check bilingual parity and broad chapter coverage, plus representative DNA technology, signaling, urea-cycle, photosynthesis, and foundational deep-content retrieval.
+- Retrieval remains bounded to at most eight passages per explicit tutor request. The corpus is bundled in the app; no remote search or file upload was introduced.
+- All indexed material remains marked `lesson-draft`. Registry coverage is not the same as expert review, source verification, or scientific validation. This expansion does not convert drafts into approved teaching material.
