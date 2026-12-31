@@ -1,0 +1,74 @@
+import { describe, expect, it } from "vitest";
+import { evaluateChapterMastery, masteryHistoryKey } from "./chapterMastery";
+import { buildTeacherLearningInsights } from "./teacherInsights";
+
+const answer = "A regulated input changes the pathway through linked molecular steps and creates a measurable output. I would test the predicted change by controlling one variable.";
+const scores = (value: number) => ({
+  accuracy: value,
+  causal: value,
+  mechanism: value,
+  transfer: value,
+  explanation: value,
+});
+class MemoryStore {
+  private values = new Map<string, string>();
+  get length() { return this.values.size; }
+  key(index: number) { return [...this.values.keys()][index] ?? null; }
+  getItem(key: string) { return this.values.get(key) ?? null; }
+  setItem(key: string, value: string) { this.values.set(key, value); }
+}
+
+describe("local teacher learning insights", () => {
+  it("aggregates chapter-scoped histories and prioritizes learner-reported repair needs", () => {
+    const store = new MemoryStore();
+    const old = evaluateChapterMastery("c1", answer, scores(1), 5, new Date("2026-12-29T00:00:00Z"));
+    const latest = evaluateChapterMastery("c1", answer, scores(2), 5, new Date("2026-12-31T00:00:00Z"));
+    const developing = evaluateChapterMastery("c2", answer, scores(3), 3, new Date("2026-12-30T00:00:00Z"));
+    const provisional = evaluateChapterMastery("c3", answer, scores(4), 3, new Date("2026-12-31T00:00:00Z"));
+    store.setItem(masteryHistoryKey("c1"), JSON.stringify([latest, old]));
+    store.setItem(masteryHistoryKey("c2"), JSON.stringify([developing]));
+    store.setItem(masteryHistoryKey("c3"), JSON.stringify([provisional]));
+
+    const result = buildTeacherLearningInsights(store, { c1: "Chapter One" });
+    expect(result).toMatchObject({
+      chapterCount: 3,
+      attemptCount: 4,
+      repairCount: 1,
+      developingCount: 1,
+      averageLatestScore: 75,
+    });
+    expect(result.priorities.map((item) => item.chapterId)).toEqual(["c1", "c2", "c3"]);
+    expect(result.priorities[0]).toMatchObject({
+      title: "Chapter One",
+      attempts: 2,
+      trend: "improving",
+      weakestDimension: "accuracy",
+      attentionReasons: ["repair", "confidence-overreach", "weakest-dimension"],
+    });
+  });
+
+  it("ignores corrupt, invalid, cross-chapter, and unrelated browser records", () => {
+    const store = new MemoryStore();
+    const valid = evaluateChapterMastery("c1", answer, scores(4), 3);
+    store.setItem(masteryHistoryKey("c1"), JSON.stringify([valid, { ...valid, score: 101 }]));
+    store.setItem(masteryHistoryKey("c2"), "not-json");
+    store.setItem("bioacademy.mastery.v1:c3", JSON.stringify([{ ...valid, chapterId: "wrong" }]));
+    store.setItem("private.token", JSON.stringify({ secret: true }));
+    const result = buildTeacherLearningInsights(store);
+    expect(result.chapterCount).toBe(1);
+    expect(result.attemptCount).toBe(1);
+    expect(result.priorities[0].chapterId).toBe("c1");
+  });
+
+  it("returns a truthful empty state when no validated self-assessments exist", () => {
+    const result = buildTeacherLearningInsights(new MemoryStore());
+    expect(result).toEqual({
+      chapterCount: 0,
+      attemptCount: 0,
+      repairCount: 0,
+      developingCount: 0,
+      averageLatestScore: null,
+      priorities: [],
+    });
+  });
+});
