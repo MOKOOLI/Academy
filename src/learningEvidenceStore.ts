@@ -58,6 +58,10 @@ export function replaceUnscoredReasoningEvidence(store: EvidenceStorage, reviewe
   if (!isEvidenceEvent(reviewed) || reviewed.status !== "scored" || reviewed.mode !== "teach_back" || typeof reviewed.score !== "number") {
     throw new Error("A valid human-scored teach-back event is required.");
   }
+  if (!reviewed.sourceIds.some(source => source.startsWith("human-review:") && source.length > "human-review:".length)
+    || !reviewed.sourceIds.some(source => source.startsWith("rubric-rating:") && source.length > "rubric-rating:".length)) {
+    throw new Error("A human reviewer reference and rubric rating fingerprint are required.");
+  }
   const current = loadLearningEvidence(store);
   if (current.corrupt || current.rejected > 0 || current.duplicateIds.length > 0) {
     throw new Error("Learning evidence storage needs recovery before a review can be applied.");
@@ -73,8 +77,9 @@ export function replaceUnscoredReasoningEvidence(store: EvidenceStorage, reviewe
     "dimension", "mode", "sessionId", "transfer"
   ];
   if (immutableKeys.some(key => original[key] !== reviewed[key])
-    || original.sourceIds.some(sourceId => !reviewed.sourceIds.includes(sourceId))) {
-    throw new Error("A human review cannot change the original event identity or provenance.");
+    || original.sourceIds.some(sourceId => !reviewed.sourceIds.includes(sourceId))
+    || Date.parse(reviewed.occurredAt) < Date.parse(original.occurredAt)) {
+    throw new Error("A human review cannot change original provenance or predate the reasoning attempt.");
   }
   const events = current.events.slice();
   events[index] = reviewed;
