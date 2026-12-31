@@ -49,3 +49,11 @@
 - Every panel labels these as learner self-ratings; it must not be interpreted as objective grading, scientific correctness, or expert review.
 
 - The learning overview also reads the existing cumulative authored-quiz history as a separate evidence stream. It reports attempted questions, correct answers, per-chapter accuracy, weak-chapter flags, and a cautious trend separately from learner self-ratings. Multiple-choice correctness is objective relative to the authored answer key, but it measures only sampled items and is not proof of broad or durable mastery.
+
+
+## Question-level formative diagnostics (follow-up)
+- New cumulative retrieval attempts retain one minimal outcome per authored question: stable question ID, chapter ID, and whether the selected answer matched the authored key. They do not retain the selected option, typed response, or free-text explanation.
+- Existing saved attempts without question-level outcomes remain valid and readable; they simply do not contribute to per-question recurrence analytics.
+- The local teacher aggregates repeated misses and displays the corresponding bundled bilingual prompt and authored feedback in the selected UI language. This is deterministic retrieval from the bundled lesson bank, not generated scientific advice.
+- Question recurrence is a formative signal. A multiple-choice item samples a narrow fact or relationship and cannot establish mechanism-level mastery by itself.
+- Question-level outcome records remain inside the existing cumulative-assessment local-storage key and its existing validated backup/deletion flow.
