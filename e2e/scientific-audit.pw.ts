@@ -16,7 +16,7 @@ test("scientific content audit records a revision-bound human review locally", a
   );
 
   await page.getByRole("button", { name: "ثبت رویداد بررسی به‌صورت محلی" }).click();
-  await expect(page.getByRole("status")).toContainText("هر هفت");
+  await expect(page.locator(".scientific-content-audit [role=status]")).toContainText("all seven");
   const dimensions = [
     "درستی علمی", "پشتیبانی منبع", "دامنه و قیود", "دقت مکانیسم",
     "دقت کمی و عددی", "هم‌ارزی فارسی و انگلیسی", "خطر ساده‌سازی آموزشی",
@@ -24,7 +24,7 @@ test("scientific content audit records a revision-bound human review locally", a
   for (const dimension of dimensions) await page.getByLabel(dimension, { exact: true }).check();
 
   await page.getByRole("button", { name: "ثبت رویداد بررسی به‌صورت محلی" }).click();
-  await expect(page.getByRole("status")).toContainText("رویداد بررسی به‌صورت محلی ثبت شد");
+  await expect(page.locator(".scientific-content-audit [role=status]")).toContainText("رویداد بررسی به‌صورت محلی ثبت شد");
 
   const saved = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("bioacademy.scientific-audit-reviews.v1") || "[]"),
