@@ -1,0 +1,71 @@
+import { foundationalLessons } from "./foundations";
+import { aminoAcidLesson, proteinStructureLesson, proteinFunctionLesson } from "./proteinFoundations";
+import { enzymeLesson } from "./enzymeLesson";
+import { macromoleculeLessons } from "./macromoleculeFoundations";
+import { metabolicLessons } from "./metabolicFoundations";
+import { integratedMetabolismLessons } from "./integratedMetabolism";
+import { advancedMetabolismLessons } from "./advancedMetabolism";
+import { synthesisAndIntegrationLessons } from "./synthesisAndIntegration";
+import { molecularInformationLessons } from "./molecularInformation";
+import { biochemicalSignalingLesson } from "./biochemicalSignaling";
+
+export interface AuthoredLessonInventoryItem {
+  lessonId: string;
+  titleFa: string;
+  titleEn: string;
+  sectionCount: number;
+  bibliographyEntryCount: number;
+  assessmentItemCount: number;
+}
+export interface LessonProvenanceCoverage extends AuthoredLessonInventoryItem {
+  claimCount: number;
+  linkedClaimCount: number;
+  pendingClaimCount: number;
+  supportedClaimCount: number;
+  staleClaimCount: number;
+}
+type ClaimCoverageInput = { lessonId: string; assessment: string; links: readonly unknown[] };
+
+const authored: unknown[] = [
+  ...foundationalLessons, aminoAcidLesson, proteinStructureLesson, proteinFunctionLesson,
+  enzymeLesson, ...macromoleculeLessons, ...metabolicLessons, ...integratedMetabolismLessons,
+  ...advancedMetabolismLessons, ...synthesisAndIntegrationLessons, ...molecularInformationLessons,
+  biochemicalSignalingLesson,
+];
+const record = (value: unknown): Record<string, unknown> =>
+  value !== null && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};
+const stringValue = (value: unknown): string => typeof value === "string" ? value : "";
+const arrayValue = (value: unknown): unknown[] => Array.isArray(value) ? value : [];
+const countEntries = (...values: unknown[]): number =>
+  values.reduce<number>((total, value) => total + arrayValue(value).filter((entry) => typeof entry === "string" && entry.trim().length > 0).length, 0);
+const countQuestions = (item: Record<string, unknown>): number =>
+  countEntries(item.questionsFa, item.questionsEn, item.questions, item.items);
+
+export const authoredLessonInventory: readonly AuthoredLessonInventoryItem[] = authored.map((value) => {
+  const item = record(value);
+  const lessonId = stringValue(item.chapterId) || stringValue(item.id);
+  return {
+    lessonId,
+    titleFa: stringValue(item.titleFa),
+    titleEn: stringValue(item.titleEn),
+    sectionCount: arrayValue(item.sections).length,
+    bibliographyEntryCount: countEntries(item.references, item.referencesFa, item.referencesEn),
+    assessmentItemCount: countQuestions(item),
+  };
+}).filter((item) => item.lessonId.length > 0).sort((a, b) => a.lessonId.localeCompare(b.lessonId));
+
+export function buildLessonProvenanceCoverage(
+  claims: readonly ClaimCoverageInput[],
+): LessonProvenanceCoverage[] {
+  return authoredLessonInventory.map((lesson) => {
+    const lessonClaims = claims.filter((claim) => claim.lessonId === lesson.lessonId);
+    return {
+      ...lesson,
+      claimCount: lessonClaims.length,
+      linkedClaimCount: lessonClaims.filter((claim) => claim.links.length > 0).length,
+      pendingClaimCount: lessonClaims.filter((claim) => claim.assessment === "pending").length,
+      supportedClaimCount: lessonClaims.filter((claim) => claim.assessment === "supported").length,
+      staleClaimCount: lessonClaims.filter((claim) => claim.assessment === "stale").length,
+    };
+  });
+}
