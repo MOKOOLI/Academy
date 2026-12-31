@@ -89,7 +89,7 @@ export function extractScientificAuditLanguageGaps(
           const availableText = current.find((item) => isText(item));
           if (typeof availableText === "string") gaps.push({
             lessonId, lessonRevision, sourcePath, missingLanguage, availableText: availableText.trim(),
-            note: "A bilingual text array has no matching array in the other language.",
+            note: "A bilingual text array has no matching array in the other language; human review required.",
           });
         } else if (isFa && current.length !== counterpart.length) {
           gaps.push({
