@@ -94,7 +94,7 @@ export function summarizeDimension(events: EvidenceEvent[], dimension: EvidenceD
   const sessions = new Set(valid.map(e => e.sessionId));
   const times = valid.map(e => Date.parse(e.occurredAt));
   const hasDelayedRetrieval = times.some((time, i) => times.slice(0, i).some(previous => time - previous >= delayedAfterMs));
-  const hasTransfer = valid.some(e => e.transfer || e.mode === "transfer_case" || e.mode === "data_case");
+  const hasTransfer = valid.some(e => e.transfer || e.mode === "transfer_case");
   const meanScore = valid.length ? valid.reduce((sum, e) => sum + (e.score ?? 0), 0) / valid.length : undefined;
   let state: EvidenceState = "not_observed";
   if (valid.length) state = "emerging";
