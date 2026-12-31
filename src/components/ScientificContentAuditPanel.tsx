@@ -3,7 +3,7 @@ import { useI18n } from "../i18n";
 import { authoredLessonContent } from "../lessons/authoredLessonInventory";
 import {
   buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps,
-  type AuditDimension,
+  type AuditDimension, type AuditTriageFlag,
 } from "../scientificContentAudit";
 import {
   appendScientificAuditReview, loadScientificAuditReviews, saveScientificAuditReviews,
@@ -19,6 +19,13 @@ const dimensions: { id: AuditDimension; fa: string; en: string }[] = [
   { id: "bilingual_equivalence", fa: "ممیزی · هم‌ارزی فارسی و انگلیسی", en: "Persian/English equivalence" },
   { id: "pedagogical_simplification", fa: "ممیزی · خطر ساده‌سازی آموزشی", en: "Pedagogical simplification risk" },
 ];
+const triageFlagLabel = (flag: AuditTriageFlag, en: boolean) => ({
+  quantitative: en ? "Quantitative wording" : "عبارت کمی",
+  causal_language: en ? "Causal wording" : "عبارت علّی",
+  absolute_scope: en ? "Absolute-scope wording" : "تعمیم مطلق",
+  mechanistic_language: en ? "Mechanistic wording" : "عبارت مکانیسمی",
+  compound_passage: en ? "Compound passage · consider atomic splitting" : "متن چندجمله‌ای · تفکیک به ادعاهای اتمی",
+})[flag];
 const reviewStatuses: { id: ScientificAuditReviewStatus; fa: string; en: string }[] = [
   { id: "reviewed", fa: "بررسی کامل شد", en: "Reviewed" },
   { id: "needs_revision", fa: "نیازمند اصلاح", en: "Needs revision" },
@@ -101,7 +108,7 @@ export function ScientificContentAuditPanel() {
             const prior = latestReviewByCandidate.get(candidate.candidateId);
             return <article className="scientific-review-issue" key={candidate.candidateId}>
               <b>{candidate.kind} · {candidate.sourcePath}</b>
-              {candidate.triageFlags.length > 0 && <small>{en ? "Triage flags" : "نشانگرهای بررسی"}: {candidate.triageFlags.join(" · ")}</small>}
+              {candidate.triageFlags.length > 0 && <small>{en ? "Triage flags" : "نشانگرهای بررسی"}: {candidate.triageFlags.map((flag) => triageFlagLabel(flag, en)).join(" · ")}</small>}
               <p>{candidate.textFa}</p>
               <p dir="ltr">{candidate.textEn}</p>
               <small>{prior ? (en ? "Latest human status" : "آخرین وضعیت انسانی") + ": " + prior.status : (en ? "Pending human review · candidate only" : "در انتظار بررسی انسانی · صرفاً نامزد")}</small>
