@@ -1,4 +1,4 @@
-import type { AuditDimension, ScientificAuditCandidate } from "./scientificContentAudit";
+import { validateScientificAuditCandidate, type AuditDimension, type ScientificAuditCandidate } from "./scientificContentAudit";
 
 export const SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY = "bioacademy.scientific-audit-reviews.v1";
 export const MAX_SCIENTIFIC_AUDIT_REVIEWS = 10000;
@@ -51,6 +51,7 @@ export function appendScientificAuditReview(
   candidate: ScientificAuditCandidate,
   review: Omit<ScientificAuditReviewEvent, "candidateId" | "lessonId" | "lessonRevision">,
 ): ScientificAuditReviewEvent[] {
+  if (!validateScientificAuditCandidate(candidate)) throw new Error("The selected audit candidate is invalid or not tied to a current authored revision.");
   if (existing.length >= MAX_SCIENTIFIC_AUDIT_REVIEWS || !isValidScientificAuditReviewBatch([...existing])) {
     throw new Error("The existing scientific audit review ledger is invalid or full.");
   }
