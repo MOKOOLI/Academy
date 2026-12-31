@@ -1,4 +1,5 @@
 import { readCumulativeAssessmentHistory } from "./assessmentHistory";
+import { cumulativeLessonPacks } from "./lessons/cumulativeRetrieval";
 import {
   isMasteryAttempt,
   masteryDimensions,
@@ -30,6 +31,11 @@ export type ObjectiveQuizSignal = {
   percent: number; weakAttempts: number; trend: "insufficient-data" | "improving" | "declining" | "stable";
 };
 
+export type QuestionLearningSignal = {
+  questionId: string; chapterId: string; chapterTitle: string; prompt: string; feedback: string;
+  attempts: number; correct: number; missed: number; percent: number;
+};
+
 export type TeacherLearningInsights = {
   chapterCount: number;
   attemptCount: number;
@@ -40,6 +46,7 @@ export type TeacherLearningInsights = {
   objectiveQuestionCount: number;
   objectiveAveragePercent: number | null;
   objectivePriorities: ObjectiveQuizSignal[];
+  mostMissedQuestions: QuestionLearningSignal[];
   priorities: ChapterLearningInsight[];
 };
 
@@ -50,13 +57,14 @@ export type TeacherLearningInsights = {
 export function buildTeacherLearningInsights(
   store: TeacherInsightStore,
   titles: Record<string, string> = {},
+  language: "fa" | "en" = "fa",
 ): TeacherLearningInsights {
   const histories = new Map<string, MasteryAttempt[]>();
   let storageLength: number;
   try {
     storageLength = store.length;
   } catch {
-    return { chapterCount: 0, attemptCount: 0, repairCount: 0, developingCount: 0, averageLatestScore: null, objectiveAttemptCount: 0, objectiveQuestionCount: 0, objectiveAveragePercent: null, objectivePriorities: [], priorities: [] };
+    return { chapterCount: 0, attemptCount: 0, repairCount: 0, developingCount: 0, averageLatestScore: null, objectiveAttemptCount: 0, objectiveQuestionCount: 0, objectiveAveragePercent: null, objectivePriorities: [], mostMissedQuestions: [], priorities: [] };
   }
   for (let index = 0; index < storageLength; index += 1) {
     let key: string | null;
@@ -140,6 +148,37 @@ export function buildTeacherLearningInsights(
       trend,
     };
   }).sort((a, b) => a.percent - b.percent || b.weakAttempts - a.weakAttempts || a.chapterId.localeCompare(b.chapterId));
+  const questionLookup = new Map(cumulativeLessonPacks.flatMap(lesson => lesson.questions.map(question => [
+    lesson.chapterId + ":" + question.id,
+    {
+      chapterId: lesson.chapterId,
+      chapterTitle: titles[lesson.chapterId] || (language === "fa" ? lesson.titleFa : lesson.titleEn),
+      prompt: language === "fa" ? question.promptFa : question.promptEn,
+      feedback: language === "fa" ? question.feedbackFa : question.feedbackEn,
+    },
+  ] as const)));
+  const questionTotals = new Map<string, { attempts: number; correct: number }>();
+  for (const attempt of quizHistory) for (const outcome of attempt.questionOutcomes ?? []) {
+    const totals = questionTotals.get(outcome.questionId) ?? { attempts: 0, correct: 0 };
+    totals.attempts += 1;
+    if (outcome.correct) totals.correct += 1;
+    questionTotals.set(outcome.questionId, totals);
+  }
+  const mostMissedQuestions: QuestionLearningSignal[] = [...questionTotals.entries()]
+    .flatMap(([questionId, totals]) => {
+      const metadata = questionLookup.get(questionId);
+      if (!metadata || !totals.attempts) return [];
+      return [{
+        questionId,
+        ...metadata,
+        attempts: totals.attempts,
+        correct: totals.correct,
+        missed: totals.attempts - totals.correct,
+        percent: Math.round(totals.correct / totals.attempts * 100),
+      }];
+    })
+    .sort((a, b) => a.percent - b.percent || b.missed - a.missed || b.attempts - a.attempts || a.questionId.localeCompare(b.questionId))
+    .slice(0, 3);
   const latestScores = priorities.map((item) => item.latest.score);
   const objectiveQuestions = quizHistory.reduce((sum, item) => sum + item.total, 0);
   const objectiveCorrect = quizHistory.reduce((sum, item) => sum + item.correct, 0);
@@ -155,6 +194,7 @@ export function buildTeacherLearningInsights(
     objectiveQuestionCount: objectiveQuestions,
     objectiveAveragePercent: objectiveQuestions ? Math.round(objectiveCorrect / objectiveQuestions * 100) : null,
     objectivePriorities,
+    mostMissedQuestions,
     priorities,
   };
 }
