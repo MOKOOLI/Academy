@@ -42,15 +42,15 @@ describe("cumulative assessment evidence provenance", () => {
     expect(items.some(item => item.chapterId !== "lehninger-07" && !mapped.has(item.id))).toBe(true);
   });
 
-  it("changes item revision when the authored question changes", () => {
+  it("refuses to map a question payload that differs from the authored source", () => {
     const item = buildAdaptiveInterleavedSet({ seed: 0, perChapter: 4 })
       .find(candidate => candidate.id === "lehninger-07:anomer")!;
     const original = cumulativeAssessmentEvidenceMappings([item])[item.id];
     const changed = cumulativeAssessmentEvidenceMappings([{
       ...item,
       question: { ...item.question, promptEn: item.question.promptEn + " (revised)" }
-    }])[item.id];
-    expect(changed.itemRevision).not.toBe(original.itemRevision);
-    expect(changed.lessonRevision).toBe(original.lessonRevision);
+    }]);
+    expect(original).toBeDefined();
+    expect(changed[item.id]).toBeUndefined();
   });
 });
