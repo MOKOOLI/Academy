@@ -1,5 +1,6 @@
 import { lipidLesson } from "./content/lipidLesson";
-import { foundationalLessons } from "./lessons/foundations";
+import { cumulativeLessonPacks } from "./lessons/cumulativeRetrieval";
+import { deepLessonExtensions } from "./lessons/deepLessonExtensions";
 
 export type TeacherEvidenceReference = { label: string; uri?: string };
 export type TeacherEvidence = {
@@ -30,6 +31,40 @@ type LessonSource = {
   references: readonly (string | { readonly label: string; readonly url?: string })[];
 };
 
+function deepSectionsFor(chapterId: string): LessonSection[] {
+  const extension = deepLessonExtensions[chapterId];
+  if (!extension) return [];
+  const sections: LessonSection[] = [];
+  extension.glossary.forEach((term, index) => sections.push({
+    id: `deep-glossary-${index + 1}`, titleFa: term.termFa, titleEn: term.termEn,
+    bodyFa: term.definitionFa, bodyEn: term.definitionEn,
+  }));
+  extension.equations.forEach((equation, index) => sections.push({
+    id: `deep-equation-${index + 1}`, titleFa: equation.labelFa, titleEn: equation.labelEn,
+    bodyFa: [equation.formula, equation.interpretationFa, equation.assumptionsFa].join("\\n"),
+    bodyEn: [equation.formula, equation.interpretationEn, equation.assumptionsEn].join("\\n"),
+  }));
+  extension.mechanisms.forEach((mechanism, index) => sections.push({
+    id: `deep-mechanism-${index + 1}`, titleFa: mechanism.titleFa, titleEn: mechanism.titleEn,
+    bodyFa: mechanism.stepsFa.join(" "), bodyEn: mechanism.stepsEn.join(" "),
+  }));
+  extension.workedExamples.forEach((example, index) => sections.push({
+    id: `deep-example-${index + 1}`, titleFa: example.titleFa, titleEn: example.titleEn,
+    bodyFa: [example.promptFa, ...example.solutionFa, example.answerFa].join("\\n"),
+    bodyEn: [example.promptEn, ...example.solutionEn, example.answerEn].join("\\n"),
+  }));
+  extension.misconceptions.forEach((item, index) => sections.push({
+    id: `deep-misconception-${index + 1}`, titleFa: item.claimFa, titleEn: item.claimEn,
+    bodyFa: item.correctionFa, bodyEn: item.correctionEn,
+  }));
+  sections.push({
+    id: "deep-concept-map", titleFa: "نقشه مفهومی و پیوندها", titleEn: "Concept map and relationships",
+    bodyFa: [extension.conceptMap.summaryFa, ...extension.conceptMap.linksFa].join(" "),
+    bodyEn: [extension.conceptMap.summaryEn, ...extension.conceptMap.linksEn].join(" "),
+  });
+  return sections;
+}
+
 const sources: LessonSource[] = [
   {
     chapterId: lipidLesson.id,
@@ -38,11 +73,11 @@ const sources: LessonSource[] = [
     sections: lipidLesson.sections,
     references: lipidLesson.references,
   },
-  ...foundationalLessons.map((lesson) => ({
+  ...cumulativeLessonPacks.map((lesson) => ({
     chapterId: lesson.chapterId,
     titleFa: lesson.titleFa,
     titleEn: lesson.titleEn,
-    sections: lesson.sections,
+    sections: [...lesson.sections, ...deepSectionsFor(lesson.chapterId)],
     references: lesson.references,
   })),
 ];
@@ -87,6 +122,16 @@ function buildEvidence(language: "fa" | "en"): TeacherEvidence[] {
       language,
     };
   })).filter((item) => item.text.trim().length > 0);
+}
+
+/** Returns corpus coverage without exposing or sending lesson text anywhere. */
+export function getTeacherEvidenceCoverage(language: "fa" | "en"): { chapterIds: string[]; passageCount: number; deepPassageCount: number } {
+  const evidence = buildEvidence(language);
+  return {
+    chapterIds: [...new Set(evidence.map((item) => item.id.split(":")[0]))].sort(),
+    passageCount: evidence.length,
+    deepPassageCount: evidence.filter((item) => item.id.includes(":deep-")).length,
+  };
 }
 
 /** Retrieves only passages already bundled in the app; it performs no network access. */
