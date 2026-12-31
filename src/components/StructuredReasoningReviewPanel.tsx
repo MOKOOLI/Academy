@@ -1,0 +1,81 @@
+import {useMemo,useState} from "react";
+import {useI18n} from "../i18n";
+import {loadLearningEvidence} from "../learningEvidenceStore";
+import {createUnscoredReasoningEvent,persistHumanReasoningReview,persistUnscoredReasoningEvent,type ReasoningRubric,type ReasoningPrompt} from "../structuredReasoningEvidence";
+import type {EvidenceEvent} from "../learningEvidenceEngine";
+
+const RUBRIC_ID="socratic-four-stage-human-review";
+const RUBRIC_VERSION="1.0";
+const criteria:ReasoningRubric["criteria"]=[
+ {id:"mechanism",weight:1,maxScore:4,labelFa:"درستی و انسجام مکانیسم",labelEn:"Mechanistic accuracy and coherence"},
+ {id:"causality",weight:1,maxScore:4,labelFa:"استدلال علّی و روابط",labelEn:"Causal reasoning and relationships"},
+ {id:"evidence",weight:1,maxScore:4,labelFa:"استفاده از شواهد و بیان فرض‌ها",labelEn:"Use of evidence and stated assumptions"},
+ {id:"transfer",weight:1,maxScore:4,labelFa:"کاربرد در مسئله تازه و بیان محدودیت‌ها",labelEn:"Transfer to a new problem and limitations"}
+];
+function newId(prefix:string){return prefix+"-"+(typeof crypto!=="undefined"&&"randomUUID"in crypto?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));}
+function readPending():EvidenceEvent[]{try{if(typeof window==="undefined")return[];return loadLearningEvidence(window.localStorage).events.filter(e=>e.mode==="teach_back"&&e.status==="unscored"&&e.sourceIds.some(x=>x.startsWith("response-artifact:")));}catch{return[];}}
+export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
+ const{locale}=useI18n(),en=locale==="en";
+ const[dimension,setDimension]=useState<ReasoningPrompt["dimension"]>("mechanism");
+ const[rubricReference,setRubricReference]=useState("");
+ const[artifactReference,setArtifactReference]=useState("");
+ const[reviewerReference,setReviewerReference]=useState("");
+ const[ratings,setRatings]=useState<Record<string,number>>({});
+ const[selectedId,setSelectedId]=useState("");
+ const[pending,setPending]=useState<EvidenceEvent[]>(readPending);
+ const[message,setMessage]=useState("");
+ const[storageIssue,setStorageIssue]=useState(false);
+ const selected=pending.find(e=>e.id===selectedId)??pending[0];
+ const rubric=useMemo<ReasoningRubric>(()=>({id:RUBRIC_ID,version:RUBRIC_VERSION,reviewState:"reviewed",reviewReference:selected?.sourceIds.find(x=>x.startsWith("rubric-review:"))?.slice("rubric-review:".length)??rubricReference.trim(),criteria}),[selected,rubricReference]);
+ const refresh=()=>{try{const loaded=loadLearningEvidence(window.localStorage);setPending(loaded.events.filter(e=>e.mode==="teach_back"&&e.status==="unscored"&&e.sourceIds.some(x=>x.startsWith("response-artifact:"))));setStorageIssue(loaded.corrupt||loaded.rejected>0||loaded.duplicateIds.length>0);}catch{setStorageIssue(true);}};
+ const record=()=>{try{
+  if(!canRecord)throw new Error(en?"Complete all four Socratic stages first.":"ابتدا هر چهار مرحله مربی سقراطی را کامل کن.");
+  if(rubricReference.trim().length<6)throw new Error(en?"Enter the reference to a real, independently reviewed rubric record.":"ارجاع به رکورد واقعیِ بازبینی مستقل روبریک را وارد کن.");
+  if(artifactReference.trim().length<4)throw new Error(en?"Enter a reference to the separately retained learner response; raw text is not stored here.":"ارجاع پاسخ یادگیرنده را که جداگانه نگهداری می‌شود وارد کن؛ متن پاسخ اینجا ذخیره نمی‌شود.");
+  const prompt:ReasoningPrompt={lessonId:"socratic-tutor",lessonRevision:"four-stage-v1",itemId:"four-stage-reasoning",itemRevision:"four-stage-v1",dimension,promptSourceId:"socratic:tutor-four-stage:v1"};
+  const approvedRubric:ReasoningRubric={id:RUBRIC_ID,version:RUBRIC_VERSION,reviewState:"reviewed",reviewReference:rubricReference.trim(),criteria};
+  const now=new Date().toISOString();
+  const event=createUnscoredReasoningEvent(prompt,approvedRubric,newId("session"),newId("reasoning"),now);
+  const withArtifact:EvidenceEvent={...event,sourceIds:[...event.sourceIds,"response-artifact:"+artifactReference.trim()]};
+  persistUnscoredReasoningEvent(window.localStorage,withArtifact);
+  setMessage(en?"Unscored metadata saved locally. The separate response artifact was not copied.":"فراداده تلاش بدون نمره، محلی ذخیره شد؛ متن پاسخ جداگانه کپی یا ذخیره نشد.");
+  setArtifactReference("");refresh();
+ }catch(error){setMessage(error instanceof Error?error.message:(en?"Could not save reasoning metadata.":"ذخیره فراداده استدلال انجام نشد."));}};
+ const submitReview=()=>{try{
+  if(!selected)throw new Error(en?"Select a pending artifact.":"یک مورد در انتظار را انتخاب کن.");
+  if(reviewerReference.trim().length<3)throw new Error(en?"Enter a reviewer reference.":"شناسه بازبین را وارد کن.");
+  if(criteria.some(c=>!Number.isInteger(ratings[c.id])||ratings[c.id]<0||ratings[c.id]>c.maxScore))throw new Error(en?"Rate every criterion from 0 to 4.":"برای همه معیارها از ۰ تا ۴ امتیاز ثبت کن.");
+  const ref=selected.sourceIds.find(x=>x.startsWith("rubric-review:"))?.slice("rubric-review:".length);
+  if(!ref)throw new Error(en?"The event has no rubric review provenance.":"این رویداد ارجاع بازبینی روبریک ندارد.");
+  const exactRubric:ReasoningRubric={id:RUBRIC_ID,version:RUBRIC_VERSION,reviewState:"reviewed",reviewReference:ref,criteria};
+  persistHumanReasoningReview(window.localStorage,selected,exactRubric,{reviewerReference:reviewerReference.trim(),reviewedAt:new Date().toISOString(),ratings:criteria.map(c=>({criterionId:c.id,score:ratings[c.id]}))});
+  setMessage(en?"Human review saved. The original attempt timestamp and provenance were preserved.":"بازبینی انسانی ذخیره شد؛ زمان تلاش اولیه و منشأ آن حفظ شدند.");
+  setRatings({});setReviewerReference("");refresh();
+ }catch(error){setMessage(error instanceof Error?error.message:(en?"Review could not be saved.":"ذخیره بازبینی انجام نشد."));}};
+ return <section className="structured-reasoning-review" dir={en?"ltr":"rtl"}>
+  <header><div><small>STRUCTURED REASONING · HUMAN REVIEW</small><h3>{en?"Reasoning evidence & assessor queue":"شواهد استدلال و صف ارزیابی انسانی"}</h3><p>{en?"A local-only workflow. No learner response text is copied into the evidence store.":"گردش‌کار کاملاً محلی؛ متن پاسخ یادگیرنده وارد مخزن شواهد نمی‌شود."}</p></div><b>{pending.length} {en?"pending":"در انتظار"}</b></header>
+  <aside className="reasoning-review-warning">{en?"Important: the rubric reference must point to a real independent review record. This app cannot verify that record, reviewer identity, qualifications, or rubric validity. The four criteria are a pilot rubric, not psychometrically validated. Keep the learner response in an approved separate location and enter only its reference here.":"مهم: ارجاع روبریک باید به رکورد واقعی بازبینی مستقل اشاره کند. برنامه نمی‌تواند وجود آن رکورد، هویت و صلاحیت بازبین یا اعتبار روبریک را راستی‌آزمایی کند. چهار معیار فعلی روبریک آزمایشی‌اند و اعتبارسنجی روان‌سنجی نشده‌اند. پاسخ یادگیرنده را در محل جداگانه و مجاز نگه دار و فقط شناسه آن را اینجا وارد کن."}</aside>
+  {canRecord&&<div className="reasoning-review-create">
+   <h4>{en?"Submit this completed Socratic attempt":"ثبت این تلاش تکمیل‌شده مربی سقراطی"}</h4>
+   <label>{en?"Primary evidence dimension":"بُعد اصلی شواهد"}<select value={dimension} onChange={e=>setDimension(e.target.value as ReasoningPrompt["dimension"])}><option value="causal">{en?"Causal reasoning":"استدلال علّی"}</option><option value="mechanism">{en?"Mechanism":"مکانیسم"}</option><option value="quantitative">{en?"Quantitative reasoning":"استدلال کمی"}</option><option value="data_interpretation">{en?"Data interpretation":"تفسیر داده"}</option><option value="transfer">{en?"Transfer":"انتقال یادگیری"}</option></select></label>
+   <label>{en?"Independent rubric review record reference":"ارجاع رکورد بازبینی مستقل روبریک"}<input value={rubricReference} maxLength={180} onChange={e=>setRubricReference(e.target.value)} placeholder={en?"e.g. internal review record ID":"شناسه رکورد بازبینی واقعی"}/></label>
+   <label>{en?"Separate learner-response artifact reference":"ارجاع جداگانه به مستند پاسخ یادگیرنده"}<input value={artifactReference} maxLength={240} onChange={e=>setArtifactReference(e.target.value)} placeholder={en?"Private document / controlled record ID":"شناسه سند خصوصی یا رکورد کنترل‌شده"}/></label>
+   <button type="button" onClick={record} disabled={!canRecord}>{en?"Save unscored metadata":"ثبت فراداده بدون نمره"}</button>
+   <small>{en?"Only event metadata, selected dimension, rubric reference, and response-artifact reference are saved. No answer text or topic text is saved.":"فقط فراداده رویداد، بُعد انتخابی و ارجاع روبریک و پاسخ ذخیره می‌شوند؛ متن پاسخ یا موضوع وارد مخزن نمی‌شود."}</small>
+  </div>}
+  <div className="reasoning-review-queue">
+   <div className="reasoning-review-queue-head"><h4>{en?"Pending human reviews":"موارد در انتظار ارزیابی انسانی"}</h4><button type="button" className="secondary" onClick={refresh}>{en?"Refresh":"به‌روزرسانی"}</button></div>
+   {storageIssue&&<p role="alert">{en?"Evidence storage contains invalid or corrupt data; review writes are blocked.":"مخزن شواهد داده نامعتبر یا خراب دارد؛ ثبت بازبینی مسدود است."}</p>}
+   {!pending.length?<p>{en?"No pending teach-back artifacts with a separate response reference.":"مورد تشریحی در انتظار با ارجاع جداگانه پاسخ وجود ندارد."}</p>:<>
+    <label>{en?"Select artifact":"انتخاب مستند"}<select value={selected?.id??""} onChange={e=>{setSelectedId(e.target.value);setRatings({});}}>{pending.map(e=><option key={e.id} value={e.id}>{e.dimension} · {e.id} · {new Date(e.occurredAt).toLocaleString(en?"en-US":"fa-IR")}</option>)}</select></label>
+    {selected&&<><p className="reasoning-artifact-ref"><b>{en?"Separate artifact reference: ":"ارجاع مستند جداگانه: "}</b>{selected.sourceIds.find(x=>x.startsWith("response-artifact:"))?.slice("response-artifact:".length)}</p><p className="reasoning-artifact-ref"><b>{en?"Attempt time: ":"زمان تلاش: "}</b>{new Date(selected.occurredAt).toLocaleString(en?"en-US":"fa-IR")}</p>
+     <label>{en?"Reviewer reference (self-declared)":"شناسه بازبین (خوداظهاری)"}<input value={reviewerReference} maxLength={120} onChange={e=>setReviewerReference(e.target.value)}/></label>
+     <div className="reasoning-rating-list">{criteria.map(c=><label key={c.id}><span><b>{en?c.labelEn:c.labelFa}</b><small>{en?"0 = not demonstrated · 4 = strong evidence in this artifact":"۰ = نشان داده نشد · ۴ = شواهد قوی در همین مستند"}</small></span><select value={ratings[c.id]??""} onChange={e=>setRatings(old=>({...old,[c.id]:e.target.value===""?NaN:Number(e.target.value)}))}><option value="">{en?"Rate 0–4":"امتیاز ۰ تا ۴"}</option>{[0,1,2,3,4].map(n=><option key={n} value={n}>{n}</option>)}</select></label>)}</div>
+     <button type="button" onClick={submitReview} disabled={storageIssue||!reviewerReference.trim()||criteria.some(c=>!Number.isInteger(ratings[c.id])||ratings[c.id]<0||ratings[c.id]>4)}>{en?"Submit human review":"ثبت بازبینی انسانی"}</button>
+    </>}
+   </>}
+  </div>
+  {message&&<p className="reasoning-review-message" role="status">{message}</p>}
+  <p className="reasoning-review-boundary">{en?"A score summarizes one review against this pilot rubric. It is not an objective grade, consensus score, expert credential, or proof of mastery. Multiple independent reviewers and agreement analysis are not implemented.":"امتیاز فقط خلاصه یک بازبینی بر اساس روبریک آزمایشی است؛ نه نمره عینی، اجماع چند ارزیاب، گواهی صلاحیت متخصص یا اثبات تسلط. چندارزیابی مستقل و تحلیل توافق هنوز پیاده‌سازی نشده‌اند."}</p>
+ </section>;
+}
