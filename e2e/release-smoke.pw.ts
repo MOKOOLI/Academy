@@ -220,6 +220,31 @@ test("English Socratic self-assessment is accessible, chapter-scoped, and local-
   expect(localCalls).toBe(0);
 });
 
+test("recurring authored question misses open a chapter-scoped Socratic exploration locally", async ({ page }) => {
+  let localCalls = 0;
+  await page.route("http://127.0.0.1:11434/**", async route => { localCalls++; await route.abort(); });
+  await page.addInitScript(() => {
+    localStorage.setItem("bioacademy.cumulative-assessments.v1", JSON.stringify([{
+      id: "e2e-question-gap", createdAt: "2026-12-31T00:00:00.000Z", seed: 1,
+      total: 1, correct: 0, percent: 0,
+      byChapter: [{ chapterId: "lehninger-01", chapterTitleFa: "بنیادهای بیوشیمی", chapterTitleEn: "Foundations of Biochemistry", correct: 0, total: 1, percent: 0 }],
+      missedQuestionIds: ["lehninger-01:open-system"],
+      weakChapterIds: ["lehninger-01"],
+      questionOutcomes: [{ questionId: "lehninger-01:open-system", chapterId: "lehninger-01", correct: false }]
+    }]));
+  });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: /مربی سقراطی/ }).click();
+  await expect(page.getByText("مفاهیم نیازمند بازبینی بر اساس خطاهای تکرارشده")).toBeVisible();
+  await expect(page.getByText("چرا سلول برای حفظ نظم درونی به تبادل با محیط نیاز دارد؟")).toBeVisible();
+  await page.getByRole("button", { name: "کاوش این شکاف با مربی سقراطی" }).click();
+  await expect(page.getByLabel("مفهومی که می‌خواهی بررسی کنی"))
+    .toHaveValue("چرا سلول برای حفظ نظم درونی به تبادل با محیط نیاز دارد؟");
+  await expect(page.getByLabel("اتصال ارزیابی یک فصل (اختیاری)")).toHaveValue("lehninger-01");
+  expect(localCalls).toBe(0);
+});
+
 test("key desktop learning views meet WCAG 2.1 A/AA automated checks", async ({ page }) => {
   const { default: AxeBuilder } = await import("@axe-core/playwright");
   await page.goto("/");
