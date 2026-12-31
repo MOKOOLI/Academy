@@ -18,8 +18,8 @@ test("scientific content audit records a revision-bound human review locally", a
   await page.getByRole("button", { name: "ثبت رویداد بررسی به‌صورت محلی" }).click();
   await expect(page.locator(".scientific-content-audit [role=status]")).toContainText("all seven");
   const dimensions = [
-    "درستی علمی", "پشتیبانی منبع", "دامنه و قیود", "دقت مکانیسم",
-    "دقت کمی و عددی", "هم‌ارزی فارسی و انگلیسی", "خطر ساده‌سازی آموزشی",
+    "ممیزی · درستی علمی", "ممیزی · پشتیبانی منبع", "ممیزی · دامنه و قیود", "ممیزی · دقت مکانیسم",
+    "ممیزی · دقت کمی و عددی", "ممیزی · هم‌ارزی فارسی و انگلیسی", "ممیزی · خطر ساده‌سازی آموزشی",
   ];
   for (const dimension of dimensions) await page.getByLabel(dimension, { exact: true }).check();
 
