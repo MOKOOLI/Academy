@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {buildInterleavedSet,buildAdaptiveInterleavedSet,gradeInterleavedSet} from "./cumulativeRetrieval";
-import {adaptiveFocusChapters,assessmentTrend,createCumulativeAssessmentAttempt,readCumulativeAssessmentHistory,saveCumulativeAssessmentAttempt} from "../assessmentHistory";
+import {adaptiveFocusChapters,adaptiveFocusQuestions,assessmentTrend,createCumulativeAssessmentAttempt,readCumulativeAssessmentHistory,saveCumulativeAssessmentAttempt} from "../assessmentHistory";
 import type {AssessmentStorage} from "../assessmentHistory";
 function store():AssessmentStorage&{data:Record<string,string>}{const data:Record<string,string>={};return {data,getItem:k=>data[k]??null,setItem:(k,v)=>{data[k]=v;}};}
 describe("cumulative interleaved retrieval",()=>{
@@ -35,6 +35,21 @@ describe("cumulative assessment history",()=>{
  });
  it("does not append the same attempt twice",()=>{const s=store(),items=buildInterleavedSet(),result=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,x.question.answer]))),a=createCumulativeAssessmentAttempt(items,result,1,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(1000));saveCumulativeAssessmentAttempt(s,a);saveCumulativeAssessmentAttempt(s,a);expect(readCumulativeAssessmentHistory(s)).toHaveLength(1);});
  it("ranks recurring weak chapters by recency-weighted misses",()=>{const items=buildInterleavedSet(),bad=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,(x.question.answer+1)%x.question.optionsFa.length]))),good=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,x.question.answer])));const a=createCumulativeAssessmentAttempt(items,bad,0,Object.fromEntries(items.map(x=>[x.id,(x.question.answer+1)%x.question.optionsFa.length])),new Date(1000)),b=createCumulativeAssessmentAttempt(items,good,1,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(2000));expect(adaptiveFocusChapters([a,b])).toContain(items[0].chapterId);});
+ it("ranks recurring question-level misses and cools down after a correct retrieval",()=>{
+  const items=buildInterleavedSet(0,1),target=items[0],badAnswers=Object.fromEntries(items.map(x=>[x.id,x.id===target.id?(x.question.answer+1)%x.question.optionsFa.length:x.question.answer])),goodAnswers=Object.fromEntries(items.map(x=>[x.id,x.question.answer]));
+  const bad=createCumulativeAssessmentAttempt(items,gradeInterleavedSet(items,badAnswers),1,badAnswers,new Date(1000));
+  const recovered=createCumulativeAssessmentAttempt(items,gradeInterleavedSet(items,goodAnswers),2,goodAnswers,new Date(2000));
+  expect(adaptiveFocusQuestions([bad])).toContain(target.id);
+  expect(adaptiveFocusQuestions([bad,bad])).toContain(target.id);
+  expect(adaptiveFocusQuestions([bad,recovered])).not.toContain(target.id);
+ });
+ it("reserves a slot for a prioritized missed question without duplicating a question",()=>{
+  const target=buildInterleavedSet(0,1)[0].id;
+  const next=buildAdaptiveInterleavedSet({seed:1,perChapter:1,focusQuestionIds:[target]});
+  expect(next.some(item=>item.id===target)).toBe(true);
+  expect(new Set(next.map(item=>item.id)).size).toBe(next.length);
+  expect(next).toHaveLength(28);
+ });
  it("reports trend only when at least two attempts exist",()=>{const items=buildInterleavedSet(),good=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,x.question.answer]))),a=createCumulativeAssessmentAttempt(items,good,0,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(1000));expect(assessmentTrend([])).toBe("insufficient-data");expect(assessmentTrend([a,a])).toBe("stable");});
  it("validates attempt timestamps and chapter score bounds",()=>{const s=store(),items=buildInterleavedSet(),result=gradeInterleavedSet(items,Object.fromEntries(items.map(x=>[x.id,x.question.answer]))),a=createCumulativeAssessmentAttempt(items,result,0,Object.fromEntries(items.map(x=>[x.id,x.question.answer])),new Date(1000));expect(saveCumulativeAssessmentAttempt(s,{...a,percent:101})).toBe(false);});
  it("stores exact missed question IDs and consistent chapter totals",()=>{const items=buildInterleavedSet(),answers=Object.fromEntries(items.map((x,i)=>[x.id,i===0?(x.question.answer+1)%x.question.optionsFa.length:x.question.answer])),result=gradeInterleavedSet(items,answers),attempt=createCumulativeAssessmentAttempt(items,result,4,answers,new Date(4000));expect(attempt.missedQuestionIds).toEqual([items[0].id]);expect(attempt.correct+attempt.missedQuestionIds.length).toBe(attempt.total);});
