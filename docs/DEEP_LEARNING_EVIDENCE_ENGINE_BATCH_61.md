@@ -368,3 +368,15 @@ The adjudication sidecar is included in local progress backup. Export/import req
 - Reviewer identity and qualifications remain self-declared and unauthenticated.
 - Human agreement summaries do not prove correctness, reliability, or consensus truth.
 - No review event automatically certifies a scientific claim or lesson.
+
+## Batch 69 — per-lesson scientific audit export
+- Added a revision-bound JSON report for each authored lesson.
+- Exports bilingual titles, exact content revision, section and assessment counts, verbatim bibliography entries, current-revision audit candidates, possible bilingual gaps, and matching human review events.
+- Added a local download action and browser E2E verification.
+- Exports include explicit limitations and do not infer source verification or scientific correctness.
+- Exact code head aa4bc2e977a338a01ae1284c15dbd28bf3ff43b8 passed CI run 52964115405 across Node 20/22/24, including browser E2E.
+
+### Batch 69 verification notes
+- The first export test fixture exposed a TypeScript literal-widening issue for reviewed dimensions; the fixture was narrowed with readonly tuples.
+- The final exact code head passed TypeScript, unit/regression tests, dependency audit, browser E2E, and production build on all three Node versions.
+- Documentation-only commits follow the verified code head; exact latest-head CI is pending.
