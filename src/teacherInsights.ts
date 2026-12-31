@@ -1,3 +1,4 @@
+import { readCumulativeAssessmentHistory } from "./assessmentHistory";
 import {
   isMasteryAttempt,
   masteryDimensions,
@@ -23,12 +24,21 @@ export type ChapterLearningInsight = {
   priority: number;
 };
 
+export type ObjectiveQuizSignal = {
+  chapterId: string; title: string; attempts: number; questions: number; correct: number;
+  percent: number; weakAttempts: number; trend: "insufficient-data" | "improving" | "declining" | "stable";
+};
+
 export type TeacherLearningInsights = {
   chapterCount: number;
   attemptCount: number;
   repairCount: number;
   developingCount: number;
   averageLatestScore: number | null;
+  objectiveAttemptCount: number;
+  objectiveQuestionCount: number;
+  objectiveAveragePercent: number | null;
+  objectivePriorities: ObjectiveQuizSignal[];
   priorities: ChapterLearningInsight[];
 };
 
@@ -98,7 +108,39 @@ export function buildTeacherLearningInsights(
     || Date.parse(b.latest.createdAt) - Date.parse(a.latest.createdAt)
     || a.chapterId.localeCompare(b.chapterId));
 
+  const quizHistory = readCumulativeAssessmentHistory(store);
+  const quizByChapter = new Map<string, Array<{ createdAt: string; correct: number; total: number; weak: boolean; title: string }>>();
+  for (const attempt of quizHistory) for (const chapter of attempt.byChapter) {
+    const entries = quizByChapter.get(chapter.chapterId) ?? [];
+    entries.push({
+      createdAt: attempt.createdAt,
+      correct: chapter.correct,
+      total: chapter.total,
+      weak: attempt.weakChapterIds.includes(chapter.chapterId),
+      title: titles[chapter.chapterId] || chapter.chapterTitleFa || chapter.chapterTitleEn || chapter.chapterId,
+    });
+    quizByChapter.set(chapter.chapterId, entries);
+  }
+  const objectivePriorities: ObjectiveQuizSignal[] = [...quizByChapter.entries()].map(([chapterId, entries]) => {
+    const questions = entries.reduce((sum, item) => sum + item.total, 0);
+    const correct = entries.reduce((sum, item) => sum + item.correct, 0);
+    const percent = Math.round(correct / questions * 100);
+    const recent = entries.slice(-2);
+    const delta = recent.length < 2 ? 0 : Math.round(recent[1].correct / recent[1].total * 100) - Math.round(recent[0].correct / recent[0].total * 100);
+    return {
+      chapterId,
+      title: entries[entries.length - 1].title,
+      attempts: entries.length,
+      questions,
+      correct,
+      percent,
+      weakAttempts: entries.filter(item => item.weak).length,
+      trend: recent.length < 2 ? "insufficient-data" : delta >= 5 ? "improving" : delta <= -5 ? "declining" : "stable",
+    };
+  }).sort((a, b) => a.percent - b.percent || b.weakAttempts - a.weakAttempts || a.chapterId.localeCompare(b.chapterId));
   const latestScores = priorities.map((item) => item.latest.score);
+  const objectiveQuestions = quizHistory.reduce((sum, item) => sum + item.total, 0);
+  const objectiveCorrect = quizHistory.reduce((sum, item) => sum + item.correct, 0);
   return {
     chapterCount: priorities.length,
     attemptCount: priorities.reduce((sum, item) => sum + item.attempts, 0),
@@ -107,6 +149,10 @@ export function buildTeacherLearningInsights(
     averageLatestScore: latestScores.length
       ? Math.round(latestScores.reduce((sum, score) => sum + score, 0) / latestScores.length)
       : null,
+    objectiveAttemptCount: quizHistory.length,
+    objectiveQuestionCount: objectiveQuestions,
+    objectiveAveragePercent: objectiveQuestions ? Math.round(objectiveCorrect / objectiveQuestions * 100) : null,
+    objectivePriorities,
     priorities,
   };
 }
