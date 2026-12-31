@@ -93,13 +93,13 @@ export function summarizeDimension(events: EvidenceEvent[], dimension: EvidenceD
     .slice().sort((a, b) => Date.parse(a.occurredAt) - Date.parse(b.occurredAt));
   const sessions = new Set(valid.map(e => e.sessionId));
   const times = valid.map(e => Date.parse(e.occurredAt));
-  const hasDelayedRetrieval = times.some((time, i) => times.slice(0, i).some(previous => time - previous >= delayedAfterMs));
+  const hasDelayedRetrieval = valid.some((later, i) => times[i] !== undefined && valid.slice(0, i).some((earlier, j) => earlier.sessionId !== later.sessionId && times[i] - times[j] >= delayedAfterMs));
   const hasTransfer = valid.some(e => e.transfer || e.mode === "transfer_case");
   const meanScore = valid.length ? valid.reduce((sum, e) => sum + (e.score ?? 0), 0) / valid.length : undefined;
   let state: EvidenceState = "not_observed";
   if (valid.length) state = "emerging";
   if (valid.length >= 2 && sessions.size >= 2) state = "provisional";
-  if (valid.length >= 3 && sessions.size >= 3 && hasDelayedRetrieval && hasTransfer) state = "strong_evidence";
+  if (valid.length >= 3 && sessions.size >= 3 && hasDelayedRetrieval && hasTransfer && (meanScore ?? 0) >= 0.8) state = "strong_evidence";
   const latestAt = valid.at(-1)?.occurredAt;
   if (latestAt && now.getTime() - Date.parse(latestAt) > 180 * DAY) state = "needs_recheck";
   return {
@@ -124,7 +124,7 @@ export function recommendNextEvidence(events: EvidenceEvent[], delayedAfterMs = 
   if (!chosen) return { action: "transfer", dimension: "transfer", reason: "All tracked dimensions have strong evidence; collect a new transfer task to test generalization.", basedOnEventIds: events.filter(e => e.status === "scored").slice(-5).map(e => e.id) };
   const ids = events.filter(e => e.dimension === chosen.dimension && e.status === "scored").slice(-5).map(e => e.id);
   if (chosen.state === "needs_recheck") return { action: "recheck", dimension: chosen.dimension, reason: "The latest usable evidence is older than the recheck window; retrieve this dimension again.", basedOnEventIds: ids };
-  if (chosen.state === "provisional") return { action: "transfer", dimension: chosen.dimension, reason: "Two-session evidence exists; test delayed retrieval or transfer before treating the evidence as strong.", basedOnEventIds: ids };
+  if (chosen.state === "provisional") return { action: chosen.meanScore !== undefined && chosen.meanScore < 0.8 ? "review" : "transfer", dimension: chosen.dimension, reason: chosen.meanScore !== undefined && chosen.meanScore < 0.8 ? "The mean scored performance is below the 0.8 evidence threshold; review the underlying concept before collecting more mastery evidence." : "Two-session evidence exists; test delayed retrieval or transfer before treating the evidence as strong.", basedOnEventIds: ids };
   if (chosen.state === "not_observed") return { action: "collect_evidence", dimension: chosen.dimension, reason: "No scored evidence exists for this dimension; use an authored task that directly elicits it.", basedOnEventIds: ids };
   return { action: "review", dimension: chosen.dimension, reason: "Evidence is emerging but does not yet span two independent sessions; schedule another non-identical retrieval.", basedOnEventIds: ids };
 }
