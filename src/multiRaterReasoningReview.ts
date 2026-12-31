@@ -1,4 +1,4 @@
-import type { EvidenceEvent, HumanReviewEvidence } from "./learningEvidenceEngine";
+import { isEvidenceEvent, type EvidenceEvent, type HumanReviewEvidence } from "./learningEvidenceEngine";
 import type { ReasoningRubric, ReasoningReview } from "./structuredReasoningEvidence";
 
 export const MULTI_RATER_REVIEW_KEY = "bioacademy.multi-rater-reviews.v1";
@@ -14,7 +14,7 @@ export type IndependentReasoningReview = {
   rubricVersion: string;
   rubricReviewReference: string;
   ratings: HumanReviewEvidence["ratings"];
-  blindedWorkflow: true;
+  blindnessAttestation: "self_declared";
 };
 
 export type AgreementSummary = {
@@ -66,7 +66,7 @@ export function isIndependentReasoningReview(value: unknown): value is Independe
     || typeof r.rubricId !== "string" || !r.rubricId.trim()
     || typeof r.rubricVersion !== "string" || !r.rubricVersion.trim()
     || typeof r.rubricReviewReference !== "string" || !r.rubricReviewReference.trim()
-    || r.blindedWorkflow !== true || !Array.isArray(r.ratings) || r.ratings.length === 0) return false;
+    || r.blindnessAttestation !== "self_declared" || !Array.isArray(r.ratings) || r.ratings.length === 0) return false;
   const ids = new Set<string>();
   for (const candidate of r.ratings) {
     if (!candidate || typeof candidate !== "object") return false;
@@ -88,10 +88,10 @@ export function createIndependentReasoningReview(
   review: ReasoningReview,
   reviewId: string
 ): IndependentReasoningReview {
-  if (!event || event.mode !== "teach_back" || !["unscored", "scored"].includes(event.status)) {
+  if (!isEvidenceEvent(event) || event.mode !== "teach_back" || !["unscored", "scored"].includes(event.status)) {
     throw new Error("Independent reviews require a valid teach-back evidence event.");
   }
-  if (event.sourceIds.includes("rubric:" + rubric.id + "@" + rubric.version) === false
+  if (rubric.reviewState !== "reviewed" || !rubric.id.trim() || !rubric.version.trim() || !rubric.reviewReference?.trim()\n    || !Array.isArray(rubric.criteria) || !rubric.criteria.length\n    || rubric.criteria.some(c => !c.id.trim() || !c.labelFa.trim() || !c.labelEn.trim() || !Number.isFinite(c.weight) || c.weight <= 0 || !Number.isFinite(c.maxScore) || c.maxScore <= 0)\n    || new Set(rubric.criteria.map(c => c.id)).size !== rubric.criteria.length) {\n    throw new Error("A versioned, reviewed rubric with unique bilingual criteria is required.");\n  }\n  if (event.sourceIds.includes("rubric:" + rubric.id + "@" + rubric.version) === false
     || !event.sourceIds.includes("rubric-review:" + (rubric.reviewReference ?? ""))) {
     throw new Error("The independent review rubric does not match the artifact's recorded rubric version.");
   }
