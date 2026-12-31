@@ -147,13 +147,15 @@ export function buildScientificAuditReports(
 
 export function validateScientificAuditCandidate(value: unknown): value is ScientificAuditCandidate {
   const row = asRecord(value);
-  return !!row && typeof row.candidateId === "string" && row.candidateId.length > 0
+  if (!row) return false;
+  const candidateDimensions = row.dimensions;
+  return typeof row.candidateId === "string" && row.candidateId.length > 0
     && typeof row.lessonId === "string" && row.lessonId.length > 0
     && typeof row.lessonRevision === "string" && row.lessonRevision.length > 0
     && typeof row.sourcePath === "string" && row.sourcePath.length > 0
     && typeof row.textFa === "string" && row.textFa.trim().length >= 45
     && typeof row.textEn === "string" && row.textEn.trim().length >= 45
     && ["section", "objective", "question", "explanation", "misconception", "case", "other"].includes(String(row.kind))
-    && row.status === "pending" && Array.isArray(row.dimensions) && row.dimensions.length === dimensions.length
-    && dimensions.every((dimension) => row.dimensions.includes(dimension));
+    && row.status === "pending" && Array.isArray(candidateDimensions) && candidateDimensions.length === dimensions.length
+    && dimensions.every((dimension) => candidateDimensions.includes(dimension));
 }
