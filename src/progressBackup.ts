@@ -1,4 +1,5 @@
 import {isValidIndependentReasoningReviewBatch} from "./multiRaterReasoningReview";
+import {isValidReasoningAdjudicationBatch} from "./reasoningAdjudication";
 import {isCumulativeAssessmentAttempt} from "./assessmentHistory";
 import {isMasteryAttempt} from "./chapterMastery";
 import {isEvidenceEvent} from "./learningEvidenceEngine";
@@ -8,7 +9,7 @@ export const MAX_BACKUP_BYTES=5*1024*1024;
 export type BackupEntry={key:string;value:string};
 export type ProgressBackup={schema:typeof BACKUP_SCHEMA;version:1;createdAt:string;entries:BackupEntry[]};
 export interface StorageLike{length:number;key(index:number):string|null;getItem(key:string):string|null;setItem(key:string,value:string):void;removeItem(key:string):void;}
-const exactKeys=["bioacademy.progress.v1","bioacademy.chapter-learning.v1","bioacademy.chapter-reviews.v1","bioacademy.locale.v1","bioacademy.cumulative-assessments.v1","bioacademy.video-learning.notes.v1","bioacademy.learning-evidence.v1","bioacademy.multi-rater-reviews.v1"];
+const exactKeys=["bioacademy.progress.v1","bioacademy.chapter-learning.v1","bioacademy.chapter-reviews.v1","bioacademy.locale.v1","bioacademy.cumulative-assessments.v1","bioacademy.video-learning.notes.v1","bioacademy.learning-evidence.v1","bioacademy.multi-rater-reviews.v1","bioacademy.reasoning-adjudications.v1"];
 const prefixes=["bioacademy.mastery.v1:","bioacademy.mechanism-map.v1:","bioacademy.protein-quiz.v1:","bioacademy.enzyme-quiz.v1:","bioacademy.socratic-tutor.v1:"];
 export function isExportableProgressKey(key:string):boolean{return exactKeys.includes(key)||prefixes.some(prefix=>key.startsWith(prefix)&&key.length>prefix.length);}
 export function assertBackupFileSize(size:number):void{if(!Number.isSafeInteger(size)||size<0||size>MAX_BACKUP_BYTES)throw new Error("Backup file is too large or invalid.");}
@@ -20,6 +21,7 @@ function validateValue(key:string,value:unknown):boolean{
  if(key==="bioacademy.cumulative-assessments.v1")return Array.isArray(parsed)&&parsed.length<=50&&parsed.every(isCumulativeAssessmentAttempt);
  if(key==="bioacademy.learning-evidence.v1")return Array.isArray(parsed)&&parsed.length<=10000&&parsed.every(isEvidenceEvent);
  if(key==="bioacademy.multi-rater-reviews.v1")return isValidIndependentReasoningReviewBatch(parsed);
+ if(key==="bioacademy.reasoning-adjudications.v1")return isValidReasoningAdjudicationBatch(parsed);
  if(key==="bioacademy.chapter-learning.v1"){const p=parsed as {completed?:unknown};return !!p&&typeof p==="object"&&Array.isArray(p.completed)&&p.completed.every(x=>typeof x==="string");}
  if(key==="bioacademy.chapter-reviews.v1")return Array.isArray(parsed)&&parsed.every(x=>!!x&&typeof x==="object"&&typeof x.chapterId==="string"&&Number.isInteger(x.lastGrade)&&x.lastGrade>=0&&x.lastGrade<=4&&typeof x.dueAt==="string"&&Number.isFinite(Date.parse(x.dueAt)));
  if(key.startsWith("bioacademy.mastery.v1:"))return Array.isArray(parsed)&&parsed.length<=20&&parsed.every(x=>isMasteryAttempt(x,key.slice("bioacademy.mastery.v1:".length)));
@@ -30,17 +32,35 @@ function validateValue(key:string,value:unknown):boolean{
 }
 function assertBackupEntryRelationships(entries:BackupEntry[]):void{
  const sidecar=entries.find(entry=>entry.key==="bioacademy.multi-rater-reviews.v1");
- if(!sidecar)return;
+ const adjudicationEntry=entries.find(entry=>entry.key==="bioacademy.reasoning-adjudications.v1");
  const evidenceEntry=entries.find(entry=>entry.key==="bioacademy.learning-evidence.v1");
- if(!evidenceEntry)throw new Error("Independent review records require their original learning evidence in the same backup.");
- const reviews=JSON.parse(sidecar.value) as {eventId:string;rubricId:string;rubricVersion:string;rubricReviewReference:string}[];
- const events=JSON.parse(evidenceEntry.value) as {id:string;mode:string;status:string;humanReview?:{rubricId:string;rubricVersion:string;rubricReviewReference:string};sourceIds:string[]}[];
+ if(!sidecar&&!adjudicationEntry)return;
+ if(!evidenceEntry)throw new Error("Independent review and adjudication records require their original learning evidence in the same backup.");
+ const events=JSON.parse(evidenceEntry.value) as {id:string;mode:string;status:string;humanReview?:{reviewerReference:string;reviewedAt:string;rubricId:string;rubricVersion:string;rubricReviewReference:string;ratings:{criterionId:string;maxScore:number;weight:number}[]};sourceIds:string[]}[];
+ const reviews=sidecar?JSON.parse(sidecar.value) as {reviewId:string;eventId:string;reviewerReference:string;reviewedAt:string;rubricId:string;rubricVersion:string;rubricReviewReference:string;ratings:{criterionId:string;maxScore:number;weight:number}[]}[]:[];
  for(const review of reviews){
   const event=events.find(candidate=>candidate.id===review.eventId);
   if(!event||event.mode!=="teach_back"||event.status!=="scored"||!event.humanReview||event.humanReview.rubricId!==review.rubricId||event.humanReview.rubricVersion!==review.rubricVersion||event.humanReview.rubricReviewReference!==review.rubricReviewReference||!event.sourceIds.includes("rubric:"+review.rubricId+"@"+review.rubricVersion))throw new Error("An independent review is missing its matching original reviewed evidence event.");
  }
+ if(adjudicationEntry){
+  if(!sidecar)throw new Error("Adjudication records require the independent review sidecar in the same backup.");
+  const adjudications=JSON.parse(adjudicationEntry.value) as {eventId:string;adjudicatorReference:string;rubricId:string;rubricVersion:string;rubricReviewReference:string;comparedReviewRefs:string[];outcome:string;decisions:{criterionId:string;maxScore:number}[]}[];
+  for(const decision of adjudications){
+   const event=events.find(candidate=>candidate.id===decision.eventId);
+   const matchingReviews=reviews.filter(review=>review.eventId===decision.eventId);
+   if(!event||event.mode!=="teach_back"||event.status!=="scored"||!event.humanReview
+    ||event.humanReview.rubricId!==decision.rubricId||event.humanReview.rubricVersion!==decision.rubricVersion
+    ||event.humanReview.rubricReviewReference!==decision.rubricReviewReference
+    ||!matchingReviews.length)throw new Error("An adjudication is missing its matching reviewed evidence and independent reviews.");
+   const expectedRefs=["original:"+event.humanReview.reviewerReference,...matchingReviews.map(review=>"sidecar:"+review.reviewId)].sort();
+   if(JSON.stringify(expectedRefs)!==JSON.stringify(decision.comparedReviewRefs)
+    ||[event.humanReview.reviewerReference,...matchingReviews.map(review=>review.reviewerReference)].some(reviewer=>reviewer.trim().toLocaleLowerCase("en-US")===decision.adjudicatorReference.trim().toLocaleLowerCase("en-US")))throw new Error("An adjudication's compared-review references or adjudicator identity do not match its source reviews.");
+   if(decision.outcome==="resolved"&&(decision.decisions.length!==event.humanReview.ratings.length
+    ||!event.humanReview.ratings.every(rating=>decision.decisions.some(candidate=>candidate.criterionId===rating.criterionId&&candidate.maxScore===rating.maxScore))))throw new Error("A resolved adjudication must match every original rubric criterion.");
+  }
+ }
 }
-export function createProgressBackup(store:StorageLike,now=new Date()):ProgressBackup{if(Number.isNaN(now.getTime()))throw new Error("Backup date is invalid.");const entries:BackupEntry[]=[];for(let i=0;i<store.length;i++){const key=store.key(i);if(!key||!isExportableProgressKey(key))continue;const value=store.getItem(key);if(key==="bioacademy.multi-rater-reviews.v1"&&value!==null&&!validateValue(key,value))throw new Error("Independent review data is invalid; backup was not created.");if(value!==null&&validateValue(key,value))entries.push({key,value});}assertBackupEntryRelationships(entries);return{schema:BACKUP_SCHEMA,version:BACKUP_VERSION,createdAt:now.toISOString(),entries:entries.sort((a,b)=>a.key.localeCompare(b.key))};}
+export function createProgressBackup(store:StorageLike,now=new Date()):ProgressBackup{if(Number.isNaN(now.getTime()))throw new Error("Backup date is invalid.");const entries:BackupEntry[]=[];for(let i=0;i<store.length;i++){const key=store.key(i);if(!key||!isExportableProgressKey(key))continue;const value=store.getItem(key);if((key==="bioacademy.multi-rater-reviews.v1"||key==="bioacademy.reasoning-adjudications.v1")&&value!==null&&!validateValue(key,value))throw new Error("Independent review or adjudication data is invalid; backup was not created.");if(value!==null&&validateValue(key,value))entries.push({key,value});}assertBackupEntryRelationships(entries);return{schema:BACKUP_SCHEMA,version:BACKUP_VERSION,createdAt:now.toISOString(),entries:entries.sort((a,b)=>a.key.localeCompare(b.key))};}
 export function serializeProgressBackup(backup:ProgressBackup):string{const raw=JSON.stringify(backup,null,2);assertBackupFileSize(new TextEncoder().encode(raw).byteLength);return raw;}
 export function parseProgressBackup(raw:string):ProgressBackup{if(typeof raw!=="string")throw new Error("Backup file is too large or invalid.");assertBackupFileSize(new TextEncoder().encode(raw).byteLength);let value:unknown;try{value=JSON.parse(raw);}catch{throw new Error("Backup file is not valid JSON.");}if(!value||typeof value!=="object")throw new Error("Backup structure is invalid.");const b=value as Record<string,unknown>;if(b.schema!==BACKUP_SCHEMA||b.version!==BACKUP_VERSION||typeof b.createdAt!=="string"||!Number.isFinite(Date.parse(b.createdAt))||!Array.isArray(b.entries))throw new Error("Unsupported backup format or version.");const seen=new Set<string>(),entries:BackupEntry[]=[];for(const rawEntry of b.entries){if(!rawEntry||typeof rawEntry!=="object")throw new Error("Backup contains an invalid entry.");const e=rawEntry as Record<string,unknown>;if(typeof e.key!=="string"||!isExportableProgressKey(e.key)||seen.has(e.key)||!validateValue(e.key,e.value))throw new Error("Backup contains an unknown, duplicate, or invalid progress record.");seen.add(e.key);entries.push({key:e.key,value:e.value as string});}assertBackupEntryRelationships(entries);return{schema:BACKUP_SCHEMA,version:BACKUP_VERSION,createdAt:b.createdAt,entries};}
 export function restoreProgressBackup(store:StorageLike,backup:ProgressBackup):{restored:number}{const parsed=parseProgressBackup(serializeProgressBackup(backup)),before=new Map<string,string|null>();for(const e of parsed.entries)before.set(e.key,store.getItem(e.key));const written:string[]=[];try{for(const e of parsed.entries){store.setItem(e.key,e.value);written.push(e.key);}}catch{for(const key of written){const old=before.get(key);try{if(old===null)store.removeItem(key);else if(old!==undefined)store.setItem(key,old);}catch{}}throw new Error("Restore failed; previous values were rolled back where browser storage allowed.");}return{restored:written.length};}
