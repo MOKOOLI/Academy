@@ -113,7 +113,7 @@ export function buildLegacyBibliographyCandidates(
   const grouped = new Map<string, Set<string>>();
   for (const lesson of inventory) {
     for (const citation of lesson.bibliographyEntries) {
-      const key = citation.trim().replace(/\\s+/g, " ").toLocaleLowerCase();
+      const key = citation.trim().replace(/\s+/g, " ").toLocaleLowerCase();
       if (!key) continue;
       const lessons = grouped.get(key) ?? new Set<string>();
       lessons.add(lesson.lessonId);
@@ -121,7 +121,7 @@ export function buildLegacyBibliographyCandidates(
     }
   }
   return [...grouped.entries()].map(([key, lessonIds]) => ({
-    citation: inventory.flatMap((lesson) => lesson.bibliographyEntries).find((item) => item.trim().replace(/\\s+/g, " ").toLocaleLowerCase() === key) ?? key,
+    citation: inventory.flatMap((lesson) => lesson.bibliographyEntries).find((item) => item.trim().replace(/\s+/g, " ").toLocaleLowerCase() === key) ?? key,
     lessonIds: [...lessonIds].sort(),
     occurrenceCount: lessonIds.size,
   })).sort((a, b) => b.occurrenceCount - a.occurrenceCount || a.citation.localeCompare(b.citation));
