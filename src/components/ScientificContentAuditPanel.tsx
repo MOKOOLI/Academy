@@ -1,17 +1,75 @@
-import { useMemo } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { useI18n } from "../i18n";
-import { buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps } from "../scientificContentAudit";
 import { authoredLessonContent } from "../lessons/authoredLessonInventory";
+import {
+  buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps,
+  type AuditDimension,
+} from "../scientificContentAudit";
+import {
+  appendScientificAuditReview, loadScientificAuditReviews, saveScientificAuditReviews,
+  type ScientificAuditReviewStatus,
+} from "../scientificAuditReview";
+
+const dimensions: { id: AuditDimension; fa: string; en: string }[] = [
+  { id: "factual_accuracy", fa: "درستی علمی", en: "Factual accuracy" },
+  { id: "source_support", fa: "پشتیبانی منبع", en: "Source support" },
+  { id: "scope_qualification", fa: "دامنه و قیود", en: "Scope and qualifications" },
+  { id: "mechanistic_accuracy", fa: "دقت مکانیسم", en: "Mechanistic accuracy" },
+  { id: "quantitative_precision", fa: "دقت کمی و عددی", en: "Quantitative precision" },
+  { id: "bilingual_equivalence", fa: "هم‌ارزی فارسی و انگلیسی", en: "Persian/English equivalence" },
+  { id: "pedagogical_simplification", fa: "خطر ساده‌سازی آموزشی", en: "Pedagogical simplification risk" },
+];
+const reviewStatuses: { id: ScientificAuditReviewStatus; fa: string; en: string }[] = [
+  { id: "reviewed", fa: "بررسی کامل شد", en: "Reviewed" },
+  { id: "needs_revision", fa: "نیازمند اصلاح", en: "Needs revision" },
+  { id: "not_a_claim", fa: "ادعای علمی مستقل نیست", en: "Not an independent claim" },
+];
+const makeReviewId = () => "audit-review-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
 
 export function ScientificContentAuditPanel() {
   const { locale } = useI18n();
   const en = locale === "en";
   const candidates = useMemo(() => extractScientificAuditCandidates(), []);
   const reports = useMemo(() => buildScientificAuditReports(candidates), [candidates]);
+  const loadedReviews = useMemo(() => typeof window === "undefined" ? [] : loadScientificAuditReviews(window.localStorage), []);
+  const [reviews, setReviews] = useState(loadedReviews ?? []);
+  const [storageValid] = useState(loadedReviews !== null);
+  const [selectedCandidateId, setSelectedCandidateId] = useState(candidates[0]?.candidateId ?? "");
+  const [reviewStatus, setReviewStatus] = useState<ScientificAuditReviewStatus>("reviewed");
+  const [reviewer, setReviewer] = useState("");
+  const [rationale, setRationale] = useState("");
+  const [reviewedDimensions, setReviewedDimensions] = useState<AuditDimension[]>([]);
+  const [message, setMessage] = useState("");
   const total = reports.reduce((sum, report) => sum + report.candidateCount, 0);
   const populated = reports.filter((report) => report.candidateCount > 0).length;
   const gapTotal = reports.reduce((sum, report) => sum + report.possibleBilingualGapCount, 0);
   const flaggedTotal = reports.reduce((sum, report) => sum + report.flaggedCandidateCount, 0);
+  const selectedCandidate = candidates.find((candidate) => candidate.candidateId === selectedCandidateId);
+  const latestReviewByCandidate = useMemo(() => {
+    const latest = new Map<string, (typeof reviews)[number]>();
+    for (const review of reviews) latest.set(review.candidateId, review);
+    return latest;
+  }, [reviews]);
+  const handleReview = (event: FormEvent) => {
+    event.preventDefault();
+    if (!storageValid || !selectedCandidate) return;
+    try {
+      const next = appendScientificAuditReview(reviews, selectedCandidate, {
+        reviewId: makeReviewId(), status: reviewStatus, reviewer, reviewedAt: new Date().toISOString(),
+        rationale, reviewedDimensions,
+      });
+      if (!saveScientificAuditReviews(window.localStorage, next)) {
+        setMessage(en ? "Local save failed; the previous ledger was preserved." : "ذخیره محلی ناموفق بود؛ دفتر قبلی حفظ شد.");
+        return;
+      }
+      setReviews(next);
+      setRationale("");
+      setReviewedDimensions([]);
+      setMessage(en ? "Review event appended locally and included in progress backup." : "رویداد بررسی به‌صورت محلی ثبت شد و در پشتیبان پیشرفت قرار می‌گیرد.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : (en ? "Review could not be saved." : "ثبت بررسی ممکن نشد."));
+    }
+  };
   return <section className="scientific-review-section scientific-content-audit" aria-labelledby="scientific-content-audit-title">
     <h4 id="scientific-content-audit-title">{en ? "1. Scientific content audit queue" : "۱. صف ممیزی محتوای علمی"}</h4>
     <p>{en
@@ -23,6 +81,7 @@ export function ScientificContentAuditPanel() {
       <article><b>{total}</b><span>{en ? "Pending candidates" : "نامزد در انتظار بررسی"}</span></article>
       <article><b>{gapTotal}</b><span>{en ? "Possible language gaps" : "ناهم‌ترازی احتمالی زبان"}</span></article>
       <article><b>{flaggedTotal}</b><span>{en ? "Lexically flagged" : "دارای نشانگر واژگانی"}</span></article>
+      <article><b>{reviews.length}</b><span>{en ? "Human review events" : "رویداد بررسی انسانی"}</span></article>
     </div>
     <div className="scientific-review-warning" role="note">{en
       ? "Automated extraction does not determine factual accuracy, source support, mechanism validity, numerical correctness, or translation equivalence. No candidate is auto-approved."
@@ -30,25 +89,74 @@ export function ScientificContentAuditPanel() {
     <div className="scientific-review-issues">
       {reports.map((report) => {
         const rows = candidates.filter((candidate) => candidate.lessonId === report.lessonId && candidate.lessonRevision === report.revision);
+        const gaps = extractScientificAuditLanguageGaps(authoredLessonContent.find((item) => item.lessonId === report.lessonId)?.content, report.lessonId, report.revision);
         return <details className="scientific-review-issue" key={report.lessonId}>
           <summary><b>{report.titleFa} · {report.lessonId}</b> — {report.titleEn} · {report.candidateCount} {en ? "candidates" : "نامزد"}</summary>
           <p><small>{en ? "Exact content revision" : "نسخه دقیق محتوا"}: {report.revision}</small></p>
-          <p>{en ? "Possible bilingual gaps" : "شکاف‌های احتمالی دوزبانگی"}: {report.possibleBilingualGapCount}</p>
-          {extractScientificAuditLanguageGaps(authoredLessonContent.find((item) => item.lessonId === report.lessonId)?.content, report.lessonId, report.revision).map((gap) => <article className="scientific-review-issue" key={gap.sourcePath + gap.missingLanguage}>
+          <p>{en ? "Possible bilingual gaps" : "شکاف‌های احتمالی دوزبانگی"}: {report.possibleBilingualGapCount} · {en ? "Lexically flagged candidates" : "نامزدهای دارای نشانگر"}: {report.flaggedCandidateCount}</p>
+          {gaps.map((gap) => <article className="scientific-review-issue" key={gap.sourcePath + gap.missingLanguage}>
             <b>{gap.sourcePath} · {gap.missingLanguage}</b><p>{gap.availableText}</p><small>{gap.note}</small>
           </article>)}
-          {rows.map((candidate) => <article className="scientific-review-issue" key={candidate.candidateId}>
-            <b>{candidate.kind} · {candidate.sourcePath}</b>
-            {candidate.triageFlags.length > 0 && <small>{en ? "Triage flags" : "نشانگرهای بررسی"}: {candidate.triageFlags.join(" · ")}</small>}
-            <p>{candidate.textFa}</p>
-            <p dir="ltr">{candidate.textEn}</p>
-            <small>{en ? "Pending human review · candidate only" : "در انتظار بررسی انسانی · صرفاً نامزد"}</small>
-          </article>)}
+          {rows.map((candidate) => {
+            const prior = latestReviewByCandidate.get(candidate.candidateId);
+            return <article className="scientific-review-issue" key={candidate.candidateId}>
+              <b>{candidate.kind} · {candidate.sourcePath}</b>
+              {candidate.triageFlags.length > 0 && <small>{en ? "Triage flags" : "نشانگرهای بررسی"}: {candidate.triageFlags.join(" · ")}</small>}
+              <p>{candidate.textFa}</p>
+              <p dir="ltr">{candidate.textEn}</p>
+              <small>{prior ? (en ? "Latest human status" : "آخرین وضعیت انسانی") + ": " + prior.status : (en ? "Pending human review · candidate only" : "در انتظار بررسی انسانی · صرفاً نامزد")}</small>
+            </article>;
+          })}
         </details>;
       })}
     </div>
     <small>{en
-      ? "Lexical flags only prioritize review of quantitative, causal, absolute-scope, and mechanistic wording; they are not scientific error detectors. Review dimensions: factual accuracy, source support, scope and qualifications, mechanistic accuracy, quantitative precision, Persian/English equivalence, and pedagogical simplification."
-      : "نشانگرهای واژگانی فقط اولویت بررسی عبارت‌های کمی، علّی، مطلق و مکانیسمی را بالا می‌برند و آشکارساز خطای علمی نیستند. ابعاد بررسی: درستی واقعیت، پشتیبانی منبع، دامنه و قیود ادعا، دقت مکانیسم، دقت کمی، هم‌ارزی فارسی/انگلیسی و ساده‌سازی آموزشی."}</small>
+      ? "Lexical flags only prioritize review of quantitative, causal, absolute-scope, and mechanistic wording; they are not scientific error detectors. Review dimensions cover accuracy, sources, scope, mechanism, quantitative precision, bilingual equivalence, and pedagogical simplification."
+      : "نشانگرهای واژگانی فقط اولویت بررسی عبارت‌های کمی، علّی، مطلق و مکانیسمی را بالا می‌برند و آشکارساز خطای علمی نیستند. ابعاد بررسی شامل درستی، منابع، دامنه، مکانیسم، دقت کمی، هم‌ارزی دوزبانه و ساده‌سازی آموزشی است."}</small>
+
+    <section className="scientific-review-section">
+      <h4>{en ? "2. Append a human review event" : "۲. ثبت رویداد بررسی انسانی"}</h4>
+      {!storageValid && <p role="alert">{en ? "The stored review ledger is malformed. Editing is disabled to protect existing data." : "دفتر بررسی ذخیره‌شده نامعتبر است؛ برای حفاظت از داده‌ها ویرایش غیرفعال شده است."}</p>}
+      <form className="scientific-review-form" onSubmit={handleReview}>
+        <label>{en ? "Candidate to review" : "نامزد مورد بررسی"}
+          <select required value={selectedCandidateId} onChange={(event) => setSelectedCandidateId(event.target.value)}>
+            {candidates.map((candidate) => <option key={candidate.candidateId} value={candidate.candidateId}>{candidate.lessonId} · {candidate.sourcePath}</option>)}
+          </select>
+        </label>
+        {selectedCandidate && <div className="scientific-review-issue">
+          <b>{selectedCandidate.lessonId} · {selectedCandidate.sourcePath}</b>
+          <p>{selectedCandidate.textFa}</p><p dir="ltr">{selectedCandidate.textEn}</p>
+          <small>{en ? "Candidate revision" : "نسخه نامزد"}: {selectedCandidate.lessonRevision}</small>
+        </div>}
+        <label>{en ? "Review outcome" : "نتیجه بررسی"}
+          <select value={reviewStatus} onChange={(event) => setReviewStatus(event.target.value as ScientificAuditReviewStatus)}>
+            {reviewStatuses.map((status) => <option key={status.id} value={status.id}>{en ? status.en : status.fa}</option>)}
+          </select>
+        </label>
+        <label>{en ? "Reviewer reference / name (self-declared)" : "نام یا شناسه بازبین (خوداظهاری)"}
+          <input required value={reviewer} onChange={(event) => setReviewer(event.target.value)} />
+        </label>
+        <fieldset>
+          <legend>{en ? "Dimensions actually reviewed" : "ابعادی که واقعاً بررسی شده‌اند"}</legend>
+          {dimensions.map((dimension) => <label key={dimension.id}>
+            <input type="checkbox" checked={reviewedDimensions.includes(dimension.id)} onChange={(event) => setReviewedDimensions((current) => event.target.checked ? [...current, dimension.id] : current.filter((item) => item !== dimension.id))} />
+            {en ? dimension.en : dimension.fa}
+          </label>)}
+          <small>{en ? "A Reviewed outcome requires all seven dimensions. A Needs revision outcome requires at least one." : "نتیجه «بررسی کامل شد» به هر هفت بُعد نیاز دارد؛ «نیازمند اصلاح» دست‌کم یک بُعد می‌خواهد."}</small>
+        </fieldset>
+        <label>{en ? "Evidence-based rationale / limitations" : "استدلال مبتنی بر شواهد و محدودیت‌ها"}
+          <textarea required value={rationale} onChange={(event) => setRationale(event.target.value)} rows={4} />
+        </label>
+        <button type="submit" disabled={!storageValid || !selectedCandidate || !reviewer.trim() || !rationale.trim()}>{en ? "Append review event locally" : "ثبت رویداد بررسی به‌صورت محلی"}</button>
+      </form>
+      {message && <p role="status" className="scientific-review-message">{message}</p>}
+      <div className="scientific-review-issues">
+        {[...reviews].slice(-10).reverse().map((review) => <article className="scientific-review-issue" key={review.reviewId}>
+          <b>{review.status} · {review.lessonId} · {review.reviewer}</b>
+          <p>{review.rationale}</p>
+          <small>{review.reviewedAt} · {review.reviewedDimensions.length}/7 {en ? "dimensions" : "بُعد بررسی‌شده"}</small>
+        </article>)}
+      </div>
+    </section>
   </section>;
 }
