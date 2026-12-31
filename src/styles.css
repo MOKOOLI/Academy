@@ -427,3 +427,11 @@
 .reasoning-review-message{margin:0;padding:9px;border-radius:7px;background:#183d35;color:#c8ead9;font-size:10px;line-height:1.8}
 .reasoning-review-boundary{margin:0}
 @media(max-width:520px){.structured-reasoning-review>header{align-items:flex-start}.reasoning-rating-list>label{align-items:flex-start;flex-direction:column}.reasoning-rating-list select{width:100%}}
+
+.reasoning-completed-list{display:grid;gap:8px;padding-top:8px;border-top:1px solid #668c7b33}
+.reasoning-completed-list h4{margin:0;color:#b8e4d1;font-size:11px}
+.reasoning-completed-list article{display:grid;gap:4px;padding:9px;border-radius:7px;background:#132a31}
+.reasoning-completed-list article>b{font-size:9px;color:#d5e8df;overflow-wrap:anywhere}
+.reasoning-completed-list article>span,.reasoning-completed-list article>small{font-size:8px;color:#91aea3;overflow-wrap:anywhere}
+.reasoning-completed-list ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:4px 0 0;padding-inline-start:16px}
+.reasoning-completed-list li{font-size:8px;color:#b7d4c4}
