@@ -6,8 +6,8 @@ import {
   type AuditDimension, type AuditTriageFlag,
 } from "../scientificContentAudit";
 import {
-  appendScientificAuditReview, loadScientificAuditReviews, saveScientificAuditReviews,
-  type ScientificAuditReviewStatus,
+  appendScientificAuditReview, buildScientificAuditReviewConsensus, loadScientificAuditReviews, saveScientificAuditReviews,
+  type ScientificAuditReviewStatus, type ScientificAuditReviewConsensusOutcome,
 } from "../scientificAuditReview";
 import { loadScientificProvenanceLedger } from "../scientificProvenance";
 
@@ -34,6 +34,7 @@ const reviewStatuses: { id: ScientificAuditReviewStatus; fa: string; en: string 
 ];
 const makeReviewId = () => "audit-review-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
 const reviewStatusLabel = (status: ScientificAuditReviewStatus, en: boolean) => reviewStatuses.find((item) => item.id === status)?.[en ? "en" : "fa"] ?? status;
+const consensusLabel = (outcome: ScientificAuditReviewConsensusOutcome, en: boolean) => ({ single_reviewer: en ? "Single reviewer" : "یک بازبین", unanimous: en ? "Unanimous latest outcomes" : "نتایج اخیر هم‌سو", divergent: en ? "Divergent latest outcomes" : "نتایج اخیر متفاوت" })[outcome];
 
 export function ScientificContentAuditPanel() {
   const { locale } = useI18n();
@@ -55,6 +56,8 @@ export function ScientificContentAuditPanel() {
   const gapTotal = reports.reduce((sum, report) => sum + report.possibleBilingualGapCount, 0);
   const flaggedTotal = reports.reduce((sum, report) => sum + report.flaggedCandidateCount, 0);
   const selectedCandidate = candidates.find((candidate) => candidate.candidateId === selectedCandidateId);
+  const consensusSummaries = useMemo(() => buildScientificAuditReviewConsensus(reviews), [reviews]);
+  const consensusByCandidate = useMemo(() => new Map(consensusSummaries.map((summary) => [summary.candidateId, summary])), [consensusSummaries]);
   const latestReviewByCandidate = useMemo(() => {
     const latest = new Map<string, (typeof reviews)[number]>();
     for (const review of reviews) latest.set(review.candidateId, review);
@@ -126,6 +129,7 @@ export function ScientificContentAuditPanel() {
               <p>{candidate.textFa}</p>
               <p dir="ltr">{candidate.textEn}</p>
               <small>{prior ? (en ? "Latest human status" : "آخرین وضعیت انسانی") + ": " + reviewStatusLabel(prior.status, en) : (en ? "Pending human review · candidate only" : "در انتظار بررسی انسانی · صرفاً نامزد")}</small>
+              {consensusByCandidate.get(candidate.candidateId) && <small>{consensusByCandidate.get(candidate.candidateId)!.distinctReviewers} {en ? "distinct self-declared reviewers" : "بازبین خوداظهاری متمایز"} · {consensusLabel(consensusByCandidate.get(candidate.candidateId)!.outcome, en)}</small>}
             </article>;
           })}
         </details>;
