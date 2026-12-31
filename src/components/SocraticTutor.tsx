@@ -27,7 +27,7 @@ export function SocraticTutor(){
  const[reflectionScores,setReflectionScores]=useState<Partial<MasteryScores>>({}),[reflectionConfidence,setReflectionConfidence]=useState<number|undefined>(),[reflectionResult,setReflectionResult]=useState<TeacherReflectionResult|null>(null),[reflectionError,setReflectionError]=useState(""),[masteryRevision,setMasteryRevision]=useState(0);
  const turn=tutorTurns[step],answer=answers[turn.stage]??"",prior=topic.trim().length>1?read(topic):{responses:{},updatedAt:""};
  const evidence=useMemo(()=>chapterId?readLatestTeacherEvidence(localStorage,chapterId):null,[chapterId,masteryRevision]),focus=useMemo(()=>buildTeacherFocus(evidence),[evidence]);
- const insights=useMemo(()=>buildTeacherLearningInsights(localStorage,Object.fromEntries(chapters.map(c=>[c.id,c.title] as const)),en?"en":"fa"),[masteryRevision]);
+ const insights=useMemo(()=>buildTeacherLearningInsights(localStorage,Object.fromEntries(chapters.map(c=>[c.id,c.title] as const)),en?"en":"fa"),[masteryRevision,en]);
  const reflectionAnswer=tutorTurns.map(x=>x.stage+": "+(answers[x.stage]??"")).join("\n\n");
  const allStagesComplete=tutorTurns.every(x=>validateTutorResponse(answers[x.stage]??""));
  const allScoresComplete=masteryDimensions.every(x=>Number.isInteger(reflectionScores[x.key]))&&Number.isInteger(reflectionConfidence);
