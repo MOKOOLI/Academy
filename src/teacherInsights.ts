@@ -55,7 +55,7 @@ export function buildTeacherLearningInsights(
   try {
     storageLength = store.length;
   } catch {
-    return { chapterCount: 0, attemptCount: 0, repairCount: 0, developingCount: 0, averageLatestScore: null, priorities: [] };
+    return { chapterCount: 0, attemptCount: 0, repairCount: 0, developingCount: 0, averageLatestScore: null, objectiveAttemptCount: 0, objectiveQuestionCount: 0, objectiveAveragePercent: null, objectivePriorities: [], priorities: [] };
   }
   for (let index = 0; index < storageLength; index += 1) {
     let key: string | null;
