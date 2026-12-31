@@ -1,5 +1,6 @@
 import {describe,it,expect} from "vitest";
-import {assertBackupFileSize,createProgressBackup,parseProgressBackup,restoreProgressBackup,serializeProgressBackup,isExportableProgressKey,MAX_BACKUP_BYTES} from "./progressBackup";\nimport {evaluateChapterMastery} from "./chapterMastery";
+import {assertBackupFileSize,createProgressBackup,parseProgressBackup,restoreProgressBackup,serializeProgressBackup,isExportableProgressKey,MAX_BACKUP_BYTES} from "./progressBackup";
+import {evaluateChapterMastery} from "./chapterMastery";
 class MemoryStore{data=new Map<string,string>();get length(){return this.data.size;}key(i:number){return [...this.data.keys()][i]??null;}getItem(k:string){return this.data.get(k)??null;}setItem(k:string,v:string){this.data.set(k,v);}removeItem(k:string){this.data.delete(k);}}
 describe("versioned local progress backup",()=>{
  it("exports only allowlisted progress keys and sorts them",()=>{const s=new MemoryStore();s.setItem("bioacademy.locale.v1","en");s.setItem("bioacademy.chapter-learning.v1",JSON.stringify({completed:["a:retrieval"]}));s.setItem("private.token",JSON.stringify("secret"));const b=createProgressBackup(s,new Date("2026-12-29T00:00:00Z"));expect(b.entries.map(x=>x.key)).toEqual(["bioacademy.chapter-learning.v1","bioacademy.locale.v1"]);});
