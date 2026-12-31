@@ -252,6 +252,52 @@ export function buildScientificAuditReports(
   });
 }
 
+export interface ScientificAuditLessonExport {
+  schemaVersion: 1;
+  generatedAt: string;
+  lesson: { lessonId: string; titleFa: string; titleEn: string; revision: string };
+  candidateCount: number;
+  candidates: ScientificAuditCandidate[];
+  possibleBilingualGaps: ScientificAuditLanguageGap[];
+  reviewEvents: {
+    reviewId: string; candidateId: string; lessonId: string; lessonRevision: string;
+    status: string; reviewer: string; reviewedAt: string; rationale: string;
+    reviewedDimensions: readonly AuditDimension[]; linkedClaimId?: string | null;
+  }[];
+  limitations: readonly string[];
+}
+export function buildScientificAuditLessonExport(
+  lessonId: string,
+  candidates: readonly ScientificAuditCandidate[] = extractScientificAuditCandidates(),
+  reviews: readonly ScientificAuditLessonExport["reviewEvents"][number][] = [],
+  generatedAt = new Date().toISOString(),
+): ScientificAuditLessonExport {
+  const lesson = authoredLessonInventory.find((item) => item.lessonId === lessonId);
+  if (!lesson) throw new Error("The requested authored lesson does not exist in the current inventory.");
+  if (!Number.isFinite(Date.parse(generatedAt))) throw new Error("The audit export timestamp is invalid.");
+  const currentCandidates = candidates.filter((candidate) => candidate.lessonId === lessonId
+    && candidate.lessonRevision === lesson.contentRevision);
+  const candidateIds = new Set(currentCandidates.map((candidate) => candidate.candidateId));
+  const lessonReviews = reviews.filter((review) => review.lessonId === lessonId
+    && review.lessonRevision === lesson.contentRevision && candidateIds.has(review.candidateId));
+  const content = authoredLessonContent.find((item) => item.lessonId === lessonId)?.content;
+  return {
+    schemaVersion: 1,
+    generatedAt,
+    lesson: { lessonId, titleFa: lesson.titleFa, titleEn: lesson.titleEn, revision: lesson.contentRevision },
+    candidateCount: currentCandidates.length,
+    candidates: currentCandidates,
+    possibleBilingualGaps: extractScientificAuditLanguageGaps(content, lessonId, lesson.contentRevision),
+    reviewEvents: lessonReviews,
+    limitations: [
+      "Automated extraction and lexical flags are triage aids, not scientific validation.",
+      "Review records document self-declared human actions; reviewer identity and qualifications are not authenticated.",
+      "A reviewed outcome or unanimous descriptive status does not prove scientific correctness or source support.",
+      "This export includes only candidates for the exact current lesson revision; historical review events for older revisions remain in the local ledger.",
+    ],
+  };
+}
+
 export function validateScientificAuditCandidate(value: unknown): value is ScientificAuditCandidate {
   const row = asRecord(value);
   if (!row) return false;
