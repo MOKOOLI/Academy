@@ -9,7 +9,7 @@ import {
   appendScientificAuditReview, buildScientificAuditReviewConsensus, loadScientificAuditReviews, saveScientificAuditReviews,
   type ScientificAuditReviewStatus, type ScientificAuditReviewConsensus, type ScientificAuditReviewConsensusOutcome,
 } from "../scientificAuditReview";
-import { loadScientificProvenanceLedger } from "../scientificProvenance";
+import { loadScientificProvenanceLedger, registerScientificClaim, saveScientificProvenanceLedger, type ScientificProvenanceLedger } from "../scientificProvenance";
 
 const dimensions: { id: AuditDimension; fa: string; en: string }[] = [
   { id: "factual_accuracy", fa: "ممیزی · درستی علمی", en: "Factual accuracy" },
@@ -44,7 +44,7 @@ export function ScientificContentAuditPanel() {
   const loadedReviews = useMemo(() => typeof window === "undefined" ? [] : loadScientificAuditReviews(window.localStorage), []);
   const [reviews, setReviews] = useState(loadedReviews ?? []);
   const [storageValid] = useState(loadedReviews !== null);
-  const provenanceLedger = useMemo(() => typeof window === "undefined" ? null : loadScientificProvenanceLedger(window.localStorage), []);
+  const [provenanceLedger, setProvenanceLedger] = useState<ScientificProvenanceLedger | null>(() => typeof window === "undefined" ? null : loadScientificProvenanceLedger(window.localStorage));
   const provenanceLedgerValid = provenanceLedger !== null;
   const provenanceCoverage = useMemo(() => buildLessonProvenanceCoverage(provenanceLedger?.claims ?? []), [provenanceLedger]);
   const [selectedCandidateId, setSelectedCandidateId] = useState(candidates[0]?.candidateId ?? "");
@@ -148,6 +148,7 @@ export function ScientificContentAuditPanel() {
               <p>{candidate.textFa}</p>
               <p dir="ltr">{candidate.textEn}</p>
               <small>{prior ? (en ? "Latest human status" : "آخرین وضعیت انسانی") + ": " + reviewStatusLabel(prior.status, en) : (en ? "Pending human review · candidate only" : "در انتظار بررسی انسانی · صرفاً نامزد")}</small>
+              <button type="button" disabled={!provenanceLedgerValid || !selectedCandidate || selectedCandidate.candidateId!==candidate.candidateId || !reviewer.trim()} onClick={()=>{try{const claimId="audit-candidate-"+candidate.candidateId;const next=registerScientificClaim(provenanceLedger!,{claimId,lessonId:candidate.lessonId,lessonRevision:candidate.lessonRevision,claimFa:candidate.textFa,claimEn:candidate.textEn,domain:"biochemistry"},reviewer,new Date().toISOString(),"claim-from-"+candidate.candidateId);if(!saveScientificProvenanceLedger(next,window.localStorage))throw new Error("Could not save the provenance ledger; the previous record was preserved.");setProvenanceLedger(next);setLinkedClaimId(claimId);setMessage(en?"Created a pending provenance claim for this exact lesson revision. No source support or scientific approval was inferred.":"ادعای در انتظار بررسی برای همین نسخه دقیق درس ساخته شد؛ هیچ منبع یا تأیید علمی به‌صورت خودکار ثبت نشد.");}catch(error){setMessage(error instanceof Error?error.message:(en?"Could not create claim.":"ساخت ادعا ناموفق بود."));}}}>{en?"Create pending provenance claim":"ساخت ادعای در انتظار بررسی در دفتر منابع"}</button>
               {consensusByCandidate.get(candidate.candidateId) && <small>{consensusByCandidate.get(candidate.candidateId)!.distinctReviewers} {en ? "distinct self-declared reviewers" : "بازبین خوداظهاری متمایز"} · {consensusLabel(consensusByCandidate.get(candidate.candidateId)!.outcome, en)}</small>}
             </article>;
           })}
