@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { assessmentAttemptToEvidence } from "./assessmentEvidenceAdapter";
+import { assessmentAttemptToEvidence, persistAssessmentEvidenceAttempt } from "./assessmentEvidenceAdapter";
+import { LEARNING_EVIDENCE_KEY } from "./learningEvidenceStore";
 import type { CumulativeAssessmentAttempt } from "./assessmentHistory";
 
 const attempt: CumulativeAssessmentAttempt = {
@@ -30,6 +31,21 @@ describe("assessment evidence adapter", () => {
     const result = assessmentAttemptToEvidence(attempt, { "bio-1:q1": mapping["bio-1:q1"] });
     expect(result.events).toHaveLength(1);
     expect(result.unmappedQuestionIds).toEqual(["bio-1:q2"]);
+  });
+
+  it("persists mapped evidence in one local write and returns unmapped IDs", () => {
+    const values = new Map<string, string>();
+    const store = { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => { values.set(key, value); } };
+    const result = persistAssessmentEvidenceAttempt(store, attempt, { "bio-1:q1": mapping["bio-1:q1"] });
+    expect(result.events).toHaveLength(1);
+    expect(result.unmappedQuestionIds).toEqual(["bio-1:q2"]);
+    expect(JSON.parse(values.get(LEARNING_EVIDENCE_KEY) ?? "[]")).toHaveLength(1);
+  });
+  it("does not write storage when no question has an approved mapping", () => {
+    const values = new Map<string, string>();
+    const store = { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => { values.set(key, value); } };
+    persistAssessmentEvidenceAttempt(store, attempt, {});
+    expect(values.size).toBe(0);
   });
   it("does not fabricate question-level evidence for legacy attempts", () => {
     const legacy = { ...attempt, questionOutcomes: undefined };
