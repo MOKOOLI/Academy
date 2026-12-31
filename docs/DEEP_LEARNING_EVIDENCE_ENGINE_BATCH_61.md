@@ -230,3 +230,6 @@ Human review is now retained as a structured, validated sub-record on the scored
 
 
 A scored `teach_back` event is now invalid unless it carries a complete human-review sub-record whose reviewer, timestamp, rubric, and review-reference fields agree with the event's provenance markers. This prevents an unreviewed or forged scored teach-back event from entering summaries as ordinary scored evidence. Unscored teach-back metadata remains valid without a human-review record.
+
+
+The Socratic review panel also displays the five most recent completed human reviews from local evidence storage, including reviewer reference, review timestamp, normalized summary, and each criterion's recorded score/max score. This is an audit view of stored self-declared review metadata, not reviewer authentication or a public certification ledger.
