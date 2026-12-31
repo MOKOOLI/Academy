@@ -323,3 +323,5 @@
 @media(max-width:620px){.tutor-insight-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .tutor-insight-subhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #6a958744;padding-top:9px}.tutor-insight-subhead>b{font-size:10px;color:#b7e7d5}.tutor-insight-subhead>small{font-size:9px;color:#91b5aa}
+
+.tutor-insights li>p{margin:5px 0 0;color:#b9d8ca;font-size:9px;line-height:1.8}
