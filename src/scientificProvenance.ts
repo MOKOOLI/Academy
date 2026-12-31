@@ -205,3 +205,24 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
 export function isValidScientificProvenanceBatch(value: unknown): boolean {
   return Array.isArray(value) && value.length <= 1 && value.every(validateScientificProvenanceLedger);
 }
+
+export function loadScientificProvenanceLedger(storage: Pick<Storage, "getItem"> = localStorage): ScientificProvenanceLedger | null {
+  try {
+    const raw = storage.getItem(SCIENTIFIC_PROVENANCE_STORAGE_KEY);
+    if (raw === null) return createScientificProvenanceLedger();
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length !== 1 || !validateScientificProvenanceLedger(parsed[0])) return null;
+    return parsed[0];
+  } catch {
+    return null;
+  }
+}
+export function saveScientificProvenanceLedger(ledger: ScientificProvenanceLedger, storage: Pick<Storage, "setItem"> = localStorage): boolean {
+  if (!validateScientificProvenanceLedger(ledger)) return false;
+  try {
+    storage.setItem(SCIENTIFIC_PROVENANCE_STORAGE_KEY, JSON.stringify([ledger]));
+    return true;
+  } catch {
+    return false;
+  }
+}
