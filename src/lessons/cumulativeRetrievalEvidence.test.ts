@@ -3,7 +3,8 @@ import { assessmentAttemptToEvidence, persistAssessmentEvidenceAttempt } from ".
 import { createCumulativeAssessmentAttempt } from "../assessmentHistory";
 import {
   buildAdaptiveInterleavedSet,
-  cumulativeAssessmentEvidenceMappings
+  cumulativeAssessmentEvidenceMappings,
+  gradeInterleavedSet
 } from "./cumulativeRetrieval";
 
 describe("cumulative assessment evidence provenance", () => {
@@ -65,7 +66,7 @@ describe("cumulative assessment evidence provenance", () => {
     expect(JSON.parse(values.get("bioacademy.learning-evidence.v1") ?? "[]")).toHaveLength(converted.events.length);
   });
 
-  it("refuses to map a question payload that differs from the authored source", () =>
+  it("refuses to map a question payload that differs from the authored source", () => {
     const item = buildAdaptiveInterleavedSet({ seed: 0, perChapter: 4 })
       .find(candidate => candidate.id === "lehninger-07:anomer")!;
     const original = cumulativeAssessmentEvidenceMappings([item])[item.id];
