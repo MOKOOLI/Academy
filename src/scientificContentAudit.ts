@@ -245,6 +245,7 @@ export function buildScientificAuditReports(
         causal_language: rows.filter((row) => row.triageFlags.includes("causal_language")).length,
         absolute_scope: rows.filter((row) => row.triageFlags.includes("absolute_scope")).length,
         mechanistic_language: rows.filter((row) => row.triageFlags.includes("mechanistic_language")).length,
+        compound_passage: rows.filter((row) => row.triageFlags.includes("compound_passage")).length,
       },
       notice: "Automated extraction only. No scientific correctness, citation support, or bilingual equivalence has been established.",
     };
