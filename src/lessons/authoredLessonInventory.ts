@@ -37,9 +37,9 @@ const record = (value: unknown): Record<string, unknown> =>
 const stringValue = (value: unknown): string => typeof value === "string" ? value : "";
 const arrayValue = (value: unknown): unknown[] => Array.isArray(value) ? value : [];
 const countEntries = (...values: unknown[]): number =>
-  values.reduce<number>((total, value) => total + arrayValue(value).filter((entry) => typeof entry === "string" && entry.trim().length > 0).length, 0);
+  Math.max(0, ...values.map((value) => arrayValue(value).filter((entry) => typeof entry === "string" && entry.trim().length > 0).length));
 const countQuestions = (item: Record<string, unknown>): number =>
-  countEntries(item.questionsFa, item.questionsEn, item.questions, item.items);
+  Math.max(0, arrayValue(item.questionsFa).length, arrayValue(item.questionsEn).length, arrayValue(item.questions).length, arrayValue(item.items).length);
 
 export const authoredLessonInventory: readonly AuthoredLessonInventoryItem[] = authored.map((value) => {
   const item = record(value);
