@@ -205,3 +205,6 @@ The store still contains metadata and criterion-score provenance only; it does n
 
 
 The storage boundary additionally requires explicit `human-review:` and `rubric-rating:` provenance markers on the scored event and rejects a review timestamp earlier than the original attempt. These markers are integrity checks within the local application, not authentication or cryptographic proof of reviewer identity.
+
+
+A review does not overwrite the attempt's `occurredAt`: that timestamp remains the learner-attempt time. The review time is stored separately as a `human-reviewed-at:` provenance marker, validated as parseable and not earlier than the attempt. This keeps temporal evidence tied to the actual learning event.
