@@ -94,6 +94,7 @@ describe("per-lesson scientific audit export", () => {
     expect(report.candidates.every((row) => row.lessonRevision === report.lesson.revision)).toBe(true);
     expect(report.reviewEvents.map((row) => row.reviewId)).toEqual(["export-review"]);
     expect(report.candidateCount).toBe(report.candidates.length);
+    expect(report.lesson.bibliographyEntries).toEqual(authoredLessonInventory.find((lesson) => lesson.lessonId === candidate.lessonId)?.bibliographyEntries);
     expect(report.limitations.some((item) => item.includes("not scientific validation"))).toBe(true);
   });
 
