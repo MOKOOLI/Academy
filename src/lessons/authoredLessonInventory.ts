@@ -71,7 +71,7 @@ export const authoredLessonInventory: readonly AuthoredLessonInventoryItem[] = a
     titleEn: stringValue(item.titleEn) || stringValue(englishVariant.title) || stringValue(firstSection.titleEn) || lessonId,
     sectionCount: arrayValue(item.sections).length,
     bibliographyEntryCount: countEntries(item.references, item.referencesFa, item.referencesEn),
-    bibliographyEntries: [...new Set([item.references, item.referencesFa, item.referencesEn].flatMap((value) => arrayValue(value).filter((entry): entry is string => typeof entry === "string").map((entry) => entry.trim()).filter(Boolean)))],
+    bibliographyEntries: [...new Set([item.references, item.referencesFa, item.referencesEn].flatMap((value) => arrayValue(value).filter((entry): entry is string => typeof entry === "string" && entry.trim().length > 0)))],
     assessmentItemCount: countQuestions(item),
   };
 }).filter((item) => item.lessonId.length > 0).sort((a, b) => a.lessonId.localeCompare(b.lessonId));
