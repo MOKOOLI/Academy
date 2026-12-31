@@ -55,6 +55,13 @@ describe("append-only scientific audit review ledger", () => {
     expect(() => appendScientificAuditReview(second, candidate, review("review-2"))).toThrow();
   });
 
+  it("accepts pre-linking review events as unlinked historical records", () => {
+    const events = appendScientificAuditReview([], candidate, review("legacy-source"));
+    const legacy = { ...events[0] } as Partial<ScientificAuditReviewEvent>;
+    delete legacy.linkedClaimId;
+    expect(isValidScientificAuditReviewBatch([legacy])).toBe(true);
+  });
+
   it("rejects malformed, duplicate, and incomplete backup records", () => {
     const events = appendScientificAuditReview([], candidate, review("review-1"));
     expect(isValidScientificAuditReviewBatch(events)).toBe(true);
