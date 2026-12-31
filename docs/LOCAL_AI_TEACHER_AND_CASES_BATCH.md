@@ -23,4 +23,4 @@
 
 ## Evidence-grounding follow-up (Batch 55)
 - See `TEACHER_EVIDENCE_GROUNDING_BATCH.md` for the first offline retrieval corpus, prompt boundary, UI evidence display, tests, and limitations.
-- The local teacher can now receive matched sections from the bundled lipid-metabolism and foundational biochemistry lesson drafts. It does not yet search all course content or uploaded files.
+- The local teacher now receives matched sections from the cumulative bilingual lesson registry and available deep lesson extensions. It does not search uploaded files, arbitrary PDFs, or external research databases.
