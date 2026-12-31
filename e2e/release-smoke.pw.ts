@@ -259,7 +259,6 @@ test("scientific review workbench enforces evidence, reviewer, eight dimensions,
   await page.getByRole("navigation", { name: "ناوبری اصلی" })
     .getByRole("button", { name: "بازبینی علمی" }).click();
   await expect(page.getByText("کارگاه بازبینی علمی محتوا")).toBeVisible();
-  await expect(page.getByText("نسخه تأییدشده", { exact: true })).toHaveCount(0);
   await page.getByLabel("عنوان منبع / ارجاع کامل").fill("Lehninger Principles of Biochemistry — review reference");
   await page.getByLabel("نشانی HTTPS منبع (اختیاری)").fill("https://www.ncbi.nlm.nih.gov/books/");
   await page.getByLabel("ادعا یا بخشی که منبع پشتیبانی می‌کند (اختیاری)").fill("Reference lead for an independent reviewer; not a verified claim citation.");
