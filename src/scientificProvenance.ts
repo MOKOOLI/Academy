@@ -1,0 +1,203 @@
+export const SCIENTIFIC_PROVENANCE_SCHEMA = 1 as const;
+export const SCIENTIFIC_PROVENANCE_STORAGE_KEY = "bioacademy.scientific-provenance.v1";
+export const MAX_PROVENANCE_SOURCES = 5000;
+export const MAX_PROVENANCE_CLAIMS = 20000;
+
+export type ScientificSourceKind = "primary" | "secondary" | "textbook" | "guideline" | "database";
+export type ScientificSourceState = "unverified" | "verified" | "superseded" | "retracted" | "withdrawn";
+export type ClaimAssessment = "pending" | "supported" | "contested" | "uncertain" | "rejected";
+export type ClaimLinkRelation = "direct" | "indirect" | "background" | "contradicts";
+export type ContradictionState = "open" | "resolved" | "acknowledged";
+
+export interface ScientificSource {
+  sourceId: string;
+  version: string;
+  kind: ScientificSourceKind;
+  title: string;
+  authors: string;
+  publicationYear: number | null;
+  doi: string | null;
+  pmid: string | null;
+  url: string;
+  publisher: string;
+  sourceState: ScientificSourceState;
+  verifiedBy: string | null;
+  verifiedAt: string | null;
+  verificationNote: string | null;
+}
+export interface ClaimSourceLink {
+  sourceId: string;
+  sourceVersion: string;
+  relation: ClaimLinkRelation;
+  locator: string;
+  note: string;
+}
+export interface ScientificClaim {
+  claimId: string;
+  lessonId: string;
+  lessonRevision: string;
+  claimFa: string;
+  claimEn: string;
+  domain: string;
+  assessment: ClaimAssessment;
+  links: ClaimSourceLink[];
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  reviewNote: string | null;
+}
+export interface SourceContradiction {
+  contradictionId: string;
+  claimId: string;
+  sourceRefs: Array<{sourceId: string; sourceVersion: string}>;
+  description: string;
+  state: ContradictionState;
+  openedBy: string;
+  openedAt: string;
+  resolution: string | null;
+  resolvedBy: string | null;
+  resolvedAt: string | null;
+}
+export interface ProvenanceEvent {
+  eventId: string;
+  type: "source-added" | "source-verified" | "source-state-changed" | "claim-added" | "claim-source-linked" | "claim-assessed" | "contradiction-opened" | "contradiction-resolved" | "contradiction-acknowledged";
+  at: string;
+  actor: string;
+  entityId: string;
+  note: string;
+}
+export interface ScientificProvenanceLedger {
+  schemaVersion: typeof SCIENTIFIC_PROVENANCE_SCHEMA;
+  sources: ScientificSource[];
+  claims: ScientificClaim[];
+  contradictions: SourceContradiction[];
+  events: ProvenanceEvent[];
+}
+
+const nonEmpty = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+const dateOk = (v: unknown): v is string => typeof v === "string" && Number.isFinite(Date.parse(v));
+const sourceKinds: ScientificSourceKind[] = ["primary", "secondary", "textbook", "guideline", "database"];
+const sourceStates: ScientificSourceState[] = ["unverified", "verified", "superseded", "retracted", "withdrawn"];
+const assessments: ClaimAssessment[] = ["pending", "supported", "contested", "uncertain", "rejected"];
+const relations: ClaimLinkRelation[] = ["direct", "indirect", "background", "contradicts"];
+
+export function createScientificProvenanceLedger(): ScientificProvenanceLedger {
+  return { schemaVersion: SCIENTIFIC_PROVENANCE_SCHEMA, sources: [], claims: [], contradictions: [], events: [] };
+}
+function appendEvent(ledger: ScientificProvenanceLedger, event: ProvenanceEvent): ScientificProvenanceLedger {
+  if (!nonEmpty(event.eventId) || !nonEmpty(event.actor) || !dateOk(event.at) || !nonEmpty(event.entityId)
+    || ledger.events.some((item) => item.eventId === event.eventId)) throw new Error("Provenance events require unique IDs, an actor, entity, and valid timestamp.");
+  return { ...ledger, events: [...ledger.events, { ...event, actor: event.actor.trim(), note: event.note.trim() }] };
+}
+export function registerScientificSource(ledger: ScientificProvenanceLedger, source: ScientificSource, actor: string, at: string, eventId: string): ScientificProvenanceLedger {
+  if (ledger.sources.length >= MAX_PROVENANCE_SOURCES) throw new Error("Source ledger limit reached.");
+  if (!nonEmpty(source.sourceId) || !nonEmpty(source.version) || !sourceKinds.includes(source.kind) || !nonEmpty(source.title)
+    || !nonEmpty(source.authors) || !nonEmpty(source.publisher) || !/^https:\/\//i.test(source.url)
+    || (source.doi !== null && !nonEmpty(source.doi)) || (source.pmid !== null && !/^\d+$/.test(source.pmid))
+    || (source.publicationYear !== null && (!Number.isInteger(source.publicationYear) || source.publicationYear < 1500 || source.publicationYear > 2200))
+    || source.sourceState !== "unverified" || source.verifiedBy !== null || source.verifiedAt !== null || source.verificationNote !== null) {
+    throw new Error("New sources need complete bibliographic metadata and must start unverified.");
+  }
+  if (ledger.sources.some((item) => item.sourceId === source.sourceId && item.version === source.version)) throw new Error("Source ID and version must be unique.");
+  const next = { ...ledger, sources: [...ledger.sources, { ...source, title: source.title.trim(), url: source.url.trim() }] };
+  return appendEvent(next, { eventId, type: "source-added", at, actor, entityId: source.sourceId + "@" + source.version, note: "Source registered as unverified." });
+}
+export function verifyScientificSource(ledger: ScientificProvenanceLedger, sourceId: string, version: string, reviewer: string, at: string, eventId: string, note: string): ScientificProvenanceLedger {
+  const source = ledger.sources.find((item) => item.sourceId === sourceId && item.version === version);
+  if (!source) throw new Error("The exact source version does not exist.");
+  if (source.sourceState !== "unverified" || !nonEmpty(reviewer) || !dateOk(at) || !nonEmpty(note)) throw new Error("Only an unverified source can receive a documented verification.");
+  const next = { ...ledger, sources: ledger.sources.map((item) => item === source ? { ...item, sourceState: "verified" as const, verifiedBy: reviewer.trim(), verifiedAt: at, verificationNote: note.trim() } : item) };
+  return appendEvent(next, { eventId, type: "source-verified", at, actor: reviewer, entityId: sourceId + "@" + version, note });
+}
+export function changeScientificSourceState(ledger: ScientificProvenanceLedger, sourceId: string, version: string, state: Exclude<ScientificSourceState, "unverified" | "verified">, actor: string, at: string, eventId: string, reason: string): ScientificProvenanceLedger {
+  const source = ledger.sources.find((item) => item.sourceId === sourceId && item.version === version);
+  if (!source || !["superseded", "retracted", "withdrawn"].includes(state) || !nonEmpty(reason)) throw new Error("A known source version and reason are required.");
+  const next = { ...ledger, sources: ledger.sources.map((item) => item === source ? { ...item, sourceState: state } : item) };
+  return appendEvent(next, { eventId, type: "source-state-changed", at, actor, entityId: sourceId + "@" + version, note: reason });
+}
+export function registerScientificClaim(ledger: ScientificProvenanceLedger, claim: Omit<ScientificClaim, "assessment" | "links" | "reviewedBy" | "reviewedAt" | "reviewNote">, actor: string, at: string, eventId: string): ScientificProvenanceLedger {
+  if (ledger.claims.length >= MAX_PROVENANCE_CLAIMS) throw new Error("Claim ledger limit reached.");
+  if (!nonEmpty(claim.claimId) || !nonEmpty(claim.lessonId) || !nonEmpty(claim.lessonRevision) || !nonEmpty(claim.claimFa)
+    || !nonEmpty(claim.claimEn) || !nonEmpty(claim.domain) || ledger.claims.some((item) => item.claimId === claim.claimId)) {
+    throw new Error("Claims require unique IDs, lesson revision, domain, and both language versions.");
+  }
+  const record: ScientificClaim = { ...claim, assessment: "pending", links: [], reviewedBy: null, reviewedAt: null, reviewNote: null };
+  return appendEvent({ ...ledger, claims: [...ledger.claims, record] }, { eventId, type: "claim-added", at, actor, entityId: claim.claimId, note: "Claim registered pending evidence review." });
+}
+export function linkSourceToClaim(ledger: ScientificProvenanceLedger, claimId: string, link: ClaimSourceLink, actor: string, at: string, eventId: string): ScientificProvenanceLedger {
+  const claim = ledger.claims.find((item) => item.claimId === claimId);
+  const source = ledger.sources.find((item) => item.sourceId === link.sourceId && item.version === link.sourceVersion);
+  if (!claim || !source) throw new Error("Claim and exact source version must both exist.");
+  if (!relations.includes(link.relation) || !nonEmpty(link.locator) || !nonEmpty(link.note)) throw new Error("A source link needs a relation, precise locator, and rationale.");
+  if (claim.links.some((item) => item.sourceId === link.sourceId && item.sourceVersion === link.sourceVersion && item.locator === link.locator)) throw new Error("This exact source locator is already linked.");
+  const next = { ...ledger, claims: ledger.claims.map((item) => item === claim ? { ...item, links: [...item.links, { ...link, locator: link.locator.trim(), note: link.note.trim() }] } : item) };
+  return appendEvent(next, { eventId, type: "claim-source-linked", at, actor, entityId: claimId, note: link.sourceId + "@" + link.sourceVersion + " — " + link.relation });
+}
+export function assessScientificClaim(ledger: ScientificProvenanceLedger, claimId: string, assessment: Exclude<ClaimAssessment, "pending">, reviewer: string, at: string, eventId: string, note: string): ScientificProvenanceLedger {
+  const claim = ledger.claims.find((item) => item.claimId === claimId);
+  if (!claim || !assessments.includes(assessment) || !nonEmpty(reviewer) || !dateOk(at) || !nonEmpty(note)) throw new Error("Claim assessment requires an existing claim, reviewer, timestamp, and rationale.");
+  if (!claim.links.length) throw new Error("A claim cannot be assessed without claim-level source links.");
+  if (assessment === "supported" && !claim.links.some((link) => link.relation === "direct" || link.relation === "indirect")) throw new Error("Support requires at least one direct or indirect source link.");
+  if (assessment === "supported" && claim.links.some((link) => ledger.sources.some((source) => source.sourceId === link.sourceId && source.version === link.sourceVersion && source.sourceState !== "verified"))) throw new Error("Support cannot be approved while any linked source version is unverified, superseded, retracted, or withdrawn.");
+  const next = { ...ledger, claims: ledger.claims.map((item) => item === claim ? { ...item, assessment, reviewedBy: reviewer.trim(), reviewedAt: at, reviewNote: note.trim() } : item) };
+  return appendEvent(next, { eventId, type: "claim-assessed", at, actor: reviewer, entityId: claimId, note: assessment + ": " + note });
+}
+export function openSourceContradiction(ledger: ScientificProvenanceLedger, contradiction: Omit<SourceContradiction, "state" | "resolution" | "resolvedBy" | "resolvedAt">): ScientificProvenanceLedger {
+  const claim = ledger.claims.find((item) => item.claimId === contradiction.claimId);
+  const refs = contradiction.sourceRefs;
+  if (!claim || !nonEmpty(contradiction.contradictionId) || !nonEmpty(contradiction.description) || !nonEmpty(contradiction.openedBy)
+    || !dateOk(contradiction.openedAt) || refs.length < 2 || new Set(refs.map((ref) => ref.sourceId + "@" + ref.sourceVersion)).size !== refs.length
+    || refs.some((ref) => !claim.links.some((link) => link.sourceId === ref.sourceId && link.sourceVersion === ref.sourceVersion)
+      || !ledger.sources.some((source) => source.sourceId === ref.sourceId && source.version === ref.sourceVersion))
+    || ledger.contradictions.some((item) => item.contradictionId === contradiction.contradictionId)) {
+    throw new Error("A contradiction needs two or more distinct, existing source versions linked to the same claim.");
+  }
+  return { ...ledger, contradictions: [...ledger.contradictions, { ...contradiction, state: "open", resolution: null, resolvedBy: null, resolvedAt: null }],
+    events: [...ledger.events, { eventId: "contradiction:" + contradiction.contradictionId, type: "contradiction-opened", at: contradiction.openedAt, actor: contradiction.openedBy, entityId: contradiction.claimId, note: contradiction.description }] };
+}
+export function resolveSourceContradiction(ledger: ScientificProvenanceLedger, contradictionId: string, state: "resolved" | "acknowledged", actor: string, at: string, eventId: string, rationale: string): ScientificProvenanceLedger {
+  const contradiction = ledger.contradictions.find((item) => item.contradictionId === contradictionId);
+  if (!contradiction || contradiction.state !== "open" || !nonEmpty(actor) || !dateOk(at) || !nonEmpty(rationale)) throw new Error("An open contradiction and documented reviewer rationale are required.");
+  const next = { ...ledger, contradictions: ledger.contradictions.map((item) => item === contradiction ? { ...item, state, resolution: rationale.trim(), resolvedBy: actor.trim(), resolvedAt: at } : item) };
+  return appendEvent(next, { eventId, type: state === "resolved" ? "contradiction-resolved" : "contradiction-acknowledged", at, actor, entityId: contradictionId, note: rationale });
+}
+
+export function validateScientificProvenanceLedger(value: unknown): value is ScientificProvenanceLedger {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const ledger = value as Partial<ScientificProvenanceLedger>;
+  if (ledger.schemaVersion !== SCIENTIFIC_PROVENANCE_SCHEMA || !Array.isArray(ledger.sources) || !Array.isArray(ledger.claims)
+    || !Array.isArray(ledger.contradictions) || !Array.isArray(ledger.events)
+    || ledger.sources.length > MAX_PROVENANCE_SOURCES || ledger.claims.length > MAX_PROVENANCE_CLAIMS || ledger.events.length > 50000) return false;
+  const sourceKey = (id: string, version: string) => id + "@" + version;
+  if (!ledger.sources.every((s) => s && nonEmpty(s.sourceId) && nonEmpty(s.version) && sourceKinds.includes(s.kind) && nonEmpty(s.title)
+    && nonEmpty(s.authors) && nonEmpty(s.publisher) && /^https:\/\//i.test(s.url) && sourceStates.includes(s.sourceState)
+    && (s.doi === null || nonEmpty(s.doi)) && (s.pmid === null || /^\d+$/.test(s.pmid))
+    && (s.publicationYear === null || (Number.isInteger(s.publicationYear) && s.publicationYear >= 1500 && s.publicationYear <= 2200))
+    && (s.sourceState === "unverified" ? s.verifiedBy === null && s.verifiedAt === null && s.verificationNote === null
+      : s.sourceState === "verified" ? nonEmpty(s.verifiedBy) && dateOk(s.verifiedAt) && nonEmpty(s.verificationNote)
+        : true))) return false;
+  if (new Set(ledger.sources.map((s) => sourceKey(s.sourceId, s.version))).size !== ledger.sources.length) return false;
+  const sourceExists = (id: string, version: string) => ledger.sources.some((s) => s.sourceId === id && s.version === version);
+  if (!ledger.claims.every((c) => c && nonEmpty(c.claimId) && nonEmpty(c.lessonId) && nonEmpty(c.lessonRevision) && nonEmpty(c.claimFa)
+    && nonEmpty(c.claimEn) && nonEmpty(c.domain) && assessments.includes(c.assessment) && Array.isArray(c.links)
+    && c.links.every((l) => l && sourceExists(l.sourceId, l.sourceVersion) && relations.includes(l.relation) && nonEmpty(l.locator) && nonEmpty(l.note))
+    && new Set(c.links.map((l) => l.sourceId + "@" + l.sourceVersion + "#" + l.locator)).size === c.links.length
+    && (c.reviewedBy === null ? c.reviewedAt === null && c.reviewNote === null : nonEmpty(c.reviewedBy) && dateOk(c.reviewedAt) && nonEmpty(c.reviewNote))
+    && (c.assessment !== "supported" || (c.links.some((l) => l.relation === "direct" || l.relation === "indirect")
+      && c.links.every((l) => ledger.sources.some((s) => s.sourceId === l.sourceId && s.version === l.sourceVersion && s.sourceState === "verified")))))) return false;
+  if (new Set(ledger.claims.map((c) => c.claimId)).size !== ledger.claims.length) return false;
+  if (!ledger.contradictions.every((c) => c && nonEmpty(c.contradictionId) && ledger.claims.some((claim) => claim.claimId === c.claimId)
+    && nonEmpty(c.description) && nonEmpty(c.openedBy) && dateOk(c.openedAt) && Array.isArray(c.sourceRefs) && c.sourceRefs.length >= 2
+    && new Set(c.sourceRefs.map((r) => sourceKey(r.sourceId, r.sourceVersion))).size === c.sourceRefs.length
+    && c.sourceRefs.every((r) => sourceExists(r.sourceId, r.sourceVersion) && ledger.claims.some((claim) => claim.claimId === c.claimId && claim.links.some((l) => l.sourceId === r.sourceId && l.sourceVersion === r.sourceVersion)))
+    && ["open", "resolved", "acknowledged"].includes(c.state)
+    && (c.state === "open" ? c.resolution === null && c.resolvedBy === null && c.resolvedAt === null
+      : nonEmpty(c.resolution) && nonEmpty(c.resolvedBy) && dateOk(c.resolvedAt)))) return false;
+  if (new Set(ledger.contradictions.map((c) => c.contradictionId)).size !== ledger.contradictions.length) return false;
+  const eventTypes = ["source-added", "source-verified", "source-state-changed", "claim-added", "claim-source-linked", "claim-assessed", "contradiction-opened", "contradiction-resolved", "contradiction-acknowledged"];
+  if (!ledger.events.every((e) => e && nonEmpty(e.eventId) && eventTypes.includes(e.type) && dateOk(e.at) && nonEmpty(e.actor) && nonEmpty(e.entityId) && typeof e.note === "string")
+    || new Set(ledger.events.map((e) => e.eventId)).size !== ledger.events.length) return false;
+  return true;
+}
+export function isValidScientificProvenanceBatch(value: unknown): boolean {
+  return Array.isArray(value) && value.length <= 1 && value.every(validateScientificProvenanceLedger);
+}

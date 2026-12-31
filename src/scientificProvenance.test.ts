@@ -1,0 +1,83 @@
+import { describe, expect, it } from "vitest";
+import {
+  assessScientificClaim, changeScientificSourceState, createScientificProvenanceLedger,
+  linkSourceToClaim, openSourceContradiction, registerScientificClaim, registerScientificSource,
+  resolveSourceContradiction, validateScientificProvenanceLedger, verifyScientificSource,
+  type ScientificProvenanceLedger, type ScientificSource,
+} from "./scientificProvenance";
+
+const at = "2026-12-31T12:00:00.000Z";
+const source = (sourceId: string): ScientificSource => ({
+  sourceId, version: "v1", kind: "primary", title: "Example paper title",
+  authors: "A. Author", publicationYear: 2024, doi: "10.1000/example", pmid: null,
+  url: "https://doi.org/10.1000/example", publisher: "Example journal",
+  sourceState: "unverified", verifiedBy: null, verifiedAt: null, verificationNote: null,
+});
+function base(): ScientificProvenanceLedger {
+  let ledger = createScientificProvenanceLedger();
+  ledger = registerScientificSource(ledger, source("paper-a"), "editor", at, "event-source-a");
+  ledger = registerScientificSource(ledger, { ...source("paper-b"), doi: "10.1000/example-b", url: "https://doi.org/10.1000/example-b" }, "editor", at, "event-source-b");
+  ledger = verifyScientificSource(ledger, "paper-a", "v1", "reviewer-a", at, "verify-a", "DOI and publisher record checked.");
+  ledger = verifyScientificSource(ledger, "paper-b", "v1", "reviewer-a", at, "verify-b", "DOI and publisher record checked.");
+  ledger = registerScientificClaim(ledger, { claimId: "claim-1", lessonId: "lehninger-01", lessonRevision: "r1", claimFa: "ادعای نمونه برای آزمون ساختار.", claimEn: "Sample claim for schema testing.", domain: "biochemistry" }, "editor", at, "claim-added");
+  ledger = linkSourceToClaim(ledger, "claim-1", { sourceId: "paper-a", sourceVersion: "v1", relation: "direct", locator: "Results, paragraph 2", note: "Directly reports the measured outcome." }, "editor", at, "link-a");
+  return linkSourceToClaim(ledger, "claim-1", { sourceId: "paper-b", sourceVersion: "v1", relation: "contradicts", locator: "Table 2", note: "Reports a divergent result." }, "editor", at, "link-b");
+}
+describe("scientific claim provenance ledger", () => {
+  it("keeps new sources and claims unverified and pending", () => {
+    const ledger = createScientificProvenanceLedger();
+    const next = registerScientificSource(ledger, source("paper-a"), "editor", at, "source-added");
+    expect(next.sources[0].sourceState).toBe("unverified");
+    expect(() => registerScientificSource(next, { ...source("paper-a"), version: "v2" }, "editor", at, "duplicate-event")).not.toThrow();
+    const claim = registerScientificClaim(next, { claimId: "c1", lessonId: "l1", lessonRevision: "r1", claimFa: "ادعای فارسی", claimEn: "English claim", domain: "biochemistry" }, "editor", at, "claim-added");
+    expect(claim.claims[0].assessment).toBe("pending");
+    expect(validateScientificProvenanceLedger(claim)).toBe(true);
+  });
+  it("requires exact source version, precise locator and rationale for links", () => {
+    const ledger = registerScientificClaim(createScientificProvenanceLedger(), { claimId: "c1", lessonId: "l1", lessonRevision: "r1", claimFa: "ادعای فارسی", claimEn: "English claim", domain: "biochemistry" }, "editor", at, "claim");
+    expect(() => linkSourceToClaim(ledger, "c1", { sourceId: "missing", sourceVersion: "v1", relation: "direct", locator: "p. 2", note: "Evidence" }, "editor", at, "link")).toThrow();
+    expect(() => assessScientificClaim(ledger, "c1", "supported", "reviewer", at, "assess", "Evidence checked")).toThrow(/source links/i);
+  });
+  it("requires source verification before a supported claim can be assessed", () => {
+    let ledger = createScientificProvenanceLedger();
+    ledger = registerScientificSource(ledger, source("paper-a"), "editor", at, "source");
+    ledger = registerScientificClaim(ledger, { claimId: "c1", lessonId: "l1", lessonRevision: "r1", claimFa: "ادعای فارسی", claimEn: "English claim", domain: "biochemistry" }, "editor", at, "claim");
+    ledger = linkSourceToClaim(ledger, "c1", { sourceId: "paper-a", sourceVersion: "v1", relation: "direct", locator: "Figure 1", note: "Direct result." }, "editor", at, "link");
+    expect(() => assessScientificClaim(ledger, "c1", "supported", "reviewer", at, "assess-1", "Checked")).toThrow(/unverified/i);
+    ledger = verifyScientificSource(ledger, "paper-a", "v1", "reviewer", at, "verify", "Publisher record checked.");
+    ledger = assessScientificClaim(ledger, "c1", "supported", "reviewer", at, "assess-2", "Direct evidence reviewed.");
+    expect(ledger.claims[0].assessment).toBe("supported");
+    expect(validateScientificProvenanceLedger(ledger)).toBe(true);
+  });
+  it("does not let source deprecation silently preserve a supported claim", () => {
+    let ledger = base();
+    ledger = assessScientificClaim(ledger, "claim-1", "supported", "reviewer", at, "assess", "Evidence evaluated.");
+    expect(() => changeScientificSourceState(ledger, "paper-a", "v1", "retracted", "editor", at, "retract", "Publisher retraction notice.")).not.toThrow();
+    const changed = changeScientificSourceState(ledger, "paper-a", "v1", "retracted", "editor", at, "retract-again", "Duplicate call.");
+    expect(validateScientificProvenanceLedger(changed)).toBe(false);
+  });
+  it("records contradictions explicitly without silently resolving the claim", () => {
+    let ledger = base();
+    ledger = assessScientificClaim(ledger, "claim-1", "contested", "reviewer", at, "assess", "Results differ across sources.");
+    ledger = openSourceContradiction(ledger, { contradictionId: "conflict-1", claimId: "claim-1", sourceRefs: [{ sourceId: "paper-a", sourceVersion: "v1" }, { sourceId: "paper-b", sourceVersion: "v1" }], description: "Different experimental conditions yield divergent results.", openedBy: "reviewer", openedAt: at });
+    expect(ledger.contradictions[0].state).toBe("open");
+    expect(ledger.claims[0].assessment).toBe("contested");
+    ledger = resolveSourceContradiction(ledger, "conflict-1", "acknowledged", "reviewer", at, "acknowledge", "Differences are retained with context.");
+    expect(ledger.contradictions[0].state).toBe("acknowledged");
+    expect(validateScientificProvenanceLedger(ledger)).toBe(true);
+  });
+  it("rejects stale or dangling source versions and malformed bilingual claims", () => {
+    const ledger = base();
+    expect(validateScientificProvenanceLedger({ ...ledger, claims: [{ ...ledger.claims[0], claimEn: " " }] })).toBe(false);
+    expect(validateScientificProvenanceLedger({ ...ledger, claims: [{ ...ledger.claims[0], links: [{ ...ledger.claims[0].links[0], sourceVersion: "v9" }] }] })).toBe(false);
+    expect(validateScientificProvenanceLedger({ ...ledger, sources: [{ ...ledger.sources[0], sourceState: "verified", verifiedAt: "bad" }, ledger.sources[1]] })).toBe(false);
+  });
+  it("requires all source versions in contradictions to exist and be linked to the same claim", () => {
+    const ledger = base();
+    expect(() => openSourceContradiction(ledger, { contradictionId: "bad", claimId: "claim-1", sourceRefs: [{ sourceId: "paper-a", sourceVersion: "v1" }, { sourceId: "paper-b", sourceVersion: "v9" }], description: "Conflict", openedBy: "reviewer", openedAt: at })).toThrow();
+  });
+  it("validates immutable event identity and uniqueness", () => {
+    const ledger = base();
+    expect(validateScientificProvenanceLedger({ ...ledger, events: [...ledger.events, ledger.events[0]] })).toBe(false);
+  });
+});

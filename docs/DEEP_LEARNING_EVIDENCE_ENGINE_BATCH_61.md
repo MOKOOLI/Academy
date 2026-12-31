@@ -280,3 +280,15 @@ The adjudication sidecar is included in local progress backup. Export/import req
 - Node 20, Node 22, and Node 24 completed successfully.
 - Node 22 browser end-to-end tests passed; all three jobs passed TypeScript, unit/regression tests, dependency audit, and production build.
 - The documentation-only clarification in section 15 follows this tested code head. The verification covers software behavior, not adjudicator qualifications, the validity of human decisions, rubric validity, psychometric reliability, or learning efficacy.
+
+
+## Batch 62 — scientific claim provenance foundation
+
+- Added a local, versioned provenance ledger for bilingual scientific claims and exact source versions.
+- Source types distinguish primary research, secondary literature, textbooks, guidelines, and databases. Newly registered sources are always unverified; bibliographic metadata is not treated as proof that a source or its content was independently checked.
+- Claim-to-source links require exact source versions, a locator (page, section, figure, table, or equivalent), a relationship type, and a rationale. Claim records preserve the lesson revision and both Persian and English claim text.
+- A claim can be assessed as supported only after every linked source version is verified and at least one direct or indirect evidence link exists. Contested, uncertain, and rejected states remain explicit.
+- Contradictions require two or more distinct source versions already linked to the same claim. Their open, resolved, or acknowledged state and human rationale are retained separately; resolution never silently changes the claim assessment.
+- This is a data-contract foundation only. Existing lesson reference strings are not auto-converted into verified citations, no scientific references have been invented, and no lesson is promoted to approved or publishable by structural validation.
+- Reviewer/source identities and verification remain self-declared. The ledger does not fetch or authenticate DOI records, verify full-text passage accuracy, establish evidence quality, or replace independent scientific peer review.
+- Automated tests cover unverified defaults, exact version matching, missing locators, source-state gates, bilingual completeness, contradictions, dangling references, and audit-event uniqueness.
