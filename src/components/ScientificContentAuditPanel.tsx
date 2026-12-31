@@ -2,7 +2,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import { useI18n } from "../i18n";
 import { authoredLessonContent } from "../lessons/authoredLessonInventory";
 import {
-  buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps,
+  buildScientificAuditLessonExport, buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps,
   type AuditDimension, type AuditTriageFlag,
 } from "../scientificContentAudit";
 import {
@@ -63,6 +63,19 @@ export function ScientificContentAuditPanel() {
     for (const review of reviews) latest.set(review.candidateId, review);
     return latest;
   }, [reviews]);
+  const exportLesson = (lessonId: string) => {
+    const report = buildScientificAuditLessonExport(lessonId, candidates, reviews);
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const safeLessonId = lessonId.replace(/[^a-z0-9-]/gi, "-");
+    link.href = url;
+    link.download = "bioacademy-scientific-audit-" + safeLessonId + ".json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
   const handleReview = (event: FormEvent) => {
     event.preventDefault();
     if (!storageValid || !selectedCandidate) return;
@@ -117,6 +130,7 @@ export function ScientificContentAuditPanel() {
         return <details className="scientific-review-issue" key={report.lessonId}>
           <summary><b>{report.titleFa} · {report.lessonId}</b> — {report.titleEn} · {report.candidateCount} {en ? "candidates" : "نامزد"}</summary>
           <p><small>{en ? "Exact content revision" : "نسخه دقیق محتوا"}: {report.revision}</small></p>
+          <button type="button" onClick={() => exportLesson(report.lessonId)}>{en ? "Export lesson audit JSON" : "خروجی JSON گزارش ممیزی درس"}</button>
           <p>{en ? "Possible bilingual gaps" : "شکاف‌های احتمالی دوزبانگی"}: {report.possibleBilingualGapCount} · {en ? "Lexically flagged candidates" : "نامزدهای دارای نشانگر"}: {report.flaggedCandidateCount}</p>
           {gaps.map((gap) => <article className="scientific-review-issue" key={gap.sourcePath + gap.missingLanguage}>
             <b>{gap.sourcePath} · {gap.missingLanguage}</b><p>{gap.availableText}</p><small>{gap.note}</small>
