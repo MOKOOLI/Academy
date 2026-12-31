@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useI18n } from "../i18n";
-import { buildScientificAuditReports, extractScientificAuditCandidates } from "../scientificContentAudit";
+import { buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps } from "../scientificContentAudit";
+import { authoredLessonContent } from "../lessons/authoredLessonInventory";
 
 export function ScientificContentAuditPanel() {
   const { locale } = useI18n();
@@ -9,6 +10,7 @@ export function ScientificContentAuditPanel() {
   const reports = useMemo(() => buildScientificAuditReports(candidates), [candidates]);
   const total = reports.reduce((sum, report) => sum + report.candidateCount, 0);
   const populated = reports.filter((report) => report.candidateCount > 0).length;
+  const gapTotal = reports.reduce((sum, report) => sum + report.possibleBilingualGapCount, 0);
   return <section className="scientific-review-section scientific-content-audit" aria-labelledby="scientific-content-audit-title">
     <h4 id="scientific-content-audit-title">{en ? "1. Scientific content audit queue" : "۱. صف ممیزی محتوای علمی"}</h4>
     <p>{en
@@ -18,6 +20,7 @@ export function ScientificContentAuditPanel() {
       <article><b>{reports.length}</b><span>{en ? "Authored lessons" : "درس تألیف‌شده"}</span></article>
       <article><b>{populated}</b><span>{en ? "With candidates" : "دارای نامزد بررسی"}</span></article>
       <article><b>{total}</b><span>{en ? "Pending candidates" : "نامزد در انتظار بررسی"}</span></article>
+      <article><b>{gapTotal}</b><span>{en ? "Possible language gaps" : "ناهم‌ترازی احتمالی زبان"}</span></article>
     </div>
     <div className="scientific-review-warning" role="note">{en
       ? "Automated extraction does not determine factual accuracy, source support, mechanism validity, numerical correctness, or translation equivalence. No candidate is auto-approved."
@@ -28,6 +31,10 @@ export function ScientificContentAuditPanel() {
         return <details className="scientific-review-issue" key={report.lessonId}>
           <summary><b>{report.titleFa} · {report.lessonId}</b> — {report.titleEn} · {report.candidateCount} {en ? "candidates" : "نامزد"}</summary>
           <p><small>{en ? "Exact content revision" : "نسخه دقیق محتوا"}: {report.revision}</small></p>
+          <p>{en ? "Possible bilingual gaps" : "شکاف‌های احتمالی دوزبانگی"}: {report.possibleBilingualGapCount}</p>
+          {extractScientificAuditLanguageGaps(authoredLessonContent.find((item) => item.lessonId === report.lessonId)?.content, report.lessonId, report.revision).map((gap) => <article className="scientific-review-issue" key={gap.sourcePath + gap.missingLanguage}>
+            <b>{gap.sourcePath} · {gap.missingLanguage}</b><p>{gap.availableText}</p><small>{gap.note}</small>
+          </article>)}
           {rows.map((candidate) => <article className="scientific-review-issue" key={candidate.candidateId}>
             <b>{candidate.kind} · {candidate.sourcePath}</b>
             <p>{candidate.textFa}</p>
