@@ -69,6 +69,7 @@ export function isEvidenceEvent(value: unknown): value is EvidenceEvent {
     && typeof e.transfer === "boolean"
     && Array.isArray(e.sourceIds) && e.sourceIds.length <= 30
     && e.sourceIds.every(x => typeof x === "string" && x.trim().length > 0)
+    && (e.mode !== "teach_back" || e.status !== "scored" || e.humanReview !== undefined)
     && (e.humanReview === undefined || (isHumanReviewEvidence(e.humanReview, e.status, e.mode) && hasHumanReviewProvenance(e.sourceIds, e.humanReview)));
 }
 
