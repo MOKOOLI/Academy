@@ -59,11 +59,15 @@ export function replaceUnscoredReasoningEvidence(store: EvidenceStorage, reviewe
     throw new Error("A valid human-scored teach-back event is required.");
   }
   const reviewTimes = reviewed.sourceIds.filter(source => source.startsWith("human-reviewed-at:"));
-  if (!reviewed.sourceIds.some(source => source.startsWith("human-review:") && source.length > "human-review:".length)
+  if (!reviewed.humanReview
+    || !reviewed.sourceIds.includes("human-review:" + reviewed.humanReview.reviewerReference)
+    || !reviewed.sourceIds.includes("rubric:" + reviewed.humanReview.rubricId + "@" + reviewed.humanReview.rubricVersion)
+    || !reviewed.sourceIds.includes("rubric-review:" + reviewed.humanReview.rubricReviewReference)
     || !reviewed.sourceIds.some(source => source.startsWith("rubric-rating:") && source.length > "rubric-rating:".length)
     || reviewTimes.length !== 1
+    || reviewTimes[0] !== "human-reviewed-at:" + reviewed.humanReview.reviewedAt
     || !Number.isFinite(Date.parse(reviewTimes[0].slice("human-reviewed-at:".length)))) {
-    throw new Error("A human reviewer reference, review timestamp, and rubric rating fingerprint are required.");
+    throw new Error("A complete criterion-level human review record and matching provenance are required.");
   }
   const current = loadLearningEvidence(store);
   if (current.corrupt || current.rejected > 0 || current.duplicateIds.length > 0) {
