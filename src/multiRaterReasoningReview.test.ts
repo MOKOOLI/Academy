@@ -122,7 +122,7 @@ describe("independent multi-rater reasoning reviews", () => {
       },
       sourceIds: [...event.sourceIds, "human-review:assessor-a", "human-reviewed-at:2026-12-31T11:00:00.000Z", "rubric-rating:fnv1a-test"]
     };
-    const additional = [record("r2", "b", 3, 1), record("r3", "c", 4, 2)];
+    const additional = [record("r2", "b", 3, 1), record("r3", "c", 4, 2), record("r4", " ASSESSOR-A ", 0, 0)];
     const summary = summarizeReviewAgreement(scoredEvent, additional);
     expect(summary.reviewerCount).toBe(3);
     expect(summary.state).toBe("descriptive_only");
