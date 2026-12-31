@@ -252,6 +252,41 @@ test("recurring authored question misses open a chapter-scoped Socratic explorat
   expect(localCalls).toBe(0);
 });
 
+test("scientific review workbench enforces evidence, reviewer, eight dimensions, and sign-off", async ({ page }) => {
+  let externalCalls = 0;
+  await page.route("https://**", async route => { externalCalls++; await route.abort(); });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "ناوبری اصلی" })
+    .getByRole("button", { name: "بازبینی علمی" }).click();
+  await expect(page.getByText("کارگاه بازبینی علمی محتوا")).toBeVisible();
+  await page.getByLabel("عنوان منبع / ارجاع کامل").fill("Lehninger Principles of Biochemistry — review reference");
+  await page.getByLabel("نشانی HTTPS منبع (اختیاری)").fill("https://www.ncbi.nlm.nih.gov/books/");
+  await page.getByLabel("ادعا یا بخشی که منبع پشتیبانی می‌کند (اختیاری)").fill("Reference lead for an independent reviewer; not a verified claim citation.");
+  await page.getByRole("button", { name: "افزودن شاهد منبع" }).click();
+  await expect(page.getByText("Lehninger Principles of Biochemistry — review reference")).toBeVisible();
+  await expect(page.getByRole("button", { name: "ارسال این نسخه برای بازبینی" })).toBeDisabled();
+  await page.getByLabel("نام واقعی بازبین (خوداظهاری)").fill("E2E Qualified Reviewer");
+  await page.getByRole("button", { name: "ارسال این نسخه برای بازبینی" }).click();
+  await expect(page.getByText("در صف بازبینی").first()).toBeVisible();
+  await page.getByRole("button", { name: "شروع بازبینی توسط بازبین مسئول" }).click();
+  const dimensions = [
+    "ادعاهای علمی و مفاهیم پایه", "محتوای کمی و محاسبات", "استدلال مکانیسمی",
+    "کلیدها و بازخورد آزمون", "چارچوب بالینی و تجربی", "هم‌ارزی فارسی و انگلیسی",
+    "طراحی یادگیری", "حقوق محتوا و ارجاع‌دهی",
+  ];
+  await expect(page.getByRole("button", { name: "تأیید این نسخه بازبینی‌شده" })).toBeDisabled();
+  for (const dimension of dimensions) await page.getByLabel(dimension, { exact: true }).selectOption("pass");
+  await page.getByLabel("یادداشت تأیید نهایی").fill("E2E-only sign-off; no production lesson is approved by this test.");
+  await page.getByRole("button", { name: "تأیید این نسخه بازبینی‌شده" }).click();
+  await expect(page.getByText("تأییدشده برای همین نسخه").first()).toBeVisible();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("bioacademy.scientific-review.v1") || "[]"));
+  expect(saved).toHaveLength(1);
+  expect(saved[0].status).toBe("approved");
+  expect(saved[0].approvedRevision).toBe(1);
+  expect(Object.values(saved[0].dimensions).every(value => value === "pass")).toBe(true);
+  expect(externalCalls).toBe(0);
+});
+
 test("key desktop learning views meet WCAG 2.1 A/AA automated checks", async ({ page }) => {
   const { default: AxeBuilder } = await import("@axe-core/playwright");
   await page.goto("/");
