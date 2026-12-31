@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { authoredLessonInventory } from "./lessons/authoredLessonInventory";
 import {
-  buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps, validateScientificAuditCandidate,
+  buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps, identifyAuditTriageFlags, validateScientificAuditCandidate,
 } from "./scientificContentAudit";
 
 describe("scientific content audit candidate extraction", () => {
@@ -61,5 +61,13 @@ describe("bilingual audit gap detection", () => {
     const reports = buildScientificAuditReports();
     expect(reports.every((report) => Number.isInteger(report.possibleBilingualGapCount))).toBe(true);
     expect(reports.every((report) => report.pendingCount === report.candidateCount)).toBe(true);
+  });
+});
+
+describe("lexical audit triage flags", () => {
+  it("flags numeric, causal, absolute, and mechanistic wording without scoring truth", () => {
+    expect(identifyAuditTriageFlags("در pH برابر ۷ این مکانیسم باعث تغییر می‌شود و همیشه رخ می‌دهد.", "At pH 7 this mechanism causes a change and always occurs."))
+      .toEqual(["quantitative", "causal_language", "absolute_scope", "mechanistic_language"]);
+    expect(identifyAuditTriageFlags("یک مشاهده محدود در شرایط مشخص.", "A limited observation under defined conditions.")).toEqual([]);
   });
 });
