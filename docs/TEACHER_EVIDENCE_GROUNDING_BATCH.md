@@ -60,3 +60,5 @@
 
 - The next cumulative retrieval set reserves a slot for the highest-priority recurring missed authored question in each eligible chapter. Question focus is recency-weighted over the last five saved attempts; a later correct retrieval cools the priority. Chapter-level focus remains separate. Legacy attempts without question outcomes continue to contribute only chapter-level signals.
 - Selecting “Explore this gap with the Socratic tutor” transfers the authored prompt and chapter to the four-stage local-first tutor, clears stale answers/feedback, and makes no network request. The learner must still explicitly choose whether to use their local Ollama model.
+
+- Recurring question-level misses now receive a recency-weighted priority, and the next cumulative retrieval set reserves a question slot for the highest-priority missed authored item in each affected chapter. A correct later retrieval cools down that question's priority. The selected set remains bounded and duplicate-free.
