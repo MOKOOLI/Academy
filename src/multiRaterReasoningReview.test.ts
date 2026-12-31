@@ -98,6 +98,18 @@ describe("independent multi-rater reasoning reviews", () => {
     expect(summary.note).toMatch(/not a validated reliability coefficient/);
   });
 
+  it("prevents the first reviewer from submitting a second independent review", () => {
+    const first: EvidenceEvent = {
+      ...event, status: "scored", score: 0.75,
+      humanReview: {
+        reviewerReference: "assessor-a", reviewedAt: "2026-12-31T11:00:00.000Z",
+        rubricId: rubric.id, rubricVersion: rubric.version, rubricReviewReference: rubric.reviewReference!,
+        ratings: [{ criterionId: "mechanism", score: 3, maxScore: 4, weight: 2 }, { criterionId: "evidence", score: 1, maxScore: 2, weight: 1 }]
+      }
+    };
+    expect(() => createIndependentReasoningReview(first, rubric, review(" Assessor-A ", 4, 2), "r2")).toThrow(/original reviewer/);
+  });
+
   it("includes the existing first human review but does not double-count the same reviewer", () => {
     const first = record("r1", "a", 4, 2);
     const scoredEvent: EvidenceEvent = {
