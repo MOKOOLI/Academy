@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  assessScientificClaim, changeScientificSourceState, createScientificProvenanceLedger,
+  assessScientificClaim, invalidateClaimForLessonRevision, changeScientificSourceState, createScientificProvenanceLedger,
   linkSourceToClaim, openSourceContradiction, registerScientificClaim, registerScientificSource,
   resolveSourceContradiction, validateScientificProvenanceLedger, verifyScientificSource,
   type ScientificProvenanceLedger, type ScientificSource,
@@ -23,6 +23,24 @@ function base(): ScientificProvenanceLedger {
   ledger = linkSourceToClaim(ledger, "claim-1", { sourceId: "paper-a", sourceVersion: "v1", relation: "direct", locator: "Results, paragraph 2", note: "Directly reports the measured outcome." }, "editor", at, "link-a");
   return linkSourceToClaim(ledger, "claim-1", { sourceId: "paper-b", sourceVersion: "v1", relation: "contradicts", locator: "Table 2", note: "Reports a divergent result." }, "editor", at, "link-b");
 }
+describe("lesson revision invalidation", () => {
+  it("marks a claim from an older lesson revision stale and appends an audit event", () => {
+    const seeded = base();
+    const next = invalidateClaimForLessonRevision(seeded, "claim-1", "r2", "reviewer-b", at, "revision-invalidation", "Lesson content changed; reassess against the current revision.");
+    expect(next.claims[0].assessment).toBe("stale");
+    expect(next.claims[0].reviewedBy).toBe("reviewer-b");
+    expect(next.events.at(-1)).toMatchObject({ type: "claim-invalidated", entityId: "claim-1" });
+    expect(validateScientificProvenanceLedger(next)).toBe(true);
+  });
+  it("rejects same-revision, rationale-free, and repeated invalidation", () => {
+    const seeded = base();
+    expect(() => invalidateClaimForLessonRevision(seeded, "claim-1", "r1", "reviewer", at, "same", "Reason")).toThrow();
+    expect(() => invalidateClaimForLessonRevision(seeded, "claim-1", "r2", "reviewer", at, "blank", " ")).toThrow();
+    const stale = invalidateClaimForLessonRevision(seeded, "claim-1", "r2", "reviewer", at, "first", "Reason");
+    expect(() => invalidateClaimForLessonRevision(stale, "claim-1", "r3", "reviewer", at, "second", "Reason")).toThrow();
+  });
+});
+
 describe("scientific claim provenance ledger", () => {
   it("keeps new sources and claims unverified and pending", () => {
     const ledger = createScientificProvenanceLedger();

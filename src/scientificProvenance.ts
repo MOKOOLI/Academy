@@ -145,6 +145,31 @@ export function assessScientificClaim(ledger: ScientificProvenanceLedger, claimI
   const next = { ...ledger, claims: ledger.claims.map((item) => item === claim ? { ...item, assessment, reviewedBy: reviewer.trim(), reviewedAt: at, reviewNote: note.trim() } : item) };
   return appendEvent(next, { eventId, type: "claim-assessed", at, actor: reviewer, entityId: claimId, note: assessment + ": " + note });
 }
+/** Explicitly invalidates a claim tied to an earlier authored lesson revision. */
+export function invalidateClaimForLessonRevision(
+  ledger: ScientificProvenanceLedger,
+  claimId: string,
+  currentLessonRevision: string,
+  reviewer: string,
+  at: string,
+  eventId: string,
+  reason: string,
+): ScientificProvenanceLedger {
+  const claim = ledger.claims.find((item) => item.claimId === claimId);
+  if (!claim || !nonEmpty(currentLessonRevision) || claim.lessonRevision === currentLessonRevision
+    || !nonEmpty(reviewer) || !dateOk(at) || !nonEmpty(reason)) {
+    throw new Error("Revision invalidation requires an existing claim from a different lesson revision, reviewer, timestamp, and rationale.");
+  }
+  if (claim.assessment === "stale") throw new Error("The claim is already marked stale.");
+  const next = {
+    ...ledger,
+    claims: ledger.claims.map((item) => item === claim
+      ? { ...item, assessment: "stale" as const, reviewedBy: reviewer.trim(), reviewedAt: at, reviewNote: reason.trim() }
+      : item),
+  };
+  return appendEvent(next, { eventId, type: "claim-invalidated", at, actor: reviewer, entityId: claimId, note: "Lesson content revision changed: " + reason.trim() });
+}
+
 export function openSourceContradiction(ledger: ScientificProvenanceLedger, contradiction: Omit<SourceContradiction, "state" | "resolution" | "resolvedBy" | "resolvedAt">): ScientificProvenanceLedger {
   const claim = ledger.claims.find((item) => item.claimId === contradiction.claimId);
   const refs = contradiction.sourceRefs;
