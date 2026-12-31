@@ -12,6 +12,16 @@ describe("authored lesson provenance inventory", () => {
     expect(authoredLessonInventory.every((lesson) => lesson.bibliographyEntryCount === lesson.bibliographyEntries.length)).toBe(true);
   });
 
+  it("does not count a supported claim from an older content revision as current support", () => {
+    const coverage = buildLessonProvenanceCoverage([
+      { lessonId: authoredLessonInventory[0].lessonId, lessonRevision: "previous-revision", assessment: "supported", links: [{ sourceId: "source-a" }] },
+      { lessonId: authoredLessonInventory[0].lessonId, lessonRevision: authoredLessonInventory[0].contentRevision, assessment: "supported", links: [{ sourceId: "source-b" }] },
+    ]);
+    expect(coverage[0].supportedClaimCount).toBe(1);
+    expect(coverage[0].staleClaimCount).toBe(1);
+    expect(coverage[0].revisionMismatchCount).toBe(1);
+  });
+
   it("reports bibliography inventory separately from verified claim-level evidence", () => {
     const coverage = buildLessonProvenanceCoverage([
       { claimId: "old-claim", lessonId: authoredLessonInventory[0].lessonId, lessonRevision: "old-content-revision", claimFa: "ادعای قدیمی", claimEn: "Old claim", domain: "biochemistry", assessment: "pending", links: [] },

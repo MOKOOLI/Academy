@@ -95,8 +95,8 @@ export function buildLessonProvenanceCoverage(
       claimCount: lessonClaims.length,
       linkedClaimCount: lessonClaims.filter((claim) => claim.links.length > 0).length,
       pendingClaimCount: lessonClaims.filter((claim) => claim.assessment === "pending").length,
-      supportedClaimCount: lessonClaims.filter((claim) => claim.assessment === "supported").length,
-      staleClaimCount: lessonClaims.filter((claim) => claim.assessment === "stale").length,
+      supportedClaimCount: lessonClaims.filter((claim) => claim.assessment === "supported" && claim.lessonRevision === lesson.contentRevision).length,
+      staleClaimCount: lessonClaims.filter((claim) => claim.assessment === "stale" || (!!claim.lessonRevision && claim.lessonRevision !== lesson.contentRevision)).length,
     };
   });
 }
