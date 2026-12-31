@@ -9,6 +9,7 @@ import {
   appendScientificAuditReview, loadScientificAuditReviews, saveScientificAuditReviews,
   type ScientificAuditReviewStatus,
 } from "../scientificAuditReview";
+import { loadScientificProvenanceLedger } from "../scientificProvenance";
 
 const dimensions: { id: AuditDimension; fa: string; en: string }[] = [
   { id: "factual_accuracy", fa: "ممیزی · درستی علمی", en: "Factual accuracy" },
@@ -45,6 +46,7 @@ export function ScientificContentAuditPanel() {
   const [reviewStatus, setReviewStatus] = useState<ScientificAuditReviewStatus>("reviewed");
   const [reviewer, setReviewer] = useState("");
   const [rationale, setRationale] = useState("");
+  const [linkedClaimId, setLinkedClaimId] = useState("");
   const [reviewedDimensions, setReviewedDimensions] = useState<AuditDimension[]>([]);
   const [message, setMessage] = useState("");
   const total = reports.reduce((sum, report) => sum + report.candidateCount, 0);
@@ -61,9 +63,19 @@ export function ScientificContentAuditPanel() {
     event.preventDefault();
     if (!storageValid || !selectedCandidate) return;
     try {
+      const claimId = linkedClaimId.trim();
+      if (claimId) {
+        const provenance = loadScientificProvenanceLedger(window.localStorage);
+        const linkedClaim = provenance?.claims.find((claim) => claim.claimId === claimId);
+        if (!linkedClaim || linkedClaim.lessonId !== selectedCandidate.lessonId
+          || linkedClaim.lessonRevision !== selectedCandidate.lessonRevision) {
+          setMessage(en ? "The linked provenance claim must exist for this exact lesson revision." : "ادعای پیوندشده باید در دفتر منابع و برای همین نسخه دقیق درس وجود داشته باشد.");
+          return;
+        }
+      }
       const next = appendScientificAuditReview(reviews, selectedCandidate, {
         reviewId: makeReviewId(), status: reviewStatus, reviewer, reviewedAt: new Date().toISOString(),
-        rationale, reviewedDimensions,
+        rationale, reviewedDimensions, linkedClaimId: claimId || null,
       });
       if (!saveScientificAuditReviews(window.localStorage, next)) {
         setMessage(en ? "Local save failed; the previous ledger was preserved." : "ذخیره محلی ناموفق بود؛ دفتر قبلی حفظ شد.");
@@ -71,6 +83,7 @@ export function ScientificContentAuditPanel() {
       }
       setReviews(next);
       setRationale("");
+      setLinkedClaimId("");
       setReviewedDimensions([]);
       setMessage(en ? "Review event appended locally and included in progress backup." : "رویداد بررسی به‌صورت محلی ثبت شد و در پشتیبان پیشرفت قرار می‌گیرد.");
     } catch (error) {
@@ -151,6 +164,10 @@ export function ScientificContentAuditPanel() {
           </label>)}
           <small>{en ? "A Reviewed outcome requires all seven dimensions. A Needs revision outcome requires at least one." : "نتیجه «بررسی کامل شد» به هر هفت بُعد نیاز دارد؛ «نیازمند اصلاح» دست‌کم یک بُعد می‌خواهد."}</small>
         </fieldset>
+        <label>{en ? "Optional linked provenance claim ID" : "شناسه ادعای پیوندشده در دفتر منابع (اختیاری)"}
+          <input value={linkedClaimId} onChange={(event) => setLinkedClaimId(event.target.value)} />
+          <small>{en ? "If supplied, it must match this exact lesson revision. This link never changes the claim assessment." : "در صورت ورود، باید با همین نسخه دقیق درس منطبق باشد؛ این پیوند وضعیت ارزیابی ادعا را تغییر نمی‌دهد."}</small>
+        </label>
         <label>{en ? "Evidence-based rationale / limitations" : "استدلال مبتنی بر شواهد و محدودیت‌ها"}
           <textarea required value={rationale} onChange={(event) => setRationale(event.target.value)} rows={4} />
         </label>
@@ -161,6 +178,7 @@ export function ScientificContentAuditPanel() {
         {[...reviews].slice(-10).reverse().map((review) => <article className="scientific-review-issue" key={review.reviewId}>
           <b>{review.status} · {review.lessonId} · {review.reviewer}</b>
           <p>{review.rationale}</p>
+          {review.linkedClaimId && <small>{en ? "Linked provenance claim" : "ادعای پیوندشده"}: {review.linkedClaimId}</small>}
           <small>{review.reviewedAt} · {review.reviewedDimensions.length}/7 {en ? "dimensions" : "بُعد بررسی‌شده"}</small>
         </article>)}
       </div>
