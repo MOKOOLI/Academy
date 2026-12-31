@@ -172,6 +172,8 @@ test("Socratic tutor records bilingual chapter self-assessment locally after all
   await page.getByLabel("اطمینان به خودارزیابی").selectOption("4");
   await page.getByRole("button", { name: "ذخیره خودارزیابی فصل" }).click();
   await expect(page.getByRole("status").filter({ hasText: "نتیجه خودارزیابی تو" })).toBeVisible();
+  await expect(page.getByText("نمای کلی پیشرفت یادگیری")).toBeVisible();
+  await expect(page.getByText(/در حال شکل‌گیری · 80% · 1 تلاش/)).toBeVisible();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("bioacademy.mastery.v1:lehninger-01") || "[]"));
   expect(saved).toHaveLength(1);
   expect(saved[0].scores.transfer).toBe(2);
