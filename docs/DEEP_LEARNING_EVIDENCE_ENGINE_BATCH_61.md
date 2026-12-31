@@ -156,3 +156,14 @@ The first learner-flow adapter is intentionally narrow. It maps only nine exact 
 These are local section locators into the authored lesson pack, not external bibliographic page locators. The lesson packs carry their own reference lists; this mapping does not assert independent expert review of those references or claims. At runtime, the adapter verifies the exact authored question payload and computes content-derived lesson/item fingerprints. All other cumulative questions remain unmapped and are excluded from evidence aggregation until a reviewer verifies their exact passage and revision.
 
 The current learner-facing dashboard reports only the retrieval dimension for this pilot. It does not imply that the other six dimensions have been assessed by these multiple-choice items.
+
+
+## 12. Synthetic data-interpretation case pilot
+
+The assessment studio includes two explicitly labeled synthetic datasets: an enzyme-inhibition kinetics case and a mitochondrial oxidative-phosphorylation perturbation case. Only authored multiple-choice outcomes with exact item IDs and answer keys are converted to scored events. They populate `data_interpretation` with mode `data_case`, `transfer=false`, and source IDs that identify the synthetic dataset and item. Dataset and item fingerprints are recorded so changed content can be filtered as stale. Synthetic disclosure is required in both Persian and English. These are instructional examples, not patient data or real experimental observations.
+
+## 13. Cross-system transfer pilot and evidence semantics
+
+A separate bilingual task asks learners to apply the proton-motive-force mechanism in a bacterial flagellar-motor context rather than the mitochondrial context used in the teaching case. Its explicitly keyed multiple-choice outcomes populate `transfer` with mode `transfer_case` and `transfer=true`. This is narrow evidence of performance on the authored cross-system items, not proof of generalized transfer competence. Data-interpretation events no longer satisfy the transfer requirement by themselves: the evidence engine recognizes transfer only when the event is explicitly marked transfer or uses the transfer-case mode. The studio combines data-case and transfer-case outcomes into one atomic local evidence batch.
+
+The transfer scenario and all displayed values are synthetic and are labeled as such in both languages. The task's assumptions and rationale are visible; stronger causal conclusions would require additional experimental controls and replication. No human free-text answer is automatically graded.
