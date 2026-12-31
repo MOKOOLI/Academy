@@ -11,6 +11,7 @@ export function ScientificContentAuditPanel() {
   const total = reports.reduce((sum, report) => sum + report.candidateCount, 0);
   const populated = reports.filter((report) => report.candidateCount > 0).length;
   const gapTotal = reports.reduce((sum, report) => sum + report.possibleBilingualGapCount, 0);
+  const flaggedTotal = reports.reduce((sum, report) => sum + report.flaggedCandidateCount, 0);
   return <section className="scientific-review-section scientific-content-audit" aria-labelledby="scientific-content-audit-title">
     <h4 id="scientific-content-audit-title">{en ? "1. Scientific content audit queue" : "۱. صف ممیزی محتوای علمی"}</h4>
     <p>{en
@@ -21,6 +22,7 @@ export function ScientificContentAuditPanel() {
       <article><b>{populated}</b><span>{en ? "With candidates" : "دارای نامزد بررسی"}</span></article>
       <article><b>{total}</b><span>{en ? "Pending candidates" : "نامزد در انتظار بررسی"}</span></article>
       <article><b>{gapTotal}</b><span>{en ? "Possible language gaps" : "ناهم‌ترازی احتمالی زبان"}</span></article>
+      <article><b>{flaggedTotal}</b><span>{en ? "Lexically flagged" : "دارای نشانگر واژگانی"}</span></article>
     </div>
     <div className="scientific-review-warning" role="note">{en
       ? "Automated extraction does not determine factual accuracy, source support, mechanism validity, numerical correctness, or translation equivalence. No candidate is auto-approved."
@@ -37,6 +39,7 @@ export function ScientificContentAuditPanel() {
           </article>)}
           {rows.map((candidate) => <article className="scientific-review-issue" key={candidate.candidateId}>
             <b>{candidate.kind} · {candidate.sourcePath}</b>
+            {candidate.triageFlags.length > 0 && <small>{en ? "Triage flags" : "نشانگرهای بررسی"}: {candidate.triageFlags.join(" · ")}</small>}
             <p>{candidate.textFa}</p>
             <p dir="ltr">{candidate.textEn}</p>
             <small>{en ? "Pending human review · candidate only" : "در انتظار بررسی انسانی · صرفاً نامزد"}</small>
@@ -45,7 +48,7 @@ export function ScientificContentAuditPanel() {
       })}
     </div>
     <small>{en
-      ? "Review dimensions: factual accuracy, source support, scope and qualifications, mechanistic accuracy, quantitative precision, Persian/English equivalence, and risk from pedagogical simplification."
-      : "ابعاد بررسی: درستی واقعیت، پشتیبانی منبع، دامنه و قیود ادعا، دقت مکانیسم، دقت کمی، هم‌ارزی فارسی/انگلیسی و خطر ساده‌سازی آموزشی."}</small>
+      ? "Lexical flags only prioritize review of quantitative, causal, absolute-scope, and mechanistic wording; they are not scientific error detectors. Review dimensions: factual accuracy, source support, scope and qualifications, mechanistic accuracy, quantitative precision, Persian/English equivalence, and pedagogical simplification."
+      : "نشانگرهای واژگانی فقط اولویت بررسی عبارت‌های کمی، علّی، مطلق و مکانیسمی را بالا می‌برند و آشکارساز خطای علمی نیستند. ابعاد بررسی: درستی واقعیت، پشتیبانی منبع، دامنه و قیود ادعا، دقت مکانیسم، دقت کمی، هم‌ارزی فارسی/انگلیسی و ساده‌سازی آموزشی."}</small>
   </section>;
 }
