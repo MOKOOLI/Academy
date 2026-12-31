@@ -88,15 +88,41 @@ describe("per-lesson scientific audit export", () => {
       reviewedAt: "2026-12-30T13:00:00.000Z", rationale: "Historical review.",
       reviewedDimensions: ["factual_accuracy"] as const, linkedClaimId: null,
     }];
-    const provenanceClaims = [{
-      claimId: "claim-current", lessonId: candidate.lessonId, lessonRevision: candidate.lessonRevision,
-      claimFa: "ادعای در انتظار بررسی برای درس جاری.", claimEn: "Pending claim for the current lesson revision.",
-      domain: "biochemistry", assessment: "pending", links: [],
-    }, {
-      claimId: "claim-stale", lessonId: candidate.lessonId, lessonRevision: "old-revision",
-      claimFa: "ادعای قدیمی.", claimEn: "Historical claim.", domain: "biochemistry", assessment: "supported", links: ["source:old"],
-    }];
-    const report = buildScientificAuditLessonExport(candidate.lessonId, candidates, reviews, "2026-12-31T14:00:00.000Z", provenanceClaims);
+    const source = {
+      sourceId: "source-current", version: "v1", kind: "primary" as const,
+      title: "Primary source", authors: "A. Author", publicationYear: 2024,
+      doi: null, pmid: null, url: "https://example.org/source", publisher: "Journal",
+      sourceState: "unverified" as const, verifiedBy: null, verifiedAt: null, verificationNote: null,
+    };
+    const provenanceLedger = {
+      claims: [{
+        claimId: "claim-current", lessonId: candidate.lessonId, lessonRevision: candidate.lessonRevision,
+        claimFa: "ادعای در انتظار بررسی برای درس جاری.", claimEn: "Pending claim for the current lesson revision.",
+        domain: "biochemistry", assessment: "pending" as const,
+        links: [{ sourceId: "source-current", sourceVersion: "v1", relation: "direct" as const, locator: "Figure 1", note: "Direct locator." }],
+        reviewedBy: null, reviewedAt: null, reviewNote: null,
+      }, {
+        claimId: "claim-stale", lessonId: candidate.lessonId, lessonRevision: "old-revision",
+        claimFa: "ادعای قدیمی.", claimEn: "Historical claim.", domain: "biochemistry",
+        assessment: "supported" as const, links: [], reviewedBy: "reviewer", reviewedAt: "2026-12-30T10:00:00.000Z", reviewNote: "Historical review.",
+      }],
+      sources: [source],
+      contradictions: [{
+        contradictionId: "contradiction-1", claimId: "claim-current",
+        sourceRefs: [{ sourceId: "source-current", sourceVersion: "v1" }],
+        description: "Unresolved discrepancy for review.", state: "open" as const,
+        openedBy: "reviewer", openedAt: "2026-12-31T13:00:00.000Z",
+        resolution: null, resolvedBy: null, resolvedAt: null,
+      }],
+      events: [{
+        eventId: "event-source", type: "source-added" as const, at: "2026-12-31T13:00:00.000Z",
+        actor: "reviewer", entityId: "source-current", note: "Added source record.",
+      }, {
+        eventId: "event-claim", type: "claim-added" as const, at: "2026-12-31T13:00:00.000Z",
+        actor: "reviewer", entityId: "claim-current", note: "Added claim record.",
+      }],
+    };
+    const report = buildScientificAuditLessonExport(candidate.lessonId, candidates, reviews, "2026-12-31T14:00:00.000Z", provenanceLedger);
     expect(report.schemaVersion).toBe(1);
     expect(report.lesson.revision).toBe(candidate.lessonRevision);
     expect(report.candidates.every((row) => row.lessonRevision === report.lesson.revision)).toBe(true);
@@ -104,6 +130,10 @@ describe("per-lesson scientific audit export", () => {
     expect(report.candidateCount).toBe(report.candidates.length);
     expect(report.lesson.bibliographyEntries).toEqual(authoredLessonInventory.find((lesson) => lesson.lessonId === candidate.lessonId)?.bibliographyEntries);
     expect(report.provenanceCoverage).toMatchObject({ claimCount: 2, pendingClaimCount: 1, supportedClaimCount: 0, staleClaimCount: 1, revisionMismatchCount: 1 });
+    expect(report.provenance.claims).toHaveLength(2);
+    expect(report.provenance.sources.map((item) => item.sourceId)).toEqual(["source-current"]);
+    expect(report.provenance.contradictions).toHaveLength(1);
+    expect(report.provenance.events.map((event) => event.eventId)).toEqual(["event-source", "event-claim"]);
     expect(report.limitations.some((item) => item.includes("not scientific validation"))).toBe(true);
   });
 
