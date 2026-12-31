@@ -81,12 +81,12 @@ describe("per-lesson scientific audit export", () => {
       reviewId: "export-review", candidateId: candidate.candidateId, lessonId: candidate.lessonId,
       lessonRevision: candidate.lessonRevision, status: "needs_revision", reviewer: "reviewer-a",
       reviewedAt: "2026-12-31T13:00:00.000Z", rationale: "The source scope needs clarification.",
-      reviewedDimensions: ["source_support"], linkedClaimId: null,
+      reviewedDimensions: ["source_support"] as const, linkedClaimId: null,
     }, {
       reviewId: "stale-review", candidateId: "old-candidate", lessonId: candidate.lessonId,
       lessonRevision: "old-revision", status: "reviewed", reviewer: "reviewer-b",
       reviewedAt: "2026-12-30T13:00:00.000Z", rationale: "Historical review.",
-      reviewedDimensions: ["factual_accuracy"], linkedClaimId: null,
+      reviewedDimensions: ["factual_accuracy"] as const, linkedClaimId: null,
     }];
     const report = buildScientificAuditLessonExport(candidate.lessonId, candidates, reviews, "2026-12-31T14:00:00.000Z");
     expect(report.schemaVersion).toBe(1);
