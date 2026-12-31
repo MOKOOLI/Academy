@@ -52,3 +52,12 @@ export function persistHumanReasoningReview(store:EvidenceStorage,event:Evidence
  replaceUnscoredReasoningEvidence(store,scored);
  return scored;
 }
+
+
+/** Queue predicate: only unscored teach-back events with the exact rubric version and a separate artifact reference are reviewable here. */
+export function isPendingReasoningReviewEvent(event:unknown,rubricId:string,rubricVersion:string):event is EvidenceEvent{
+ if(!isEvidenceEvent(event)||event.status!=="unscored"||event.mode!=="teach_back")return false;
+ return event.sourceIds.includes("rubric:"+rubricId+"@"+rubricVersion)
+  && event.sourceIds.some(source=>source.startsWith("rubric-review:")&&source.length>"rubric-review:".length)
+  && event.sourceIds.some(source=>source.startsWith("response-artifact:")&&source.length>"response-artifact:".length);
+}
