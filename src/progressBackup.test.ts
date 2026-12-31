@@ -64,7 +64,7 @@ it("requires linked scientific audit reviews to include an exact matching proven
  const provenance=registerScientificClaim(createScientificProvenanceLedger(),claim,"reviewer",at,"claim-event");
  const review={reviewId:"audit-linked",candidateId:"audit-candidate-1234567890abcdef",lessonId:"lehninger-01",lessonRevision:"revision-exact",status:"reviewed",reviewer:"reviewer",reviewedAt:at,rationale:"Reviewed all seven dimensions against the exact current claim.",reviewedDimensions:["factual_accuracy","source_support","scope_qualification","mechanistic_accuracy","quantitative_precision","bilingual_equivalence","pedagogical_simplification"],linkedClaimId:"claim-linked"};
  const source=new MemoryStore();
- source.setItem("bioacademy.scientific-provenance.v1",JSON.stringify(provenance));
+ source.setItem("bioacademy.scientific-provenance.v1",JSON.stringify([provenance]));
  source.setItem(SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY,JSON.stringify([review]));
  const backup=serializeProgressBackup(createProgressBackup(source));
  expect(parseProgressBackup(backup).entries).toHaveLength(2);
@@ -72,7 +72,7 @@ it("requires linked scientific audit reviews to include an exact matching proven
  missing.setItem(SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY,JSON.stringify([review]));
  expect(()=>parseProgressBackup(serializeProgressBackup(createProgressBackup(missing)))).toThrow(/provenance ledger/i);
  const mismatch=new MemoryStore();
- mismatch.setItem("bioacademy.scientific-provenance.v1",JSON.stringify(provenance));
+ mismatch.setItem("bioacademy.scientific-provenance.v1",JSON.stringify([provenance]));
  mismatch.setItem(SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY,JSON.stringify([{...review,lessonRevision:"old-revision"}]));
  expect(()=>parseProgressBackup(serializeProgressBackup(createProgressBackup(mismatch)))).toThrow(/exact lesson ID and content revision/i);
 });
