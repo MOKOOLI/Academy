@@ -100,7 +100,8 @@ export function summarizeDimension(events: EvidenceEvent[], dimension: EvidenceD
   if (valid.length) state = "emerging";
   if (valid.length >= 2 && sessions.size >= 2) state = "provisional";
   if (valid.length >= 3 && sessions.size >= 3 && hasDelayedRetrieval && hasTransfer) state = "strong_evidence";
-  if (valid.some(e => now.getTime() - Date.parse(e.occurredAt) > 180 * DAY)) state = "needs_recheck";
+  const latestAt = valid.at(-1)?.occurredAt;
+  if (latestAt && now.getTime() - Date.parse(latestAt) > 180 * DAY) state = "needs_recheck";
   return {
     dimension, state, validAttempts: valid.length, distinctSessions: sessions.size,
     latestAt: valid.at(-1)?.occurredAt, meanScore, hasDelayedRetrieval, hasTransfer
