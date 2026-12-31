@@ -208,3 +208,16 @@ The storage boundary additionally requires explicit `human-review:` and `rubric-
 
 
 A review does not overwrite the attempt's `occurredAt`: that timestamp remains the learner-attempt time. The review time is stored separately as a `human-reviewed-at:` provenance marker, validated as parseable and not earlier than the attempt. This keeps temporal evidence tied to the actual learning event.
+
+
+## 17. Local structured-reasoning review queue pilot
+
+The Socratic tutor now exposes a local-only workflow after all four reasoning stages are complete:
+
+- The learner selects one primary reasoning dimension and submits an unscored teach-back metadata event.
+- Submission requires a reference to a real, independently reviewed rubric record and a reference to a separately retained learner-response artifact. Raw response text and the free-form topic are not copied into the learning-evidence store.
+- The evidence store retains the tutor prompt revision, selected dimension, attempt/session identifiers, rubric ID/version/review reference, and separate artifact reference.
+- A local queue lists pending teach-back metadata. A reviewer opens the separately controlled artifact outside this queue, then records one rating per criterion using the pilot bilingual four-criterion rubric.
+- The existing guarded transition verifies rubric provenance, reviewer reference, review timestamp, complete rating bounds, and one-time replacement. The original attempt timestamp remains unchanged.
+
+The UI explicitly warns that rubric-review references and reviewer references are self-declared and not authenticated. It does not verify that an external artifact exists, that a reviewer accessed it, or that the reviewer is qualified. The four-criterion rubric is a pilot instrument and has no psychometric validation. No raw learner response is included in the evidence event; separately, the Socratic tutor's existing optional “Save reflection” action continues to store tutor responses locally in browser storage. This new pathway does not silently change that existing behavior. The queue is not multi-rater, blinded, adjudicated, or suitable for formal certification.
