@@ -1,4 +1,4 @@
-import type { EvidenceEvent } from "./learningEvidenceEngine";
+import { isEvidenceEvent, type EvidenceEvent } from "./learningEvidenceEngine";
 import type { IndependentReasoningReview, MultiRaterStorage } from "./multiRaterReasoningReview";
 import { isIndependentReasoningReview } from "./multiRaterReasoningReview";
 
@@ -102,7 +102,7 @@ export function createReasoningAdjudication(
   reviews: IndependentReasoningReview[],
   input: AdjudicationInput
 ): ReasoningAdjudication {
-  if (!event || event.mode !== "teach_back" || event.status !== "scored" || !event.humanReview) {
+  if (!isEvidenceEvent(event) || event.mode !== "teach_back" || event.status !== "scored" || !event.humanReview) {
     throw new Error("Adjudication requires an existing human-reviewed teach-back artifact.");
   }
   const first = event.humanReview;
