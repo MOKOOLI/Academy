@@ -7,6 +7,12 @@ test("scientific content audit records a revision-bound human review locally", a
 
   await expect(page.getByText("صف ممیزی محتوای علمی")).toBeVisible();
   await expect(page.getByText("نامزد در انتظار بررسی").first()).toBeVisible();
+  await page.locator(".scientific-content-audit details").first().locator("summary").click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "خروجی JSON گزارش ممیزی درس" }).first().click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/^bioacademy-scientific-audit-/);
+
 
   const candidateSelect = page.getByLabel("نامزد مورد بررسی");
   await candidateSelect.selectOption({ index: 0 });
