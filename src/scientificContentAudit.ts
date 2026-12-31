@@ -255,7 +255,7 @@ export function buildScientificAuditReports(
 export interface ScientificAuditLessonExport {
   schemaVersion: 1;
   generatedAt: string;
-  lesson: { lessonId: string; titleFa: string; titleEn: string; revision: string };
+  lesson: { lessonId: string; titleFa: string; titleEn: string; revision: string; sectionCount: number; assessmentItemCount: number; bibliographyEntries: readonly string[] };
   candidateCount: number;
   candidates: ScientificAuditCandidate[];
   possibleBilingualGaps: ScientificAuditLanguageGap[];
@@ -284,7 +284,7 @@ export function buildScientificAuditLessonExport(
   return {
     schemaVersion: 1,
     generatedAt,
-    lesson: { lessonId, titleFa: lesson.titleFa, titleEn: lesson.titleEn, revision: lesson.contentRevision },
+    lesson: { lessonId, titleFa: lesson.titleFa, titleEn: lesson.titleEn, revision: lesson.contentRevision, sectionCount: lesson.sectionCount, assessmentItemCount: lesson.assessmentItemCount, bibliographyEntries: lesson.bibliographyEntries },
     candidateCount: currentCandidates.length,
     candidates: currentCandidates,
     possibleBilingualGaps: extractScientificAuditLanguageGaps(content, lessonId, lesson.contentRevision),
