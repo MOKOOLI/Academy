@@ -60,7 +60,7 @@ export function identifyAuditTriageFlags(textFa: string, textEn: string): AuditT
   const fa = textFa.toLocaleLowerCase();
   const en = textEn.toLocaleLowerCase();
   const flags: AuditTriageFlag[] = [];
-  if (/(\d+(?:[.,]\d+)?\\s*(?:%|درصد|mmol|mol|µm|um|nm|°c|kcal|kj|mg|µg|ug|ph|pka)|δg|δg°|km|vmax)/i.test(textFa + " " + textEn)) flags.push("quantitative");
+  if (/(?:\d+(?:[.,]\d+)?\s*(?:%|درصد|mmol|mol|µm|um|nm|°c|kcal|kj|mg|µg|ug)|\b(?:pH|pKa)\s*(?:=|:|برابر)?\s*\d|δg°?|km|vmax)/i.test(textFa + " " + textEn)) flags.push("quantitative");
   if (/(باعث|سبب|منجر|در نتیجه|بنابراین|مهار می‌کند|فعال می‌کند|منجر به)/.test(fa)
     || /\b(cause|causes|caused|lead to|leads to|result in|results in|therefore|because|inhibits?|activates?)\b/.test(en)) flags.push("causal_language");
   if (/(همه|همیشه|هرگز|تنها|فقط|کاملاً|قطعاً|الزاماً|بدون استثنا)/.test(fa)
