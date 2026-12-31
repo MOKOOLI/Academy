@@ -301,3 +301,21 @@ The adjudication sidecar is included in local progress backup. Export/import req
 - Contradiction records are created only from two distinct source versions already linked to the same claim. Reviewers can acknowledge divergence without erasing it or implying consensus.
 - The ledger is stored under `bioacademy.scientific-provenance.v1` and included in validated progress backups. Malformed stored records are not silently overwritten.
 - Existing lesson bibliographies remain untouched and are not converted into claim-level evidence automatically. Claim creation and citation verification remain human-authored tasks.
+
+
+## Batch 63 — authored lesson coverage and revision-aware claim maintenance
+
+- Added a typed inventory of the 28 authored bilingual lesson packs, sourced directly from their lesson modules rather than a manually maintained list. Each inventory row reports lesson ID, Persian/English titles, section count, assessment-item count, bibliography entries, and a deterministic content fingerprint.
+- The content fingerprint is a deterministic change detector only; it is not a cryptographic integrity signature or proof of authorship. It changes when serialized lesson content changes, allowing the review workspace to flag claim records tied to a previous content snapshot.
+- Added a coverage audit in the scientific provenance studio. It distinguishes lessons with/without registered claims, linked/unlinked claims, pending/supported/stale states, legacy bibliography counts, and revision mismatches.
+- Added an explicit action to mark an older-revision claim stale. The action requires a distinct current lesson revision, a reviewer identifier, a timestamp, and a rationale; it appends a `claim-invalidated` audit event. The UI separately permits copying the bilingual wording into a new pending claim tied to the current content revision. It never silently migrates or re-approves the old claim.
+- Added a legacy bibliography migration queue that groups exact existing citation strings by lesson use after whitespace/case normalization. It preserves the original citation display text and shows lesson occurrences. These remain unreviewed candidates: no source identity, DOI, publication type, version, verification status, or claim linkage is inferred.
+- Corrected bibliography counts to use the actual union of stored bibliography arrays rather than the maximum size of any one language field.
+- Tests cover all 28 lesson identities, bilingual titles, content fingerprint stability/change detection, revision mismatch reporting, stale invalidation rules and audit events, duplicate-safe legacy bibliography grouping, and whitespace normalization.
+- Software CI does not establish scientific validity. No legacy citation has been certified and no claim has been promoted based on the inventory alone.
+
+### Verification — Batch 63
+
+- Exact tested head before this documentation update: `612bedda857cc66a4a7b2cff26ba07547f81e2fb`.
+- CI run [52956575822](https://github.com/MOKOOLI/Academy/actions/runs/52956575822) passed Node 20, Node 22, and Node 24. All three jobs passed TypeScript, unit/regression tests, dependency audit, and production build; Node 22 browser end-to-end tests also passed.
+- The subsequent documentation-only commit is not part of that code-test head. The PR remains Draft pending independent scientific review.
