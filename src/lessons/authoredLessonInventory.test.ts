@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authoredLessonInventory, buildLessonProvenanceCoverage } from "./authoredLessonInventory";
+import { authoredLessonInventory, buildLessonProvenanceCoverage, buildLegacyBibliographyCandidates } from "./authoredLessonInventory";
 
 describe("authored lesson provenance inventory", () => {
   it("indexes exactly the authored bilingual lesson packs without inventing claim records", () => {
@@ -8,6 +8,7 @@ describe("authored lesson provenance inventory", () => {
     expect(authoredLessonInventory.every((lesson) => lesson.titleFa.trim() && lesson.titleEn.trim())).toBe(true);
     expect(authoredLessonInventory.every((lesson) => Number.isInteger(lesson.sectionCount) && lesson.sectionCount >= 0)).toBe(true);
     expect(authoredLessonInventory.every((lesson) => Number.isInteger(lesson.bibliographyEntryCount) && lesson.bibliographyEntryCount >= 0)).toBe(true);
+    expect(authoredLessonInventory.every((lesson) => lesson.bibliographyEntryCount === lesson.bibliographyEntries.length)).toBe(true);
   });
 
   it("reports bibliography inventory separately from verified claim-level evidence", () => {
@@ -24,5 +25,19 @@ describe("authored lesson provenance inventory", () => {
     expect(coverage[0].supportedClaimCount).toBe(1);
     expect(coverage[1].staleClaimCount).toBe(1);
     expect(coverage.reduce((sum, item) => sum + item.claimCount, 0)).toBe(3);
+  });
+});
+
+describe("legacy bibliography migration queue", () => {
+  it("groups verbatim bibliography entries by shared lesson use without certifying them", () => {
+    const candidates = buildLegacyBibliographyCandidates([
+      { lessonId: "lesson-a", titleFa: "الف", titleEn: "A", sectionCount: 1, bibliographyEntryCount: 1, bibliographyEntries: ["  Example Source.  "], assessmentItemCount: 1 },
+      { lessonId: "lesson-b", titleFa: "ب", titleEn: "B", sectionCount: 1, bibliographyEntryCount: 1, bibliographyEntries: ["example source."], assessmentItemCount: 1 },
+      { lessonId: "lesson-c", titleFa: "ج", titleEn: "C", sectionCount: 1, bibliographyEntryCount: 1, bibliographyEntries: ["Another Source."], assessmentItemCount: 1 },
+    ]);
+    expect(candidates).toHaveLength(2);
+    expect(candidates[0].occurrenceCount).toBe(2);
+    expect(candidates[0].lessonIds).toEqual(["lesson-a", "lesson-b"]);
+    expect(candidates[0].citation).toBe("  Example Source.  ");
   });
 });

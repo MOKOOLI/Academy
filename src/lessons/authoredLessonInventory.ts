@@ -15,6 +15,7 @@ export interface AuthoredLessonInventoryItem {
   titleEn: string;
   sectionCount: number;
   bibliographyEntryCount: number;
+  bibliographyEntries: readonly string[];
   assessmentItemCount: number;
 }
 export interface LessonProvenanceCoverage extends AuthoredLessonInventoryItem {
@@ -50,6 +51,7 @@ export const authoredLessonInventory: readonly AuthoredLessonInventoryItem[] = a
     titleEn: stringValue(item.titleEn),
     sectionCount: arrayValue(item.sections).length,
     bibliographyEntryCount: countEntries(item.references, item.referencesFa, item.referencesEn),
+    bibliographyEntries: [...new Set([item.references, item.referencesFa, item.referencesEn].flatMap((value) => arrayValue(value).filter((entry): entry is string => typeof entry === "string").map((entry) => entry.trim()).filter(Boolean))],
     assessmentItemCount: countQuestions(item),
   };
 }).filter((item) => item.lessonId.length > 0).sort((a, b) => a.lessonId.localeCompare(b.lessonId));
@@ -68,4 +70,30 @@ export function buildLessonProvenanceCoverage(
       staleClaimCount: lessonClaims.filter((claim) => claim.assessment === "stale").length,
     };
   });
+}
+
+export interface LegacyBibliographyCandidate {
+  citation: string;
+  lessonIds: string[];
+  occurrenceCount: number;
+}
+/** Existing bibliography strings are inventoried verbatim; this function never verifies or imports them. */
+export function buildLegacyBibliographyCandidates(
+  inventory: readonly AuthoredLessonInventoryItem[] = authoredLessonInventory,
+): LegacyBibliographyCandidate[] {
+  const grouped = new Map<string, Set<string>>();
+  for (const lesson of inventory) {
+    for (const citation of lesson.bibliographyEntries) {
+      const key = citation.trim().replace(/\\s+/g, " ").toLocaleLowerCase();
+      if (!key) continue;
+      const lessons = grouped.get(key) ?? new Set<string>();
+      lessons.add(lesson.lessonId);
+      grouped.set(key, lessons);
+    }
+  }
+  return [...grouped.entries()].map(([key, lessonIds]) => ({
+    citation: inventory.flatMap((lesson) => lesson.bibliographyEntries).find((item) => item.trim().replace(/\\s+/g, " ").toLocaleLowerCase() === key) ?? key,
+    lessonIds: [...lessonIds].sort(),
+    occurrenceCount: lessonIds.size,
+  })).sort((a, b) => b.occurrenceCount - a.occurrenceCount || a.citation.localeCompare(b.citation));
 }
