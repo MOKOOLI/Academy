@@ -221,3 +221,6 @@ The Socratic tutor now exposes a local-only workflow after all four reasoning st
 - The existing guarded transition verifies rubric provenance, reviewer reference, review timestamp, complete rating bounds, and one-time replacement. The original attempt timestamp remains unchanged.
 
 The UI explicitly warns that rubric-review references and reviewer references are self-declared and not authenticated. It does not verify that an external artifact exists, that a reviewer accessed it, or that the reviewer is qualified. The four-criterion rubric is a pilot instrument and has no psychometric validation. No raw learner response is included in the evidence event; separately, the Socratic tutor's existing optional “Save reflection” action continues to store tutor responses locally in browser storage. This new pathway does not silently change that existing behavior. The queue is not multi-rater, blinded, adjudicated, or suitable for formal certification.
+
+
+The assessor queue predicate now additionally requires the exact rubric ID/version, a non-empty independent rubric-review reference, and a non-empty separate response-artifact reference. Other teach-back events are not presented in this pilot queue. Regression tests cover rubric-version mismatch, missing artifact references, and already-scored events.
