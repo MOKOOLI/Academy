@@ -3,6 +3,7 @@ import {BACKUP_SCHEMA,assertBackupFileSize,createProgressBackup,parseProgressBac
 import {evaluateChapterMastery} from "./chapterMastery";
 import {MULTI_RATER_REVIEW_KEY} from "./multiRaterReasoningReview";
 import {createScientificProvenanceLedger,validateScientificProvenanceLedger} from "./scientificProvenance";
+import {SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY} from "./scientificAuditReview";
 import type {EvidenceEvent} from "./learningEvidenceEngine";
 class MemoryStore{data=new Map<string,string>();get length(){return this.data.size;}key(i:number){return [...this.data.keys()][i]??null;}getItem(k:string){return this.data.get(k)??null;}setItem(k:string,v:string){this.data.set(k,v);}removeItem(k:string){this.data.delete(k);}}
 function multiRaterBackupEvent():EvidenceEvent{return{schemaVersion:1,id:"attempt-1",lessonId:"socratic-tutor",lessonRevision:"v1",itemId:"teach-back",itemRevision:"v1",dimension:"mechanism",mode:"teach_back",sessionId:"session-1",occurredAt:"2026-12-31T10:00:00.000Z",status:"scored",score:0.75,transfer:false,sourceIds:["prompt:socratic","rubric:socratic-rubric@1.0","rubric-review:rubric-review-1","human-review:assessor-first","human-reviewed-at:2026-12-31T11:00:00.000Z","rubric-rating:fnv1a-test"],humanReview:{reviewerReference:"assessor-first",reviewedAt:"2026-12-31T11:00:00.000Z",rubricId:"socratic-rubric",rubricVersion:"1.0",rubricReviewReference:"rubric-review-1",ratings:[{criterionId:"mechanism",score:3,maxScore:4,weight:1},{criterionId:"evidence",score:2,maxScore:4,weight:1}]}};}
@@ -38,3 +39,20 @@ it("rejects dangling or mismatched adjudication records on backup import",()=>{c
 
 it("backs up and restores a validated scientific provenance ledger",()=>{const source=new MemoryStore();const ledger=createScientificProvenanceLedger();expect(validateScientificProvenanceLedger(ledger)).toBe(true);source.setItem("bioacademy.scientific-provenance.v1",JSON.stringify([ledger]));const backup=parseProgressBackup(serializeProgressBackup(createProgressBackup(source)));const target=new MemoryStore();restoreProgressBackup(target,backup);expect(JSON.parse(target.getItem("bioacademy.scientific-provenance.v1")||"[]")).toEqual([ledger]);});
 it("rejects malformed or dangling scientific provenance ledgers in backups",()=>{const base={schema:BACKUP_SCHEMA,version:1,createdAt:"2026-12-31T00:00:00Z"};expect(()=>parseProgressBackup(JSON.stringify({...base,entries:[{key:"bioacademy.scientific-provenance.v1",value:JSON.stringify([{schemaVersion:1,sources:[],claims:[{claimId:"dangling"}],contradictions:[],events:[]}])}]}))).toThrow();expect(()=>parseProgressBackup(JSON.stringify({...base,entries:[{key:"bioacademy.scientific-provenance.v1",value:JSON.stringify({schemaVersion:1,sources:[],claims:[],contradictions:[],events:[]})}]}))).toThrow();});
+
+
+it("backs up and restores append-only scientific audit reviews",()=>{
+ const source=new MemoryStore();
+ const reviews=[{reviewId:"audit-review-1",candidateId:"candidate-1",lessonId:"lehninger-01",lessonRevision:"revision-1",status:"reviewed",reviewer:"reviewer-a",reviewedAt:"2026-12-31T12:30:00.000Z",rationale:"Reviewed the exact bilingual content and lesson context.",reviewedDimensions:["factual_accuracy","source_support","scope_qualification","mechanistic_accuracy","quantitative_precision","bilingual_equivalence","pedagogical_simplification"]}];
+ source.setItem(SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY,JSON.stringify(reviews));
+ const backup=parseProgressBackup(serializeProgressBackup(createProgressBackup(source)));
+ expect(backup.entries.some(entry=>entry.key===SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY)).toBe(true);
+ const target=new MemoryStore();
+ restoreProgressBackup(target,backup);
+ expect(JSON.parse(target.getItem(SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY)||"[]")).toEqual(reviews);
+ expect(isExportableProgressKey(SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY)).toBe(true);
+});
+it("rejects incomplete scientific audit review records during backup import",()=>{
+ const backup={schema:"bioacademy-progress-backup",version:1,createdAt:"2026-12-31T00:00:00Z",entries:[{key:SCIENTIFIC_AUDIT_REVIEW_STORAGE_KEY,value:JSON.stringify([{reviewId:"x",candidateId:"c",lessonId:"l",lessonRevision:"r",status:"reviewed",reviewer:"reviewer",reviewedAt:"2026-12-31T12:30:00Z",rationale:"Reason",reviewedDimensions:["factual_accuracy"]}])}]};
+ expect(()=>parseProgressBackup(JSON.stringify(backup))).toThrow();
+});
