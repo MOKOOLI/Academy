@@ -32,7 +32,7 @@ export type AdaptiveSetOptions={seed?:number;perChapter?:number;focusChapterIds?
 export function buildAdaptiveInterleavedSet({seed=0,perChapter=2,focusChapterIds=[],focusQuestionIds=[],extraFocusedQuestions=1}:AdaptiveSetOptions={}):InterleavedItem[]{
  if(!Number.isInteger(seed)||seed<0||!Number.isInteger(perChapter)||perChapter<1||perChapter>4||!Number.isInteger(extraFocusedQuestions)||extraFocusedQuestions<0||extraFocusedQuestions>2)throw new Error("Invalid adaptive-set parameters.");
  if(!Array.isArray(focusQuestionIds)||focusQuestionIds.some(id=>typeof id!=="string"||!id.trim()))throw new Error("Focused question IDs must be non-empty strings.");
- const focus=new Set(focusChapterIds),questionFocus=new Set(focusQuestionIds);
+ const focus=new Set(focusChapterIds);
  return packs.flatMap(pack=>{
   const count=Math.min(pack.questions.length,perChapter+(focus.has(pack.chapterId)?extraFocusedQuestions:0));
   const offset=seed%pack.questions.length;
