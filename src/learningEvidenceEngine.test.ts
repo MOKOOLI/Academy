@@ -54,7 +54,7 @@ describe("revision-aware learning evidence engine", () => {
     expect(summarizeDimension(events, "causal", 24 * 60 * 60 * 1000, new Date("2026-12-06T00:00:00.000Z")).state).toBe("strong_evidence");
   });
 
-  it("keeps confidence and self-report separate by only accepting scored events", () => {
+  it("does not confuse a data-interpretation case with cross-context transfer", () => {\n    const dataCase = event({ dimension: "data_interpretation", mode: "data_case", transfer: false });\n    expect(summarizeDimension([dataCase], "data_interpretation").hasTransfer).toBe(false);\n  });\n\n  it("keeps confidence and self-report separate by only accepting scored events", () => {
     const calibration = event({ dimension: "calibration", status: "unscored", score: undefined });
     expect(summarizeDimension([calibration], "calibration").validAttempts).toBe(0);
   });
