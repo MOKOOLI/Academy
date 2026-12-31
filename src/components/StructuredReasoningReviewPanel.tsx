@@ -1,4 +1,4 @@
-import {useMemo,useState} from "react";
+import {useState} from "react";
 import {useI18n} from "../i18n";
 import {loadLearningEvidence} from "../learningEvidenceStore";
 import {createUnscoredReasoningEvent,persistHumanReasoningReview,persistUnscoredReasoningEvent,type ReasoningRubric,type ReasoningPrompt} from "../structuredReasoningEvidence";
@@ -26,7 +26,6 @@ export function StructuredReasoningReviewPanel({canRecord}:{canRecord:boolean}){
  const[message,setMessage]=useState("");
  const[storageIssue,setStorageIssue]=useState(false);
  const selected=pending.find(e=>e.id===selectedId)??pending[0];
- const rubric=useMemo<ReasoningRubric>(()=>({id:RUBRIC_ID,version:RUBRIC_VERSION,reviewState:"reviewed",reviewReference:selected?.sourceIds.find(x=>x.startsWith("rubric-review:"))?.slice("rubric-review:".length)??rubricReference.trim(),criteria}),[selected,rubricReference]);
  const refresh=()=>{try{const loaded=loadLearningEvidence(window.localStorage);setPending(loaded.events.filter(e=>e.mode==="teach_back"&&e.status==="unscored"&&e.sourceIds.some(x=>x.startsWith("response-artifact:"))));setStorageIssue(loaded.corrupt||loaded.rejected>0||loaded.duplicateIds.length>0);}catch{setStorageIssue(true);}};
  const record=()=>{try{
   if(!canRecord)throw new Error(en?"Complete all four Socratic stages first.":"ابتدا هر چهار مرحله مربی سقراطی را کامل کن.");
