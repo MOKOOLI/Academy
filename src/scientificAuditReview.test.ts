@@ -28,6 +28,10 @@ describe("append-only scientific audit review ledger", () => {
     expect(isValidScientificAuditReviewBatch(events)).toBe(true);
   });
 
+  it("rejects candidates that do not match the current bilingual candidate schema", () => {
+    expect(() => appendScientificAuditReview([], { ...candidate, lessonRevision: "" }, review("bad-candidate"))).toThrow(/candidate is invalid/i);
+  });
+
   it("requires complete dimensions for review and at least one dimension for revision requests", () => {
     expect(() => appendScientificAuditReview([], candidate, {
       ...review("incomplete"), reviewedDimensions: ["factual_accuracy"],
