@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { evaluateChapterMastery, masteryHistoryKey } from "./chapterMastery";
 import { buildTeacherLearningInsights } from "./teacherInsights";
+import { CUMULATIVE_ASSESSMENT_KEY } from "./assessmentHistory";
 
 const answer = "A regulated input changes the pathway through linked molecular steps and creates a measurable output. I would test the predicted change by controlling one variable.";
 const scores = (value: number) => ({
@@ -68,6 +69,33 @@ describe("local teacher learning insights", () => {
     };
     expect(buildTeacherLearningInsights(denied).chapterCount).toBe(0);
     expect(buildTeacherLearningInsights(denied).averageLatestScore).toBeNull();
+  });
+
+  it("keeps authored quiz evidence separate from learner self-ratings", () => {
+    const store = new MemoryStore();
+    const quizAttempt = {
+      id: "quiz-1", createdAt: "2026-12-30T00:00:00.000Z", seed: 7,
+      total: 2, correct: 1, percent: 50,
+      byChapter: [{
+        chapterId: "lipid-metabolism-foundations",
+        chapterTitleFa: "متابولیسم لیپیدها",
+        chapterTitleEn: "Lipid metabolism",
+        correct: 1, total: 2, percent: 50,
+      }],
+      missedQuestionIds: ["q2"], weakChapterIds: ["lipid-metabolism-foundations"],
+    };
+    store.setItem(CUMULATIVE_ASSESSMENT_KEY, JSON.stringify([quizAttempt]));
+    const result = buildTeacherLearningInsights(store);
+    expect(result.objectiveAttemptCount).toBe(1);
+    expect(result.objectiveQuestionCount).toBe(2);
+    expect(result.objectiveAveragePercent).toBe(50);
+    expect(result.objectivePriorities[0]).toMatchObject({
+      chapterId: "lipid-metabolism-foundations",
+      attempts: 1, questions: 2, correct: 1, percent: 50, weakAttempts: 1,
+      trend: "insufficient-data",
+    });
+    expect(result.chapterCount).toBe(0);
+    expect(result.averageLatestScore).toBeNull();
   });
 
   it("returns a truthful empty state when no validated self-assessments exist", () => {
