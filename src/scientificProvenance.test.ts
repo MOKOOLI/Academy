@@ -161,6 +161,29 @@ describe("scientific claim provenance ledger", () => {
     expect(validateScientificProvenanceLedger(acknowledged)).toBe(true);
   });
 
+  it("rejects contradiction resolutions dated before the opening event", () => {
+    const opened = openSourceContradiction(base(), {
+      contradictionId: "chronology-conflict", claimId: "claim-1",
+      sourceRefs: [{ sourceId: "paper-a", sourceVersion: "v1" }, { sourceId: "paper-b", sourceVersion: "v1" }],
+      description: "A documented discrepancy.", openedBy: "reviewer", openedAt: "2026-12-31T12:00:00.000Z",
+    });
+    expect(() => resolveSourceContradiction(
+      opened, "chronology-conflict", "resolved", "reviewer", "2026-12-31T11:59:59.000Z",
+      "early-resolution", "This timestamp is earlier than the opening.",
+    )).toThrow(/non-earlier resolution timestamp/i);
+    const resolved = resolveSourceContradiction(
+      opened, "chronology-conflict", "resolved", "reviewer", "2026-12-31T12:00:00.000Z",
+      "same-time-resolution", "Resolution at the opening boundary.",
+    );
+    expect(validateScientificProvenanceLedger(resolved)).toBe(true);
+    expect(validateScientificProvenanceLedger({
+      ...resolved,
+      contradictions: resolved.contradictions.map((item) => ({ ...item, resolvedAt: "2026-12-31T11:59:59.000Z" })),
+      events: resolved.events.map((event) => event.type === "contradiction-resolved"
+        ? { ...event, at: "2026-12-31T11:59:59.000Z" } : event),
+    })).toBe(false);
+  });
+
   it("binds contradiction event actor, timestamp, and rationale to the stored record", () => {
     const opened = openSourceContradiction(base(), {
       contradictionId: "event-payload-conflict", claimId: "claim-1",
