@@ -117,6 +117,33 @@ describe("read-only evidence integrity audit", () => {
     }]);
   });
 
+  it("groups lesson revision history without pooling scores or mastery across revisions", () => {
+    const older = { ...event, id: "attempt-old", lessonRevision: "r1",
+      itemId: "teach-back-old", occurredAt: "2026-01-01T10:00:00.000Z" };
+    const newer = { ...event, id: "attempt-new", lessonRevision: "r2",
+      itemId: "teach-back-new", itemRevision: "v2", occurredAt: "2026-01-02T10:00:00.000Z" };
+    const report = auditLearningEvidenceIntegrity([older, newer]);
+    expect(report.lessonRevisionGroups).toEqual([{
+      lessonId: "enzyme",
+      revisionCount: 2,
+      totalEventCount: 2,
+      revisions: report.revisionLineage,
+      comparisonScope: "within_revision_only"
+    }]);
+    expect(report.lessonRevisionGroups[0].revisions.map(revision => revision.eventCount)).toEqual([1, 1]);
+    expect(report.lessonRevisionGroups[0].revisions.map(revision => revision.lessonRevision)).toEqual(["r1", "r2"]);
+  });
+
+  it("keeps one-revision lesson history grouped without inventing cross-revision comparisons", () => {
+    const second = { ...event, id: "attempt-2", itemId: "teach-back-2",
+      itemRevision: "v2", occurredAt: "2027-01-01T14:00:00.000Z" };
+    const report = auditLearningEvidenceIntegrity([event, second]);
+    expect(report.lessonRevisionGroups).toMatchObject([{
+      lessonId: "enzyme", revisionCount: 1, totalEventCount: 2,
+      comparisonScope: "within_revision_only"
+    }]);
+  });
+
   it("rejects non-array input rather than returning a misleading clean report", () => {
     expect(() => auditLearningEvidenceIntegrity(null as unknown as unknown[])).toThrow(/arrays/);
   });

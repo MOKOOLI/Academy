@@ -19,8 +19,16 @@ export type EvidenceRevisionLineage = {
   firstAttemptAt: string;
   lastAttemptAt: string;
 };
+export type EvidenceLessonRevisionGroup = {
+  lessonId: string;
+  revisionCount: number;
+  totalEventCount: number;
+  revisions: EvidenceRevisionLineage[];
+  comparisonScope: "within_revision_only";
+};
 export type EvidenceIntegrityReport = {
   revisionLineage: EvidenceRevisionLineage[];
+  lessonRevisionGroups: EvidenceLessonRevisionGroup[];
   eventCount: number;
   validEventCount: number;
   rejectedEventCount: number;
@@ -254,6 +262,23 @@ export function auditLearningEvidenceIntegrity(
   }).sort((left, right) => left.lessonId.localeCompare(right.lessonId)
     || left.lessonRevision.localeCompare(right.lessonRevision));
 
+  // Group revision counts for navigation only; never pool scores across content revisions.
+  const groupedLineage = new Map<string, EvidenceRevisionLineage[]>();
+  for (const revision of revisionLineage) {
+    const group = groupedLineage.get(revision.lessonId) ?? [];
+    group.push(revision);
+    groupedLineage.set(revision.lessonId, group);
+  }
+  const lessonRevisionGroups: EvidenceLessonRevisionGroup[] = [...groupedLineage.entries()]
+    .map(([lessonId, revisions]) => ({
+      lessonId,
+      revisionCount: revisions.length,
+      totalEventCount: revisions.reduce((sum, revision) => sum + revision.eventCount, 0),
+      revisions,
+      comparisonScope: "within_revision_only" as const
+    }))
+    .sort((left, right) => left.lessonId.localeCompare(right.lessonId));
+
   const severityOrder: Record<EvidenceIntegritySeverity, number> = { error: 0, warning: 1, info: 2 };
   findings.sort((a, b) => severityOrder[a.severity] - severityOrder[b.severity]
     || (a.eventId ?? "").localeCompare(b.eventId ?? "")
@@ -266,6 +291,7 @@ export function auditLearningEvidenceIntegrity(
   };
   return {
     revisionLineage,
+    lessonRevisionGroups,
     eventCount: events.length,
     validEventCount: validEvents.length,
     rejectedEventCount: eventBatch.rejected,

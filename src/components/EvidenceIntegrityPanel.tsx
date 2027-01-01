@@ -67,8 +67,13 @@ export function EvidenceIntegrityPanel() {
           <article><small>{en ? "Independent reviews" : "ارزیابی مستقل"}</small><b>{report.independentReviewCount}</b></article>
           <article><small>{en ? "Adjudications" : "تصمیم داوری"}</small><b>{report.adjudicationCount}</b></article>
           <article><small>{en ? "Content revisions" : "نسخه‌های محتوا"}</small><b>{report.revisionLineage.length}</b></article>
+          <article><small>{en ? "Lessons with multiple revisions" : "درس‌های چندنسخه‌ای"}</small><b>{report.lessonRevisionGroups.filter(group => group.revisionCount > 1).length}</b></article>
           <article><small>{en ? "Findings" : "یافته‌ها"}</small><b>{report.findings.length}</b></article>
         </div>
+        {report.lessonRevisionGroups.some(group => group.revisionCount > 1) &&
+          <p className="daily-plan-note">{en
+            ? "Historical evidence is partitioned by exact lesson revision. Counts are grouped for navigation only; scores and mastery states are never pooled across revisions."
+            : "شواهد تاریخی بر اساس نسخه دقیق درس جدا شده‌اند. گروه‌بندی فقط برای مرور تاریخچه است؛ نمره‌ها و وضعیت تسلط میان نسخه‌ها با هم تجمیع نمی‌شوند."}</p>}
         {report.structurallyClean
           ? <p className="command-empty" role="status">{en ? "No structural inconsistencies were found in the inspected local records. This is not a scientific-validity or reviewer-authentication verdict." : "در رکوردهای محلی بررسی‌شده ناسازگاری ساختاری پیدا نشد؛ این نتیجه تأیید علمی محتوا یا احراز هویت ارزیاب نیست."}</p>
           : <div className="command-list">{report.findings.slice(0, 6).map((finding, index) =>
