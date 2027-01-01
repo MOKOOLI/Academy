@@ -42,3 +42,14 @@
 ## Decision
 
 **Production publication is not authorized by the current technical evidence alone.** The source repository is public, and CI is green through Batch 104, but this does not constitute a deployed academy or a scientifically/legal approved release. Do not link the repository to automatic production deployment or promote a deployment until the listed gates are closed.
+
+
+## Latest development and preview deployment attempt
+
+- Batch 105 code commit: `dfe6355dabe483aaec55d13d31e4705a694df681`.
+- Batch 105 documentation/current branch head: `f7858e033cf1bed4a2f0b1c38c9df9b1b9efcc0c`.
+- CI run `53162782651` passed on Node 20, 22, and 24 for the current branch head.
+- A preview deployment was requested from the tested feature-branch commit using a manual Git source and without connecting the repository for automatic deployments.
+- Vercel rejected the deployment request with HTTP 402, code `api-deployments-free-per-day`: the team's deployment API daily quota (more than 100 deployments) has been reached. Vercel advised retrying after 24 hours.
+- No deployment was created, no production alias/domain was assigned, no repository auto-deployment connection was enabled, and no plan/billing setting was changed.
+- The deployment can be retried after the quota window resets. Production release remains blocked by the independent scientific, privacy/legal, domain, live-provider, manual QA, and rollback gates above.
