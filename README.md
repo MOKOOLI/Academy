@@ -76,6 +76,7 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Verified evidence-link invariants — Batch 106](docs/SCIENTIFIC_SUPPORTED_EVIDENCE_INVARIANTS_BATCH_106.md)
 - [Contradiction lifecycle event integrity — Batch 107](docs/SCIENTIFIC_CONTRADICTION_LIFECYCLE_BATCH_107.md)
 - [Contradiction audit payload binding — Batch 108](docs/SCIENTIFIC_CONTRADICTION_AUDIT_PAYLOAD_BATCH_108.md)
+- [Contradiction chronology validation — Batch 109](docs/SCIENTIFIC_CONTRADICTION_CHRONOLOGY_BATCH_109.md)
 - [Release readiness and publication gates — 1 Jan 2027](docs/RELEASE_READINESS_2027-01-01.md)
 - [Deterministic scientific audit exports batch 103](docs/SCIENTIFIC_AUDIT_DETERMINISM_BATCH_103.md)
 - [Reference sources](docs/REFERENCE_SOURCES.md)
