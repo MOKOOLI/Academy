@@ -89,8 +89,12 @@ export function createScientificProvenanceLedger(): ScientificProvenanceLedger {
   return { schemaVersion: SCIENTIFIC_PROVENANCE_SCHEMA, sources: [], claims: [], contradictions: [], events: [] };
 }
 function appendEvent(ledger: ScientificProvenanceLedger, event: ProvenanceEvent): ScientificProvenanceLedger {
+  const previousForEntity = [...ledger.events].reverse().find((item) => item.entityId === event.entityId);
   if (!nonEmpty(event.eventId) || !nonEmpty(event.actor) || !dateOk(event.at) || !nonEmpty(event.entityId)
-    || ledger.events.some((item) => item.eventId === event.eventId)) throw new Error("Provenance events require unique IDs, an actor, entity, and valid timestamp.");
+    || ledger.events.some((item) => item.eventId === event.eventId)
+    || (previousForEntity && Date.parse(event.at) < Date.parse(previousForEntity.at))) {
+    throw new Error("Provenance events require unique IDs, an actor, entity, and a non-decreasing entity timestamp.");
+  }
   return { ...ledger, events: [...ledger.events, { ...event, actor: event.actor.trim(), note: event.note.trim() }] };
 }
 export function registerScientificSource(ledger: ScientificProvenanceLedger, source: ScientificSource, actor: string, at: string, eventId: string): ScientificProvenanceLedger {
@@ -267,6 +271,14 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
   const eventTypes = ["source-added", "source-verified", "source-state-changed", "claim-added", "claim-source-linked", "claim-assessed", "claim-invalidated", "contradiction-opened", "contradiction-resolved", "contradiction-acknowledged"];
   if (!events.every((e) => e && nonEmpty(e.eventId) && eventTypes.includes(e.type) && dateOk(e.at) && nonEmpty(e.actor) && nonEmpty(e.entityId) && typeof e.note === "string")
     || new Set(events.map((e) => e.eventId)).size !== events.length) return false;
+  // Events for the same entity must remain in non-decreasing timestamp order.
+  const lastEventAtByEntity = new Map<string, number>();
+  for (const event of events) {
+    const timestamp = Date.parse(event.at);
+    const previous = lastEventAtByEntity.get(event.entityId);
+    if (previous !== undefined && timestamp < previous) return false;
+    lastEventAtByEntity.set(event.entityId, timestamp);
+  }
   // Resolve every event entity to the correct ledger collection.
   const structuredSourceEntityIds = new Set(sources.map((source) => createScientificSourceVersionEntityId(source.sourceId, source.version)));
   const legacySourceEntityCounts = new Map<string, number>();
