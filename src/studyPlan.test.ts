@@ -1,9 +1,10 @@
 import {describe,it,expect} from "vitest";
-import {buildDailyStudyPlan} from "./studyPlan";
+import {buildDailyStudyPlan,STUDY_BUDGET_PRESETS} from "./studyPlan";
 import type {DueChapter,WeakChapter} from "./learningDashboard";
 const due=(id:string,date:string):DueChapter=>({chapterId:id,chapterTitle:"Chapter "+id,bookTitle:"Biochemistry",dueAt:date,intervalDays:1});
 const weak=(id:string,score:number):WeakChapter=>({chapterId:id,chapterTitle:"Chapter "+id,bookTitle:"Biochemistry",score,status:"repair",weakDimensions:["causal"],trend:"stable"});
 describe("explainable adaptive daily study plan",()=>{
+ it("exposes practical, supported study-time presets within the planner limits",()=>{expect(STUDY_BUDGET_PRESETS).toEqual([15,25,45,60]);for(const minutes of STUDY_BUDGET_PRESETS)expect(()=>buildDailyStudyPlan({due:[],needsWork:[],availableMinutes:minutes})).not.toThrow();});
  it("interleaves overdue review and weakest-concept remediation within the time budget",()=>{const p=buildDailyStudyPlan({due:[due("later","2027-01-03T00:00:00Z"),due("earlier","2026-01-01T00:00:00Z")],needsWork:[weak("weak",20),weak("less-weak",60)],availableMinutes:16,now:new Date("2026-12-29T00:00:00Z")});expect(p.tasks.map(x=>x.id)).toEqual(["review:earlier","repair:weak","review:later"]);expect(p).toMatchObject({availableMinutes:16,plannedMinutes:16,remainingMinutes:0,reviewCount:2,remediationCount:1});expect(p.tasks[0].reason).toBe("overdue");});
  it("uses lowest scoring chapters first when only remediation is available",()=>{const p=buildDailyStudyPlan({due:[],needsWork:[weak("a",70),weak("b",30),weak("c",50)],availableMinutes:16});expect(p.tasks.map(x=>x.chapterId)).toEqual(["b","c"]);});
  it("keeps review and remediation task IDs unique for the same chapter",()=>{const p=buildDailyStudyPlan({due:[due("same","2026-01-01T00:00:00Z")],needsWork:[weak("same",20)],availableMinutes:20});expect(new Set(p.tasks.map(x=>x.id)).size).toBe(p.tasks.length);expect(p.tasks.map(x=>x.type)).toEqual(["review","remediation"]);});
