@@ -138,6 +138,29 @@ describe("scientific claim provenance ledger", () => {
     const ledger = base();
     expect(() => openSourceContradiction(ledger, { contradictionId: "bad", claimId: "claim-1", sourceRefs: [{ sourceId: "paper-a", sourceVersion: "v1" }, { sourceId: "paper-b", sourceVersion: "v9" }], description: "Conflict", openedBy: "reviewer", openedAt: at })).toThrow();
   });
+  it("requires contradiction state transitions to match their immutable lifecycle events", () => {
+    let opened = openSourceContradiction(base(), {
+      contradictionId: "lifecycle-conflict", claimId: "claim-1",
+      sourceRefs: [{ sourceId: "paper-a", sourceVersion: "v1" }, { sourceId: "paper-b", sourceVersion: "v1" }],
+      description: "Two linked source versions disagree.", openedBy: "reviewer", openedAt: at,
+    });
+    expect(validateScientificProvenanceLedger(opened)).toBe(true);
+    expect(validateScientificProvenanceLedger({
+      ...opened, events: opened.events.filter((event) => event.type !== "contradiction-opened"),
+    })).toBe(false);
+    const resolved = resolveSourceContradiction(opened, "lifecycle-conflict", "resolved", "reviewer", at, "resolve-lifecycle", "Methods explain the discrepancy.");
+    expect(validateScientificProvenanceLedger(resolved)).toBe(true);
+    expect(validateScientificProvenanceLedger({
+      ...resolved, events: resolved.events.filter((event) => event.type !== "contradiction-resolved"),
+    })).toBe(false);
+    expect(validateScientificProvenanceLedger({
+      ...resolved, events: resolved.events.map((event) => event.type === "contradiction-resolved"
+        ? { ...event, type: "contradiction-acknowledged" as const } : event),
+    })).toBe(false);
+    const acknowledged = resolveSourceContradiction(opened, "lifecycle-conflict", "acknowledged", "reviewer", at, "ack-lifecycle", "Disagreement retained.");
+    expect(validateScientificProvenanceLedger(acknowledged)).toBe(true);
+  });
+
   it("uses collision-safe identities for source/version pairs and lifecycle events", () => {
     let ledger = createScientificProvenanceLedger();
     const left = { ...source("alpha@beta"), version: "gamma" };
