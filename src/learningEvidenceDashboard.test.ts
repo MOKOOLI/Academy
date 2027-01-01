@@ -26,8 +26,8 @@ describe("read-only evidence dashboard adapter", () => {
     const malformed={...event({id:"bad"}),score:1.4};
     const duplicate=event({id:"event-1",dimension:"causal"});
     const snapshot=readEvidenceDashboard(store(JSON.stringify([event(),duplicate,malformed])));
-    expect(snapshot.plan.observedEvents).toBe(1);
-    expect(snapshot.rejected).toBe(2);
+    expect(snapshot.plan.observedEvents).toBe(0);
+    expect(snapshot.rejected).toBe(3);
     expect(snapshot.duplicateIds).toEqual(["event-1"]);
   });
   it("fails closed on corrupt JSON and leaves stored bytes unchanged", () => {

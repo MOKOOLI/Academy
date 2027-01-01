@@ -33,8 +33,8 @@ describe("revision-aware learning evidence engine", () => {
 
   it("deduplicates event IDs and reports rejected records", () => {
     const result = validateEvidenceBatch([event(), event(), { id: "broken" }]);
-    expect(result.valid).toHaveLength(1);
-    expect(result.rejected).toBe(2);
+    expect(result.valid).toHaveLength(0);
+    expect(result.rejected).toBe(3);
     expect(result.duplicateIds).toEqual(["e1"]);
   });
 

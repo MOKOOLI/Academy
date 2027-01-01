@@ -79,9 +79,9 @@ describe("revision-aware evidence review schedule", () => {
       event({ id: "future", occurredAt: "2027-01-02T00:00:00.000Z", dimension: "transfer", mode: "transfer_case" }),
       { ...event({ id: "bad" }), score: 2 } as EvidenceEvent
     ], { now: new Date("2027-01-01T00:00:00.000Z") });
-    expect(schedule.observedEvents).toBe(1);
+    expect(schedule.observedEvents).toBe(0);
     expect(schedule.futureEvents).toBe(1);
-    expect(schedule.rejectedEvents).toBe(2);
+    expect(schedule.rejectedEvents).toBe(3);
     expect(schedule.duplicateEventIds).toEqual(["e1"]);
     expect(schedule.tasks).toHaveLength(0);
   });

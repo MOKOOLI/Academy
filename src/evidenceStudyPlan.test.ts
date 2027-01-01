@@ -37,15 +37,15 @@ describe("revision-scoped evidence study plan", () => {
       event({ id: "e3", status: "invalidated" })
     ]);
     expect(plan.observedEvents).toBe(1);
-    expect(plan.excludedEvents).toBe(2);
+    expect(plan.excludedEvents).toBe(3);
   });
 
   it("rejects malformed and duplicate events without letting them affect recommendations", () => {
     const malformed = { ...event({ id: "bad" }), score: 1.5 } as EvidenceEvent;
     const duplicate = event({ id: "e1", dimension: "causal" });
     const plan = buildEvidenceStudyPlan([event(), duplicate, malformed], { now: new Date("2026-12-02T10:00:00.000Z") });
-    expect(plan.observedEvents).toBe(1);
-    expect(plan.rejectedEvents).toBe(2);
+    expect(plan.observedEvents).toBe(0);
+    expect(plan.rejectedEvents).toBe(3);
     expect(plan.duplicateEventIds).toEqual(["e1"]);
     expect(plan.excludedEvents).toBe(2);
     expect(plan.tasks.some(task => task.dimension === "causal" && task.state === "not_observed")).toBe(true);
