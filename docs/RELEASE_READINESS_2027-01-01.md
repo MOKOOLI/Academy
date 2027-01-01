@@ -141,3 +141,12 @@
 - Source commit: `3c1a1a378b5ee2bbc24c66c1926fc54cf6eb2d67`; test commit: `f465398c71e3c3227c1da80faa7e7e74895ae296`.
 - Batch 111's first CI run `53167106916` completed with failures on the earlier checked-out snapshot. The source corrections after that run and Batch 112 have not yet received an exact-head CI result. Batch 111–112 remain unverified pending a fresh Node 20/22/24 matrix and Node 22 browser E2E.
 - PR #61 remains open, Draft, and unmerged.
+
+
+## Batch 113 — monotonic event chronology
+
+- Event append now rejects a timestamp earlier than the most recent event for the same entity; equal timestamps remain valid for deterministic multi-event operations.
+- Ledger validation independently checks per-entity event chronology so a tampered backup cannot reorder an entity's lifecycle history by backdating an event.
+- Regression coverage includes rejection of a backdated source verification, acceptance of equal timestamps, and detection of a backdated event in an imported ledger.
+- Source commit: `ce31a79e04e9eaa260a53ffd55cb796d24412443`; test implementation: `726b792b6914055310c3c5c24b9d1534ad8defdd`; import correction: `bc15e09c1f5a585c0e3314aa152ccd87c57021f2`.
+- Batches 111–113 are not CI-verified yet. The earlier run `53167106916` failed on a prior snapshot; exact-head CI evidence is still required.
