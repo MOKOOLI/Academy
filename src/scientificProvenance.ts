@@ -141,6 +141,7 @@ export function assessScientificClaim(ledger: ScientificProvenanceLedger, claimI
   if (!claim || !assessments.includes(assessment) || !nonEmpty(reviewer) || !dateOk(at) || !nonEmpty(note)) throw new Error("Claim assessment requires an existing claim, reviewer, timestamp, and rationale.");
   if (!claim.links.length) throw new Error("A claim cannot be assessed without claim-level source links.");
   if (assessment === "supported" && !claim.links.some((link) => (link.relation === "direct" || link.relation === "indirect") && ledger.sources.some((source) => source.sourceId === link.sourceId && source.version === link.sourceVersion && source.sourceState === "verified"))) throw new Error("Support requires at least one verified direct or indirect source version; unverified links do not qualify.");
+  if (assessment === "supported" && claim.links.some((link) => link.relation === "contradicts")) throw new Error("A claim with an explicitly contradictory source link cannot be assessed as supported; retain a contested or uncertain assessment.");
   if (assessment === "supported" && ledger.contradictions.some((item) => item.claimId === claimId && (item.state === "open" || item.state === "acknowledged"))) throw new Error("An open or acknowledged source contradiction prevents a supported assessment.");
   const next = { ...ledger, claims: ledger.claims.map((item) => item === claim ? { ...item, assessment, reviewedBy: reviewer.trim(), reviewedAt: at, reviewNote: note.trim() } : item) };
   return appendEvent(next, { eventId, type: "claim-assessed", at, actor: reviewer, entityId: claimId, note: assessment + ": " + note });
@@ -224,7 +225,8 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
       const hasVerifiedSupport = c.links.some((link) => (link.relation === "direct" || link.relation === "indirect")
         && sources.some((source) => source.sourceId === link.sourceId && source.version === link.sourceVersion && source.sourceState === "verified"));
       const hasUnresolvedConflict = contradictions.some((item) => item.claimId === c.claimId && (item.state === "open" || item.state === "acknowledged"));
-      if (!hasVerifiedSupport || hasUnresolvedConflict) return false;
+      const hasContradictoryLink = c.links.some((link) => link.relation === "contradicts");
+      if (!hasVerifiedSupport || hasUnresolvedConflict || hasContradictoryLink) return false;
     }
     return true;
   };

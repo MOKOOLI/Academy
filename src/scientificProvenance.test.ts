@@ -21,7 +21,7 @@ function base(): ScientificProvenanceLedger {
   ledger = verifyScientificSource(ledger, "paper-b", "v1", "reviewer-a", at, "verify-b", "DOI and publisher record checked.");
   ledger = registerScientificClaim(ledger, { claimId: "claim-1", lessonId: "lehninger-01", lessonRevision: "r1", claimFa: "ادعای نمونه برای آزمون ساختار.", claimEn: "Sample claim for schema testing.", domain: "biochemistry" }, "editor", at, "claim-added");
   ledger = linkSourceToClaim(ledger, "claim-1", { sourceId: "paper-a", sourceVersion: "v1", relation: "direct", locator: "Results, paragraph 2", note: "Directly reports the measured outcome." }, "editor", at, "link-a");
-  return linkSourceToClaim(ledger, "claim-1", { sourceId: "paper-b", sourceVersion: "v1", relation: "contradicts", locator: "Table 2", note: "Reports a divergent result." }, "editor", at, "link-b");
+  return linkSourceToClaim(ledger, "claim-1", { sourceId: "paper-b", sourceVersion: "v1", relation: "background", locator: "Table 2", note: "Provides contextual comparison." }, "editor", at, "link-b");
 }
 describe("lesson revision invalidation", () => {
   it("marks a claim from an older lesson revision stale and appends an audit event", () => {
@@ -66,6 +66,14 @@ describe("scientific claim provenance ledger", () => {
     ledger = assessScientificClaim(ledger, "c1", "supported", "reviewer", at, "assess-2", "Direct evidence reviewed.");
     expect(ledger.claims[0].assessment).toBe("supported");
     expect(validateScientificProvenanceLedger(ledger)).toBe(true);
+  });
+  it("blocks supported status when any linked source is explicitly marked as contradictory", () => {
+    let ledger = base();
+    ledger = linkSourceToClaim(ledger, "claim-1", { sourceId: "paper-b", sourceVersion: "v1", relation: "contradicts", locator: "Supplementary Table 1", note: "This source reports an opposing result." }, "editor", at, "link-contradiction");
+    expect(() => assessScientificClaim(ledger, "claim-1", "supported", "reviewer", at, "assess-conflicted", "One direct source supports the claim.")).toThrow(/contradictory source link/i);
+    const forged = { ...ledger, claims: ledger.claims.map(claim => ({ ...claim, assessment: "supported" as const, reviewedBy: "reviewer", reviewedAt: at, reviewNote: "Forged supported state." })) };
+    expect(validateScientificProvenanceLedger(forged)).toBe(false);
+    expect(assessScientificClaim(ledger, "claim-1", "contested", "reviewer", at, "assess-contested", "Conflicting source evidence is retained.").claims[0].assessment).toBe("contested");
   });
   it("invalidates prior support when a cited source is retracted without corrupting the ledger", () => {
     let ledger = base();
