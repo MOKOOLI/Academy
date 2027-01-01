@@ -4,7 +4,9 @@ import registry from "../../data/book_chapters.json";
 import {buildLearningDashboard,readDashboardStorage,type DashboardChapter} from "../learningDashboard";
 import {buildDailyStudyPlan} from "../studyPlan";
 import {readEvidenceDashboard} from "../learningEvidenceDashboard";
-import {getEvidenceModeGuide} from "../evidenceTaskModes";\nimport {createUnscoredPracticeEvent} from "../evidencePracticeCapture";\nimport {appendLearningEvidence} from "../learningEvidenceStore";
+import {getEvidenceModeGuide} from "../evidenceTaskModes";
+import {createUnscoredPracticeEvent} from "../evidencePracticeCapture";
+import {appendLearningEvidence} from "../learningEvidenceStore";
 const chapters:DashboardChapter[]=(registry as {books:{id:string;title:string;chapters:{id:string;title:string}[]}[]}).books.flatMap(b=>b.chapters.map(c=>({id:c.id,title:c.title,bookId:b.id,bookTitle:b.title,steps:["retrieval","explain","visual","mechanism","worked","interleave","transfer","teachback"]})));
 function load(){if(typeof window==="undefined")return buildLearningDashboard({chapters,completed:[],reviews:[],attempts:{}});const data=readDashboardStorage(window.localStorage,chapters);return buildLearningDashboard({chapters,...data});}
 function loadEvidence(){if(typeof window==="undefined")return readEvidenceDashboard({getItem:()=>null,setItem:()=>{}});return readEvidenceDashboard(window.localStorage);}

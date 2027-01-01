@@ -25,7 +25,14 @@ describe("local learning evidence store", () => {
   it("loads an empty store without creating browser globals", () => {
     expect(loadLearningEvidence(memoryStore())).toMatchObject({ events: [], corrupt: false, rejected: 0 });
   });
-  it("persists an unscored learner response without treating it as mastery", () => {\n    const store = memoryStore();\n    const pending: EvidenceEvent = { ...makeEvent("draft"), status: "unscored", score: undefined, responseText: "My own explanation" };\n    const result = appendLearningEvidence(store, pending);\n    expect(result.events[0].responseText).toBe("My own explanation");\n    expect(result.events[0].status).toBe("unscored");\n  });\n  it("appends valid events and preserves them as JSON", () => {
+  it("persists an unscored learner response without treating it as mastery", () => {
+    const store = memoryStore();
+    const pending: EvidenceEvent = { ...makeEvent("draft"), status: "unscored", score: undefined, responseText: "My own explanation" };
+    const result = appendLearningEvidence(store, pending);
+    expect(result.events[0].responseText).toBe("My own explanation");
+    expect(result.events[0].status).toBe("unscored");
+  });
+  it("appends valid events and preserves them as JSON", () => {
     const store = memoryStore();
     const result = appendLearningEvidence(store, makeEvent("e1"));
     expect(result.events.map(e => e.id)).toEqual(["e1"]);
