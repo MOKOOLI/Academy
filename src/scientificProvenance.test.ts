@@ -222,6 +222,27 @@ describe("scientific claim provenance ledger", () => {
     ]);
     expect(validateScientificProvenanceLedger(ledger)).toBe(true);
   });
+  it("binds verified source metadata to its exact verification event", () => {
+    let ledger = createScientificProvenanceLedger();
+    ledger = registerScientificSource(ledger, source("verified-event-source"), "editor", at, "source-added-event");
+    ledger = verifyScientificSource(ledger, "verified-event-source", "v1", "reviewer-a", at, "source-verification-event", "Publisher and DOI record checked.");
+    expect(validateScientificProvenanceLedger(ledger)).toBe(true);
+    expect(validateScientificProvenanceLedger({
+      ...ledger, sources: ledger.sources.map((item) => ({ ...item, verifiedBy: "forged-reviewer" })),
+    })).toBe(false);
+    expect(validateScientificProvenanceLedger({
+      ...ledger, sources: ledger.sources.map((item) => ({ ...item, verificationNote: "Forged verification note." })),
+    })).toBe(false);
+    expect(validateScientificProvenanceLedger({
+      ...ledger, events: ledger.events.map((event) => event.type === "source-verified"
+        ? { ...event, at: "2026-12-31T12:01:00.000Z" } : event),
+    })).toBe(false);
+    expect(validateScientificProvenanceLedger({
+      ...ledger, events: ledger.events.map((event) => event.type === "source-verified"
+        ? { ...event, actor: "another-reviewer" } : event),
+    })).toBe(false);
+  });
+
   it("rejects orphaned or cross-typed provenance event references", () => {
     const ledger = base();
     const sourceEvent = ledger.events.find((event) => event.type === "source-added")!;
