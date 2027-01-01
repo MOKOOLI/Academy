@@ -180,3 +180,9 @@
 - Added a validated local preference for supported study budgets (15, 25, 45, 60 minutes); selection survives reloads on the same browser only.
 - Storage read/write failures safely fall back to the session default and are disclosed in the interface; no account, cloud sync, or remote tracking was introduced.
 - Added unit coverage for invalid values, unavailable storage, and write failures. CI for the exact resulting head is required before this batch is considered verified.
+
+
+## Batch 117 — Recent assessment evidence timeline
+- The learning dashboard now exposes up to six most recent valid chapter assessments, ordered chronologically for reading and selected from validated per-chapter histories.
+- Score, confidence, status, and assessment date are shown as distinct fields; confidence is not converted into a score and no missing values are estimated.
+- Added bilingual responsive history cards and regression tests for ordering, bounded history, invalid records, and scale separation. Exact-head CI remains the verification gate.
