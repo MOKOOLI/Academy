@@ -92,5 +92,5 @@
 - Tampering with opening description/reviewer or resolution rationale/reviewer/timestamp causes provenance validation to fail.
 - Regression tests include whitespace-padded inputs to verify consistency with the event writer's normalization behavior.
 - Code commit: `b8e8d9f5e79979160912258c70914350da997da0`; test commit: `ed2f974c88f6ace630dc13830dc22e16cbccd3c3`.
-- CI verification for Batch 108 is pending. Batch 107 exact code/test head passed Node 20/22/24 in run `53164761215`.
+- Batch 108 exact code/test head passed Node 20/22/24 in CI run `53165098876`, including Chromium browser E2E, TypeScript, unit/regression tests, dependency audit, and production build. Documentation-only commits followed; exact latest documentation-head CI remains to be checked. Batch 107 exact code/test head passed all three Node versions in run `53164761215`.
 - PR #61 remains open, Draft, and unmerged; production publication gates remain unchanged.
