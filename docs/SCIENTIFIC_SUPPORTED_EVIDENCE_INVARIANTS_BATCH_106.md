@@ -29,5 +29,5 @@ This is a data-integrity and workflow invariant only. It does not establish that
 ## Verification
 
 - Code commit: `4028662354151faa2600ad0b44715a4a14a544c5`.
-- Regression-test commit: `c0d4521813373e22ff42dec1cb94b7606f59fe55`.
-- CI run `53164098371` was in progress when this document was written; final status must be checked before describing Batch 106 as CI-verified.
+- Regression-test commit: `c0d4521813373e22ff42dec1cb94b7606f59fe55`; fixture correction: `cfe7f8ef26dcb86adc55305d4b2dcaec31a97b9d`; final mutation guard code: `7f052f468e1d7f21ee9feca339e9a0fc80f542a3`; final regression tests: `bd97e96921623bb1ddc709f3d8bd09c872ac101d`.
+- Initial CI run `53164098371` exposed an invalid test fixture (the withdrawn source was only a background link); the fixture was corrected. CI run `53164301266` passed Node 20 and Node 24 while Node 22 browser E2E was still running. A final exact-head CI run `53164398988` was queued after adding the mutation guard; do not treat Batch 106 as verified until that run completes successfully.
