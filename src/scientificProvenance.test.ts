@@ -67,6 +67,20 @@ describe("scientific claim provenance ledger", () => {
     expect(ledger.claims[0].assessment).toBe("supported");
     expect(validateScientificProvenanceLedger(ledger)).toBe(true);
   });
+  it("rejects supported claims that retain any unverified or withdrawn direct evidence link", () => {
+    let ledger = base();
+    ledger = assessScientificClaim(ledger, "claim-1", "supported", "reviewer", at, "assess-before-source-change", "Evidence evaluated.");
+    const mixedState = {
+      ...ledger,
+      sources: ledger.sources.map((item) => item.sourceId === "paper-b" ? { ...item, sourceState: "withdrawn" as const } : item),
+    };
+    expect(validateScientificProvenanceLedger(mixedState)).toBe(false);
+    expect(() => assessScientificClaim(
+      { ...ledger, sources: mixedState.sources },
+      "claim-1", "supported", "reviewer", at, "assess-mixed-source-state", "One source remains verified.",
+    )).toThrow(/every direct or indirect evidence link/i);
+  });
+
   it("blocks supported status when any linked source is explicitly marked as contradictory", () => {
     let ledger = base();
     ledger = linkSourceToClaim(ledger, "claim-1", { sourceId: "paper-b", sourceVersion: "v1", relation: "contradicts", locator: "Supplementary Table 1", note: "This source reports an opposing result." }, "editor", at, "link-contradiction");
