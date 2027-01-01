@@ -174,3 +174,9 @@
 - Final E2E correction commit: bb23ff106ac6d8978c51b888af22c66549f32af6; exact code/test head: 5274a736614605f3eb4bf916b5ce5770fab02b55.
 - CI run 53172772008 passed all three Node jobs. This is the first fully green matrix for the visual workspace batch and its chronology-test correction.
 - A documentation-only commit follows this verified code/test head. Keep PR #61 open, Draft, and unmerged.
+
+
+## Batch 116 — Persistent daily study-time preference
+- Added a validated local preference for supported study budgets (15, 25, 45, 60 minutes); selection survives reloads on the same browser only.
+- Storage read/write failures safely fall back to the session default and are disclosed in the interface; no account, cloud sync, or remote tracking was introduced.
+- Added unit coverage for invalid values, unavailable storage, and write failures. CI for the exact resulting head is required before this batch is considered verified.
