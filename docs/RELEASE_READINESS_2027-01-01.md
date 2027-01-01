@@ -82,5 +82,5 @@
 - An opened contradiction must have exactly one matching opening event. Open contradictions cannot have terminal events; resolved and acknowledged contradictions must each have exactly one matching event of the correct type.
 - Regression coverage includes missing opening/resolution events and mismatched terminal event types.
 - Code commit: `aca1b4cc9de147362979298cbeaeb963941442ff`; test commit: `9521959228b047c9aeae2fd2c76f92283200deff`.
-- CI verification for Batch 107 is pending. Batch 106 exact code/test head passed Node 20/22/24 in run `53164398988`.
+- Batch 107 code/test head passed Node 20/22/24 in CI run `53164761215`, including Chromium browser E2E, TypeScript, unit/regression tests, dependency audit, and production build. Documentation-only commits followed; the exact latest documentation head still needs a status check. Batch 106 exact code/test head passed all three Node versions in run `53164398988`.
 - PR #61 remains open, Draft, and unmerged. Release gates and deployment status are unchanged.
