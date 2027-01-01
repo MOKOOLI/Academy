@@ -217,14 +217,18 @@ export function auditLearningEvidenceIntegrity(
     }
     const expectedOriginal = event.humanReview ? "original:" + event.humanReview.reviewerReference : undefined;
     const expectedSidecars = new Set(group.map(review => "sidecar:" + review.reviewId));
+    const actualSidecars = new Set(adjudication.comparedReviewRefs.filter(reference => reference.startsWith("sidecar:")));
+    const missingExpectedSidecars = [...expectedSidecars].filter(reference => !actualSidecars.has(reference));
     const missingRefs = adjudication.comparedReviewRefs.filter(reference =>
       reference.startsWith("sidecar:") ? !expectedSidecars.has(reference)
         : reference.startsWith("original:") ? reference !== expectedOriginal : true);
-    if (missingRefs.length || !adjudication.comparedReviewRefs.some(reference => reference.startsWith("original:"))
+    if (missingRefs.length || missingExpectedSidecars.length
+      || !adjudication.comparedReviewRefs.some(reference => reference.startsWith("original:"))
       || !adjudication.comparedReviewRefs.some(reference => reference.startsWith("sidecar:"))) {
       add({ code: "ADJUDICATION_REVIEW_REFERENCE_MISSING", severity: "error", eventId: event.id,
         recordId: adjudication.adjudicationId, message: "The adjudication does not resolve to its original and independent review records.",
-        references: missingRefs.length ? missingRefs : adjudication.comparedReviewRefs });
+        references: [...missingRefs, ...missingExpectedSidecars].length
+          ? [...missingRefs, ...missingExpectedSidecars] : adjudication.comparedReviewRefs });
     }
     const reviewerIds = [
       ...(event.humanReview ? [event.humanReview.reviewerReference] : []),
@@ -244,7 +248,20 @@ export function auditLearningEvidenceIntegrity(
         recordId: adjudication.adjudicationId, message: "The adjudication predates one or more compared reviews.",
         references: [adjudication.adjudicatedAt] });
     }
-    const baseline = event.humanReview?.ratings ?? group[0]?.ratings ?? [];
+    const baselineReview = event.humanReview ?? group[0];
+    if (baselineReview && (adjudication.rubricId !== baselineReview.rubricId
+      || adjudication.rubricVersion !== baselineReview.rubricVersion
+      || adjudication.rubricReviewReference !== baselineReview.rubricReviewReference
+      || group.some(review => review.rubricId !== adjudication.rubricId
+        || review.rubricVersion !== adjudication.rubricVersion
+        || review.rubricReviewReference !== adjudication.rubricReviewReference))) {
+      add({ code: "ADJUDICATION_RUBRIC_MISMATCH", severity: "error", eventId: event.id,
+        recordId: adjudication.adjudicationId,
+        message: "The adjudication rubric does not match the exact rubric version used by the compared reviews.",
+        references: [adjudication.rubricId + "@" + adjudication.rubricVersion,
+          baselineReview.rubricId + "@" + baselineReview.rubricVersion] });
+    }
+    const baseline = baselineReview?.ratings ?? [];
     if (adjudication.outcome === "resolved") {
       const expectedCriteria = new Set(baseline.map(rating => rating.criterionId));
       const actualCriteria = new Set(adjudication.decisions.map(decision => decision.criterionId));
@@ -252,6 +269,15 @@ export function auditLearningEvidenceIntegrity(
         add({ code: "ADJUDICATION_CRITERIA_INCOMPLETE", severity: "error", eventId: event.id,
           recordId: adjudication.adjudicationId, message: "The resolved adjudication does not cover every criterion in the source rubric.",
           references: [...expectedCriteria] });
+      }
+      const scaleMismatches = adjudication.decisions.filter(decision =>
+        baseline.some(rating => rating.criterionId === decision.criterionId
+          && rating.maxScore !== decision.maxScore));
+      if (scaleMismatches.length) {
+        add({ code: "ADJUDICATION_CRITERIA_SCALE_MISMATCH", severity: "error", eventId: event.id,
+          recordId: adjudication.adjudicationId,
+          message: "One or more resolved criterion decisions use a different maximum score from the source rubric.",
+          references: scaleMismatches.map(decision => decision.criterionId) });
       }
     }
   }

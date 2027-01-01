@@ -40,6 +40,8 @@ const label = (code: string, en: boolean) => {
     REVIEW_PRECEDES_ATTEMPT: ["زمان ارزیابی پیش از زمان پاسخ است", "Review timestamp predates the learner attempt"],
     ADJUDICATION_PRECEDES_REVIEW: ["زمان داوری پیش از ارزیابی‌های مبناست", "Adjudication predates one or more compared reviews"],
     ADJUDICATION_CRITERIA_INCOMPLETE: ["تصمیم نهایی همه معیارها را پوشش نمی‌دهد", "Resolved decision omits one or more criteria"],
+    ADJUDICATION_RUBRIC_MISMATCH: ["نسخه روبریک داوری با ارزیابی‌های مبنا همخوان نیست", "Adjudication rubric differs from the compared reviews"],
+    ADJUDICATION_CRITERIA_SCALE_MISMATCH: ["مقیاس نمره‌دهی معیار در داوری با روبریک مبنا متفاوت است", "Adjudication criterion scale differs from the source rubric"],
     DUPLICATE_SOURCE_REFERENCE: ["ارجاع منبع تکراری است", "Duplicate provenance reference"],
     INVALID_INDEPENDENT_REVIEW: ["ساختار یک ارزیابی مستقل نامعتبر است", "Independent review failed structural validation"],
     INVALID_ADJUDICATION: ["ساختار یک رکورد داوری نامعتبر است", "Adjudication record failed structural validation"],

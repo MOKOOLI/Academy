@@ -80,6 +80,26 @@ describe("read-only evidence integrity audit", () => {
     expect(report.findings.map(f => f.code)).toContain("ADJUDICATOR_IDENTITY_COLLISION");
   });
 
+  it("detects adjudication rubric drift and criterion scale changes", () => {
+    const altered = {
+      ...adjudication, rubricVersion: "3",
+      decisions: [{ ...adjudication.decisions[0], maxScore: 10 }, adjudication.decisions[1]]
+    };
+    const report = auditLearningEvidenceIntegrity([event], [sidecar], [altered]);
+    expect(report.findings.map(f => f.code)).toContain("ADJUDICATION_RUBRIC_MISMATCH");
+    expect(report.findings.map(f => f.code)).toContain("ADJUDICATION_CRITERIA_SCALE_MISMATCH");
+  });
+
+  it("requires adjudication references to include every available independent review", () => {
+    const secondReview: IndependentReasoningReview = {
+      ...sidecar, reviewId: "sidecar-2", reviewerReference: "reviewer-d",
+      reviewedAt: "2027-01-01T12:30:00.000Z"
+    };
+    const report = auditLearningEvidenceIntegrity([event], [sidecar, secondReview], [adjudication]);
+    expect(report.findings.map(f => f.code)).toContain("ADJUDICATION_REVIEW_REFERENCE_MISSING");
+    expect(report.structurallyClean).toBe(false);
+  });
+
   it("counts malformed events, duplicate IDs, malformed sidecars and malformed adjudications", () => {
     const report = auditLearningEvidenceIntegrity(
       [event, { ...event, id: "attempt-1" }, { broken: true }],
