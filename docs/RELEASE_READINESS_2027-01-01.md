@@ -162,6 +162,15 @@
 - CI exposed a pre-existing error in Batch 113's chronology regression test: it attempted to register paper-b twice and then checked chronology on a source already verified by the base fixture. The test now registers a fresh paper-c source and checks the backdated/equal-time transitions on that exact unverified entity.
 - UI commits: f3f9ec983bf5ac0dde1a4d95ee085fba88f1f1f7 (workspace wrappers), 49a41bd8424194f91ca1cd00cda9498af468f1d1 (responsive visual system), 4ed302ed0bb8fbd6ca28d8f8385e07ad60c69586 (E2E coverage).
 - Verification corrections: a8e55ff7c7db68c6aa321c05fd5093524e6dca00, 4cd123f178511a8f05bd0ff5aaf46808628f284a, and 020b1dec0a5505af5d1682163cb70a45fd94ad0c.
-- Latest observed CI run 53172383952 for exact code/test head 020b1dec0a5505af5d1682163cb70a45fd94ad0c: Node 20 and Node 24 jobs passed; Node 22 Chromium E2E was still running at the time of this record. Full matrix verification is pending.
+- Final exact code/test head 5274a736614605f3eb4bf916b5ce5770fab02b55 passed CI run 53172772008 across Node 20, 22, and 24. Node 22 Chromium browser E2E, TypeScript, unit/regression tests, dependency security audit, and production build all passed. The later documentation-only update requires its own exact-head CI check.
 - The failed earlier runs 53172002838, 53172079857, and 53172283483 are not passing verification; their logs exposed the duplicate-source test setup and the two old pathway-heading locator ambiguities, both corrected in later commits.
 - PR #61 remains open, Draft, and unmerged. No production deployment, public URL, scientific approval, or privacy/legal release approval is implied by this UI work.
+
+
+### Batch 114 verification follow-up
+
+- CI run 53172383952 exposed two browser-test locator issues after the new visual navigation was introduced: one legacy test used an unscoped “Faculties” button selector that now matched both sidebar and workspace shortcuts, and the new bilingual test reused a Persian-labeled navigation locator after switching to English.
+- Corrected the legacy selector to scope it to the primary navigation; rebound the English navigation locator after the language switch; and made the library title assertion exact to avoid matching both the new workspace title and existing catalogue heading.
+- Final E2E correction commit: bb23ff106ac6d8978c51b888af22c66549f32af6; exact code/test head: 5274a736614605f3eb4bf916b5ce5770fab02b55.
+- CI run 53172772008 passed all three Node jobs. This is the first fully green matrix for the visual workspace batch and its chronology-test correction.
+- A documentation-only commit follows this verified code/test head. Keep PR #61 open, Draft, and unmerged.
