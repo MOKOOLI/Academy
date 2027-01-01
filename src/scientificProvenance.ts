@@ -118,9 +118,12 @@ export function changeScientificSourceState(ledger: ScientificProvenanceLedger, 
   if (!source || !["superseded", "retracted", "withdrawn"].includes(state) || source.sourceState === "retracted" || source.sourceState === "withdrawn" || source.sourceState === state || !nonEmpty(reason)) throw new Error("A valid source-state transition and reason are required.");
   const invalidated = ledger.claims.filter((claim) => claim.assessment === "supported" && claim.links.some((link) => link.sourceId === sourceId && link.sourceVersion === version && (link.relation === "direct" || link.relation === "indirect")));
   let next: ScientificProvenanceLedger = { ...ledger, sources: ledger.sources.map((item) => item === source ? { ...item, sourceState: state } : item),
-    claims: ledger.claims.map((claim) => invalidated.some((item) => item.claimId === claim.claimId) ? { ...claim, assessment: "stale" as const } : claim) };
+    claims: ledger.claims.map((claim) => invalidated.some((item) => item.claimId === claim.claimId) ? {
+      ...claim, assessment: "stale" as const, reviewedBy: actor.trim(), reviewedAt: at,
+      reviewNote: "Previous support marked stale because source " + sourceId + "@" + version + " became " + state + ": " + reason.trim(),
+    } : claim) };
   next = appendEvent(next, { eventId, type: "source-state-changed", at, actor, entityId: createScientificSourceVersionEntityId(sourceId, version), note: reason });
-  for (const claim of invalidated) next = appendEvent(next, { eventId: eventId + ":claim:" + claim.claimId, type: "claim-invalidated", at, actor, entityId: claim.claimId, note: "Previous support marked stale because source " + sourceId + "@" + version + " became " + state + ": " + reason });
+  for (const claim of invalidated) next = appendEvent(next, { eventId: eventId + ":claim:" + claim.claimId, type: "claim-invalidated", at, actor, entityId: claim.claimId, note: claim.reviewNote! });
   return next;
 }
 export function registerScientificClaim(ledger: ScientificProvenanceLedger, claim: Omit<ScientificClaim, "assessment" | "links" | "reviewedBy" | "reviewedAt" | "reviewNote">, actor: string, at: string, eventId: string): ScientificProvenanceLedger {
@@ -180,7 +183,7 @@ export function invalidateClaimForLessonRevision(
   const next = {
     ...ledger,
     claims: ledger.claims.map((item) => item === claim
-      ? { ...item, assessment: "stale" as const, reviewedBy: reviewer.trim(), reviewedAt: at, reviewNote: reason.trim() }
+      ? { ...item, assessment: "stale" as const, reviewedBy: reviewer.trim(), reviewedAt: at, reviewNote: "Lesson content revision changed: " + reason.trim() }
       : item),
   };
   return appendEvent(next, { eventId, type: "claim-invalidated", at, actor: reviewer, entityId: claimId, note: "Lesson content revision changed: " + reason.trim() });
@@ -198,7 +201,7 @@ export function openSourceContradiction(ledger: ScientificProvenanceLedger, cont
   }
   let next: ScientificProvenanceLedger = { ...ledger, contradictions: [...ledger.contradictions, { ...contradiction, state: "open" as const, resolution: null, resolvedBy: null, resolvedAt: null }],
     claims: ledger.claims.map((item) => item.claimId === contradiction.claimId ? { ...item, assessment: "contested" as const, reviewedBy: contradiction.openedBy, reviewedAt: contradiction.openedAt, reviewNote: "Source contradiction recorded: " + contradiction.description } : item) };
-  next = appendEvent(next, { eventId: "claim-contested:" + contradiction.contradictionId, type: "claim-assessed", at: contradiction.openedAt, actor: contradiction.openedBy, entityId: contradiction.claimId, note: "Claim marked contested because conflicting source versions were recorded." });
+  next = appendEvent(next, { eventId: "claim-contested:" + contradiction.contradictionId, type: "claim-assessed", at: contradiction.openedAt, actor: contradiction.openedBy, entityId: contradiction.claimId, note: "Source contradiction recorded: " + contradiction.description.trim() });
   return appendEvent(next, { eventId: "contradiction:" + contradiction.contradictionId, type: "contradiction-opened", at: contradiction.openedAt, actor: contradiction.openedBy, entityId: contradiction.claimId, note: contradiction.description });
 }
 export function resolveSourceContradiction(ledger: ScientificProvenanceLedger, contradictionId: string, state: "resolved" | "acknowledged", actor: string, at: string, eventId: string, rationale: string): ScientificProvenanceLedger {
@@ -296,6 +299,19 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
       && verificationEvents[0].actor === source.verifiedBy
       && verificationEvents[0].at === source.verifiedAt
       && verificationEvents[0].note === source.verificationNote;
+  })) return false;
+  // The latest claim assessment/invalidation event must exactly project to the mutable claim snapshot.
+  if (!claims.every((claim) => {
+    const lifecycle = events.filter((event) =>
+      (event.type === "claim-assessed" || event.type === "claim-invalidated") && event.entityId === claim.claimId);
+    if (claim.reviewedBy === null) return lifecycle.length === 0 && claim.assessment === "pending";
+    if (lifecycle.length === 0) return false;
+    const latest = lifecycle[lifecycle.length - 1];
+    if (latest.actor !== claim.reviewedBy || latest.at !== claim.reviewedAt) return false;
+    if (latest.type === "claim-invalidated") {
+      return claim.assessment === "stale" && latest.note === claim.reviewNote;
+    }
+    return latest.note === claim.assessment + ": " + claim.reviewNote;
   })) return false;
   // Contradiction lifecycle state must be backed by its corresponding immutable events.
   if (!contradictions.every((contradiction) => {
