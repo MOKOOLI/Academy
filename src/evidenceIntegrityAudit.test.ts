@@ -257,6 +257,26 @@ describe("read-only evidence integrity audit", () => {
     expect(reverse).toEqual(forward);
   });
 
+  it("keeps equal-instant timestamp representations stable across input order", () => {
+    const utc = { ...event, id: "attempt-utc", occurredAt: "2027-01-01T10:00:00.000Z" };
+    const offset = { ...event, id: "attempt-offset", occurredAt: "2027-01-01T13:30:00.000+03:30" };
+    const forward = auditLearningEvidenceIntegrity([utc, offset]);
+    const reverse = auditLearningEvidenceIntegrity([offset, utc]);
+    expect(forward).toEqual(reverse);
+    expect(forward.revisionLineage[0].firstAttemptAt).toBe("2027-01-01T10:00:00.000Z");
+    expect(forward.revisionLineage[0].lastAttemptAt).toBe("2027-01-01T13:30:00.000+03:30");
+  });
+
+  it("orders otherwise identical review-collision findings by their references", () => {
+    const first = { ...sidecar, reviewId: "same-id", reviewerReference: "reviewer-b" };
+    const second = { ...sidecar, reviewId: "same-id", reviewerReference: " REVIEWER-B " };
+    const forward = auditLearningEvidenceIntegrity([event], [first, second]);
+    const reverse = auditLearningEvidenceIntegrity([event], [second, first]);
+    expect(reverse).toEqual(forward);
+    expect(forward.findings.filter(f => f.code === "DUPLICATE_INDEPENDENT_REVIEW").map(f => f.references))
+      .toEqual([["same-id", " REVIEWER-B "], ["same-id", "reviewer-b"]]);
+  });
+
   it("rejects non-array input rather than returning a misleading clean report", () => {
     expect(() => auditLearningEvidenceIntegrity(null as unknown as unknown[])).toThrow(/arrays/);
   });

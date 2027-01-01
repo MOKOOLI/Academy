@@ -319,7 +319,7 @@ export function auditLearningEvidenceIntegrity(
     lineage.set(key, current);
   }
   const revisionLineage = [...lineage.values()].map(item => {
-    const timestamps = [...item.timestamps].sort((left, right) => Date.parse(left) - Date.parse(right));
+    const timestamps = [...item.timestamps].sort((left, right) => Date.parse(left) - Date.parse(right) || left.localeCompare(right));
     return {
       lessonId: item.lessonId, lessonRevision: item.lessonRevision,
       eventCount: timestamps.length, itemRevisionCount: item.itemRevisions.size,
@@ -362,7 +362,7 @@ export function auditLearningEvidenceIntegrity(
   const revisionCohorts: EvidenceRevisionCohort[] = [...cohortMap.values()]
     .map(cohort => {
       const timestamps = cohort.events.map(event => event.occurredAt)
-        .sort((left, right) => Date.parse(left) - Date.parse(right));
+        .sort((left, right) => Date.parse(left) - Date.parse(right) || left.localeCompare(right));
       return {
         lessonId: cohort.lessonId,
         lessonRevision: cohort.lessonRevision,
@@ -387,7 +387,9 @@ export function auditLearningEvidenceIntegrity(
   findings.sort((a, b) => severityOrder[a.severity] - severityOrder[b.severity]
     || (a.eventId ?? "").localeCompare(b.eventId ?? "")
     || (a.recordId ?? "").localeCompare(b.recordId ?? "")
-    || a.code.localeCompare(b.code));
+    || a.code.localeCompare(b.code)
+    || JSON.stringify(a.references).localeCompare(JSON.stringify(b.references))
+    || a.message.localeCompare(b.message));
   const bySeverity = {
     error: findings.filter(f => f.severity === "error").length,
     warning: findings.filter(f => f.severity === "warning").length,
