@@ -57,7 +57,8 @@ describe("read-only evidence dashboard adapter", () => {
     const snapshot=readEvidenceDashboard(store(JSON.stringify([event(),duplicate,malformed,future])),new Date("2026-12-31T10:00:00.000Z"));
     expect(snapshot.schedule.tasks).toHaveLength(1);
     expect(snapshot.schedule.futureEvents).toBe(1);
-    expect(snapshot.schedule.rejectedEvents).toBe(2);
+    expect(snapshot.rejected).toBe(2);
+    expect(snapshot.schedule.rejectedEvents).toBe(0);
   });
   it("fails closed for both practice planning and review scheduling on corrupt storage", () => {
     const snapshot=readEvidenceDashboard(store("{broken"));
