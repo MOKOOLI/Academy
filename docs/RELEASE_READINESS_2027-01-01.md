@@ -131,3 +131,13 @@
 - CI run `53167106916` failed the provenance regression suite on the source/test snapshot checked out by that run: six assertions failed in the new claim lifecycle checks and contradiction/source invalidation paths. This is not a passing verification.
 - The failures exposed a mismatch between normalized audit-event payloads and the mutable claim snapshot in the source-invalidation and contradiction-opening paths. The final source correction was committed as `5c7828ab5a2f5017dc13c4c7a58cc6666783604e`; it aligns the invalidation event payload with the normalized stored rationale and aligns contradiction assessment event data with the claim assessment projection.
 - The final source and test blobs have been confirmed on the feature branch. The failed run predates the final source correction; a fresh CI run against the exact final branch head is still required. Do not mark Batch 111 verified until that run passes Node 20/22/24 and the Node 22 browser E2E job.
+
+
+## Batch 112 — terminal source-state lifecycle integrity
+
+- Terminal source states (`superseded`, `retracted`, `withdrawn`) must now be backed by at least one exact source-version `source-state-changed` event, and the latest transition must name the currently stored terminal state.
+- Source-state event notes now include the resulting state and normalized reason. This prevents a backup from changing a source to a retracted/withdrawn/superseded state without matching lifecycle history, or changing the history to a different terminal state.
+- Regression tests cover missing transition events, forged terminal state, forged transition state, and a valid superseded-to-retracted sequence.
+- Source commit: `3c1a1a378b5ee2bbc24c66c1926fc54cf6eb2d67`; test commit: `f465398c71e3c3227c1da80faa7e7e74895ae296`.
+- Batch 111's first CI run `53167106916` completed with failures on the earlier checked-out snapshot. The source corrections after that run and Batch 112 have not yet received an exact-head CI result. Batch 111–112 remain unverified pending a fresh Node 20/22/24 matrix and Node 22 browser E2E.
+- PR #61 remains open, Draft, and unmerged.
