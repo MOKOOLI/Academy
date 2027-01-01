@@ -146,7 +146,7 @@ describe("per-lesson scientific audit export", () => {
     expect(report.provenance.claims).toHaveLength(2);
     expect(report.provenance.sources.map((item) => item.sourceId)).toEqual(["source-current"]);
     expect(report.provenance.contradictions).toHaveLength(1);
-    expect(report.provenance.events.map((event) => event.eventId)).toEqual(["event-source", "event-source-verified", "event-claim"]);
+    expect(report.provenance.events.map((event) => event.eventId)).toEqual(["event-claim", "event-source", "event-source-verified"]);
     expect(report.limitations.some((item) => item.includes("not scientific validation"))).toBe(true);
 
     const reversedReport = buildScientificAuditLessonExport(
