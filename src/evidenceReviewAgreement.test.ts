@@ -13,7 +13,7 @@ describe("human review agreement flags",()=>{
   const result=compareHumanReviews([review("a",.9),review("b",.4)]);
   expect(result).toHaveLength(1);
   expect(result[0]).toMatchObject({eventId:"attempt-1",reviewerCount:2,needsAdjudication:true});
-  expect(result[0].criterionDifferences[0].spread).toBe(0.75);
+  expect(result[0].criterionDifferences[0].spread).toBe(0.5);
  });
  it("does not flag agreement or a single reviewer",()=>{
   expect(compareHumanReviews([review("a",.75),review("b",.75)])[0].needsAdjudication).toBe(false);

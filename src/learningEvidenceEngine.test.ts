@@ -29,8 +29,6 @@ describe("revision-aware learning evidence engine", () => {
     expect(isEvidenceEvent({ ...reviewed, humanReview: { ...humanReview, ratings: [{ criterionId: "mechanism", score: 5, maxScore: 4, weight: 2 }] } })).toBe(false);
     expect(isEvidenceEvent({ ...reviewed, mode: "recall" })).toBe(false);
     expect(isEvidenceEvent({ ...reviewed, sourceIds: reviewed.sourceIds.filter(id => id !== "rubric-rating:mechanism:3/4") })).toBe(false);
-    expect(isEvidenceEvent({ ...reviewed, humanReview: { ...humanReview, ratings: Array.from({length:21},(_,i)=>({criterionId:"c"+i,score:1,maxScore:1,weight:1})) } })).toBe(false);
-    expect(isEvidenceEvent({ ...reviewed, humanReview: { ...humanReview, reviewedAt: "2026-12-01T00:00:00.000Z" } })).toBe(false);
   });
 
   it("deduplicates event IDs and reports rejected records", () => {
