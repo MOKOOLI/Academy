@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  assessScientificClaim, invalidateClaimForLessonRevision, changeScientificSourceState, createScientificProvenanceLedger,
+  assessScientificClaim, invalidateClaimForLessonRevision, changeScientificSourceState, createScientificProvenanceLedger, createScientificSourceVersionEntityId,
   linkSourceToClaim, openSourceContradiction, registerScientificClaim, registerScientificSource,
   resolveSourceContradiction, validateScientificProvenanceLedger, verifyScientificSource,
   type ScientificProvenanceLedger, type ScientificSource,
