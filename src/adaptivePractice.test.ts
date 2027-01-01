@@ -31,7 +31,20 @@ describe("adaptive practice sequencing",()=>{
   expect(result.map(x=>x.id).sort()).toEqual(practiceCards.map(x=>x.id).sort());
   for(let i=2;i<result.length;i++)expect(result.slice(i-2,i+1).every(x=>x.domain===result[i].domain)).toBe(false);
  });
- it("spreads near-duplicate prompts apart when their scheduling priorities are comparable",()=>{\n  const base=practiceCards[0];\n  const similar={...practiceCards[1],id:"near-copy",topic:"near-copy",recallPrompt:base.recallPrompt,transferPrompt:base.transferPrompt};\n  const distinct={...practiceCards[2],id:"distinct",topic:"distinct",recallPrompt:"Explain the regulation of gene expression in a bacterial operon.",transferPrompt:"Predict the response to a promoter mutation under nutrient limitation."};\n  const result=buildAdaptivePracticeSequence([base,similar,distinct],[],{now,foundationCount:0});\n  expect(result[0].id).toBe(base.id);\n  expect(result[1].id).toBe(distinct.id);\n  expect(result[2].id).toBe("near-copy");\n });\n it("validates the diversity window",()=>{\n  expect(()=>buildAdaptivePracticeSequence(practiceCards,[],{diversityWindow:-1})).toThrow();\n  expect(()=>buildAdaptivePracticeSequence(practiceCards,[],{diversityWindow:501})).toThrow();\n });\n it("rejects invalid dates, foundation counts, and duplicate identifiers",()=>{
+ it("spreads near-duplicate prompts apart when their scheduling priorities are comparable",()=>{
+  const base=practiceCards[0];
+  const similar={...practiceCards[1],id:"near-copy",topic:"near-copy",recallPrompt:base.recallPrompt,transferPrompt:base.transferPrompt};
+  const distinct={...practiceCards[2],id:"distinct",topic:"distinct",recallPrompt:"Explain the regulation of gene expression in a bacterial operon.",transferPrompt:"Predict the response to a promoter mutation under nutrient limitation."};
+  const result=buildAdaptivePracticeSequence([base,similar,distinct],[],{now,foundationCount:0});
+  expect(result[0].id).toBe(base.id);
+  expect(result[1].id).toBe(distinct.id);
+  expect(result[2].id).toBe("near-copy");
+ });
+ it("validates the diversity window",()=>{
+  expect(()=>buildAdaptivePracticeSequence(practiceCards,[],{diversityWindow:-1})).toThrow();
+  expect(()=>buildAdaptivePracticeSequence(practiceCards,[],{diversityWindow:501})).toThrow();
+ });
+ it("rejects invalid dates, foundation counts, and duplicate identifiers",()=>{
   expect(()=>buildAdaptivePracticeSequence(practiceCards,[],{now:new Date("invalid")})).toThrow();
   expect(()=>buildAdaptivePracticeSequence(practiceCards,[],{foundationCount:99})).toThrow();
   expect(()=>buildAdaptivePracticeSequence([practiceCards[0],practiceCards[0]],[],{foundationCount:0})).toThrow();
