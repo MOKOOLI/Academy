@@ -74,6 +74,29 @@ export function EvidenceIntegrityPanel() {
           <p className="daily-plan-note">{en
             ? "Historical evidence is partitioned by exact lesson revision. Counts are grouped for navigation only; scores and mastery states are never pooled across revisions."
             : "شواهد تاریخی بر اساس نسخه دقیق درس جدا شده‌اند. گروه‌بندی فقط برای مرور تاریخچه است؛ نمره‌ها و وضعیت تسلط میان نسخه‌ها با هم تجمیع نمی‌شوند."}</p>}
+        {report.revisionCohorts.length > 0 && <div className="command-list">
+          {report.revisionCohorts.map(cohort =>
+            <article key={cohort.lessonId + ":" + cohort.lessonRevision}>
+              <span>
+                <b>{cohort.lessonId} · {cohort.lessonRevision}</b>
+                <small>{en
+                  ? `${cohort.eventCount} events · ${cohort.distinctSessions} sessions · ${cohort.distinctItems} item versions`
+                  : `${cohort.eventCount} رویداد · ${cohort.distinctSessions} نشست · ${cohort.distinctItems} نسخهٔ آیتم`}</small>
+                <small>{en
+                  ? `${cohort.scoredEventCount} scored · ${cohort.unscoredEventCount} unscored · ${cohort.invalidatedEventCount} invalidated · ${cohort.supersededEventCount} superseded`
+                  : `${cohort.scoredEventCount} نمره‌دار · ${cohort.unscoredEventCount} بدون نمره · ${cohort.invalidatedEventCount} بی‌اعتبار · ${cohort.supersededEventCount} جایگزین‌شده`}</small>
+                <small>{en
+                  ? `${cohort.distinctDimensions} dimensions · ${cohort.distinctModes} modes · ${cohort.transferEventCount} transfer attempts`
+                  : `${cohort.distinctDimensions} بُعد · ${cohort.distinctModes} شیوه · ${cohort.transferEventCount} تلاش انتقالی`}</small>
+                <small>{en
+                  ? `Observed: ${cohort.firstAttemptAt} → ${cohort.lastAttemptAt}`
+                  : `بازهٔ مشاهده: ${cohort.firstAttemptAt} ← ${cohort.lastAttemptAt}`}</small>
+              </span>
+            </article>)}
+        </div>}
+        <small className="daily-plan-note">{en
+          ? "Cohort profiles describe record coverage only. They do not compare scores, establish semantic equivalence, or prove learning gains."
+          : "نمایهٔ هر گروه فقط پوشش رکوردها را توصیف می‌کند؛ نمره‌ها را مقایسه نمی‌کند، هم‌ارزی معنایی را ثابت نمی‌کند و نشان‌دهندهٔ میزان پیشرفت یادگیری نیست."}</small>
         {report.structurallyClean
           ? <p className="command-empty" role="status">{en ? "No structural inconsistencies were found in the inspected local records. This is not a scientific-validity or reviewer-authentication verdict." : "در رکوردهای محلی بررسی‌شده ناسازگاری ساختاری پیدا نشد؛ این نتیجه تأیید علمی محتوا یا احراز هویت ارزیاب نیست."}</p>
           : <div className="command-list">{report.findings.slice(0, 6).map((finding, index) =>

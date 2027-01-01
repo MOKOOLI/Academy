@@ -26,9 +26,26 @@ export type EvidenceLessonRevisionGroup = {
   revisions: EvidenceRevisionLineage[];
   comparisonScope: "within_revision_only";
 };
+export type EvidenceRevisionCohort = {
+  lessonId: string;
+  lessonRevision: string;
+  eventCount: number;
+  scoredEventCount: number;
+  unscoredEventCount: number;
+  invalidatedEventCount: number;
+  supersededEventCount: number;
+  distinctSessions: number;
+  distinctItems: number;
+  distinctDimensions: number;
+  distinctModes: number;
+  transferEventCount: number;
+  firstAttemptAt: string;
+  lastAttemptAt: string;
+};
 export type EvidenceIntegrityReport = {
   revisionLineage: EvidenceRevisionLineage[];
   lessonRevisionGroups: EvidenceLessonRevisionGroup[];
+  revisionCohorts: EvidenceRevisionCohort[];
   eventCount: number;
   validEventCount: number;
   rejectedEventCount: number;
@@ -279,6 +296,44 @@ export function auditLearningEvidenceIntegrity(
     }))
     .sort((left, right) => left.lessonId.localeCompare(right.lessonId));
 
+
+  // Descriptive cohort profiles are scoped to one exact lesson revision.
+  // They intentionally omit scores and do not infer learning gains or semantic change.
+  const cohortMap = new Map<string, {
+    lessonId: string; lessonRevision: string; events: typeof validEvents;
+  }>();
+  for (const event of validEvents) {
+    const key = JSON.stringify([event.lessonId, event.lessonRevision]);
+    const current = cohortMap.get(key) ?? {
+      lessonId: event.lessonId, lessonRevision: event.lessonRevision, events: []
+    };
+    current.events.push(event);
+    cohortMap.set(key, current);
+  }
+  const revisionCohorts: EvidenceRevisionCohort[] = [...cohortMap.values()]
+    .map(cohort => {
+      const timestamps = cohort.events.map(event => event.occurredAt)
+        .sort((left, right) => Date.parse(left) - Date.parse(right));
+      return {
+        lessonId: cohort.lessonId,
+        lessonRevision: cohort.lessonRevision,
+        eventCount: cohort.events.length,
+        scoredEventCount: cohort.events.filter(event => event.status === "scored").length,
+        unscoredEventCount: cohort.events.filter(event => event.status === "unscored").length,
+        invalidatedEventCount: cohort.events.filter(event => event.status === "invalidated").length,
+        supersededEventCount: cohort.events.filter(event => event.status === "superseded").length,
+        distinctSessions: new Set(cohort.events.map(event => event.sessionId)).size,
+        distinctItems: new Set(cohort.events.map(event => JSON.stringify([event.itemId, event.itemRevision]))).size,
+        distinctDimensions: new Set(cohort.events.map(event => event.dimension)).size,
+        distinctModes: new Set(cohort.events.map(event => event.mode)).size,
+        transferEventCount: cohort.events.filter(event => event.transfer || event.mode === "transfer_case").length,
+        firstAttemptAt: timestamps[0],
+        lastAttemptAt: timestamps[timestamps.length - 1]
+      };
+    })
+    .sort((left, right) => left.lessonId.localeCompare(right.lessonId)
+      || left.lessonRevision.localeCompare(right.lessonRevision));
+
   const severityOrder: Record<EvidenceIntegritySeverity, number> = { error: 0, warning: 1, info: 2 };
   findings.sort((a, b) => severityOrder[a.severity] - severityOrder[b.severity]
     || (a.eventId ?? "").localeCompare(b.eventId ?? "")
@@ -292,6 +347,7 @@ export function auditLearningEvidenceIntegrity(
   return {
     revisionLineage,
     lessonRevisionGroups,
+    revisionCohorts,
     eventCount: events.length,
     validEventCount: validEvents.length,
     rejectedEventCount: eventBatch.rejected,

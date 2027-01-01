@@ -144,6 +144,42 @@ describe("read-only evidence integrity audit", () => {
     }]);
   });
 
+  it("builds score-free cohort profiles within each exact lesson revision", () => {
+    const laterSession = {
+      ...event, id: "attempt-later-session", sessionId: "session-2",
+      itemId: "teach-back-2", itemRevision: "v2",
+      dimension: "transfer" as const, mode: "transfer_case" as const,
+      transfer: true, status: "unscored" as const, score: undefined,
+      humanReview: undefined,
+      sourceIds: ["authored-task:transfer-2"],
+      occurredAt: "2027-01-02T10:00:00.000Z"
+    };
+    const olderRevision = {
+      ...event, id: "attempt-r1", lessonRevision: "r1",
+      occurredAt: "2026-12-01T10:00:00.000Z"
+    };
+    const report = auditLearningEvidenceIntegrity([event, laterSession, olderRevision]);
+    expect(report.revisionCohorts).toEqual([
+      {
+        lessonId: "enzyme", lessonRevision: "r1", eventCount: 1,
+        scoredEventCount: 1, unscoredEventCount: 0, invalidatedEventCount: 0,
+        supersededEventCount: 0, distinctSessions: 1, distinctItems: 1,
+        distinctDimensions: 1, distinctModes: 1, transferEventCount: 0,
+        firstAttemptAt: "2026-12-01T10:00:00.000Z",
+        lastAttemptAt: "2026-12-01T10:00:00.000Z"
+      },
+      {
+        lessonId: "enzyme", lessonRevision: "r2", eventCount: 2,
+        scoredEventCount: 1, unscoredEventCount: 1, invalidatedEventCount: 0,
+        supersededEventCount: 0, distinctSessions: 2, distinctItems: 2,
+        distinctDimensions: 2, distinctModes: 2, transferEventCount: 1,
+        firstAttemptAt: "2027-01-01T10:00:00.000Z",
+        lastAttemptAt: "2027-01-02T10:00:00.000Z"
+      }
+    ]);
+    expect(report.revisionCohorts.every(cohort => !("meanScore" in cohort))).toBe(true);
+  });
+
   it("rejects non-array input rather than returning a misleading clean report", () => {
     expect(() => auditLearningEvidenceIntegrity(null as unknown as unknown[])).toThrow(/arrays/);
   });
