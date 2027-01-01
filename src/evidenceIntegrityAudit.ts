@@ -135,7 +135,7 @@ export function auditLearningEvidenceIntegrity(
   }
   const validReviews: IndependentReasoningReview[] = [];
   for (const review of structurallyValidReviews) {
-    const pair = review.eventId + "::" + identity(review.reviewerReference);
+    const pair = JSON.stringify([review.eventId, identity(review.reviewerReference)]);
     if ((reviewIdCounts.get(review.reviewId) ?? 0) > 1 || (reviewerPairCounts.get(pair) ?? 0) > 1) {
       rejectedIndependentReviewCount++;
       add({ code: "DUPLICATE_INDEPENDENT_REVIEW", severity: "error", eventId: review.eventId,
