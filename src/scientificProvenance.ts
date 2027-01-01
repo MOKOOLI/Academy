@@ -200,8 +200,8 @@ export function openSourceContradiction(ledger: ScientificProvenanceLedger, cont
     throw new Error("A contradiction needs two or more distinct, existing source versions linked to the same claim.");
   }
   let next: ScientificProvenanceLedger = { ...ledger, contradictions: [...ledger.contradictions, { ...contradiction, state: "open" as const, resolution: null, resolvedBy: null, resolvedAt: null }],
-    claims: ledger.claims.map((item) => item.claimId === contradiction.claimId ? { ...item, assessment: "contested" as const, reviewedBy: contradiction.openedBy, reviewedAt: contradiction.openedAt, reviewNote: "Source contradiction recorded: " + contradiction.description } : item) };
-  next = appendEvent(next, { eventId: "claim-contested:" + contradiction.contradictionId, type: "claim-assessed", at: contradiction.openedAt, actor: contradiction.openedBy, entityId: contradiction.claimId, note: "Source contradiction recorded: " + contradiction.description.trim() });
+    claims: ledger.claims.map((item) => item.claimId === contradiction.claimId ? { ...item, assessment: "contested" as const, reviewedBy: contradiction.openedBy.trim(), reviewedAt: contradiction.openedAt, reviewNote: "Source contradiction recorded: " + contradiction.description.trim() } : item) };
+  next = appendEvent(next, { eventId: "claim-contested:" + contradiction.contradictionId, type: "claim-assessed", at: contradiction.openedAt, actor: contradiction.openedBy, entityId: contradiction.claimId, note: "contested: Source contradiction recorded: " + contradiction.description.trim() });
   return appendEvent(next, { eventId: "contradiction:" + contradiction.contradictionId, type: "contradiction-opened", at: contradiction.openedAt, actor: contradiction.openedBy, entityId: contradiction.claimId, note: contradiction.description });
 }
 export function resolveSourceContradiction(ledger: ScientificProvenanceLedger, contradictionId: string, state: "resolved" | "acknowledged", actor: string, at: string, eventId: string, rationale: string): ScientificProvenanceLedger {
