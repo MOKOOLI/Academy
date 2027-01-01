@@ -22,4 +22,4 @@ This protects internal audit consistency; it does not authenticate reviewer iden
 
 - Code commit: `b8e8d9f5e79979160912258c70914350da997da0`.
 - Regression-test commit: `ed2f974c88f6ace630dc13830dc22e16cbccd3c3`.
-- CI status must be checked on the exact latest branch head before this batch is described as verified.
+- CI run `53165098876` passed Node 20, Node 22, and Node 24 on the Batch 108 code/test head, including Chromium browser E2E, TypeScript, unit/regression tests, dependency audit, and production build. Documentation-only commits followed; exact latest documentation-head CI remains to be checked.
