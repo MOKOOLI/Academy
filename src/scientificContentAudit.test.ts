@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { authoredLessonInventory } from "./lessons/authoredLessonInventory";
 import {
-  buildScientificAuditLessonExport, buildScientificAuditReports, extractScientificAuditCandidates, extractScientificAuditLanguageGaps, identifyAuditTriageFlags, validateScientificAuditCandidate,
+  buildScientificAuditLessonExport, buildScientificAuditReports, createScientificAuditCandidateId, extractScientificAuditCandidates, extractScientificAuditLanguageGaps, identifyAuditTriageFlags, validateScientificAuditCandidate,
 } from "./scientificContentAudit";
 
 describe("scientific content audit candidate extraction", () => {
@@ -17,6 +17,13 @@ describe("scientific content audit candidate extraction", () => {
     expect(first.some((row) => row.kind === "objective")).toBe(true);
     expect(first.some((row) => row.kind === "section")).toBe(true);
     expect(first.some((row) => row.kind === "question")).toBe(true);
+  });
+
+  it("uses collision-safe structured identities for candidate fields containing delimiters", () => {
+    const left = createScientificAuditCandidateId("lesson|part", "revision", "section[1]", "متن فارسی", "English text");
+    const right = createScientificAuditCandidateId("lesson", "part|revision", "section[1]", "متن فارسی", "English text");
+    expect(left).not.toBe(right);
+    expect(left).toBe(createScientificAuditCandidateId("lesson|part", "revision", "section[1]", "متن فارسی", "English text"));
   });
 
   it("keeps every extracted candidate attached to the exact current lesson revision", () => {
@@ -116,7 +123,13 @@ describe("per-lesson scientific audit export", () => {
       }],
       events: [{
         eventId: "event-source", type: "source-added" as const, at: "2026-12-31T13:00:00.000Z",
-        actor: "reviewer", entityId: "source-current", note: "Added source record.",
+        actor: "reviewer", entityId: "source-current@v1", note: "Added source record.",
+      }, {
+        eventId: "event-source-verified", type: "source-verified" as const, at: "2026-12-31T13:30:00.000Z",
+        actor: "reviewer", entityId: "source-current@v1", note: "Verified exact source version.",
+      }, {
+        eventId: "event-unrelated-version", type: "source-verified" as const, at: "2026-12-31T13:45:00.000Z",
+        actor: "reviewer", entityId: "source-current@v2", note: "Different version is not linked to this lesson claim.",
       }, {
         eventId: "event-claim", type: "claim-added" as const, at: "2026-12-31T13:00:00.000Z",
         actor: "reviewer", entityId: "claim-current", note: "Added claim record.",
@@ -133,7 +146,7 @@ describe("per-lesson scientific audit export", () => {
     expect(report.provenance.claims).toHaveLength(2);
     expect(report.provenance.sources.map((item) => item.sourceId)).toEqual(["source-current"]);
     expect(report.provenance.contradictions).toHaveLength(1);
-    expect(report.provenance.events.map((event) => event.eventId)).toEqual(["event-source", "event-claim"]);
+    expect(report.provenance.events.map((event) => event.eventId)).toEqual(["event-source", "event-source-verified", "event-claim"]);
     expect(report.limitations.some((item) => item.includes("not scientific validation"))).toBe(true);
   });
 

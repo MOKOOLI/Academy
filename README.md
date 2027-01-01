@@ -71,6 +71,7 @@ CI verifies Node.js 20, 22 and 24 using npm 11 and `npm ci` against the committe
 - [Comprehensive audit (29 Dec)](docs/COMPREHENSIVE_AUDIT_2026-12-29.md)
 - [Comprehensive audit (30 Dec)](docs/COMPREHENSIVE_AUDIT_2026-12-30.md)
 - [Comprehensive product and release audit (1 Jan 2027)](docs/COMPREHENSIVE_AUDIT_2027-01-01.md)
+- [Scientific audit integrity batch 102](docs/SCIENTIFIC_AUDIT_INTEGRITY_BATCH_102.md)
 - [Reference sources](docs/REFERENCE_SOURCES.md)
 - [Copyright policy](docs/COPYRIGHT_POLICY.md)
 

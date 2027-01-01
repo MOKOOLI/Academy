@@ -83,6 +83,13 @@ const stableId = (value: string): string => {
   }
   const hex = (number: number) => (number >>> 0).toString(16).padStart(8, "0");
   return "audit-candidate-" + hex(first) + hex(second);
+};
+
+/** Stable candidate identity uses a structured tuple so delimiter characters cannot alias fields. */
+export function createScientificAuditCandidateId(
+  lessonId: string, lessonRevision: string, sourcePath: string, textFa: string, textEn: string,
+): string {
+  return stableId(JSON.stringify([lessonId, lessonRevision, sourcePath, textFa, textEn]));
 }
 
 /** Detects possible missing or misaligned language pairs; this is a warning, not a translation-quality judgment. */
@@ -175,8 +182,7 @@ export function extractScientificAuditCandidates(): ScientificAuditCandidate[] {
             const sourcePath = (path ? path + "." : "") + base + "[" + index + "]";
             const textFa = fa.trim();
             const textEn = en.trim();
-            const identity = [lesson.lessonId, lesson.contentRevision, sourcePath, textFa, textEn].join("|");
-            output.push({ candidateId: stableId(identity), lessonId: lesson.lessonId, lessonRevision: lesson.contentRevision, sourcePath, kind: kindForPath(sourcePath), textFa, textEn, status: "pending", dimensions, triageFlags: identifyAuditTriageFlags(textFa, textEn), extractionNote: "Paired bilingual array item extracted for human triage; not yet classified as an independently testable scientific claim." });
+            output.push({ candidateId: createScientificAuditCandidateId(lesson.lessonId, lesson.contentRevision, sourcePath, textFa, textEn), lessonId: lesson.lessonId, lessonRevision: lesson.contentRevision, sourcePath, kind: kindForPath(sourcePath), textFa, textEn, status: "pending", dimensions, triageFlags: identifyAuditTriageFlags(textFa, textEn), extractionNote: "Paired bilingual array item extracted for human triage; not yet classified as an independently testable scientific claim." });
           }
         }
       }
@@ -190,9 +196,8 @@ export function extractScientificAuditCandidates(): ScientificAuditCandidate[] {
           const sourcePath = path ? path + "." + base : base;
           const textFa = fa.trim();
           const textEn = en.trim();
-          const identity = [lesson.lessonId, lesson.contentRevision, sourcePath, textFa, textEn].join("|");
           output.push({
-            candidateId: stableId(identity),
+            candidateId: createScientificAuditCandidateId(lesson.lessonId, lesson.contentRevision, sourcePath, textFa, textEn),
             lessonId: lesson.lessonId,
             lessonRevision: lesson.contentRevision,
             sourcePath,
@@ -298,10 +303,11 @@ export function buildScientificAuditLessonExport(
   const claimIds = new Set(lessonClaims.map((claim) => claim.claimId));
   const sourceRefs = new Set(lessonClaims.flatMap((claim) => claim.links.map((link) => link.sourceId + "@" + link.sourceVersion)));
   const lessonSources = provenanceLedger?.sources.filter((source) => sourceRefs.has(source.sourceId + "@" + source.version)) ?? [];
-  const sourceIds = new Set(lessonSources.map((source) => source.sourceId));
   const lessonContradictions = provenanceLedger?.contradictions.filter((item) => claimIds.has(item.claimId)) ?? [];
   const contradictionIds = new Set(lessonContradictions.map((item) => item.contradictionId));
-  const relatedEntities = new Set([...claimIds, ...sourceIds, ...contradictionIds]);
+  // Source lifecycle events use sourceId@version as entityId; sourceId alone
+  // would both miss those events and include unrelated versions.
+  const relatedEntities = new Set([...claimIds, ...sourceRefs, ...contradictionIds]);
   const lessonEvents = provenanceLedger?.events.filter((event) => relatedEntities.has(event.entityId)) ?? [];
   const provenanceCoverage = buildLessonProvenanceCoverage(provenanceLedger?.claims ?? []).find((item) => item.lessonId === lessonId);
   return {
