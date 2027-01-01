@@ -132,14 +132,29 @@ export function createProgressBackupRestorePlan(store:StorageLike,backup:Progres
 export function createProgressBackup(store:StorageLike,now=new Date()):ProgressBackup{if(Number.isNaN(now.getTime()))throw new Error("Backup date is invalid.");const entries:BackupEntry[]=[];for(let i=0;i<store.length;i++){const key=store.key(i);if(!key||!isExportableProgressKey(key))continue;const value=store.getItem(key);if((key==="bioacademy.multi-rater-reviews.v1"||key==="bioacademy.reasoning-adjudications.v1")&&value!==null&&!validateValue(key,value))throw new Error("Independent review or adjudication data is invalid; backup was not created.");if(value!==null&&validateValue(key,value))entries.push({key,value});}assertBackupEntryRelationships(entries);return{schema:BACKUP_SCHEMA,version:BACKUP_VERSION,createdAt:now.toISOString(),entries:entries.sort((a,b)=>a.key.localeCompare(b.key))};}
 export function serializeProgressBackup(backup:ProgressBackup):string{const raw=JSON.stringify(backup,null,2);assertBackupFileSize(new TextEncoder().encode(raw).byteLength);return raw;}
 export function parseProgressBackup(raw:string):ProgressBackup{if(typeof raw!=="string")throw new Error("Backup file is too large or invalid.");assertBackupFileSize(new TextEncoder().encode(raw).byteLength);let value:unknown;try{value=JSON.parse(raw);}catch{throw new Error("Backup file is not valid JSON.");}if(!value||typeof value!=="object")throw new Error("Backup structure is invalid.");const b=value as Record<string,unknown>;if(b.schema!==BACKUP_SCHEMA||b.version!==BACKUP_VERSION||typeof b.createdAt!=="string"||!Number.isFinite(Date.parse(b.createdAt))||!Array.isArray(b.entries))throw new Error("Unsupported backup format or version.");const seen=new Set<string>(),entries:BackupEntry[]=[];for(const rawEntry of b.entries){if(!rawEntry||typeof rawEntry!=="object")throw new Error("Backup contains an invalid entry.");const e=rawEntry as Record<string,unknown>;if(typeof e.key!=="string"||!isExportableProgressKey(e.key)||seen.has(e.key)||!validateValue(e.key,e.value))throw new Error("Backup contains an unknown, duplicate, or invalid progress record.");seen.add(e.key);entries.push({key:e.key,value:e.value as string});}assertBackupEntryRelationships(entries);return{schema:BACKUP_SCHEMA,version:BACKUP_VERSION,createdAt:b.createdAt,entries};}
-export function restoreProgressBackup(store:StorageLike,backup:ProgressBackup):{restored:number}{
+export type ProgressBackupRestoreResult={
+ restored:number;
+ added:number;
+ overwritten:number;
+ verifiedKeys:string[];
+ postRestoreInspection:ProgressBackupInspection;
+};
+/** Applies a validated merge and returns a value-free verification report. */
+export function restoreProgressBackup(store:StorageLike,backup:ProgressBackup):ProgressBackupRestoreResult{
  const parsed=parseProgressBackup(serializeProgressBackup(backup));
  const before=new Map<string,string|null>();
- for(const entry of parsed.entries)before.set(entry.key,store.getItem(entry.key));
+ let added=0,overwritten=0;
+ for(const entry of parsed.entries){
+  const current=store.getItem(entry.key);
+  before.set(entry.key,current);
+  if(current===null)added++;else overwritten++;
+ }
+ const verifiedKeys:string[]=[];
  try{
   for(const entry of parsed.entries){
    store.setItem(entry.key,entry.value);
    if(store.getItem(entry.key)!==entry.value)throw new Error("Storage read-back verification failed.");
+   verifiedKeys.push(entry.key);
   }
  }catch{
   for(const entry of [...parsed.entries].reverse()){
@@ -148,5 +163,7 @@ export function restoreProgressBackup(store:StorageLike,backup:ProgressBackup):{
   }
   throw new Error("Restore failed; previous values were rolled back where browser storage allowed.");
  }
- return{restored:parsed.entries.length};
+ const postRestoreInspection=inspectProgressBackupSource(store);
+ if(postRestoreInspection.relationshipError)throw new Error("Restore completed but the post-restore relationship audit failed.");
+ return{restored:parsed.entries.length,added,overwritten,verifiedKeys,postRestoreInspection};
 }
