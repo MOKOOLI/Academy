@@ -222,6 +222,34 @@ describe("scientific claim provenance ledger", () => {
     ]);
     expect(validateScientificProvenanceLedger(ledger)).toBe(true);
   });
+  it("binds the current claim assessment snapshot to its latest lifecycle event", () => {
+    let ledger = base();
+    ledger = assessScientificClaim(ledger, "claim-1", "supported", "reviewer-a", at, "claim-assessed-a", "Direct evidence reviewed.");
+    expect(validateScientificProvenanceLedger(ledger)).toBe(true);
+    expect(validateScientificProvenanceLedger({
+      ...ledger, claims: ledger.claims.map((claim) => ({ ...claim, reviewedBy: "forged-reviewer" })),
+    })).toBe(false);
+    expect(validateScientificProvenanceLedger({
+      ...ledger, claims: ledger.claims.map((claim) => ({ ...claim, reviewNote: "Forged rationale." })),
+    })).toBe(false);
+    expect(validateScientificProvenanceLedger({
+      ...ledger, events: ledger.events.map((event) => event.eventId === "claim-assessed-a" ? { ...event, at: "2027-01-01T13:00:00.000Z" } : event),
+    })).toBe(false);
+    const invalidated = invalidateClaimForLessonRevision(ledger, "claim-1", "r2", "reviewer-b", at, "claim-invalidated-b", "Lesson revision changed.");
+    expect(validateScientificProvenanceLedger(invalidated)).toBe(true);
+    expect(validateScientificProvenanceLedger({
+      ...invalidated, claims: invalidated.claims.map((claim) => ({ ...claim, assessment: "supported" as const })),
+    })).toBe(false);
+  });
+
+  it("records source-triggered claim invalidation reviewer metadata in the same audit event", () => {
+    let ledger = base();
+    ledger = assessScientificClaim(ledger, "claim-1", "supported", "reviewer-a", at, "support-before-withdrawal", "Evidence reviewed.");
+    const changed = changeScientificSourceState(ledger, "paper-a", "v1", "retracted", "editor-b", at, "source-retraction", "Publisher retraction notice.");
+    expect(changed.claims[0]).toMatchObject({ assessment: "stale", reviewedBy: "editor-b", reviewNote: expect.stringContaining("Publisher retraction notice.") });
+    expect(validateScientificProvenanceLedger(changed)).toBe(true);
+  });
+
   it("binds verified source metadata to its exact verification event", () => {
     let ledger = createScientificProvenanceLedger();
     ledger = registerScientificSource(ledger, source("verified-event-source"), "editor", at, "source-added-event");
