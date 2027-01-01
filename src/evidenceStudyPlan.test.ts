@@ -37,9 +37,43 @@ describe("revision-scoped evidence study plan", () => {
     expect(plan.excludedEvents).toBe(2);
   });
 
+  it("rejects malformed and duplicate events without letting them affect recommendations", () => {
+    const malformed = { ...event({ id: "bad" }), score: 1.5 } as EvidenceEvent;
+    const duplicate = event({ id: "e1", dimension: "causal" });
+    const plan = buildEvidenceStudyPlan([event(), duplicate, malformed], { now: new Date("2026-12-02T10:00:00.000Z") });
+    expect(plan.observedEvents).toBe(1);
+    expect(plan.rejectedEvents).toBe(1);
+    expect(plan.duplicateEventIds).toEqual(["e1"]);
+    expect(plan.excludedEvents).toBe(2);
+    expect(plan.tasks.some(task => task.dimension === "causal" && task.state === "not_observed")).toBe(true);
+  });
+
+  it("excludes future-dated scored events and reports clock-skew evidence", () => {
+    const plan = buildEvidenceStudyPlan([
+      event(),
+      event({ id: "future", occurredAt: "2026-12-03T10:00:00.000Z", dimension: "causal" })
+    ], { now: new Date("2026-12-02T10:00:00.000Z") });
+    expect(plan.observedEvents).toBe(1);
+    expect(plan.futureEvents).toBe(1);
+    expect(plan.excludedEvents).toBe(1);
+    expect(plan.tasks.some(task => task.dimension === "causal" && task.state === "not_observed")).toBe(true);
+  });
+
+  it("does not mutate input events and orders ties deterministically across revisions", () => {
+    const input = [
+      event({ id: "e2", lessonRevision: "rev-b" }),
+      event({ id: "e1", lessonRevision: "rev-a" })
+    ];
+    const before = JSON.stringify(input);
+    const plan = buildEvidenceStudyPlan(input, { now: new Date("2026-12-02T10:00:00.000Z") });
+    expect(JSON.stringify(input)).toBe(before);
+    expect([...new Set(plan.tasks.map(task => task.lessonRevision))]).toEqual(["rev-a", "rev-b"]);
+  });
+
   it("limits output and rejects invalid limits or clocks", () => {
     expect(buildEvidenceStudyPlan([event()], { maxTasks: 2 }).tasks).toHaveLength(2);
     expect(() => buildEvidenceStudyPlan([], { maxTasks: 0 })).toThrow();
     expect(() => buildEvidenceStudyPlan([], { now: new Date("invalid") })).toThrow();
+    expect(() => buildEvidenceStudyPlan(undefined as unknown as EvidenceEvent[])).toThrow();
   });
 });

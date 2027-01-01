@@ -1,4 +1,4 @@
-import { recommendNextEvidence, summarizeAllDimensions, type EvidenceDimension, type EvidenceEvent, type EvidenceState } from "./learningEvidenceEngine";
+import { recommendNextEvidence, summarizeAllDimensions, validateEvidenceBatch, type EvidenceDimension, type EvidenceEvent, type EvidenceState } from "./learningEvidenceEngine";
 
 export type EvidenceStudyTask = {
   id: string;
@@ -17,10 +17,14 @@ export type EvidenceStudyPlan = {
   lessonRevisions: number;
   observedEvents: number;
   excludedEvents: number;
+  rejectedEvents: number;
+  duplicateEventIds: string[];
+  futureEvents: number;
 };
 
 /**
  * Builds a transparent practice queue separately for each lesson revision.
+ * Malformed, duplicate, non-scored, and future-dated records are excluded.
  * Evidence from older revisions is never blended into the current revision's queue.
  * This planner schedules evidence collection; it does not infer mastery or grade prose.
  */
@@ -30,14 +34,20 @@ export function buildEvidenceStudyPlan(
 ): EvidenceStudyPlan {
   const maxTasks = options.maxTasks ?? 12;
   const now = options.now ?? new Date();
+  if (!Array.isArray(events)) throw new Error("A list of learning evidence events is required.");
   if (!Number.isInteger(maxTasks) || maxTasks < 1 || maxTasks > 100) {
     throw new Error("The task limit must be an integer between 1 and 100.");
   }
-  if (!Number.isFinite(now.getTime())) throw new Error("A valid planning date is required.");
+  if (!(now instanceof Date) || !Number.isFinite(now.getTime())) {
+    throw new Error("A valid planning date is required.");
+  }
 
-  const valid = events.filter(event =>
+  const validation = validateEvidenceBatch(events);
+  const scored = validation.valid.filter(event =>
     event.status === "scored" && typeof event.score === "number"
   );
+  const future = scored.filter(event => Date.parse(event.occurredAt) > now.getTime());
+  const valid = scored.filter(event => Date.parse(event.occurredAt) <= now.getTime());
   const groups = new Map<string, EvidenceEvent[]>();
   for (const event of valid) {
     const key = JSON.stringify([event.lessonId, event.lessonRevision]);
@@ -51,13 +61,12 @@ export function buildEvidenceStudyPlan(
     const first = group[0];
     const summaries = summarizeAllDimensions(group, undefined, now);
     const recommendation = recommendNextEvidence(group, undefined, now);
-    const recommendationSummary = summaries.find(item => item.dimension === recommendation.dimension);
     const ordered = summaries
       .filter(item => item.state !== "strong_evidence")
       .sort((a, b) => {
         const rank = (state: EvidenceState) =>
           state === "needs_recheck" ? 0 : state === "emerging" ? 1 : state === "provisional" ? 2 : 3;
-        return rank(a.state) - rank(b.state);
+        return rank(a.state) - rank(b.state) || a.dimension.localeCompare(b.dimension);
       });
 
     for (const summary of ordered) {
@@ -83,16 +92,23 @@ export function buildEvidenceStudyPlan(
           : group.filter(event => event.dimension === summary.dimension).slice(-5).map(event => event.id)
       });
     }
-    // Keep the summary lookup explicit so future changes cannot silently bypass the engine policy.
-    void recommendationSummary;
   }
 
-  tasks.sort((a, b) => a.priority - b.priority || a.lessonId.localeCompare(b.lessonId) || a.dimension.localeCompare(b.dimension));
+  tasks.sort((a, b) =>
+    a.priority - b.priority
+    || a.lessonId.localeCompare(b.lessonId)
+    || a.lessonRevision.localeCompare(b.lessonRevision)
+    || a.dimension.localeCompare(b.dimension)
+  );
+  const observedEvents = valid.length;
   return {
     tasks: tasks.slice(0, maxTasks),
     lessonRevisions: groups.size,
-    observedEvents: valid.length,
-    excludedEvents: events.length - valid.length
+    observedEvents,
+    excludedEvents: events.length - observedEvents,
+    rejectedEvents: validation.rejected,
+    duplicateEventIds: validation.duplicateIds,
+    futureEvents: future.length
   };
 }
 
