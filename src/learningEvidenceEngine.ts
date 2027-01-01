@@ -112,16 +112,20 @@ function isHumanReviewEvidence(value: unknown, status: unknown, mode: unknown): 
 }
 
 export function validateEvidenceBatch(events: unknown[]): { valid: EvidenceEvent[]; rejected: number; duplicateIds: string[] } {
-  const valid: EvidenceEvent[] = [];
-  const seen = new Set<string>();
-  const duplicateIds: string[] = [];
+  const candidates: EvidenceEvent[] = [];
   let rejected = 0;
   for (const candidate of events) {
     if (!isEvidenceEvent(candidate)) { rejected++; continue; }
-    if (seen.has(candidate.id)) { duplicateIds.push(candidate.id); rejected++; continue; }
-    seen.add(candidate.id);
-    valid.push(candidate);
+    candidates.push(candidate);
   }
+
+  const counts = new Map<string, number>();
+  for (const event of candidates) counts.set(event.id, (counts.get(event.id) ?? 0) + 1);
+  const duplicateIds = [...counts.entries()].filter(([, count]) => count > 1)
+    .map(([id]) => id).sort((left, right) => left.localeCompare(right));
+  const duplicated = new Set(duplicateIds);
+  const valid = candidates.filter(event => !duplicated.has(event.id));
+  rejected += candidates.length - valid.length;
   return { valid, rejected, duplicateIds };
 }
 

@@ -106,7 +106,7 @@ describe("read-only evidence integrity audit", () => {
       [{ nope: true }],
       [{ nope: true }]
     );
-    expect(report.rejectedEventCount).toBe(2);
+    expect(report.rejectedEventCount).toBe(3);
     expect(report.duplicateEventIds).toEqual(["attempt-1"]);
     expect(report.rejectedIndependentReviewCount).toBe(1);
     expect(report.rejectedAdjudicationCount).toBe(1);
@@ -213,6 +213,37 @@ describe("read-only evidence integrity audit", () => {
     expect(reverseOrder.duplicateEventIds).toEqual(firstOrder.duplicateEventIds);
     expect(reverseOrder.findings.map(f => [f.code, f.eventId, f.recordId]))
       .toEqual(firstOrder.findings.map(f => [f.code, f.eventId, f.recordId]));
+  });
+
+  it("excludes every event sharing a duplicate ID, independent of input order", () => {
+    const first = { ...event, id: "collision", lessonRevision: "r1" };
+    const second = { ...event, id: "collision", lessonRevision: "r9" };
+    const forward = auditLearningEvidenceIntegrity([first, second]);
+    const reverse = auditLearningEvidenceIntegrity([second, first]);
+    expect(forward.validEventCount).toBe(0);
+    expect(forward.rejectedEventCount).toBe(2);
+    expect(forward.duplicateEventIds).toEqual(["collision"]);
+    expect(reverse).toEqual(forward);
+  });
+
+  it("excludes every colliding independent-review ID or reviewer pair", () => {
+    const duplicateId = { ...sidecar, reviewId: "same-review" };
+    const duplicatePair = { ...sidecar, reviewId: "other-id" };
+    const forward = auditLearningEvidenceIntegrity([event], [duplicateId, duplicatePair]);
+    const reverse = auditLearningEvidenceIntegrity([event], [duplicatePair, duplicateId]);
+    expect(forward.independentReviewCount).toBe(0);
+    expect(forward.rejectedIndependentReviewCount).toBe(2);
+    expect(reverse).toEqual(forward);
+  });
+
+  it("excludes every adjudication sharing a duplicate ID", () => {
+    const first = { ...adjudication, adjudicationId: "same-adjudication", adjudicatorReference: "judge-a" };
+    const second = { ...adjudication, adjudicationId: "same-adjudication", adjudicatorReference: "judge-b" };
+    const forward = auditLearningEvidenceIntegrity([event], [sidecar], [first, second]);
+    const reverse = auditLearningEvidenceIntegrity([event], [sidecar], [second, first]);
+    expect(forward.adjudicationCount).toBe(0);
+    expect(forward.rejectedAdjudicationCount).toBe(2);
+    expect(reverse).toEqual(forward);
   });
 
   it("rejects non-array input rather than returning a misleading clean report", () => {

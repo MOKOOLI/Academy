@@ -118,28 +118,31 @@ export function auditLearningEvidenceIntegrity(
     }
   }
 
-  const validReviews: IndependentReasoningReview[] = [];
-  const reviewIds = new Set<string>();
-  const reviewerPairs = new Set<string>();
-  let rejectedIndependentReviewCount = 0;
+  const structurallyValidReviews = independentReviews.filter(isIndependentReasoningReview);
+  let rejectedIndependentReviewCount = independentReviews.length - structurallyValidReviews.length;
   for (const candidate of independentReviews) {
     if (!isIndependentReasoningReview(candidate)) {
-      rejectedIndependentReviewCount++;
       add({ code: "INVALID_INDEPENDENT_REVIEW", severity: "error", recordId: asRecordId(candidate),
         message: "An independent review sidecar failed structural validation.", references: [] });
-      continue;
     }
-    const review = candidate;
+  }
+  const reviewIdCounts = new Map<string, number>();
+  const reviewerPairCounts = new Map<string, number>();
+  for (const review of structurallyValidReviews) {
+    reviewIdCounts.set(review.reviewId, (reviewIdCounts.get(review.reviewId) ?? 0) + 1);
     const pair = review.eventId + "::" + identity(review.reviewerReference);
-    if (reviewIds.has(review.reviewId) || reviewerPairs.has(pair)) {
+    reviewerPairCounts.set(pair, (reviewerPairCounts.get(pair) ?? 0) + 1);
+  }
+  const validReviews: IndependentReasoningReview[] = [];
+  for (const review of structurallyValidReviews) {
+    const pair = review.eventId + "::" + identity(review.reviewerReference);
+    if ((reviewIdCounts.get(review.reviewId) ?? 0) > 1 || (reviewerPairCounts.get(pair) ?? 0) > 1) {
       rejectedIndependentReviewCount++;
       add({ code: "DUPLICATE_INDEPENDENT_REVIEW", severity: "error", eventId: review.eventId,
-        recordId: review.reviewId, message: "The sidecar duplicates a review ID or reviewer identity for this attempt.",
+        recordId: review.reviewId, message: "The sidecar shares a review ID or reviewer identity with another record for this attempt; all colliding records are excluded.",
         references: [review.reviewId, review.reviewerReference] });
       continue;
     }
-    reviewIds.add(review.reviewId);
-    reviewerPairs.add(pair);
     validReviews.push(review);
   }
 
@@ -190,19 +193,23 @@ export function auditLearningEvidenceIntegrity(
     reviewsByEvent.set(review.eventId, group);
   }
 
+  const structurallyValidAdjudications = adjudications.filter(isReasoningAdjudication);
+  let rejectedAdjudicationCount = adjudications.length - structurallyValidAdjudications.length;
+  const adjudicationIdCounts = new Map<string, number>();
+  for (const record of structurallyValidAdjudications) {
+    adjudicationIdCounts.set(record.adjudicationId, (adjudicationIdCounts.get(record.adjudicationId) ?? 0) + 1);
+  }
   const validAdjudications: ReasoningAdjudication[] = [];
-  const adjudicationIds = new Set<string>();
-  let rejectedAdjudicationCount = 0;
   for (const candidate of adjudications) {
-    if (!isReasoningAdjudication(candidate) || adjudicationIds.has(candidate.adjudicationId)) {
+    if (!isReasoningAdjudication(candidate)
+      || (adjudicationIdCounts.get(candidate.adjudicationId) ?? 0) > 1) {
       rejectedAdjudicationCount++;
       add({ code: "INVALID_ADJUDICATION", severity: "error",
         recordId: candidate && typeof candidate === "object" && typeof (candidate as Record<string, unknown>).adjudicationId === "string"
           ? (candidate as Record<string, string>).adjudicationId : undefined,
-        message: "An adjudication record is malformed or duplicates an adjudication ID.", references: [] });
+        message: "An adjudication record is malformed or shares a duplicate adjudication ID; all colliding records are excluded.", references: [] });
       continue;
     }
-    adjudicationIds.add(candidate.adjudicationId);
     validAdjudications.push(candidate);
   }
 
