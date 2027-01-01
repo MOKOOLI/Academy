@@ -66,7 +66,7 @@ describe("backup coverage and restore planning",()=>{
  it("verifies writes and rolls back every target key if storage silently drops a write",()=>{
   class SilentFailureStore extends Store {
    setItem(key:string,value:string){
-    if(key==="bioacademy.locale.v1")return;
+    if(key==="bioacademy.locale.v1"&&value==="fa")return;
     super.setItem(key,value);
    }
   }
