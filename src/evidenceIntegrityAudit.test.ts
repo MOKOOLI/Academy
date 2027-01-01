@@ -8,7 +8,7 @@ const event: EvidenceEvent = {
   schemaVersion: 1, id: "attempt-1", lessonId: "enzyme", lessonRevision: "r2",
   itemId: "teach-back-1", itemRevision: "v1", dimension: "mechanism", mode: "teach_back",
   sessionId: "session-1", occurredAt: "2027-01-01T10:00:00.000Z", status: "scored",
-  score: 0.75, transfer: false,
+  score: 2 / 3, transfer: false,
   sourceIds: ["rubric:science@2", "rubric-review:rubric-review-1",
     "human-review:reviewer-a", "human-reviewed-at:2027-01-01T11:00:00.000Z",
     "rubric-rating:mechanism:3/4", "rubric-rating:evidence:1/2"],
