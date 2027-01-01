@@ -195,3 +195,11 @@
 - Added regression tests for latest-attempt-only aggregation, low-rating counts, and empty-data behavior; added bilingual responsive UI and styling.
 - This remains descriptive self-assessment evidence, not independent grading, psychometric calibration, or a generalized mastery verdict.
 - Exact-head CI is the verification gate; do not mark Batch 118 complete until all Node 20/22/24 jobs and browser E2E pass.
+
+
+## Batch 119 — chapter-specific longitudinal assessment trends
+- Added per-chapter score trajectories based on the two latest valid assessments, ordered by actual assessment timestamps rather than assumed storage order.
+- The dashboard displays up to six chapter trends, previous/latest scores, signed delta, and descriptive improving/stable/declining state.
+- Different chapters are never combined into a single trend. Chapters with fewer than two valid attempts are omitted.
+- Thresholds are explicitly descriptive (+5 or more, −5 or less, otherwise stable), not a validated learning-gain measure.
+- Added tests for out-of-order histories, chapter isolation, score deltas, and insufficient history. Exact-head CI remains required.
