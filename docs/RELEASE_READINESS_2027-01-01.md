@@ -1,0 +1,44 @@
+# BioAcademy release readiness — 1 January 2027
+
+## Current repository and automation state
+
+- Public source repository: `MOKOOLI/Academy`; default branch: `main`.
+- Active development branch: `feat/deep-learning-evidence-engine`.
+- PR #61 remains open, Draft, and unmerged.
+- Latest verified branch commit before this release-readiness record: `dfe6355dabe483aaec55d13d31e4705a694df681`.
+- Batch 104's final CI run `53161410296` passed on Node 20, 22, and 24.
+- Batch 105 is a new code change and requires its own full CI matrix before it can be considered verified.
+- The project is a static Vite application and the repository has no configured production deployment workflow.
+
+## Hosting discovery
+
+- The connected Vercel team is `AI Bio` on the Hobby plan.
+- No Vercel project is linked to `MOKOOLI/Academy`.
+- No public production URL or custom domain has been verified.
+- The release preflight explicitly defers linking the Git repository until a reviewed release candidate is ready, because linking establishes automatic deployment behavior for pushes to the production branch.
+- No Vercel project was created and no deployment was triggered by this readiness review.
+
+## Release blockers
+
+1. **Scientific review:** the 28 biochemistry lesson drafts have zero independently approved lessons. Qualified reviewers must assess scientific accuracy, source support, scope, mechanisms, quantitative claims, bilingual equivalence, and pedagogical simplification. Software tests cannot supply this approval.
+2. **Privacy/legal publication:** the Persian/English privacy notice is still a draft. Add the official support contact, confirm actual hosting and processing providers, retention and deletion behavior, and obtain applicable legal review before presenting it as final.
+3. **Production host and domain:** choose and approve the public host/domain, confirm free-plan limits and deployment protection, then deploy an isolated preview first.
+4. **Live integrations:** test Europe PMC, PubMed, Crossref, OpenAlex, and ClinicalTrials.gov from the actual deployed browser origin, recording CORS, rate limits, timeouts, partial failures, and recovery.
+5. **Manual QA:** complete keyboard, screen-reader, RTL/LTR, mobile/reflow, cross-browser, privacy deletion, and backup/restore checks against the deployed candidate.
+6. **Operations:** document monitoring, support/incident response, and rehearse rollback to a known-good deployment.
+7. **Release candidate:** freeze an exact commit, attach full CI evidence, list limitations, and verify the public privacy notice before production promotion.
+
+## Safe publication sequence
+
+1. Complete code-level work and pass the full CI matrix on the release branch.
+2. Obtain independent scientific and bilingual editorial review; do not synthesize signatures or approval.
+3. Complete privacy/legal review and confirm official support contact and hosting disclosures.
+4. Create/link the Vercel project under the intended team only when the release candidate is approved.
+5. Deploy a preview/staging candidate, not production.
+6. Perform live provider, accessibility, data portability, deletion, and smoke tests.
+7. Assign the approved public domain and deploy the exact reviewed commit.
+8. Verify HTTPS, public privacy notice, production smoke tests, monitoring, and rollback readiness.
+
+## Decision
+
+**Production publication is not authorized by the current technical evidence alone.** The source repository is public, and CI is green through Batch 104, but this does not constitute a deployed academy or a scientifically/legal approved release. Do not link the repository to automatic production deployment or promote a deployment until the listed gates are closed.
