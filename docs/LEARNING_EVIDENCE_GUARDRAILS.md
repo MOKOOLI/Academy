@@ -36,3 +36,10 @@ This note translates a Consensus literature synthesis into conservative product 
 ## Limitations
 
 Evidence is not uniform across subjects, question formats, or delayed intervals. Direct controlled evidence for automated teach-back scoring, confidence-calibration UI, and diagram accessibility in this exact product context is limited. BioAcademy should not claim causal efficacy without prospective evaluation.
+
+## Dimension-specific evidence thresholds — Batch 83
+
+- A dimension can reach `strong_evidence` after at least three distinct sessions, delayed retrieval across sessions, and mean scored performance of at least 0.8.
+- The additional transfer-elicitation requirement applies specifically to the `transfer` dimension. Transfer is not required to be embedded in retrieval, causal, mechanism, quantitative, data-interpretation, or calibration evidence.
+- This is a per-dimension evidence state, not a global mastery verdict. The dashboard must continue to display the dimensions separately and avoid collapsing them into a single mastery score.
+- A transfer-dimension event must actually carry transfer provenance (`transfer: true` or `mode: transfer_case`) to satisfy that dimension's transfer requirement.

@@ -55,13 +55,27 @@ describe("revision-aware learning evidence engine", () => {
     expect(summarizeDimension([one, event({ id: "e2", sessionId: "s2", occurredAt: "2026-12-03T10:00:00.000Z" })], "causal").state).toBe("provisional");
   });
 
-  it("requires delayed retrieval and transfer for strong evidence", () => {
+  it("allows strong dimension-specific evidence after delayed success without conflating transfer", () => {
     const events = [
       event({ id: "e1", sessionId: "s1", occurredAt: "2026-12-01T10:00:00.000Z" }),
       event({ id: "e2", sessionId: "s2", occurredAt: "2026-12-03T10:00:00.000Z" }),
-      event({ id: "e3", sessionId: "s3", mode: "transfer_case", transfer: true, occurredAt: "2026-12-05T10:00:00.000Z" })
+      event({ id: "e3", sessionId: "s3", occurredAt: "2026-12-05T10:00:00.000Z" })
     ];
-    expect(summarizeDimension(events, "causal", 24 * 60 * 60 * 1000, new Date("2026-12-06T00:00:00.000Z")).state).toBe("strong_evidence");
+    const summary = summarizeDimension(events, "causal", DAY_FOR_TEST, new Date("2026-12-06T00:00:00.000Z"));
+    expect(summary.state).toBe("strong_evidence");
+    expect(summary.hasDelayedRetrieval).toBe(true);
+    expect(summary.hasTransfer).toBe(false);
+  });
+
+  it("requires an actual transfer elicitation for strong transfer-dimension evidence", () => {
+    const events = [
+      event({ id: "t1", dimension: "transfer", mode: "single_choice", sessionId: "s1", occurredAt: "2026-12-01T10:00:00.000Z" }),
+      event({ id: "t2", dimension: "transfer", mode: "single_choice", sessionId: "s2", occurredAt: "2026-12-03T10:00:00.000Z" }),
+      event({ id: "t3", dimension: "transfer", mode: "single_choice", sessionId: "s3", occurredAt: "2026-12-05T10:00:00.000Z" })
+    ];
+    expect(summarizeDimension(events, "transfer", DAY_FOR_TEST, new Date("2026-12-06T00:00:00.000Z")).state).toBe("provisional");
+    const genuineTransfer = events.map((item, index) => ({...item, id:"g"+index, mode:"transfer_case" as const, transfer:true}));
+    expect(summarizeDimension(genuineTransfer, "transfer", DAY_FOR_TEST, new Date("2026-12-06T00:00:00.000Z")).state).toBe("strong_evidence");
   });
 
   it("requires the delay to span distinct sessions, not merely separate attempts in one session", () => {

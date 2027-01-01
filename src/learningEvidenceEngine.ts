@@ -144,7 +144,8 @@ export function summarizeDimension(events: EvidenceEvent[], dimension: EvidenceD
   let state: EvidenceState = "not_observed";
   if (valid.length) state = "emerging";
   if (valid.length >= 2 && sessions.size >= 2) state = "provisional";
-  if (valid.length >= 3 && sessions.size >= 3 && hasDelayedRetrieval && hasTransfer && (meanScore ?? 0) >= 0.8) state = "strong_evidence";
+  const transferRequirementMet = dimension !== "transfer" || hasTransfer;
+  if (valid.length >= 3 && sessions.size >= 3 && hasDelayedRetrieval && transferRequirementMet && (meanScore ?? 0) >= 0.8) state = "strong_evidence";
   const latestAt = valid.at(-1)?.occurredAt;
   if (latestAt && now.getTime() - Date.parse(latestAt) > 180 * DAY) state = "needs_recheck";
   return {
