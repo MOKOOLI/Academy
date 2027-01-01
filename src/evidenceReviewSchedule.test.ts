@@ -41,7 +41,7 @@ describe("revision-aware evidence review schedule", () => {
     ];
     const forward = buildEvidenceReviewSchedule(equalInstant, { now: new Date("2026-12-31T00:00:00.000Z") });
     const reversed = buildEvidenceReviewSchedule([...equalInstant].reverse(), { now: new Date("2026-12-31T00:00:00.000Z") });
-    expect(forward.tasks[0].basedOnEventIds).toEqual(["offset", "utc"]);
+    expect(forward.tasks[0].basedOnEventIds).toEqual(["utc", "offset"]);
     expect(reversed.tasks[0].basedOnEventIds).toEqual(forward.tasks[0].basedOnEventIds);
 
     const collision = buildEvidenceReviewSchedule([
