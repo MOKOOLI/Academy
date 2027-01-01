@@ -309,7 +309,7 @@ describe("scientific claim provenance ledger", () => {
   it("rejects backdated events for an entity while allowing equal timestamps", () => {
     const ledger = base();
     const sourceEntity = createScientificSourceVersionEntityId("paper-a", "v1");
-    const next = registerScientificSource(ledger, source("paper-b"), "editor", at, "paper-b-added");
+    const next = registerScientificSource(ledger, { ...source("paper-c"), doi: "10.1000/paper-c", url: "https://doi.org/10.1000/paper-c" }, "editor", at, "paper-c-added");
     expect(validateScientificProvenanceLedger(next)).toBe(true);
     const sourceEvents = next.events.filter((event) => event.entityId === sourceEntity);
     expect(sourceEvents).toHaveLength(1);
