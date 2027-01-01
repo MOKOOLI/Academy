@@ -222,6 +222,23 @@ describe("scientific claim provenance ledger", () => {
     ]);
     expect(validateScientificProvenanceLedger(ledger)).toBe(true);
   });
+  it("binds terminal source states to the latest exact-version lifecycle event", () => {
+    let ledger = base();
+    ledger = changeScientificSourceState(ledger, "paper-a", "v1", "superseded", "editor-b", at, "source-superseded", "A newer version replaced this source.");
+    expect(validateScientificProvenanceLedger(ledger)).toBe(true);
+    expect(validateScientificProvenanceLedger({
+      ...ledger, sources: ledger.sources.map((source) => source.sourceId === "paper-a" ? { ...source, sourceState: "retracted" as const } : source),
+    })).toBe(false);
+    expect(validateScientificProvenanceLedger({
+      ...ledger, events: ledger.events.filter((event) => event.type !== "source-state-changed"),
+    })).toBe(false);
+    expect(validateScientificProvenanceLedger({
+      ...ledger, events: ledger.events.map((event) => event.type === "source-state-changed" ? { ...event, note: "withdrawn: forged state" } : event),
+    })).toBe(false);
+    ledger = changeScientificSourceState(ledger, "paper-a", "v1", "retracted", "editor-c", at, "source-retracted", "Publisher issued a retraction.");
+    expect(validateScientificProvenanceLedger(ledger)).toBe(true);
+  });
+
   it("binds the current claim assessment snapshot to its latest lifecycle event", () => {
     let ledger = base();
     ledger = assessScientificClaim(ledger, "claim-1", "supported", "reviewer-a", at, "claim-assessed-a", "Direct evidence reviewed.");
