@@ -99,6 +99,19 @@ describe("backup coverage and restore planning",()=>{
   expect(JSON.stringify(result)).not.toContain("private.preference");
   expect(JSON.stringify(result)).not.toContain('"completed":["new"]');
  });
+ it("returns post-restore relationship warnings without misreporting a committed restore as failed",()=>{
+  const store=new Store();
+  store.setItem("bioacademy.multi-rater-reviews.v1",JSON.stringify([{
+   schemaVersion:1,reviewId:"legacy-orphan",eventId:"missing-event",reviewerReference:"reviewer",
+   reviewedAt:"2027-01-01T01:00:00.000Z",rubricId:"r",rubricVersion:"1",
+   rubricReviewReference:"rr",blindnessAttestation:"self_declared",
+   ratings:[{criterionId:"c",score:1,maxScore:1,weight:1}]
+  }]));
+  const result=restoreProgressBackup(store,backup([{key:"bioacademy.locale.v1",value:"fa"}]));
+  expect(result.restored).toBe(1);
+  expect(result.postRestoreInspection.relationshipError).toMatch(/original learning evidence/);
+  expect(store.getItem("bioacademy.locale.v1")).toBe("fa");
+ });
  it("does not delete keys omitted from the backup during merge restore",()=>{
   const store=new Store();
   store.setItem("bioacademy.locale.v1","en");
