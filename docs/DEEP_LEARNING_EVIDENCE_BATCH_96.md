@@ -1,15 +1,15 @@
-# Deep Learning Evidence — Batch 96
+# Deep-learning evidence integrity — Batch 96
 
-## Adjudication-chain integrity
+## Deterministic audit output
 
-- Verify that the adjudication record names the exact rubric ID, version, and review reference used by the original and independent reviews.
-- Verify that an adjudication cites every valid independent review available for the learner evidence event, not merely one review from the set.
-- Verify that resolved criterion decisions preserve the source rubric's maximum-score scale.
-- Findings remain read-only and do not alter adjudications, evidence events, or reviewer records.
-- Added bilingual finding labels and regression coverage for rubric drift, omitted review references, and criterion-scale mismatch.
+- Duplicate event identifiers are sorted before they are exposed in the read-only audit report.
+- The report's duplicate-ID diagnostics remain stable when the same ledger records arrive in a different order.
+- Added a regression test covering two duplicated identifiers with reversed input ordering.
+- Existing deterministic ordering for revision lineage, revision cohorts, and findings is preserved.
 
-## Interpretation boundaries
+## Safety and interpretation
 
-- Structural consistency is not proof of reviewer identity, scientific validity, or correctness of the final judgment.
-- Existing historical records are not rewritten or silently repaired.
-- No schema migration, network dependency, or paid service is introduced.
+- No local records are rewritten, repaired, deleted, or re-scored.
+- No learner score, mastery state, reviewer reliability, or learning-gain claim is inferred.
+- The change is deterministic presentation of structural diagnostics only.
+- No network service, paid API, telemetry, or new storage key is introduced.

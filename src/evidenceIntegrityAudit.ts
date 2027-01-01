@@ -377,7 +377,7 @@ export function auditLearningEvidenceIntegrity(
     eventCount: events.length,
     validEventCount: validEvents.length,
     rejectedEventCount: eventBatch.rejected,
-    duplicateEventIds: eventBatch.duplicateIds,
+    duplicateEventIds: [...eventBatch.duplicateIds].sort((left, right) => left.localeCompare(right)),
     independentReviewCount: validReviews.length,
     rejectedIndependentReviewCount,
     adjudicationCount: validAdjudications.length,

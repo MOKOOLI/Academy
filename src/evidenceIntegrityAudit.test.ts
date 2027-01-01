@@ -200,6 +200,21 @@ describe("read-only evidence integrity audit", () => {
     expect(report.revisionCohorts.every(cohort => !("meanScore" in cohort))).toBe(true);
   });
 
+  it("returns deterministic duplicate-ID diagnostics regardless of ledger order", () => {
+    const duplicateZ = { ...event, id: "attempt-z" };
+    const duplicateA = { ...event, id: "attempt-a" };
+    const firstOrder = auditLearningEvidenceIntegrity([
+      duplicateZ, { ...duplicateZ }, duplicateA, { ...duplicateA }
+    ]);
+    const reverseOrder = auditLearningEvidenceIntegrity([
+      { ...duplicateA }, duplicateA, { ...duplicateZ }, duplicateZ
+    ]);
+    expect(firstOrder.duplicateEventIds).toEqual(["attempt-a", "attempt-z"]);
+    expect(reverseOrder.duplicateEventIds).toEqual(firstOrder.duplicateEventIds);
+    expect(reverseOrder.findings.map(f => [f.code, f.eventId, f.recordId]))
+      .toEqual(firstOrder.findings.map(f => [f.code, f.eventId, f.recordId]));
+  });
+
   it("rejects non-array input rather than returning a misleading clean report", () => {
     expect(() => auditLearningEvidenceIntegrity(null as unknown as unknown[])).toThrow(/arrays/);
   });
