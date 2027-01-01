@@ -43,6 +43,29 @@ describe("read-only evidence dashboard adapter", () => {
     readEvidenceDashboard(source);
     expect([...source.values.entries()]).toEqual(before);
   });
+
+  it("exposes a revision-scoped review schedule from the same local evidence ledger", () => {
+    const snapshot=readEvidenceDashboard(store(JSON.stringify([event()])),new Date("2026-12-30T10:00:00.000Z"));
+    expect(snapshot.schedule.observedEvents).toBe(1);
+    expect(snapshot.schedule.tasks).toHaveLength(1);
+    expect(snapshot.schedule.tasks[0]).toMatchObject({lessonId:"enzyme-kinetics",lessonRevision:"r3",dimension:"quantitative",urgency:"upcoming"});
+  });
+  it("does not schedule future-dated, malformed, or duplicate events", () => {
+    const malformed={...event({id:"bad"}),score:1.2};
+    const duplicate=event({id:"event-1",dimension:"causal",mode:"mechanism_map"});
+    const future=event({id:"future",dimension:"transfer",mode:"transfer_case",occurredAt:"2027-01-02T00:00:00.000Z"});
+    const snapshot=readEvidenceDashboard(store(JSON.stringify([event(),duplicate,malformed,future])),new Date("2026-12-31T10:00:00.000Z"));
+    expect(snapshot.schedule.tasks).toHaveLength(1);
+    expect(snapshot.schedule.futureEvents).toBe(1);
+    expect(snapshot.schedule.rejectedEvents).toBe(2);
+  });
+  it("fails closed for both practice planning and review scheduling on corrupt storage", () => {
+    const snapshot=readEvidenceDashboard(store("{broken"));
+    expect(snapshot.corrupt).toBe(true);
+    expect(snapshot.plan.tasks).toEqual([]);
+    expect(snapshot.schedule.tasks).toEqual([]);
+  });
+
   it("uses an empty plan when no evidence has been recorded", () => {
     const snapshot=readEvidenceDashboard(store(null));
     expect(snapshot.plan.observedEvents).toBe(0);
