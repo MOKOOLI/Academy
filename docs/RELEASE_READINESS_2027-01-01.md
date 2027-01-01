@@ -53,3 +53,15 @@
 - Vercel rejected the deployment request with HTTP 402, code `api-deployments-free-per-day`: the team's deployment API daily quota (more than 100 deployments) has been reached. Vercel advised retrying after 24 hours.
 - No deployment was created, no production alias/domain was assigned, no repository auto-deployment connection was enabled, and no plan/billing setting was changed.
 - The deployment can be retried after the quota window resets. Production release remains blocked by the independent scientific, privacy/legal, domain, live-provider, manual QA, and rollback gates above.
+
+
+## Batch 106 development update
+
+- Supported claims now require every direct/indirect evidence link to point to a currently verified source version; a single verified source can no longer mask another unverified, superseded, retracted, or withdrawn evidence link.
+- The invariant is enforced both when a reviewer assesses a claim and when a saved/imported provenance ledger is validated.
+- Regression coverage includes mixed verified/withdrawn source links.
+- Code commit: `4028662354151faa2600ad0b44715a4a14a544c5`.
+- Test commit: `c0d4521813373e22ff42dec1cb94b7606f59fe55`.
+- Documentation and README commits follow on the same feature branch.
+- CI run `53164098371` was in progress at the time of this update. Do not treat Batch 106 as verified until the exact latest branch head has a successful CI run.
+- PR #61 remains open, Draft, and unmerged. Production deployment and scientific/privacy/legal release gates remain unchanged.
