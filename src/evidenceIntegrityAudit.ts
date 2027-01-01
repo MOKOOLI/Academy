@@ -203,7 +203,6 @@ export function auditLearningEvidenceIntegrity(
   for (const candidate of adjudications) {
     if (!isReasoningAdjudication(candidate)
       || (adjudicationIdCounts.get(candidate.adjudicationId) ?? 0) > 1) {
-      rejectedAdjudicationCount++;
       add({ code: "INVALID_ADJUDICATION", severity: "error",
         recordId: candidate && typeof candidate === "object" && typeof (candidate as Record<string, unknown>).adjudicationId === "string"
           ? (candidate as Record<string, string>).adjudicationId : undefined,
