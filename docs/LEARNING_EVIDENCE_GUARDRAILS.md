@@ -43,3 +43,7 @@ Evidence is not uniform across subjects, question formats, or delayed intervals.
 - The additional transfer-elicitation requirement applies specifically to the `transfer` dimension. Transfer is not required to be embedded in retrieval, causal, mechanism, quantitative, data-interpretation, or calibration evidence.
 - This is a per-dimension evidence state, not a global mastery verdict. The dashboard must continue to display the dimensions separately and avoid collapsing them into a single mastery score.
 - A transfer-dimension event must actually carry transfer provenance (`transfer: true` or `mode: transfer_case`) to satisfy that dimension's transfer requirement.
+
+## Item diversity and practice mode — Batch 84
+
+Strong evidence requires at least two distinct item revisions in addition to repeated delayed performance. This prevents the exact same item revision from being mistaken for breadth of evidence. Distinct identifiers do not prove semantic novelty; near-duplicate detection remains an explicit future capability. Study-plan tasks expose the elicitation mode required by each dimension so downstream UI can launch a fitting practice activity.

@@ -5,12 +5,15 @@ export type EvidenceStudyTask = {
   lessonId: string;
   lessonRevision: string;
   dimension: EvidenceDimension;
+  mode: import("./learningEvidenceEngine").EvidenceMode;
   action: "collect_evidence" | "review" | "transfer" | "recheck";
   state: EvidenceState;
   priority: number;
   reason: string;
   basedOnEventIds: string[];
 };
+
+const MODE_BY_DIMENSION: Record<EvidenceDimension, import("./learningEvidenceEngine").EvidenceMode> = { retrieval:"recall", causal:"mechanism_map", mechanism:"mechanism_map", quantitative:"numeric", data_interpretation:"data_case", transfer:"transfer_case", calibration:"teach_back" };
 
 export type EvidenceStudyPlan = {
   tasks: EvidenceStudyTask[];
@@ -83,6 +86,7 @@ export function buildEvidenceStudyPlan(
         lessonId: first.lessonId,
         lessonRevision: first.lessonRevision,
         dimension: summary.dimension,
+        mode: MODE_BY_DIMENSION[summary.dimension],
         action,
         state: summary.state,
         priority,

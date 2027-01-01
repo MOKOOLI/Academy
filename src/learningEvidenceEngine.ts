@@ -32,6 +32,7 @@ export type DimensionSummary = {
   state: EvidenceState;
   validAttempts: number;
   distinctSessions: number;
+  distinctItems: number;
   latestAt?: string;
   meanScore?: number;
   hasDelayedRetrieval: boolean;
@@ -137,6 +138,7 @@ export function summarizeDimension(events: EvidenceEvent[], dimension: EvidenceD
   const valid = events.filter(e => e.dimension === dimension && e.status === "scored" && typeof e.score === "number")
     .slice().sort((a, b) => Date.parse(a.occurredAt) - Date.parse(b.occurredAt));
   const sessions = new Set(valid.map(e => e.sessionId));
+  const items = new Set(valid.map(e => JSON.stringify([e.itemId, e.itemRevision])));
   const times = valid.map(e => Date.parse(e.occurredAt));
   const hasDelayedRetrieval = valid.some((later, i) => times[i] !== undefined && valid.slice(0, i).some((earlier, j) => earlier.sessionId !== later.sessionId && times[i] - times[j] >= delayedAfterMs));
   const hasTransfer = valid.some(e => e.transfer || e.mode === "transfer_case");
@@ -145,11 +147,11 @@ export function summarizeDimension(events: EvidenceEvent[], dimension: EvidenceD
   if (valid.length) state = "emerging";
   if (valid.length >= 2 && sessions.size >= 2) state = "provisional";
   const transferRequirementMet = dimension !== "transfer" || hasTransfer;
-  if (valid.length >= 3 && sessions.size >= 3 && hasDelayedRetrieval && transferRequirementMet && (meanScore ?? 0) >= 0.8) state = "strong_evidence";
+  if (valid.length >= 3 && sessions.size >= 3 && items.size >= 2 && hasDelayedRetrieval && transferRequirementMet && (meanScore ?? 0) >= 0.8) state = "strong_evidence";
   const latestAt = valid.at(-1)?.occurredAt;
   if (latestAt && now.getTime() - Date.parse(latestAt) > 180 * DAY) state = "needs_recheck";
   return {
-    dimension, state, validAttempts: valid.length, distinctSessions: sessions.size,
+    dimension, state, validAttempts: valid.length, distinctSessions: sessions.size, distinctItems: items.size,
     latestAt: valid.at(-1)?.occurredAt, meanScore, hasDelayedRetrieval, hasTransfer
   };
 }

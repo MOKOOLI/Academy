@@ -16,6 +16,9 @@ describe("revision-scoped evidence study plan", () => {
     expect(plan.observedEvents).toBe(1);
     expect(plan.tasks.some(task => task.dimension === "causal" && task.action === "collect_evidence")).toBe(true);
     expect(plan.tasks.every(task => task.reason.length > 0)).toBe(true);
+    expect(plan.tasks.find(task => task.dimension === "retrieval")?.mode).toBe("recall");
+    expect(plan.tasks.find(task => task.dimension === "causal")?.mode).toBe("mechanism_map");
+    expect(plan.tasks.find(task => task.dimension === "transfer")?.mode).toBe("transfer_case");
   });
 
   it("keeps different lesson revisions in separate planning groups", () => {
