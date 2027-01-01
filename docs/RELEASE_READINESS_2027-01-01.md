@@ -112,5 +112,5 @@
 - The event actor, timestamp, and rationale must exactly match the source's verification reviewer, timestamp, and note. Legacy flattened IDs are accepted only when unique; ambiguous history is not attributed.
 - Regression tests cover tampering with reviewer identity, verification note, event timestamp, and event actor.
 - Code commit: `5174f3306929194435a67a9c71fcf9d10a735182`; test commit: `5ea16f017dc8dc4230f9231c38dea02ff3d3127e`.
-- CI verification for Batch 110 is pending. Batch 109 exact code/test head passed Node 20/22/24 in run `53165377544`.
+- Batch 110 exact code/test head passed Node 20/22/24 in CI run `53165705393`, including Chromium browser E2E, TypeScript, unit/regression tests, dependency audit, and production build. Documentation-only commits followed; exact latest documentation-head CI remains to be checked. Batch 109 exact code/test head passed all three Node versions in run `53165377544`.
 - PR #61 remains open, Draft, and unmerged.
