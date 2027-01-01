@@ -1,11 +1,11 @@
 import type {MasteryRecord} from "./engine";
 import type {PracticeCard} from "./content/learningPractice";
 
-export type AdaptivePracticeOptions={now?:Date;foundationCount?:number};
+export type AdaptivePracticeOptions={now?:Date;foundationCount?:number;diversityWindow?:number};
 
 /**
  * Keeps the initial foundation cards in their authored order, then prioritizes
- * due and weak topics while avoiding long runs from the same learning domain.
+ * due and weak topics while avoiding long runs from the same learning domain\n * and spreading lexically similar prompts apart when priorities are comparable.
  * This is scheduling support, not automated grading or a claim of mastery.
  */
 export function buildAdaptivePracticeSequence(
@@ -17,7 +17,7 @@ export function buildAdaptivePracticeSequence(
  if(new Set(cards.map(card=>card.id)).size!==cards.length)throw new Error("Practice card identifiers must be unique.");
  const foundationCount=options.foundationCount??2;
  if(!Number.isInteger(foundationCount)||foundationCount<0||foundationCount>cards.length)throw new Error("Foundation count must be between zero and the card count.");
- const now=options.now??new Date();
+ const diversityWindow=options.diversityWindow??40;\n if(!Number.isFinite(diversityWindow)||diversityWindow<0||diversityWindow>500)throw new Error("Diversity window must be between zero and 500.");\n const now=options.now??new Date();
  if(!Number.isFinite(now.getTime()))throw new Error("A valid scheduling date is required.");
  const byTopic=new Map<string,MasteryRecord>();
  for(const record of mastery){
@@ -37,7 +37,7 @@ export function buildAdaptivePracticeSequence(
   const overconfidence=record.confidence>=4&&accuracy<0.5?80:0;
   return {card,index,priority:(overdue?1000+overdueDays:0)+weakness+overconfidence};
  });
- const sequence:PracticeCard[]=[];
+ const sequence:PracticeCard[]=[];\n const promptTokens=(card:PracticeCard)=>new Set((card.recallPrompt+" "+card.transferPrompt).toLocaleLowerCase().normalize("NFKC").replace(/[يى]/g,"ی").replace(/ك/g,"ک").match(/[\\p{L}\\p{N}]+/gu)||[]);\n const similarity=(a:PracticeCard,b:PracticeCard)=>{const left=promptTokens(a),right=promptTokens(b);if(!left.size||!right.size)return 0;let intersection=0;for(const token of left)if(right.has(token))intersection++;return intersection/(left.size+right.size-intersection);};
  let previousDomain="",sameDomainRun=0;
  while(remaining.length){
   const eligible=remaining.filter(item=>sameDomainRun===0||item.card.domain!==previousDomain);

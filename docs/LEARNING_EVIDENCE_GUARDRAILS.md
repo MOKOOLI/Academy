@@ -47,3 +47,7 @@ Evidence is not uniform across subjects, question formats, or delayed intervals.
 ## Item diversity and practice mode — Batch 84
 
 Strong evidence requires at least two distinct item revisions in addition to repeated delayed performance. This prevents the exact same item revision from being mistaken for breadth of evidence. Distinct identifiers do not prove semantic novelty; near-duplicate detection remains an explicit future capability. Study-plan tasks expose the elicitation mode required by each dimension so downstream UI can launch a fitting practice activity.
+
+## Prompt diversity in adaptive sequencing — Batch 85
+
+When scheduling priorities are close, the adaptive practice queue uses a deterministic lexical Jaccard similarity check over normalized recall and transfer prompts to spread similar cards apart. The default priority comparison window is 40 points and can be configured (0–500). Strongly overdue or weak topics remain ahead of diversity preferences. This is a spacing heuristic, not semantic understanding: paraphrases with different vocabulary may not be detected, and shared scientific terminology can produce false similarity. Authored foundation order remains unchanged.
