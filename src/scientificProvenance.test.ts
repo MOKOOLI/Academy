@@ -117,6 +117,24 @@ describe("scientific claim provenance ledger", () => {
     ]);
     expect(validateScientificProvenanceLedger(ledger)).toBe(true);
   });
+  it("rejects orphaned or cross-typed provenance event references", () => {
+    const ledger = base();
+    const sourceEvent = ledger.events.find((event) => event.type === "source-added")!;
+    const claimEvent = ledger.events.find((event) => event.type === "claim-added")!;
+    expect(validateScientificProvenanceLedger({ ...ledger, events: ledger.events.map((event) =>
+      event === sourceEvent ? { ...event, entityId: "missing-source@v1" } : event) })).toBe(false);
+    expect(validateScientificProvenanceLedger({ ...ledger, events: ledger.events.map((event) =>
+      event === claimEvent ? { ...event, entityId: "missing-claim" } : event) })).toBe(false);
+    expect(validateScientificProvenanceLedger({ ...ledger, events: ledger.events.map((event) =>
+      event === sourceEvent ? { ...event, entityId: "claim-1" } : event) })).toBe(false);
+  });
+  it("preserves ambiguous legacy source events without assigning them to either source", () => {
+    let ledger = createScientificProvenanceLedger();
+    ledger = registerScientificSource(ledger, { ...source("alpha@beta"), version: "gamma" }, "editor", at, "legacy-left");
+    ledger = registerScientificSource(ledger, { ...source("alpha"), version: "beta@gamma", doi: "10.1000/right", url: "https://doi.org/10.1000/right" }, "editor", at, "legacy-right");
+    const legacyLedger = { ...ledger, events: ledger.events.map((event) => ({ ...event, entityId: "alpha@beta@gamma" })) };
+    expect(validateScientificProvenanceLedger(legacyLedger)).toBe(true);
+  });
   it("validates immutable event identity and uniqueness", () => {
     const ledger = base();
     expect(validateScientificProvenanceLedger({ ...ledger, events: [...ledger.events, ledger.events[0]] })).toBe(false);

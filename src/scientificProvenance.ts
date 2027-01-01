@@ -248,6 +248,26 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
   const eventTypes = ["source-added", "source-verified", "source-state-changed", "claim-added", "claim-source-linked", "claim-assessed", "claim-invalidated", "contradiction-opened", "contradiction-resolved", "contradiction-acknowledged"];
   if (!events.every((e) => e && nonEmpty(e.eventId) && eventTypes.includes(e.type) && dateOk(e.at) && nonEmpty(e.actor) && nonEmpty(e.entityId) && typeof e.note === "string")
     || new Set(events.map((e) => e.eventId)).size !== events.length) return false;
+  // Resolve every event entity to the correct ledger collection.
+  const structuredSourceEntityIds = new Set(sources.map((source) => createScientificSourceVersionEntityId(source.sourceId, source.version)));
+  const legacySourceEntityCounts = new Map<string, number>();
+  for (const source of sources) {
+    const legacyId = source.sourceId + "@" + source.version;
+    legacySourceEntityCounts.set(legacyId, (legacySourceEntityCounts.get(legacyId) ?? 0) + 1);
+  }
+  const sourceEventTypes = new Set(["source-added", "source-verified", "source-state-changed"]);
+  const claimEventTypes = new Set(["claim-added", "claim-source-linked", "claim-assessed", "claim-invalidated", "contradiction-opened"]);
+  const contradictionEventTypes = new Set(["contradiction-resolved", "contradiction-acknowledged"]);
+  if (!events.every((event) => {
+    if (sourceEventTypes.has(event.type)) {
+      if (structuredSourceEntityIds.has(event.entityId)) return true;
+      // Ambiguous legacy IDs are retained but never assigned to either source pair.
+      return (legacySourceEntityCounts.get(event.entityId) ?? 0) > 0;
+    }
+    if (claimEventTypes.has(event.type)) return claims.some((claim) => claim.claimId === event.entityId);
+    if (contradictionEventTypes.has(event.type)) return contradictions.some((item) => item.contradictionId === event.entityId);
+    return false;
+  })) return false;
   return true;
 }
 export function isValidScientificProvenanceBatch(value: unknown): boolean {
