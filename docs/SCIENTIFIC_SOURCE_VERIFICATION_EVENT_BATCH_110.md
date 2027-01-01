@@ -20,4 +20,4 @@ This binds the self-declared verification record to its local audit event; it do
 
 - Code commit: `5174f3306929194435a67a9c71fcf9d10a735182`.
 - Regression-test commit: `5ea16f017dc8dc4230f9231c38dea02ff3d3127e`.
-- CI status must be checked on the exact latest branch head before this batch is described as verified.
+- CI run `53165705393` passed Node 20, Node 22, and Node 24 on the Batch 110 code/test head, including Chromium browser E2E, TypeScript, unit/regression tests, dependency audit, and production build. Documentation-only commits followed; exact latest documentation-head CI remains to be checked.
