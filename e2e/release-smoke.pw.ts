@@ -10,15 +10,15 @@ test("Persian dashboard navigates through faculties, learning paths, and library
   await expect(page.getByRole("heading", { name: "دانشکده‌های علوم زیستی" })).toBeVisible();
 
   await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
-  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری", exact: true })).toBeVisible();
   await expect(page.getByText("چارچوب آماده است؛ درس‌ها و ارزیابی‌های کامل هنوز منتشر نشده‌اند.", { exact: true })).toHaveCount(11);
   await page.getByText("مشاهده طرح اجرایی مسیر", { exact: true }).first().click();
   await expect(page.getByRole("heading", { name: "پیش‌نیازها" })).toBeVisible();
   await expect(page.getByText("شیمی عمومی و پیوندهای شیمیایی", { exact: true })).toBeVisible();
 
-  await page.getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await nav.getByRole("button", { name: /دانشکده‌ها/ }).click();
   await page.getByRole("button", { name: /مشاهده فصل‌های بیوشیمی/ }).click();
-  await expect(page.getByRole("heading", { name: /کتابخانه علمی/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "کتابخانه علمی آکادمی", exact: true })).toBeVisible();
   await expect(page.getByText("رکورد فصل ثبت‌شده", { exact: true })).toBeVisible();
 });
 
@@ -81,16 +81,24 @@ test("progress backup restore round-trips validated records and preserves unrela
       value: JSON.stringify({ completed: ["lehninger-25:retrieval"] })
     }]
   };
-  const dialogPromise = page.waitForEvent("dialog");
   await page.getByLabel("انتخاب فایل پشتیبان BioAcademy").setInputFiles({
     name: "bioacademy-valid-backup.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(backup))
   });
-  const dialog = await dialogPromise;
-  expect(dialog.message()).toContain("1 رکورد");
-  await dialog.accept();
-  await expect(page.getByRole("status").filter({ hasText: /1 رکورد بازیابی شد/ })).toBeVisible();
+  const preview = page.locator(".backup-restore-preview");
+  await expect(preview).toBeVisible();
+  await expect(preview).toContainText("1");
+  let restoreDialogMessage = "";
+  page.once("dialog", async dialog => {
+    restoreDialogMessage = dialog.message();
+    await dialog.accept();
+  });
+  await preview.getByRole("button", { name: "تأیید بازیابی" }).click();
+  expect(restoreDialogMessage).toContain("1 رکورد");
+  await expect(page.getByRole("status").filter({ hasText: /1 رکورد بازیابی و راستی‌آزمایی شد/ })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: /1 افزوده، 0 بازنویسی/ })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: /ممیزی پس از بازیابی: 1 رکورد معتبر و 0 رکورد نامعتبر/ })).toBeVisible();
   await expect.poll(() => page.evaluate(() => localStorage.getItem("bioacademy.chapter-learning.v1")))
     .toBe(JSON.stringify({ completed: ["lehninger-25:retrieval"] }));
   await expect.poll(() => page.evaluate(() => localStorage.getItem("unrelated.preference"))).toBe("keep");
@@ -105,7 +113,7 @@ test("topic search provides a truthful empty state", async ({ page }) => {
 test("dashboard topic cards open the structured learning-path view", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /مسیر عمیق/ }).first().click();
-  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری", exact: true })).toBeVisible();
 });
 
 test("Research Radar exposes a live search without triggering an automatic network request", async ({ page }) => {
@@ -546,4 +554,33 @@ test("adaptive assessment presents the bilingual synthetic kinetics case and ret
   await page.getByRole("button", { name: "ثبت و ارزیابی پاسخ‌ها" }).click();
   await expect(page.getByRole("heading", { name: "نتیجه آزمون" })).toBeVisible();
   await expect(page.getByText(/\d+\/8 · \d+%/)).toBeVisible();
+});
+
+
+test("academy workspaces expose dedicated visual headers and cross-space shortcuts in Persian and English", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+
+  await nav.getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await expect(page.getByRole("heading", { name: "دانشکده‌ها و حوزه‌های علمی" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "دسترسی سریع به فضاهای آکادمی" })).toBeVisible();
+
+  await page.getByRole("navigation", { name: "دسترسی سریع به فضاهای آکادمی" }).getByRole("button", { name: /تسلط/ }).click();
+  await expect(page.getByRole("heading", { name: "مرکز یادگیری و ارزیابی" })).toBeVisible();
+
+  await page.getByRole("navigation", { name: "دسترسی سریع به فضاهای آکادمی" }).getByRole("button", { name: /شواهد علمی/ }).click();
+  await expect(page.getByRole("heading", { name: "مرکز بازبینی و منشأ شواهد" })).toBeVisible();
+
+  await nav.getByRole("button", { name: /رصد پژوهش/ }).click();
+  await expect(page.getByRole("heading", { name: "رصد پژوهش و منابع علمی" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "رصد پژوهش‌های علمی" })).toBeVisible();
+
+  await nav.getByRole("button", { name: /کتابخانه علمی/ }).click();
+  await expect(page.getByRole("heading", { name: "کتابخانه علمی آکادمی" })).toBeVisible();
+
+  await page.getByRole("button", { name: "English" }).click();
+  const englishNav = page.getByRole("navigation", { name: "Main navigation" });
+  await englishNav.getByRole("button", { name: /Faculties/ }).click();
+  await expect(page.getByRole("heading", { name: "Faculties & scientific domains" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Related academy spaces" })).toBeVisible();
 });

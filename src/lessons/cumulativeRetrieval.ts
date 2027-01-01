@@ -57,3 +57,90 @@ export function gradeInterleavedSet(items:InterleavedItem[],answers:Record<strin
  const byChapter=[...chapters.entries()].map(([chapterId,c])=>({chapterId,...c,percent:Math.round(c.correct/c.total*100)}));
  return {total:items.length,correct,percent:Math.round(correct/items.length*100),byChapter,missed:[...new Set(missed)]};
 }
+
+import type { AssessmentEvidenceMapping } from "../assessmentEvidenceAdapter";
+
+/**
+ * Reviewed question-to-passage links. These IDs point to the exact local lesson
+ * sections that contain the assessed teaching claim; they are not external citations.
+ * Questions without an explicit entry remain unmapped and never create evidence.
+ */
+const QUESTION_EVIDENCE_SOURCES: Record<string, string> = {
+  "lehninger-07:anomer": "stereochemistry",
+  "lehninger-07:linkage": "linkages",
+  "lehninger-07:cellulose": "polymers",
+  "lehninger-07:glycan": "glycobiology",
+  "lehninger-06:q1": "enzyme-0",
+  "lehninger-06:q2": "enzyme-1",
+  "lehninger-06:q3": "enzyme-3",
+  "lehninger-06:q4": "enzyme-3",
+  "lehninger-06:q5": "enzyme-2"
+};
+
+function revisionFingerprint(value: unknown): string {
+  const serialized = JSON.stringify(value);
+  let hash = 2166136261;
+  for (let i = 0; i < serialized.length; i++) {
+    hash ^= serialized.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return "fnv1a32-" + (hash >>> 0).toString(16).padStart(8, "0");
+}
+
+/** Produces evidence mappings only for explicitly reviewed question/passage pairs. */
+export function cumulativeAssessmentEvidenceMappings(items: InterleavedItem[]): Record<string, AssessmentEvidenceMapping> {
+  const mappings: Record<string, AssessmentEvidenceMapping> = {};
+  for (const item of items) {
+    const sectionId = QUESTION_EVIDENCE_SOURCES[item.id];
+    if (!sectionId) continue;
+    const pack = packs.find(candidate => candidate.chapterId === item.chapterId);
+    const section = pack?.sections.find(candidate => candidate.id === sectionId);
+    const authoredQuestion = pack?.questions.find(question => question.id === item.question.id);
+    if (!pack || !section || !authoredQuestion || JSON.stringify(authoredQuestion) !== JSON.stringify(item.question)) continue;
+    mappings[item.id] = {
+      lessonId: pack.chapterId,
+      lessonRevision: revisionFingerprint({
+        objectivesFa: pack.objectivesFa, objectivesEn: pack.objectivesEn,
+        sections: pack.sections, references: pack.references
+      }),
+      itemRevision: revisionFingerprint(item.question),
+      dimension: "retrieval",
+      mode: "single_choice",
+      sourceIds: ["lesson:" + pack.chapterId + "#section:" + section.id],
+      transfer: false
+    };
+  }
+  return mappings;
+}
+
+import type { EvidenceEvent } from "../learningEvidenceEngine";
+
+/** Returns the currently authored mappings, independent of which questions a learner saw. */
+export function currentCumulativeAssessmentEvidenceMappings(): Record<string, AssessmentEvidenceMapping> {
+  const items: InterleavedItem[] = [];
+  for (const [id] of Object.entries(QUESTION_EVIDENCE_SOURCES)) {
+    const separator = id.indexOf(":");
+    const chapterId = id.slice(0, separator);
+    const questionId = id.slice(separator + 1);
+    const pack = packs.find(candidate => candidate.chapterId === chapterId);
+    const question = pack?.questions.find(candidate => candidate.id === questionId);
+    if (!pack || !question) continue;
+    items.push({
+      id, chapterId, chapterTitleFa: pack.titleFa, chapterTitleEn: pack.titleEn,
+      question, sourceIndex: pack.questions.indexOf(question)
+    });
+  }
+  return cumulativeAssessmentEvidenceMappings(items);
+}
+
+/** Excludes evidence from any lesson or item revision that is no longer current. */
+export function filterCurrentCumulativeAssessmentEvidence(events: EvidenceEvent[]): EvidenceEvent[] {
+  const mappings = currentCumulativeAssessmentEvidenceMappings();
+  return events.filter(event => {
+    const mapping = mappings[event.itemId];
+    return !!mapping
+      && event.lessonId === mapping.lessonId
+      && event.lessonRevision === mapping.lessonRevision
+      && event.itemRevision === mapping.itemRevision;
+  });
+}
