@@ -555,3 +555,31 @@ test("adaptive assessment presents the bilingual synthetic kinetics case and ret
   await expect(page.getByRole("heading", { name: "نتیجه آزمون" })).toBeVisible();
   await expect(page.getByText(/\d+\/8 · \d+%/)).toBeVisible();
 });
+
+
+test("academy workspaces expose dedicated visual headers and cross-space shortcuts in Persian and English", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "ناوبری اصلی" });
+
+  await nav.getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await expect(page.getByRole("heading", { name: "دانشکده‌ها و حوزه‌های علمی" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "دسترسی سریع به فضاهای آکادمی" })).toBeVisible();
+
+  await page.getByRole("navigation", { name: "دسترسی سریع به فضاهای آکادمی" }).getByRole("button", { name: /تسلط/ }).click();
+  await expect(page.getByRole("heading", { name: "مرکز یادگیری و ارزیابی" })).toBeVisible();
+
+  await page.getByRole("navigation", { name: "دسترسی سریع به فضاهای آکادمی" }).getByRole("button", { name: /شواهد علمی/ }).click();
+  await expect(page.getByRole("heading", { name: "مرکز بازبینی و منشأ شواهد" })).toBeVisible();
+
+  await nav.getByRole("button", { name: /رصد پژوهش/ }).click();
+  await expect(page.getByRole("heading", { name: "رصد پژوهش و منابع علمی" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "رصد پژوهش‌های علمی" })).toBeVisible();
+
+  await nav.getByRole("button", { name: /کتابخانه علمی/ }).click();
+  await expect(page.getByRole("heading", { name: "کتابخانه علمی آکادمی" })).toBeVisible();
+
+  await page.getByRole("button", { name: "English" }).click();
+  await nav.getByRole("button", { name: /Faculties/ }).click();
+  await expect(page.getByRole("heading", { name: "Faculties & scientific domains" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Related academy spaces" })).toBeVisible();
+});
