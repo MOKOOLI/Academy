@@ -203,3 +203,12 @@
 - Different chapters are never combined into a single trend. Chapters with fewer than two valid attempts are omitted.
 - Thresholds are explicitly descriptive (+5 or more, −5 or less, otherwise stable), not a validated learning-gain measure.
 - Added tests for out-of-order histories, chapter isolation, score deltas, and insufficient history. Exact-head CI remains required.
+
+
+## Batch 120 — explainable adaptive daily recommendations
+- Reused the existing local-first study planner rather than introducing a parallel recommendation engine.
+- Daily review tasks now distinguish overdue reviews from reviews due now and state the reason in the UI.
+- Remediation tasks expose their evidence-based rationale: repair status, declining same-chapter trend, or identified weak rubric dimensions. Focus dimensions, latest self-assessment score, and assessment status are shown when available.
+- Remediation priority is deterministic: repair status first, then more weak dimensions, then declining trend, then lower self-assessment score, with chapter ID as tie-breaker. Review/remediation interleaving and time budgets remain intact.
+- Added tests for rationale transparency, dimension focus, and priority ordering. All displayed signals remain descriptive self-assessment/review records, not independently validated mastery.
+- Exact-head CI is required before marking this batch verified.
