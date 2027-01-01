@@ -124,3 +124,10 @@
 - Code changes are on `feat/deep-learning-evidence-engine`; final source commit: `5c7828ab5a2f5017dc13c4c7a58cc6666783604e`; test commit: `74fd1354a8b162027d04b78af574925a01ed4195`.
 - CI run `53167106916` was started for an earlier PR head while the final normalization correction was still being committed. It does not verify the final source commit. A fresh exact-head CI run is required before Batch 111 can be marked verified.
 - PR #61 remains open, Draft, and unmerged. No scientific approvals or deployment status have changed.
+
+
+### Batch 111 CI correction note
+
+- CI run `53167106916` failed the provenance regression suite on the source/test snapshot checked out by that run: six assertions failed in the new claim lifecycle checks and contradiction/source invalidation paths. This is not a passing verification.
+- The failures exposed a mismatch between normalized audit-event payloads and the mutable claim snapshot in the source-invalidation and contradiction-opening paths. The final source correction was committed as `5c7828ab5a2f5017dc13c4c7a58cc6666783604e`; it aligns the invalidation event payload with the normalized stored rationale and aligns contradiction assessment event data with the claim assessment projection.
+- The final source and test blobs have been confirmed on the feature branch. The failed run predates the final source correction; a fresh CI run against the exact final branch head is still required. Do not mark Batch 111 verified until that run passes Node 20/22/24 and the Node 22 browser E2E job.
