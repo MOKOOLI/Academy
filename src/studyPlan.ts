@@ -1,5 +1,13 @@
 import type {DueChapter,WeakChapter} from "./learningDashboard";
 export const STUDY_BUDGET_PRESETS=[15,25,45,60] as const;
+export const STUDY_BUDGET_STORAGE_KEY="bioacademy.study-budget.v1";
+export function readStudyBudgetPreference(store:{getItem(key:string):string|null},fallback=25):number{
+ try{const value=Number(store.getItem(STUDY_BUDGET_STORAGE_KEY));return STUDY_BUDGET_PRESETS.includes(value as typeof STUDY_BUDGET_PRESETS[number])?value:fallback;}catch{return fallback;}
+}
+export function writeStudyBudgetPreference(store:{setItem(key:string,value:string):void},minutes:number):boolean{
+ if(!STUDY_BUDGET_PRESETS.includes(minutes as typeof STUDY_BUDGET_PRESETS[number]))return false;
+ try{store.setItem(STUDY_BUDGET_STORAGE_KEY,String(minutes));return true;}catch{return false;}
+}
 export type StudyPlanTaskType="review"|"remediation";
 export type StudyPlanTask={id:string;chapterId:string;chapterTitle:string;bookTitle:string;type:StudyPlanTaskType;minutes:number;reason:"overdue"|"due"|"low-mastery";dueAt?:string;score?:number};
 export type DailyStudyPlan={availableMinutes:number;plannedMinutes:number;remainingMinutes:number;tasks:StudyPlanTask[];reviewCount:number;remediationCount:number};
