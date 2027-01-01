@@ -1,5 +1,5 @@
 import {
-  EVIDENCE_DIMENSIONS, summarizeDimension, validateEvidenceBatch,
+  EVIDENCE_DIMENSIONS, compareEvidenceChronology, summarizeDimension, validateEvidenceBatch,
   type EvidenceDimension, type EvidenceEvent, type EvidenceMode, type EvidenceState
 } from "./learningEvidenceEngine";
 
@@ -100,7 +100,7 @@ export function buildEvidenceReviewSchedule(
       const urgency: ReviewUrgency = dueAtMs < now.getTime() - overdueGraceDays * 24 * 60 * 60 * 1000
         ? "overdue" : dueAtMs <= now.getTime() ? "due" : "upcoming";
       tasks.push({
-        id: [first.lessonId, first.lessonRevision, dimension].join(":"),
+        id: JSON.stringify([first.lessonId, first.lessonRevision, dimension]),
         lessonId: first.lessonId,
         lessonRevision: first.lessonRevision,
         dimension,
@@ -110,7 +110,7 @@ export function buildEvidenceReviewSchedule(
         dueAt: new Date(dueAtMs).toISOString(),
         urgency,
         intervalDays,
-        basedOnEventIds: evidence.slice().sort((a, b) => Date.parse(a.occurredAt) - Date.parse(b.occurredAt)).slice(-5).map(event => event.id),
+        basedOnEventIds: evidence.slice().sort(compareEvidenceChronology).slice(-5).map(event => event.id),
         reason: summary.state === "needs_recheck"
           ? "The latest evidence is beyond the recheck window; collect fresh evidence before relying on the earlier result."
           : urgency === "overdue"

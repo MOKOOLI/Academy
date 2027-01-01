@@ -53,14 +53,16 @@ const MODES: EvidenceMode[] = ["recall", "single_choice", "numeric", "mechanism_
 const STATUSES: EvidenceStatus[] = ["scored", "unscored", "invalidated", "superseded"];
 const DAY = 24 * 60 * 60 * 1000;
 
-function compareEvidenceChronology(left: EvidenceEvent, right: EvidenceEvent): number {
+export function compareEvidenceChronology(left: EvidenceEvent, right: EvidenceEvent): number {
   return Date.parse(left.occurredAt) - Date.parse(right.occurredAt)
     || left.occurredAt.localeCompare(right.occurredAt)
     || left.id.localeCompare(right.id);
 }
 
-function latestScoredEventIds(events: EvidenceEvent[], dimension?: EvidenceDimension): string[] {
-  return events.filter(event => event.status === "scored" && (dimension === undefined || event.dimension === dimension))
+function latestScoredEventIds(events: EvidenceEvent[], dimension: EvidenceDimension | undefined, now: Date): string[] {
+  return events.filter(event => event.status === "scored"
+      && (dimension === undefined || event.dimension === dimension)
+      && Date.parse(event.occurredAt) <= now.getTime())
     .slice().sort(compareEvidenceChronology).slice(-5).map(event => event.id);
 }
 
@@ -153,7 +155,8 @@ export function activeEvidenceForRevision(events: EvidenceEvent[], lessonId: str
 
 export function summarizeDimension(events: EvidenceEvent[], dimension: EvidenceDimension, delayedAfterMs = DAY, now = new Date()): DimensionSummary {
   if (!Number.isFinite(delayedAfterMs) || delayedAfterMs < 0 || !Number.isFinite(now.getTime())) throw new Error("Delayed interval and evaluation clock must be valid.");
-  const valid = events.filter(e => e.dimension === dimension && e.status === "scored" && typeof e.score === "number")
+  const valid = events.filter(e => e.dimension === dimension && e.status === "scored"
+      && typeof e.score === "number" && Date.parse(e.occurredAt) <= now.getTime())
     .slice().sort(compareEvidenceChronology);
   const sessions = new Set(valid.map(e => e.sessionId));
   const items = new Set(valid.map(e => JSON.stringify([e.itemId, e.itemRevision])));
@@ -187,8 +190,8 @@ export function recommendNextEvidence(events: EvidenceEvent[], delayedAfterMs = 
     const rank = (s: DimensionSummary) => s.state === "needs_recheck" ? 0 : s.state === "emerging" ? 1 : s.state === "provisional" ? 2 : 3;
     return rank(a) - rank(b) || priority.indexOf(a.dimension) - priority.indexOf(b.dimension);
   })[0];
-  if (!chosen) return { action: "transfer", dimension: "transfer", reason: "All tracked dimensions have strong evidence; collect a new transfer task to test generalization.", basedOnEventIds: latestScoredEventIds(events) };
-  const ids = latestScoredEventIds(events, chosen.dimension);
+  if (!chosen) return { action: "transfer", dimension: "transfer", reason: "All tracked dimensions have strong evidence; collect a new transfer task to test generalization.", basedOnEventIds: latestScoredEventIds(events, undefined, now) };
+  const ids = latestScoredEventIds(events, chosen.dimension, now);
   if (chosen.state === "needs_recheck") return { action: "recheck", dimension: chosen.dimension, reason: "The latest usable evidence is older than the recheck window; retrieve this dimension again.", basedOnEventIds: ids };
   if (chosen.state === "provisional") return { action: chosen.meanScore !== undefined && chosen.meanScore < 0.8 ? "review" : "transfer", dimension: chosen.dimension, reason: chosen.meanScore !== undefined && chosen.meanScore < 0.8 ? "The mean scored performance is below the 0.8 evidence threshold; review the underlying concept before collecting more mastery evidence." : "Two-session evidence exists; test delayed retrieval or transfer before treating the evidence as strong.", basedOnEventIds: ids };
   if (chosen.state === "not_observed") return { action: "collect_evidence", dimension: chosen.dimension, reason: "No scored evidence exists for this dimension; use an authored task that directly elicits it.", basedOnEventIds: ids };

@@ -56,6 +56,25 @@ describe("revision-aware learning evidence engine", () => {
     expect(summarizeDimension([one, event({ id: "e2", sessionId: "s2", occurredAt: "2026-12-03T10:00:00.000Z" })], "causal").state).toBe("provisional");
   });
 
+  it("excludes future-dated scored evidence from summaries and recommendation provenance", () => {
+    const past = [
+      event({ id: "past-1", sessionId: "s1", occurredAt: "2026-12-01T10:00:00.000Z" }),
+      event({ id: "past-2", itemId: "q2", sessionId: "s2", occurredAt: "2026-12-03T10:00:00.000Z" })
+    ];
+    const future = event({ id: "future", itemId: "q3", sessionId: "s3", occurredAt: "2026-12-08T10:00:00.000Z" });
+    const now = new Date("2026-12-06T00:00:00.000Z");
+    const summary = summarizeDimension([...past, future], "causal", DAY_FOR_TEST, now);
+    expect(summary.state).toBe("provisional");
+    expect(summary.validAttempts).toBe(2);
+    expect(summary.latestAt).toBe("2026-12-03T10:00:00.000Z");
+
+    const futureOnly = event({ id: "future-only", dimension: "retrieval", occurredAt: "2026-12-08T10:00:00.000Z" });
+    const recommendation = recommendNextEvidence([futureOnly], DAY_FOR_TEST, now);
+    expect(recommendation.dimension).toBe("retrieval");
+    expect(recommendation.action).toBe("collect_evidence");
+    expect(recommendation.basedOnEventIds).toEqual([]);
+  });
+
   it("allows strong dimension-specific evidence after delayed success without conflating transfer", () => {
     const events = [
       event({ id: "e1", sessionId: "s1", occurredAt: "2026-12-01T10:00:00.000Z" }),

@@ -73,6 +73,33 @@ describe("revision-scoped evidence study plan", () => {
     expect([...new Set(plan.tasks.map(task => task.lessonRevision))]).toEqual(["rev-a", "rev-b"]);
   });
 
+  it("selects the latest five evidence IDs chronologically regardless of ledger order", () => {
+    const events = Array.from({ length: 6 }, (_, index) => event({
+      id: "chron-" + index,
+      dimension: "causal",
+      mode: "mechanism_map",
+      sessionId: "session-" + index,
+      occurredAt: new Date(Date.parse("2026-12-01T10:00:00.000Z") + index * 60_000).toISOString()
+    }));
+    const now = new Date("2026-12-02T10:00:00.000Z");
+    const forward = buildEvidenceStudyPlan(events, { now });
+    const reversed = buildEvidenceStudyPlan([...events].reverse(), { now });
+    const forwardTask = forward.tasks.find(task => task.dimension === "causal")!;
+    const reversedTask = reversed.tasks.find(task => task.dimension === "causal")!;
+    expect(forwardTask.basedOnEventIds).toEqual(["chron-1", "chron-2", "chron-3", "chron-4", "chron-5"]);
+    expect(reversedTask.basedOnEventIds).toEqual(forwardTask.basedOnEventIds);
+  });
+
+  it("uses collision-safe identities when lesson IDs and revisions contain delimiters", () => {
+    const plan = buildEvidenceStudyPlan([
+      event({ lessonId: "path:a", lessonRevision: "b:c" }),
+      event({ id: "second", lessonId: "path", lessonRevision: "a:b:c" })
+    ], { now: new Date("2026-12-02T10:00:00.000Z") });
+    const retrievalTasks = plan.tasks.filter(task => task.dimension === "retrieval");
+    expect(retrievalTasks).toHaveLength(2);
+    expect(new Set(retrievalTasks.map(task => task.id)).size).toBe(2);
+  });
+
   it("limits output and rejects invalid limits or clocks", () => {
     expect(buildEvidenceStudyPlan([event()], { maxTasks: 2 }).tasks).toHaveLength(2);
     expect(() => buildEvidenceStudyPlan([], { maxTasks: 0 })).toThrow();

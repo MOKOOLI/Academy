@@ -34,6 +34,23 @@ describe("revision-aware evidence review schedule", () => {
     expect(schedule.tasks[0].basedOnEventIds).toEqual(["old", "new"]);
   });
 
+  it("orders equal-instant evidence deterministically and uses collision-safe task IDs", () => {
+    const equalInstant = [
+      event({ id: "utc", occurredAt: "2026-12-30T10:00:00.000Z", sessionId: "s-utc" }),
+      event({ id: "offset", occurredAt: "2026-12-30T12:00:00.000+02:00", sessionId: "s-offset" })
+    ];
+    const forward = buildEvidenceReviewSchedule(equalInstant, { now: new Date("2026-12-31T00:00:00.000Z") });
+    const reversed = buildEvidenceReviewSchedule([...equalInstant].reverse(), { now: new Date("2026-12-31T00:00:00.000Z") });
+    expect(forward.tasks[0].basedOnEventIds).toEqual(["offset", "utc"]);
+    expect(reversed.tasks[0].basedOnEventIds).toEqual(forward.tasks[0].basedOnEventIds);
+
+    const collision = buildEvidenceReviewSchedule([
+      event({ lessonId: "path:a", lessonRevision: "b:c" }),
+      event({ id: "second", lessonId: "path", lessonRevision: "a:b:c" })
+    ], { now: new Date("2026-12-31T00:00:00.000Z") });
+    expect(new Set(collision.tasks.map(task => task.id)).size).toBe(2);
+  });
+
   it("keeps lesson revisions isolated and emits one task per observed dimension", () => {
     const schedule = buildEvidenceReviewSchedule([
       event(),

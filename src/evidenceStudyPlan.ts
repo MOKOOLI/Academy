@@ -1,4 +1,4 @@
-import { recommendNextEvidence, summarizeAllDimensions, validateEvidenceBatch, type EvidenceDimension, type EvidenceEvent, type EvidenceState } from "./learningEvidenceEngine";
+import { compareEvidenceChronology, recommendNextEvidence, summarizeAllDimensions, validateEvidenceBatch, type EvidenceDimension, type EvidenceEvent, type EvidenceState } from "./learningEvidenceEngine";
 
 export type EvidenceStudyTask = {
   id: string;
@@ -82,7 +82,7 @@ export function buildEvidenceStudyPlan(
       const priority = (summary.state === "needs_recheck" ? 0 : summary.state === "emerging" ? 10 : summary.state === "provisional" ? 20 : 30)
         + (isRecommended ? 0 : 1);
       tasks.push({
-        id: [first.lessonId, first.lessonRevision, summary.dimension].join(":"),
+        id: JSON.stringify([first.lessonId, first.lessonRevision, summary.dimension]),
         lessonId: first.lessonId,
         lessonRevision: first.lessonRevision,
         dimension: summary.dimension,
@@ -93,7 +93,7 @@ export function buildEvidenceStudyPlan(
         reason: isRecommended ? recommendation.reason : reasonFor(summary.state, action),
         basedOnEventIds: isRecommended
           ? recommendation.basedOnEventIds
-          : group.filter(event => event.dimension === summary.dimension).slice(-5).map(event => event.id)
+          : group.filter(event => event.dimension === summary.dimension).slice().sort(compareEvidenceChronology).slice(-5).map(event => event.id)
       });
     }
   }
