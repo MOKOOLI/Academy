@@ -163,6 +163,30 @@ describe("revision-aware learning evidence engine", () => {
     expect(recommendation.basedOnEventIds).toEqual(["e1", "e2"]);
   });
 
+  it("sorts equal-instant evidence deterministically before selecting the latest timestamp", () => {
+    const utc = event({ id: "attempt-utc", occurredAt: "2026-12-03T10:00:00.000Z" });
+    const offset = event({ id: "attempt-offset", occurredAt: "2026-12-03T13:30:00.000+03:30" });
+    const forward = summarizeDimension([utc, offset], "causal");
+    const reverse = summarizeDimension([offset, utc], "causal");
+    expect(reverse).toEqual(forward);
+    expect(forward.latestAt).toBe("2026-12-03T13:30:00.000+03:30");
+  });
+
+  it("selects the five most recent scored evidence IDs independent of ledger order", () => {
+    const events = [
+      event({ id: "e6", sessionId: "s6", occurredAt: "2026-12-06T10:00:00.000Z" }),
+      event({ id: "e2", sessionId: "s2", occurredAt: "2026-12-02T10:00:00.000Z" }),
+      event({ id: "e5", sessionId: "s5", occurredAt: "2026-12-05T10:00:00.000Z" }),
+      event({ id: "e1", sessionId: "s1", occurredAt: "2026-12-01T10:00:00.000Z" }),
+      event({ id: "e4", sessionId: "s4", occurredAt: "2026-12-04T10:00:00.000Z" }),
+      event({ id: "e3", sessionId: "s3", occurredAt: "2026-12-03T10:00:00.000Z" })
+    ];
+    const forward = recommendNextEvidence(events, DAY_FOR_TEST, new Date("2026-12-07T00:00:00.000Z"));
+    const reverse = recommendNextEvidence([...events].reverse(), DAY_FOR_TEST, new Date("2026-12-07T00:00:00.000Z"));
+    expect(forward).toEqual(reverse);
+    expect(forward.basedOnEventIds).toEqual(["e2", "e3", "e4", "e5", "e6"]);
+  });
+
   it("rejects negative delay intervals and invalid clocks", () => {
     expect(() => summarizeDimension([], "causal", -1)).toThrow();
     expect(() => summarizeDimension([], "causal", 1000, new Date("invalid"))).toThrow();
