@@ -6,7 +6,7 @@ import {buildDailyStudyPlan} from "../studyPlan";
 import {readEvidenceDashboard} from "../learningEvidenceDashboard";
 const chapters:DashboardChapter[]=(registry as {books:{id:string;title:string;chapters:{id:string;title:string}[]}[]}).books.flatMap(b=>b.chapters.map(c=>({id:c.id,title:c.title,bookId:b.id,bookTitle:b.title,steps:["retrieval","explain","visual","mechanism","worked","interleave","transfer","teachback"]})));
 function load(){if(typeof window==="undefined")return buildLearningDashboard({chapters,completed:[],reviews:[],attempts:{}});const data=readDashboardStorage(window.localStorage,chapters);return buildLearningDashboard({chapters,...data});}
-function loadEvidence(){if(typeof window==="undefined")return readEvidenceDashboard({getItem:()=>null});return readEvidenceDashboard(window.localStorage);}
+function loadEvidence(){if(typeof window==="undefined")return readEvidenceDashboard({getItem:()=>null,setItem:()=>{}});return readEvidenceDashboard(window.localStorage);}
 const dimensionLabel=(value:string,en:boolean)=>({retrieval:en?"Retrieval":"بازیابی",causal:en?"Causal reasoning":"استدلال علّی",mechanism:en?"Mechanism":"سازوکار",quantitative:en?"Quantitative":"تحلیل کمی",data_interpretation:en?"Data interpretation":"تفسیر داده",transfer:en?"Transfer":"انتقال دانش",calibration:en?"Confidence calibration":"کالیبراسیون اطمینان"}[value]||value);
 const actionLabel=(value:string,en:boolean)=>({collect_evidence:en?"Collect evidence":"جمع‌آوری شواهد",review:en?"Review":"بازآموزی",transfer:en?"Transfer task":"تمرین انتقال",recheck:en?"Recheck":"ارزیابی مجدد"}[value]||value);
 const formatDate=(value:string,en:boolean)=>new Intl.DateTimeFormat(en?"en-US":"fa-IR",{dateStyle:"medium"}).format(new Date(value));
