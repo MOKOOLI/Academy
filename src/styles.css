@@ -504,3 +504,8 @@
 .chapter-trend-delta.trend-declining{color:#e6b37c}
 .chapter-trend-delta.trend-stable{color:#a9c4d0}
 @media(max-width:650px){.chapter-trend-panel{padding:14px}.chapter-trend-panel ol{grid-template-columns:1fr}.chapter-trend-panel li{grid-template-columns:minmax(0,1fr) auto auto}.chapter-trend-panel li>small{grid-column:1/-1}}
+
+
+/* Explainable adaptive daily recommendations */
+.daily-study-plan li .study-task-rationale{display:block;margin-top:5px;color:#a9d8ca;font-size:9px;line-height:1.7}
+.daily-study-plan li .study-task-focus{display:block;margin-top:2px;color:#a8b9c2;font-size:8px;line-height:1.7}
