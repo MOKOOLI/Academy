@@ -94,3 +94,13 @@
 - Code commit: `b8e8d9f5e79979160912258c70914350da997da0`; test commit: `ed2f974c88f6ace630dc13830dc22e16cbccd3c3`.
 - Batch 108 exact code/test head passed Node 20/22/24 in CI run `53165098876`, including Chromium browser E2E, TypeScript, unit/regression tests, dependency audit, and production build. Documentation-only commits followed; exact latest documentation-head CI remains to be checked. Batch 107 exact code/test head passed all three Node versions in run `53164761215`.
 - PR #61 remains open, Draft, and unmerged; production publication gates remain unchanged.
+
+
+## Batch 109 development update
+
+- Contradiction resolution/acknowledgement timestamps must not predate the opening timestamp.
+- The transition function rejects earlier timestamps, and ledger validation independently rejects forged terminal records/events with a backwards timestamp.
+- Regression tests cover both API-level rejection and imported-ledger tampering.
+- Code commit: `d21c7df6b43b5eb7f691914eafd1318af8e26ba4`; test commit: `3b594199ac3395b9a5f29d85ea0ef0ff4c78ec94`.
+- CI verification for Batch 109 is pending. Batch 108 exact code/test head passed Node 20/22/24 in run `53165098876`.
+- PR #61 remains open, Draft, and unmerged.
