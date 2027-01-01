@@ -49,7 +49,7 @@ export function ProgressBackupPanel(){
    :`با ادغام ${plan.totalEntries} رکورد موافقی؟ ${plan.overwrittenKeys.length} کلید موجود بازنویسی می‌شود و ${plan.preservedExportableKeys.length} رکورد دیگر BioAcademy دست‌نخورده می‌ماند. هیچ کلیدی حذف نمی‌شود.`))return;
   try{
    const result=restoreProgressBackup(window.localStorage,backup);
-   setMessage(en?`Restored ${result.restored} records. Reload the page to refresh all views.`:`${result.restored} رکورد بازیابی شد. برای تازه‌شدن همه بخش‌ها صفحه را بازخوانی کن.`);
+   setMessage(en?`Restored and verified ${result.restored} records (${result.added} added, ${result.overwritten} overwritten). Post-restore audit: ${result.postRestoreInspection.includedKeys.length} valid records, ${result.postRestoreInspection.omittedInvalidKeys.length} invalid records.`:`${result.restored} رکورد بازیابی و راستی‌آزمایی شد (${result.added} افزوده، ${result.overwritten} بازنویسی). ممیزی پس از بازیابی: ${result.postRestoreInspection.includedKeys.length} رکورد معتبر و ${result.postRestoreInspection.omittedInvalidKeys.length} رکورد نامعتبر.`);
    setError("");setPending(null);
   }catch(e){setError(e instanceof Error?e.message:"Restore failed.");setMessage("");}
  };

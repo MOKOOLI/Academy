@@ -82,6 +82,23 @@ describe("backup coverage and restore planning",()=>{
   expect(store.getItem("bioacademy.locale.v1")).toBe("en");
  });
 
+ it("returns a value-free report of verified writes and post-restore coverage",()=>{
+  const store=new Store();
+  store.setItem("bioacademy.locale.v1","en");
+  store.setItem("private.preference","keep");
+  const incoming=backup([
+   {key:"bioacademy.locale.v1",value:"fa"},
+   {key:"bioacademy.chapter-learning.v1",value:JSON.stringify({completed:["new"]})}
+  ]);
+  const result=restoreProgressBackup(store,incoming);
+  expect(result).toMatchObject({
+   restored:2,added:1,overwritten:1,
+   verifiedKeys:["bioacademy.locale.v1","bioacademy.chapter-learning.v1"],
+   postRestoreInspection:{includedKeys:["bioacademy.chapter-learning.v1","bioacademy.locale.v1"],relationshipError:null}
+  });
+  expect(JSON.stringify(result)).not.toContain("private.preference");
+  expect(JSON.stringify(result)).not.toContain('"completed":["new"]');
+ });
  it("does not delete keys omitted from the backup during merge restore",()=>{
   const store=new Store();
   store.setItem("bioacademy.locale.v1","en");

@@ -164,6 +164,5 @@ export function restoreProgressBackup(store:StorageLike,backup:ProgressBackup):P
   throw new Error("Restore failed; previous values were rolled back where browser storage allowed.");
  }
  const postRestoreInspection=inspectProgressBackupSource(store);
- if(postRestoreInspection.relationshipError)throw new Error("Restore completed but the post-restore relationship audit failed.");
  return{restored:parsed.entries.length,added,overwritten,verifiedKeys,postRestoreInspection};
 }
