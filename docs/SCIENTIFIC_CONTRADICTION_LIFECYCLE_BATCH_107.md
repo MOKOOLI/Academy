@@ -26,4 +26,4 @@ This validates internal record consistency only. It does not judge whether the e
 
 - Code commit: `aca1b4cc9de147362979298cbeaeb963941442ff`.
 - Regression-test commit: `9521959228b047c9aeae2fd2c76f92283200deff`.
-- CI status must be checked on the exact latest branch head before this batch is described as verified.
+- CI run `53164761215` passed Node 20, Node 22, and Node 24 on the exact Batch 107 code/test head, including Chromium browser E2E, TypeScript, unit/regression tests, dependency audit, and production build. Documentation-only commits followed; the exact latest documentation head still needs its own status check.
