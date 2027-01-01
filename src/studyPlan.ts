@@ -1,4 +1,5 @@
 import type {DueChapter,WeakChapter} from "./learningDashboard";
+export const STUDY_BUDGET_PRESETS=[15,25,45,60] as const;
 export type StudyPlanTaskType="review"|"remediation";
 export type StudyPlanTask={id:string;chapterId:string;chapterTitle:string;bookTitle:string;type:StudyPlanTaskType;minutes:number;reason:"overdue"|"due"|"low-mastery";dueAt?:string;score?:number};
 export type DailyStudyPlan={availableMinutes:number;plannedMinutes:number;remainingMinutes:number;tasks:StudyPlanTask[];reviewCount:number;remediationCount:number};
