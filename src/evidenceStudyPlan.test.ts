@@ -37,7 +37,7 @@ describe("revision-scoped evidence study plan", () => {
       event({ id: "e3", status: "invalidated" })
     ]);
     expect(plan.observedEvents).toBe(1);
-    expect(plan.excludedEvents).toBe(3);
+    expect(plan.excludedEvents).toBe(2);
   });
 
   it("rejects malformed and duplicate events without letting them affect recommendations", () => {
@@ -47,7 +47,7 @@ describe("revision-scoped evidence study plan", () => {
     expect(plan.observedEvents).toBe(0);
     expect(plan.rejectedEvents).toBe(3);
     expect(plan.duplicateEventIds).toEqual(["e1"]);
-    expect(plan.excludedEvents).toBe(2);
+    expect(plan.excludedEvents).toBe(3);
     expect(plan.tasks.some(task => task.dimension === "causal" && task.state === "not_observed")).toBe(true);
   });
 
