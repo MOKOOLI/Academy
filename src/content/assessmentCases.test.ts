@@ -36,4 +36,19 @@ describe("teaching-case integrity audit", () => {
     expect(issues.map(issue => issue.code)).toContain("choice-parity");
     expect(issues.map(issue => issue.code)).toContain("answer-index");
   });
+
+  it("requires every question to map to a valid evidence dimension and elicitation mode", () => {
+    const first = integratedFastingRefeedingCase.questions[0];
+    const broken = {
+      ...integratedFastingRefeedingCase,
+      questions: [
+        { ...first, evidenceDimension: "unknown", evidenceMode: "recall" },
+        { ...integratedFastingRefeedingCase.questions[1], evidenceMode: "single_choice" },
+        ...integratedFastingRefeedingCase.questions.slice(2)
+      ]
+    };
+    const issues = auditTeachingCase(broken);
+    expect(issues.map(issue => issue.code)).toContain("evidence-dimension");
+    expect(issues.map(issue => issue.code)).toContain("evidence-mode");
+  });
 });

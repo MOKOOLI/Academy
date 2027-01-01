@@ -48,6 +48,16 @@ export function auditTeachingCase(value: unknown): CaseIntegrityIssue[] {
       if (!Number.isInteger(q.answer) || (q.answer as number) < 0 || (q.answer as number) >= 4) {
         add(path + ".answer", "answer-index", "The answer must point to one of the four choices.");
       }
+      const dimensionModes: Record<string, string> = {
+        retrieval: "recall", causal: "mechanism_map", mechanism: "mechanism_map",
+        quantitative: "numeric", data_interpretation: "data_case",
+        transfer: "transfer_case", calibration: "teach_back"
+      };
+      if (typeof q.evidenceDimension !== "string" || !dimensionModes[q.evidenceDimension]) {
+        add(path + ".evidenceDimension", "evidence-dimension", "Each question must declare a supported learning-evidence dimension.");
+      } else if (q.evidenceMode !== dimensionModes[q.evidenceDimension]) {
+        add(path + ".evidenceMode", "evidence-mode", "The elicitation mode must match the declared evidence dimension.");
+      }
     });
   }
   return issues;
