@@ -1,0 +1,51 @@
+import { describe, expect, it } from "vitest";
+import { LEARNING_EVIDENCE_KEY } from "./learningEvidenceStore";
+import { readEvidenceDashboard } from "./learningEvidenceDashboard";
+import type { EvidenceEvent } from "./learningEvidenceEngine";
+
+const event = (overrides: Partial<EvidenceEvent> = {}): EvidenceEvent => ({
+  schemaVersion: 1, id: "event-1", lessonId: "enzyme-kinetics", lessonRevision: "r3",
+  itemId: "case-1", itemRevision: "case-r2", dimension: "quantitative", mode: "numeric",
+  sessionId: "session-1", occurredAt: "2026-12-30T10:00:00.000Z",
+  status: "scored", score: 0.85, transfer: false, sourceIds: ["lesson:enzyme-kinetics"], ...overrides
+});
+function store(raw: string | null) {
+  const values = new Map<string,string>();
+  if (raw !== null) values.set(LEARNING_EVIDENCE_KEY, raw);
+  return {getItem:(key:string)=>values.get(key)??null,setItem:(key:string,value:string)=>values.set(key,value),values};
+}
+
+describe("read-only evidence dashboard adapter", () => {
+  it("builds revision-aware tasks from local scored evidence", () => {
+    const snapshot=readEvidenceDashboard(store(JSON.stringify([event()])),new Date("2026-12-31T10:00:00.000Z"));
+    expect(snapshot.corrupt).toBe(false);
+    expect(snapshot.plan.observedEvents).toBe(1);
+    expect(snapshot.plan.tasks.some(task=>task.lessonRevision==="r3"&&task.dimension==="causal")).toBe(true);
+  });
+  it("reports malformed and duplicate records without allowing them into recommendations", () => {
+    const malformed={...event({id:"bad"}),score:1.4};
+    const duplicate=event({id:"event-1",dimension:"causal"});
+    const snapshot=readEvidenceDashboard(store(JSON.stringify([event(),duplicate,malformed])));
+    expect(snapshot.plan.observedEvents).toBe(1);
+    expect(snapshot.rejected).toBe(2);
+    expect(snapshot.duplicateIds).toEqual(["event-1"]);
+  });
+  it("fails closed on corrupt JSON and leaves stored bytes unchanged", () => {
+    const source=store("{not-json");
+    const snapshot=readEvidenceDashboard(source);
+    expect(snapshot.corrupt).toBe(true);
+    expect(snapshot.plan.tasks).toEqual([]);
+    expect(source.values.get(LEARNING_EVIDENCE_KEY)).toBe("{not-json");
+  });
+  it("does not write to local storage during dashboard reads", () => {
+    const source=store(JSON.stringify([event()]));
+    const before=[...source.values.entries()];
+    readEvidenceDashboard(source);
+    expect([...source.values.entries()]).toEqual(before);
+  });
+  it("uses an empty plan when no evidence has been recorded", () => {
+    const snapshot=readEvidenceDashboard(store(null));
+    expect(snapshot.plan.observedEvents).toBe(0);
+    expect(snapshot.plan.tasks).toEqual([]);
+  });
+});
