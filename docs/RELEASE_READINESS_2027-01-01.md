@@ -65,3 +65,12 @@
 - Documentation and README commits follow on the same feature branch.
 - CI run `53164098371` was in progress at the time of this update. Do not treat Batch 106 as verified until the exact latest branch head has a successful CI run.
 - PR #61 remains open, Draft, and unmerged. Production deployment and scientific/privacy/legal release gates remain unchanged.
+
+
+### Batch 106 follow-up — mutation safety
+
+- A supported claim now rejects a newly attached `direct`/`indirect` link unless that exact source version is currently verified.
+- A supported claim rejects a newly attached `contradicts` link until the claim is explicitly reassessed. This prevents ordinary UI actions from creating a ledger that the strict validator would then reject.
+- Added regression tests for both mutation paths.
+- Final code: `7f052f468e1d7f21ee9feca339e9a0fc80f542a3`; final tests: `bd97e96921623bb1ddc709f3d8bd09c872ac101d`.
+- Final exact-head CI run `53164398988` is queued; verification remains pending.
