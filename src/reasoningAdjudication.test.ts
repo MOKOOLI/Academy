@@ -102,8 +102,8 @@ describe("append-only reasoning adjudication", () => {
     ];
     expect(isValidReasoningAdjudicationBatch(distinctPair)).toBe(true);
 
-    const rubricCollisionA = { ...first, adjudicationId: "adj-a", rubricId: "rubric@one", rubricVersion: "2", rubricReviewReference: "ref" };
-    const rubricCollisionB = { ...second, adjudicationId: "adj-b", rubricId: "rubric", rubricVersion: "one@2", rubricReviewReference: "ref" };
+    const rubricCollisionA = { ...first, eventId: "same-event", adjudicationId: "adj-a", rubricId: "rubric@one", rubricVersion: "2", rubricReviewReference: "ref" };
+    const rubricCollisionB = { ...second, eventId: "same-event", adjudicationId: "adj-b", rubricId: "rubric", rubricVersion: "one@2", rubricReviewReference: "ref" };
     expect(isValidReasoningAdjudicationBatch([rubricCollisionA, rubricCollisionB])).toBe(false);
   });
 
