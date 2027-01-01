@@ -308,13 +308,13 @@ describe("scientific claim provenance ledger", () => {
   });
   it("rejects backdated events for an entity while allowing equal timestamps", () => {
     const ledger = base();
-    const sourceEntity = createScientificSourceVersionEntityId("paper-a", "v1");
+    const sourceEntity = createScientificSourceVersionEntityId("paper-c", "v1");
     const next = registerScientificSource(ledger, { ...source("paper-c"), doi: "10.1000/paper-c", url: "https://doi.org/10.1000/paper-c" }, "editor", at, "paper-c-added");
     expect(validateScientificProvenanceLedger(next)).toBe(true);
     const sourceEvents = next.events.filter((event) => event.entityId === sourceEntity);
     expect(sourceEvents).toHaveLength(1);
-    expect(() => verifyScientificSource(next, "paper-a", "v1", "reviewer", "2026-12-31T11:59:00.000Z", "backdated-verification", "Checked." )).toThrow();
-    const valid = verifyScientificSource(next, "paper-a", "v1", "reviewer", at, "same-time-verification", "Checked.");
+    expect(() => verifyScientificSource(next, "paper-c", "v1", "reviewer", "2026-12-31T11:59:00.000Z", "backdated-verification", "Checked." )).toThrow();
+    const valid = verifyScientificSource(next, "paper-c", "v1", "reviewer", at, "same-time-verification", "Checked.");
     expect(validateScientificProvenanceLedger(valid)).toBe(true);
     expect(validateScientificProvenanceLedger({
       ...valid, events: valid.events.map((event) => event.eventId === "same-time-verification" ? { ...event, at: "2026-12-31T11:59:00.000Z" } : event),
