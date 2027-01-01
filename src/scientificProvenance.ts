@@ -123,7 +123,7 @@ export function changeScientificSourceState(ledger: ScientificProvenanceLedger, 
       reviewNote: "Previous support marked stale because source " + sourceId + "@" + version + " became " + state + ": " + reason.trim(),
     } : claim) };
   next = appendEvent(next, { eventId, type: "source-state-changed", at, actor, entityId: createScientificSourceVersionEntityId(sourceId, version), note: reason });
-  for (const claim of invalidated) next = appendEvent(next, { eventId: eventId + ":claim:" + claim.claimId, type: "claim-invalidated", at, actor, entityId: claim.claimId, note: claim.reviewNote! });
+  for (const claim of invalidated) next = appendEvent(next, { eventId: eventId + ":claim:" + claim.claimId, type: "claim-invalidated", at, actor, entityId: claim.claimId, note: "Previous support marked stale because source " + sourceId + "@" + version + " became " + state + ": " + reason.trim() });
   return next;
 }
 export function registerScientificClaim(ledger: ScientificProvenanceLedger, claim: Omit<ScientificClaim, "assessment" | "links" | "reviewedBy" | "reviewedAt" | "reviewNote">, actor: string, at: string, eventId: string): ScientificProvenanceLedger {
