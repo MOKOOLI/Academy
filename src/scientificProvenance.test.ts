@@ -105,6 +105,18 @@ describe("scientific claim provenance ledger", () => {
     const ledger = base();
     expect(() => openSourceContradiction(ledger, { contradictionId: "bad", claimId: "claim-1", sourceRefs: [{ sourceId: "paper-a", sourceVersion: "v1" }, { sourceId: "paper-b", sourceVersion: "v9" }], description: "Conflict", openedBy: "reviewer", openedAt: at })).toThrow();
   });
+  it("uses collision-safe identities for source/version pairs and lifecycle events", () => {
+    let ledger = createScientificProvenanceLedger();
+    const left = { ...source("alpha@beta"), version: "gamma" };
+    const right = { ...source("alpha"), version: "beta@gamma", doi: "10.1000/right", url: "https://doi.org/10.1000/right" };
+    ledger = registerScientificSource(ledger, left, "editor", at, "source-left");
+    ledger = registerScientificSource(ledger, right, "editor", at, "source-right");
+    expect(ledger.events.map((event) => event.entityId)).toEqual([
+      "source-version:[\"alpha@beta\",\"gamma\"]",
+      "source-version:[\"alpha\",\"beta@gamma\"]",
+    ]);
+    expect(validateScientificProvenanceLedger(ledger)).toBe(true);
+  });
   it("validates immutable event identity and uniqueness", () => {
     const ledger = base();
     expect(validateScientificProvenanceLedger({ ...ledger, events: [...ledger.events, ledger.events[0]] })).toBe(false);

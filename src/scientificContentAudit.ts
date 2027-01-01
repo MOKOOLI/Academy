@@ -1,4 +1,5 @@
 import { authoredLessonContent, authoredLessonInventory, buildLessonProvenanceCoverage } from "./lessons/authoredLessonInventory";
+import { createScientificSourceVersionEntityId, createScientificSourceVersionKey } from "./scientificProvenance";
 import type { ScientificProvenanceLedger } from "./scientificProvenance";
 
 export type AuditCandidateKind = "section" | "objective" | "question" | "explanation" | "misconception" | "case" | "other";
@@ -305,15 +306,27 @@ export function buildScientificAuditLessonExport(
   const allClaims = (provenanceLedger?.claims ?? []).slice().sort((a, b) => a.claimId.localeCompare(b.claimId));
   const lessonClaims = allClaims.filter((claim) => claim.lessonId === lessonId);
   const claimIds = new Set(lessonClaims.map((claim) => claim.claimId));
-  const sourceRefs = new Set(lessonClaims.flatMap((claim) => claim.links.map((link) => link.sourceId + "@" + link.sourceVersion)));
-  const lessonSources = (provenanceLedger?.sources ?? []).filter((source) => sourceRefs.has(source.sourceId + "@" + source.version))
+  const sourceRefs = new Set(lessonClaims.flatMap((claim) => claim.links.map((link) => createScientificSourceVersionKey(link.sourceId, link.sourceVersion))));
+  const allSources = provenanceLedger?.sources ?? [];
+  const lessonSources = allSources.filter((source) => sourceRefs.has(createScientificSourceVersionKey(source.sourceId, source.version)))
     .slice().sort((a, b) => a.sourceId.localeCompare(b.sourceId) || a.version.localeCompare(b.version));
   const lessonContradictions = (provenanceLedger?.contradictions ?? []).filter((item) => claimIds.has(item.claimId))
     .slice().sort((a, b) => a.contradictionId.localeCompare(b.contradictionId));
   const contradictionIds = new Set(lessonContradictions.map((item) => item.contradictionId));
-  // Source lifecycle events use sourceId@version as entityId; sourceId alone
-  // would both miss those events and include unrelated versions.
-  const relatedEntities = new Set([...claimIds, ...sourceRefs, ...contradictionIds]);
+  const sourceEntityIds = new Set(lessonSources.map((source) => createScientificSourceVersionEntityId(source.sourceId, source.version)));
+  // Legacy sourceId@version events are retained only when that flattened key
+  // identifies exactly one source pair in the ledger. Ambiguous history is not
+  // attributed to either source because doing so could corrupt the audit trail.
+  const legacyKeyCounts = new Map<string, number>();
+  for (const source of allSources) {
+    const key = source.sourceId + "@" + source.version;
+    legacyKeyCounts.set(key, (legacyKeyCounts.get(key) ?? 0) + 1);
+  }
+  for (const source of lessonSources) {
+    const legacyKey = source.sourceId + "@" + source.version;
+    if (legacyKeyCounts.get(legacyKey) === 1) sourceEntityIds.add(legacyKey);
+  }
+  const relatedEntities = new Set([...claimIds, ...sourceEntityIds, ...contradictionIds]);
   const lessonEvents = (provenanceLedger?.events ?? []).filter((event) => relatedEntities.has(event.entityId))
     .slice().sort((a, b) => Date.parse(a.at) - Date.parse(b.at)
       || a.at.localeCompare(b.at) || a.eventId.localeCompare(b.eventId));

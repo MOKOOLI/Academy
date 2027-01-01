@@ -74,6 +74,11 @@ export interface ScientificProvenanceLedger {
 }
 
 const nonEmpty = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+
+/** Collision-safe identity for an exact source/version pair. */
+export const createScientificSourceVersionKey = (sourceId: string, version: string): string => JSON.stringify([sourceId, version]);
+/** New lifecycle events use a namespaced structured identity; legacy IDs remain readable when unambiguous. */
+export const createScientificSourceVersionEntityId = (sourceId: string, version: string): string => "source-version:" + createScientificSourceVersionKey(sourceId, version);
 const dateOk = (v: unknown): v is string => typeof v === "string" && Number.isFinite(Date.parse(v));
 const sourceKinds: ScientificSourceKind[] = ["primary", "secondary", "textbook", "guideline", "database"];
 const sourceStates: ScientificSourceState[] = ["unverified", "verified", "superseded", "retracted", "withdrawn"];
@@ -99,14 +104,14 @@ export function registerScientificSource(ledger: ScientificProvenanceLedger, sou
   }
   if (ledger.sources.some((item) => item.sourceId === source.sourceId && item.version === source.version)) throw new Error("Source ID and version must be unique.");
   const next = { ...ledger, sources: [...ledger.sources, { ...source, title: source.title.trim(), url: source.url.trim() }] };
-  return appendEvent(next, { eventId, type: "source-added", at, actor, entityId: source.sourceId + "@" + source.version, note: "Source registered as unverified." });
+  return appendEvent(next, { eventId, type: "source-added", at, actor, entityId: createScientificSourceVersionEntityId(source.sourceId, source.version), note: "Source registered as unverified." });
 }
 export function verifyScientificSource(ledger: ScientificProvenanceLedger, sourceId: string, version: string, reviewer: string, at: string, eventId: string, note: string): ScientificProvenanceLedger {
   const source = ledger.sources.find((item) => item.sourceId === sourceId && item.version === version);
   if (!source) throw new Error("The exact source version does not exist.");
   if (source.sourceState !== "unverified" || !nonEmpty(reviewer) || !dateOk(at) || !nonEmpty(note)) throw new Error("Only an unverified source can receive a documented verification.");
   const next = { ...ledger, sources: ledger.sources.map((item) => item === source ? { ...item, sourceState: "verified" as const, verifiedBy: reviewer.trim(), verifiedAt: at, verificationNote: note.trim() } : item) };
-  return appendEvent(next, { eventId, type: "source-verified", at, actor: reviewer, entityId: sourceId + "@" + version, note });
+  return appendEvent(next, { eventId, type: "source-verified", at, actor: reviewer, entityId: createScientificSourceVersionEntityId(sourceId, version), note });
 }
 export function changeScientificSourceState(ledger: ScientificProvenanceLedger, sourceId: string, version: string, state: Exclude<ScientificSourceState, "unverified" | "verified">, actor: string, at: string, eventId: string, reason: string): ScientificProvenanceLedger {
   const source = ledger.sources.find((item) => item.sourceId === sourceId && item.version === version);
@@ -114,7 +119,7 @@ export function changeScientificSourceState(ledger: ScientificProvenanceLedger, 
   const invalidated = ledger.claims.filter((claim) => claim.assessment === "supported" && claim.links.some((link) => link.sourceId === sourceId && link.sourceVersion === version && (link.relation === "direct" || link.relation === "indirect")));
   let next: ScientificProvenanceLedger = { ...ledger, sources: ledger.sources.map((item) => item === source ? { ...item, sourceState: state } : item),
     claims: ledger.claims.map((claim) => invalidated.some((item) => item.claimId === claim.claimId) ? { ...claim, assessment: "stale" as const } : claim) };
-  next = appendEvent(next, { eventId, type: "source-state-changed", at, actor, entityId: sourceId + "@" + version, note: reason });
+  next = appendEvent(next, { eventId, type: "source-state-changed", at, actor, entityId: createScientificSourceVersionEntityId(sourceId, version), note: reason });
   for (const claim of invalidated) next = appendEvent(next, { eventId: eventId + ":claim:" + claim.claimId, type: "claim-invalidated", at, actor, entityId: claim.claimId, note: "Previous support marked stale because source " + sourceId + "@" + version + " became " + state + ": " + reason });
   return next;
 }
@@ -175,7 +180,7 @@ export function openSourceContradiction(ledger: ScientificProvenanceLedger, cont
   const claim = ledger.claims.find((item) => item.claimId === contradiction.claimId);
   const refs = contradiction.sourceRefs;
   if (!claim || !nonEmpty(contradiction.contradictionId) || !nonEmpty(contradiction.description) || !nonEmpty(contradiction.openedBy)
-    || !dateOk(contradiction.openedAt) || refs.length < 2 || new Set(refs.map((ref) => ref.sourceId + "@" + ref.sourceVersion)).size !== refs.length
+    || !dateOk(contradiction.openedAt) || refs.length < 2 || new Set(refs.map((ref) => createScientificSourceVersionKey(ref.sourceId, ref.sourceVersion))).size !== refs.length
     || refs.some((ref) => !claim.links.some((link) => link.sourceId === ref.sourceId && link.sourceVersion === ref.sourceVersion)
       || !ledger.sources.some((source) => source.sourceId === ref.sourceId && source.version === ref.sourceVersion))
     || ledger.contradictions.some((item) => item.contradictionId === contradiction.contradictionId)) {
@@ -203,7 +208,7 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
   const claims = ledger.claims;
   const contradictions = ledger.contradictions;
   const events = ledger.events;
-  const sourceKey = (id: string, version: string) => id + "@" + version;
+  const sourceKey = createScientificSourceVersionKey;
   if (!sources.every((s) => s && nonEmpty(s.sourceId) && nonEmpty(s.version) && sourceKinds.includes(s.kind) && nonEmpty(s.title)
     && nonEmpty(s.authors) && nonEmpty(s.publisher) && /^https:\/\//i.test(s.url) && sourceStates.includes(s.sourceState)
     && (s.doi === null || nonEmpty(s.doi)) && (s.pmid === null || /^\d+$/.test(s.pmid))
@@ -218,7 +223,7 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
       || !nonEmpty(c.claimFa) || !nonEmpty(c.claimEn) || !nonEmpty(c.domain) || !assessments.includes(c.assessment)
       || !Array.isArray(c.links)) return false;
     if (!c.links.every((l) => l && sourceExists(l.sourceId, l.sourceVersion) && relations.includes(l.relation) && nonEmpty(l.locator) && nonEmpty(l.note))) return false;
-    if (new Set(c.links.map((l) => l.sourceId + "@" + l.sourceVersion + "#" + l.locator)).size !== c.links.length) return false;
+    if (new Set(c.links.map((l) => JSON.stringify([l.sourceId, l.sourceVersion, l.locator]))).size !== c.links.length) return false;
     if (c.reviewedBy === null ? c.reviewedAt !== null || c.reviewNote !== null
       : !nonEmpty(c.reviewedBy) || !dateOk(c.reviewedAt) || !nonEmpty(c.reviewNote)) return false;
     if (c.assessment === "supported") {
