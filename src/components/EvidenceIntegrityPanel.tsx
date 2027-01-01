@@ -66,6 +66,7 @@ export function EvidenceIntegrityPanel() {
           <article><small>{en ? "Valid events" : "رویداد معتبر"}</small><b>{report.validEventCount}</b></article>
           <article><small>{en ? "Independent reviews" : "ارزیابی مستقل"}</small><b>{report.independentReviewCount}</b></article>
           <article><small>{en ? "Adjudications" : "تصمیم داوری"}</small><b>{report.adjudicationCount}</b></article>
+          <article><small>{en ? "Content revisions" : "نسخه‌های محتوا"}</small><b>{report.revisionLineage.length}</b></article>
           <article><small>{en ? "Findings" : "یافته‌ها"}</small><b>{report.findings.length}</b></article>
         </div>
         {report.structurallyClean

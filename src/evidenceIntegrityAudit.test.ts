@@ -92,6 +92,31 @@ describe("read-only evidence integrity audit", () => {
     expect(report.rejectedAdjudicationCount).toBe(1);
   });
 
+  it("keeps attempts separated by exact lesson content revision in historical lineage", () => {
+    const older = { ...event, id: "attempt-old", lessonRevision: "r1",
+      itemId: "teach-back-old", occurredAt: "2026-01-01T10:00:00.000Z" };
+    const newer = { ...event, id: "attempt-new", lessonRevision: "r2",
+      itemId: "teach-back-new", itemRevision: "v2", occurredAt: "2026-01-02T10:00:00.000Z" };
+    const report = auditLearningEvidenceIntegrity([older, newer]);
+    expect(report.revisionLineage).toEqual([
+      { lessonId: "enzyme", lessonRevision: "r1", eventCount: 1, itemRevisionCount: 1,
+        firstAttemptAt: "2026-01-01T10:00:00.000Z", lastAttemptAt: "2026-01-01T10:00:00.000Z" },
+      { lessonId: "enzyme", lessonRevision: "r2", eventCount: 1, itemRevisionCount: 1,
+        firstAttemptAt: "2026-01-02T10:00:00.000Z", lastAttemptAt: "2026-01-02T10:00:00.000Z" }
+    ]);
+    expect(report.structurallyClean).toBe(true);
+  });
+
+  it("aggregates attempts within one exact lesson revision without mixing item revisions", () => {
+    const second = { ...event, id: "attempt-2", itemId: "teach-back-2",
+      itemRevision: "v2", occurredAt: "2027-01-01T14:00:00.000Z" };
+    const report = auditLearningEvidenceIntegrity([event, second]);
+    expect(report.revisionLineage).toEqual([{
+      lessonId: "enzyme", lessonRevision: "r2", eventCount: 2, itemRevisionCount: 2,
+      firstAttemptAt: "2027-01-01T10:00:00.000Z", lastAttemptAt: "2027-01-01T14:00:00.000Z"
+    }]);
+  });
+
   it("rejects non-array input rather than returning a misleading clean report", () => {
     expect(() => auditLearningEvidenceIntegrity(null as unknown as unknown[])).toThrow(/arrays/);
   });

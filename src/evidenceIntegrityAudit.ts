@@ -11,7 +11,16 @@ export type EvidenceIntegrityFinding = {
   message: string;
   references: string[];
 };
+export type EvidenceRevisionLineage = {
+  lessonId: string;
+  lessonRevision: string;
+  eventCount: number;
+  itemRevisionCount: number;
+  firstAttemptAt: string;
+  lastAttemptAt: string;
+};
 export type EvidenceIntegrityReport = {
+  revisionLineage: EvidenceRevisionLineage[];
   eventCount: number;
   validEventCount: number;
   rejectedEventCount: number;
@@ -222,6 +231,29 @@ export function auditLearningEvidenceIntegrity(
     }
   }
 
+  // Keep historical attempts partitioned by the exact lesson content revision.
+  // A new revision is not treated as corruption; it is an explicit lineage boundary.
+  const lineage = new Map<string, { lessonId: string; lessonRevision: string; itemRevisions: Set<string>; timestamps: string[] }>();
+  for (const event of validEvents) {
+    const key = event.lessonId + "::" + event.lessonRevision;
+    const current = lineage.get(key) ?? {
+      lessonId: event.lessonId, lessonRevision: event.lessonRevision,
+      itemRevisions: new Set<string>(), timestamps: []
+    };
+    current.itemRevisions.add(event.itemRevision);
+    current.timestamps.push(event.occurredAt);
+    lineage.set(key, current);
+  }
+  const revisionLineage = [...lineage.values()].map(item => {
+    const timestamps = [...item.timestamps].sort((left, right) => Date.parse(left) - Date.parse(right));
+    return {
+      lessonId: item.lessonId, lessonRevision: item.lessonRevision,
+      eventCount: timestamps.length, itemRevisionCount: item.itemRevisions.size,
+      firstAttemptAt: timestamps[0], lastAttemptAt: timestamps[timestamps.length - 1]
+    };
+  }).sort((left, right) => left.lessonId.localeCompare(right.lessonId)
+    || left.lessonRevision.localeCompare(right.lessonRevision));
+
   const severityOrder: Record<EvidenceIntegritySeverity, number> = { error: 0, warning: 1, info: 2 };
   findings.sort((a, b) => severityOrder[a.severity] - severityOrder[b.severity]
     || (a.eventId ?? "").localeCompare(b.eventId ?? "")
@@ -233,6 +265,7 @@ export function auditLearningEvidenceIntegrity(
     info: findings.filter(f => f.severity === "info").length
   };
   return {
+    revisionLineage,
     eventCount: events.length,
     validEventCount: validEvents.length,
     rejectedEventCount: eventBatch.rejected,
