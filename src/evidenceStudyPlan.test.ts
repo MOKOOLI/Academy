@@ -42,7 +42,7 @@ describe("revision-scoped evidence study plan", () => {
     const duplicate = event({ id: "e1", dimension: "causal" });
     const plan = buildEvidenceStudyPlan([event(), duplicate, malformed], { now: new Date("2026-12-02T10:00:00.000Z") });
     expect(plan.observedEvents).toBe(1);
-    expect(plan.rejectedEvents).toBe(1);
+    expect(plan.rejectedEvents).toBe(2);
     expect(plan.duplicateEventIds).toEqual(["e1"]);
     expect(plan.excludedEvents).toBe(2);
     expect(plan.tasks.some(task => task.dimension === "causal" && task.state === "not_observed")).toBe(true);
