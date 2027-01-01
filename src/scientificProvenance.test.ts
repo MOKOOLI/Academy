@@ -69,6 +69,10 @@ describe("scientific claim provenance ledger", () => {
   });
   it("rejects supported claims that retain any unverified or withdrawn direct evidence link", () => {
     let ledger = base();
+    ledger = linkSourceToClaim(ledger, "claim-1", {
+      sourceId: "paper-b", sourceVersion: "v1", relation: "direct",
+      locator: "Methods, paragraph 3", note: "Independent direct evidence.",
+    }, "editor", at, "link-second-direct");
     ledger = assessScientificClaim(ledger, "claim-1", "supported", "reviewer", at, "assess-before-source-change", "Evidence evaluated.");
     const mixedState = {
       ...ledger,
