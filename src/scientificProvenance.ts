@@ -284,6 +284,19 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
     if (contradictionEventTypes.has(event.type)) return contradictions.some((item) => item.contradictionId === event.entityId);
     return false;
   })) return false;
+  // Verified source metadata must be an exact projection of its verification event.
+  if (!sources.every((source) => {
+    if (source.sourceState !== "verified") return true;
+    const structuredId = createScientificSourceVersionEntityId(source.sourceId, source.version);
+    const legacyId = source.sourceId + "@" + source.version;
+    const entityIds = [structuredId];
+    if (legacySourceEntityCounts.get(legacyId) === 1) entityIds.push(legacyId);
+    const verificationEvents = events.filter((event) => event.type === "source-verified" && entityIds.includes(event.entityId));
+    return verificationEvents.length === 1
+      && verificationEvents[0].actor === source.verifiedBy
+      && verificationEvents[0].at === source.verifiedAt
+      && verificationEvents[0].note === source.verificationNote;
+  })) return false;
   // Contradiction lifecycle state must be backed by its corresponding immutable events.
   if (!contradictions.every((contradiction) => {
     const opened = events.filter((event) => event.type === "contradiction-opened"
