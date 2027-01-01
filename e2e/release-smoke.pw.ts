@@ -16,7 +16,7 @@ test("Persian dashboard navigates through faculties, learning paths, and library
   await expect(page.getByRole("heading", { name: "پیش‌نیازها" })).toBeVisible();
   await expect(page.getByText("شیمی عمومی و پیوندهای شیمیایی", { exact: true })).toBeVisible();
 
-  await page.getByRole("button", { name: /دانشکده‌ها/ }).click();
+  await nav.getByRole("button", { name: /دانشکده‌ها/ }).click();
   await page.getByRole("button", { name: /مشاهده فصل‌های بیوشیمی/ }).click();
   await expect(page.getByRole("heading", { name: /کتابخانه علمی/ })).toBeVisible();
   await expect(page.getByText("رکورد فصل ثبت‌شده", { exact: true })).toBeVisible();
@@ -43,7 +43,8 @@ test("English switch updates language, direction, and navigation labels", async 
   await expect(page.locator(".shell")).toHaveAttribute("lang", "en");
   await expect(page.locator(".shell")).toHaveAttribute("dir", "ltr");
   const nav = page.getByRole("navigation", { name: "Main navigation" });
-  await nav.getByRole("button", { name: /Faculties/ }).click();
+  const englishNav = page.getByRole("navigation", { name: "Main navigation" });
+  await englishNav.getByRole("button", { name: /Faculties/ }).click();
   await expect(page.getByRole("heading", { name: "Faculties of life sciences" })).toBeVisible();
 
   await page.reload();
