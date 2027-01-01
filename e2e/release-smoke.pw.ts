@@ -89,11 +89,13 @@ test("progress backup restore round-trips validated records and preserves unrela
   const preview = page.locator(".backup-restore-preview");
   await expect(preview).toBeVisible();
   await expect(preview).toContainText("1");
-  const dialogPromise = page.waitForEvent("dialog");
+  let restoreDialogMessage = "";
+  page.once("dialog", async dialog => {
+    restoreDialogMessage = dialog.message();
+    await dialog.accept();
+  });
   await preview.getByRole("button", { name: "تأیید بازیابی" }).click();
-  const dialog = await dialogPromise;
-  expect(dialog.message()).toContain("1 رکورد");
-  await dialog.accept();
+  expect(restoreDialogMessage).toContain("1 رکورد");
   await expect(page.getByRole("status").filter({ hasText: /1 رکورد بازیابی شد/ })).toBeVisible();
   await expect.poll(() => page.evaluate(() => localStorage.getItem("bioacademy.chapter-learning.v1")))
     .toBe(JSON.stringify({ completed: ["lehninger-25:retrieval"] }));
