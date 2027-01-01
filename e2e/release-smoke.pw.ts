@@ -81,12 +81,16 @@ test("progress backup restore round-trips validated records and preserves unrela
       value: JSON.stringify({ completed: ["lehninger-25:retrieval"] })
     }]
   };
-  const dialogPromise = page.waitForEvent("dialog");
   await page.getByLabel("انتخاب فایل پشتیبان BioAcademy").setInputFiles({
     name: "bioacademy-valid-backup.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(backup))
   });
+  const preview = page.locator(".backup-restore-preview");
+  await expect(preview).toBeVisible();
+  await expect(preview).toContainText("1");
+  const dialogPromise = page.waitForEvent("dialog");
+  await preview.getByRole("button", { name: "تأیید بازیابی" }).click();
   const dialog = await dialogPromise;
   expect(dialog.message()).toContain("1 رکورد");
   await dialog.accept();
