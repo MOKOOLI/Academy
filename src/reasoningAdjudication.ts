@@ -76,8 +76,8 @@ export function isValidReasoningAdjudicationBatch(value: unknown): value is Reas
   const adjudicators = new Set<string>();
   const eventRubrics = new Map<string, string>();
   for (const record of value) {
-    const pair = record.eventId + "::" + identity(record.adjudicatorReference);
-    const rubric = record.rubricId + "@" + record.rubricVersion + "::" + record.rubricReviewReference;
+    const pair = JSON.stringify([record.eventId, identity(record.adjudicatorReference)]);
+    const rubric = JSON.stringify([record.rubricId, record.rubricVersion, record.rubricReviewReference]);
     if (ids.has(record.adjudicationId) || adjudicators.has(pair)
       || (eventRubrics.has(record.eventId) && eventRubrics.get(record.eventId) !== rubric)) return false;
     ids.add(record.adjudicationId);

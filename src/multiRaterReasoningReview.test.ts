@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { EvidenceEvent } from "./learningEvidenceEngine";
 import type { ReasoningRubric, ReasoningReview } from "./structuredReasoningEvidence";
 import {
-  appendIndependentReasoningReview, createIndependentReasoningReview, listIndependentReasoningReviews,
+  appendIndependentReasoningReview, createIndependentReasoningReview, isValidIndependentReasoningReviewBatch, listIndependentReasoningReviews,
   MULTI_RATER_REVIEW_KEY, summarizeReviewAgreement
 } from "./multiRaterReasoningReview";
 
@@ -70,6 +70,20 @@ describe("independent multi-rater reasoning reviews", () => {
     const otherEvent = { ...event, sourceIds: ["lesson:bio:enzyme#causal", "rubric:causal-chain@2.0", "rubric-review:rubric-review-17"] };
     const second = createIndependentReasoningReview(otherEvent, otherRubric, review("b", 3, 1), "review-2");
     expect(() => appendIndependentReasoningReview(store, second)).toThrow(/cannot mix rubric versions/);
+  });
+
+  it("uses collision-safe tuple identities and exact rubric tuples in batch validation", () => {
+    const first = { ...record("r1", "reviewer", 3, 1), eventId: "attempt::one" };
+    const second = { ...record("r2", "reviewer", 3, 1), eventId: "attempt" };
+    const distinctPair = [
+      { ...first, reviewerReference: "two" },
+      { ...second, reviewerReference: "one::two" }
+    ];
+    expect(isValidIndependentReasoningReviewBatch(distinctPair)).toBe(true);
+
+    const rubricCollisionA = { ...record("r3", "a", 3, 1), rubricId: "rubric@one", rubricVersion: "2", rubricReviewReference: "ref" };
+    const rubricCollisionB = { ...record("r4", "b", 3, 1), rubricId: "rubric", rubricVersion: "one@2", rubricReviewReference: "ref" };
+    expect(isValidIndependentReasoningReviewBatch([rubricCollisionA, rubricCollisionB])).toBe(false);
   });
 
   it("blocks writes when the local sidecar is corrupt", () => {

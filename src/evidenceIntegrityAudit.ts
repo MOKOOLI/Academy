@@ -130,7 +130,7 @@ export function auditLearningEvidenceIntegrity(
   const reviewerPairCounts = new Map<string, number>();
   for (const review of structurallyValidReviews) {
     reviewIdCounts.set(review.reviewId, (reviewIdCounts.get(review.reviewId) ?? 0) + 1);
-    const pair = review.eventId + "::" + identity(review.reviewerReference);
+    const pair = JSON.stringify([review.eventId, identity(review.reviewerReference)]);
     reviewerPairCounts.set(pair, (reviewerPairCounts.get(pair) ?? 0) + 1);
   }
   const validReviews: IndependentReasoningReview[] = [];
@@ -196,8 +196,11 @@ export function auditLearningEvidenceIntegrity(
   const structurallyValidAdjudications = adjudications.filter(isReasoningAdjudication);
   let rejectedAdjudicationCount = adjudications.length - structurallyValidAdjudications.length;
   const adjudicationIdCounts = new Map<string, number>();
+  const adjudicatorPairCounts = new Map<string, number>();
   for (const record of structurallyValidAdjudications) {
     adjudicationIdCounts.set(record.adjudicationId, (adjudicationIdCounts.get(record.adjudicationId) ?? 0) + 1);
+    const pair = JSON.stringify([record.eventId, identity(record.adjudicatorReference)]);
+    adjudicatorPairCounts.set(pair, (adjudicatorPairCounts.get(pair) ?? 0) + 1);
   }
   const validAdjudications: ReasoningAdjudication[] = [];
   for (const candidate of adjudications) {
@@ -212,6 +215,15 @@ export function auditLearningEvidenceIntegrity(
       rejectedAdjudicationCount++;
       add({ code: "INVALID_ADJUDICATION", severity: "error", recordId: candidate.adjudicationId,
         message: "An adjudication record shares a duplicate adjudication ID; all colliding records are excluded.", references: [] });
+      continue;
+    }
+    const pair = JSON.stringify([candidate.eventId, identity(candidate.adjudicatorReference)]);
+    if ((adjudicatorPairCounts.get(pair) ?? 0) > 1) {
+      rejectedAdjudicationCount++;
+      add({ code: "DUPLICATE_ADJUDICATOR_IDENTITY", severity: "error", eventId: candidate.eventId,
+        recordId: candidate.adjudicationId,
+        message: "The adjudicator identity is reused for this learner attempt; all colliding adjudications are excluded.",
+        references: [candidate.adjudicatorReference] });
       continue;
     }
     validAdjudications.push(candidate);

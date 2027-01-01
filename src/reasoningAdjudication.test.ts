@@ -93,6 +93,20 @@ describe("append-only reasoning adjudication", () => {
     expect(() => appendReasoningAdjudication(store, { ...result, adjudicationId: "another-id", adjudicatorReference: " SENIOR-REVIEWER-C " })).toThrow(/already adjudicated/);
   });
 
+  it("uses collision-safe tuple identities and exact rubric tuples in batch validation", () => {
+    const first = { ...createReasoningAdjudication(event, [sidecar], input), eventId: "attempt::one" };
+    const second = { ...createReasoningAdjudication(event, [sidecar], { ...input, adjudicationId: "adjudication-2" }), eventId: "attempt" };
+    const distinctPair = [
+      { ...first, adjudicatorReference: "two" },
+      { ...second, adjudicatorReference: "one::two" }
+    ];
+    expect(isValidReasoningAdjudicationBatch(distinctPair)).toBe(true);
+
+    const rubricCollisionA = { ...first, adjudicationId: "adj-a", rubricId: "rubric@one", rubricVersion: "2", rubricReviewReference: "ref" };
+    const rubricCollisionB = { ...second, adjudicationId: "adj-b", rubricId: "rubric", rubricVersion: "one@2", rubricReviewReference: "ref" };
+    expect(isValidReasoningAdjudicationBatch([rubricCollisionA, rubricCollisionB])).toBe(false);
+  });
+
   it("fails closed on corrupt storage and validates complete batches", () => {
     const store = storage();
     store.setItem(REASONING_ADJUDICATION_KEY, "{");

@@ -43,8 +43,8 @@ export function isValidIndependentReasoningReviewBatch(value: unknown): value is
   const reviewerPairs = new Set<string>();
   const eventRubrics = new Map<string, string>();
   for (const review of value) {
-    const pair = review.eventId + "::" + reviewerKey(review.reviewerReference);
-    const rubric = review.rubricId + "@" + review.rubricVersion + "::" + review.rubricReviewReference;
+    const pair = JSON.stringify([review.eventId, reviewerKey(review.reviewerReference)]);
+    const rubric = JSON.stringify([review.rubricId, review.rubricVersion, review.rubricReviewReference]);
     if (ids.has(review.reviewId) || reviewerPairs.has(pair) || (eventRubrics.has(review.eventId) && eventRubrics.get(review.eventId) !== rubric)) return false;
     ids.add(review.reviewId);
     reviewerPairs.add(pair);

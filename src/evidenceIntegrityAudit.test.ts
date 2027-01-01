@@ -246,6 +246,17 @@ describe("read-only evidence integrity audit", () => {
     expect(reverse).toEqual(forward);
   });
 
+  it("rejects every adjudication that reuses the same normalized adjudicator for one event", () => {
+    const first = { ...adjudication, adjudicationId: "adj-a", adjudicatorReference: "Judge-X" };
+    const second = { ...adjudication, adjudicationId: "adj-b", adjudicatorReference: " judge-x " };
+    const forward = auditLearningEvidenceIntegrity([event], [sidecar], [first, second]);
+    const reverse = auditLearningEvidenceIntegrity([event], [sidecar], [second, first]);
+    expect(forward.adjudicationCount).toBe(0);
+    expect(forward.rejectedAdjudicationCount).toBe(2);
+    expect(forward.findings.map(f => f.code)).toContain("DUPLICATE_ADJUDICATOR_IDENTITY");
+    expect(reverse).toEqual(forward);
+  });
+
   it("rejects non-array input rather than returning a misleading clean report", () => {
     expect(() => auditLearningEvidenceIntegrity(null as unknown as unknown[])).toThrow(/arrays/);
   });
