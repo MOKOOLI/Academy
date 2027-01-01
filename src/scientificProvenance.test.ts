@@ -67,6 +67,21 @@ describe("scientific claim provenance ledger", () => {
     expect(ledger.claims[0].assessment).toBe("supported");
     expect(validateScientificProvenanceLedger(ledger)).toBe(true);
   });
+  it("prevents new links from silently invalidating an already supported claim", () => {
+    let ledger = base();
+    ledger = assessScientificClaim(ledger, "claim-1", "supported", "reviewer", at, "assess-before-new-links", "Evidence evaluated.");
+    ledger = registerScientificSource(ledger, source("paper-c"), "editor", at, "source-c");
+    expect(() => linkSourceToClaim(ledger, "claim-1", {
+      sourceId: "paper-c", sourceVersion: "v1", relation: "direct",
+      locator: "Figure 4", note: "New unverified direct evidence.",
+    }, "editor", at, "link-unverified-direct")).toThrow(/not currently verified/i);
+    expect(() => linkSourceToClaim(ledger, "claim-1", {
+      sourceId: "paper-b", sourceVersion: "v1", relation: "contradicts",
+      locator: "Discussion, paragraph 4", note: "New contradictory evidence.",
+    }, "editor", at, "link-new-contradiction")).toThrow(/reassess a supported claim/i);
+    expect(validateScientificProvenanceLedger(ledger)).toBe(true);
+  });
+
   it("rejects supported claims that retain any unverified or withdrawn direct evidence link", () => {
     let ledger = base();
     ledger = linkSourceToClaim(ledger, "claim-1", {
