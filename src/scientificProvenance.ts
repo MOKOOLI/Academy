@@ -137,6 +137,12 @@ export function linkSourceToClaim(ledger: ScientificProvenanceLedger, claimId: s
   const source = ledger.sources.find((item) => item.sourceId === link.sourceId && item.version === link.sourceVersion);
   if (!claim || !source) throw new Error("Claim and exact source version must both exist.");
   if (!relations.includes(link.relation) || !nonEmpty(link.locator) || !nonEmpty(link.note)) throw new Error("A source link needs a relation, precise locator, and rationale.");
+  if (claim.assessment === "supported" && link.relation === "contradicts") {
+    throw new Error("Reassess a supported claim before attaching an explicitly contradictory source link.");
+  }
+  if (claim.assessment === "supported" && (link.relation === "direct" || link.relation === "indirect") && source.sourceState !== "verified") {
+    throw new Error("A supported claim cannot receive a direct or indirect link to a source version that is not currently verified.");
+  }
   if (claim.links.some((item) => item.sourceId === link.sourceId && item.sourceVersion === link.sourceVersion && item.locator === link.locator)) throw new Error("This exact source locator is already linked.");
   const next = { ...ledger, claims: ledger.claims.map((item) => item === claim ? { ...item, links: [...item.links, { ...link, locator: link.locator.trim(), note: link.note.trim() }] } : item) };
   return appendEvent(next, { eventId, type: "claim-source-linked", at, actor, entityId: claimId, note: link.sourceId + "@" + link.sourceVersion + " — " + link.relation });
