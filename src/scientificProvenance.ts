@@ -122,7 +122,7 @@ export function changeScientificSourceState(ledger: ScientificProvenanceLedger, 
       ...claim, assessment: "stale" as const, reviewedBy: actor.trim(), reviewedAt: at,
       reviewNote: "Previous support marked stale because source " + sourceId + "@" + version + " became " + state + ": " + reason.trim(),
     } : claim) };
-  next = appendEvent(next, { eventId, type: "source-state-changed", at, actor, entityId: createScientificSourceVersionEntityId(sourceId, version), note: reason });
+  next = appendEvent(next, { eventId, type: "source-state-changed", at, actor, entityId: createScientificSourceVersionEntityId(sourceId, version), note: state + ": " + reason.trim() });
   for (const claim of invalidated) next = appendEvent(next, { eventId: eventId + ":claim:" + claim.claimId, type: "claim-invalidated", at, actor, entityId: claim.claimId, note: "Previous support marked stale because source " + sourceId + "@" + version + " became " + state + ": " + reason.trim() });
   return next;
 }
@@ -286,6 +286,18 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
     if (claimEventTypes.has(event.type)) return claims.some((claim) => claim.claimId === event.entityId);
     if (contradictionEventTypes.has(event.type)) return contradictions.some((item) => item.contradictionId === event.entityId);
     return false;
+  })) return false;
+  // A terminal source state must be the last state recorded by its exact source-version lifecycle events.
+  if (!sources.every((source) => {
+    const structuredId = createScientificSourceVersionEntityId(source.sourceId, source.version);
+    const legacyId = source.sourceId + "@" + source.version;
+    const entityIds = [structuredId];
+    if (legacySourceEntityCounts.get(legacyId) === 1) entityIds.push(legacyId);
+    const transitions = events.filter((event) => event.type === "source-state-changed" && entityIds.includes(event.entityId));
+    if (source.sourceState === "unverified" || source.sourceState === "verified") return transitions.length === 0;
+    if (transitions.length === 0) return false;
+    const latest = transitions[transitions.length - 1];
+    return latest.note.startsWith(source.sourceState + ": ") && nonEmpty(latest.note.slice(source.sourceState.length + 2));
   })) return false;
   // Verified source metadata must be an exact projection of its verification event.
   if (!sources.every((source) => {
