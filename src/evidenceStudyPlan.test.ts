@@ -48,7 +48,7 @@ describe("revision-scoped evidence study plan", () => {
     expect(plan.rejectedEvents).toBe(3);
     expect(plan.duplicateEventIds).toEqual(["e1"]);
     expect(plan.excludedEvents).toBe(3);
-    expect(plan.tasks.some(task => task.dimension === "causal" && task.state === "not_observed")).toBe(true);
+    expect(plan.tasks.some(task => task.dimension === "causal")).toBe(false);
   });
 
   it("excludes future-dated scored events and reports clock-skew evidence", () => {
