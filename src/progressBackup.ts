@@ -79,7 +79,74 @@ function assertBackupEntryRelationships(entries:BackupEntry[]):void{
   }
  }
 }
+
+export type ProgressBackupInspection={
+ totalStorageKeys:number;
+ recognizedKeys:number;
+ includedKeys:string[];
+ omittedInvalidKeys:string[];
+ excludedKeyCount:number;
+ relationshipError:string|null;
+};
+export type ProgressBackupRestorePlan={
+ totalEntries:number;
+ addedKeys:string[];
+ overwrittenKeys:string[];
+ preservedExportableKeys:string[];
+};
+/** Reports backup coverage without exposing stored values or changing browser storage. */
+export function inspectProgressBackupSource(store:StorageLike):ProgressBackupInspection{
+ const includedKeys:string[]=[],omittedInvalidKeys:string[]=[];
+ const entries:BackupEntry[]=[];
+ let totalStorageKeys=0,recognizedKeys=0;
+ for(let i=0;i<store.length;i++){
+  const key=store.key(i);if(!key)continue;totalStorageKeys++;
+  if(!isExportableProgressKey(key))continue;
+  recognizedKeys++;
+  const value=store.getItem(key);
+  if(value===null)continue;
+  if(!validateValue(key,value)){omittedInvalidKeys.push(key);continue;}
+  includedKeys.push(key);entries.push({key,value});
+ }
+ let relationshipError:string|null=null;
+ try{assertBackupEntryRelationships(entries);}catch(error){relationshipError=error instanceof Error?error.message:"Backup records have inconsistent relationships.";}
+ return{totalStorageKeys,recognizedKeys,includedKeys:includedKeys.sort(),omittedInvalidKeys:omittedInvalidKeys.sort(),excludedKeyCount:totalStorageKeys-recognizedKeys,relationshipError};
+}
+/** Restore is deliberately merge-only: absent backup keys are preserved, never deleted. */
+export function createProgressBackupRestorePlan(store:StorageLike,backup:ProgressBackup):ProgressBackupRestorePlan{
+ const parsed=parseProgressBackup(serializeProgressBackup(backup));
+ const addedKeys:string[]=[],overwrittenKeys:string[]=[];
+ const incoming=new Set(parsed.entries.map(entry=>entry.key));
+ for(const entry of parsed.entries){
+  if(store.getItem(entry.key)===null)addedKeys.push(entry.key);
+  else overwrittenKeys.push(entry.key);
+ }
+ const preservedExportableKeys:string[]=[];
+ for(let i=0;i<store.length;i++){
+  const key=store.key(i);
+  if(key&&isExportableProgressKey(key)&&!incoming.has(key))preservedExportableKeys.push(key);
+ }
+ return{totalEntries:parsed.entries.length,addedKeys:addedKeys.sort(),overwrittenKeys:overwrittenKeys.sort(),preservedExportableKeys:preservedExportableKeys.sort()};
+}
+
 export function createProgressBackup(store:StorageLike,now=new Date()):ProgressBackup{if(Number.isNaN(now.getTime()))throw new Error("Backup date is invalid.");const entries:BackupEntry[]=[];for(let i=0;i<store.length;i++){const key=store.key(i);if(!key||!isExportableProgressKey(key))continue;const value=store.getItem(key);if((key==="bioacademy.multi-rater-reviews.v1"||key==="bioacademy.reasoning-adjudications.v1")&&value!==null&&!validateValue(key,value))throw new Error("Independent review or adjudication data is invalid; backup was not created.");if(value!==null&&validateValue(key,value))entries.push({key,value});}assertBackupEntryRelationships(entries);return{schema:BACKUP_SCHEMA,version:BACKUP_VERSION,createdAt:now.toISOString(),entries:entries.sort((a,b)=>a.key.localeCompare(b.key))};}
 export function serializeProgressBackup(backup:ProgressBackup):string{const raw=JSON.stringify(backup,null,2);assertBackupFileSize(new TextEncoder().encode(raw).byteLength);return raw;}
 export function parseProgressBackup(raw:string):ProgressBackup{if(typeof raw!=="string")throw new Error("Backup file is too large or invalid.");assertBackupFileSize(new TextEncoder().encode(raw).byteLength);let value:unknown;try{value=JSON.parse(raw);}catch{throw new Error("Backup file is not valid JSON.");}if(!value||typeof value!=="object")throw new Error("Backup structure is invalid.");const b=value as Record<string,unknown>;if(b.schema!==BACKUP_SCHEMA||b.version!==BACKUP_VERSION||typeof b.createdAt!=="string"||!Number.isFinite(Date.parse(b.createdAt))||!Array.isArray(b.entries))throw new Error("Unsupported backup format or version.");const seen=new Set<string>(),entries:BackupEntry[]=[];for(const rawEntry of b.entries){if(!rawEntry||typeof rawEntry!=="object")throw new Error("Backup contains an invalid entry.");const e=rawEntry as Record<string,unknown>;if(typeof e.key!=="string"||!isExportableProgressKey(e.key)||seen.has(e.key)||!validateValue(e.key,e.value))throw new Error("Backup contains an unknown, duplicate, or invalid progress record.");seen.add(e.key);entries.push({key:e.key,value:e.value as string});}assertBackupEntryRelationships(entries);return{schema:BACKUP_SCHEMA,version:BACKUP_VERSION,createdAt:b.createdAt,entries};}
-export function restoreProgressBackup(store:StorageLike,backup:ProgressBackup):{restored:number}{const parsed=parseProgressBackup(serializeProgressBackup(backup)),before=new Map<string,string|null>();for(const e of parsed.entries)before.set(e.key,store.getItem(e.key));const written:string[]=[];try{for(const e of parsed.entries){store.setItem(e.key,e.value);written.push(e.key);}}catch{for(const key of written){const old=before.get(key);try{if(old===null)store.removeItem(key);else if(old!==undefined)store.setItem(key,old);}catch{}}throw new Error("Restore failed; previous values were rolled back where browser storage allowed.");}return{restored:written.length};}
+export function restoreProgressBackup(store:StorageLike,backup:ProgressBackup):{restored:number}{
+ const parsed=parseProgressBackup(serializeProgressBackup(backup));
+ const before=new Map<string,string|null>();
+ for(const entry of parsed.entries)before.set(entry.key,store.getItem(entry.key));
+ try{
+  for(const entry of parsed.entries){
+   store.setItem(entry.key,entry.value);
+   if(store.getItem(entry.key)!==entry.value)throw new Error("Storage read-back verification failed.");
+  }
+ }catch{
+  for(const entry of [...parsed.entries].reverse()){
+   const old=before.get(entry.key);
+   try{if(old===null)store.removeItem(entry.key);else if(old!==undefined)store.setItem(entry.key,old);}catch{}
+  }
+  throw new Error("Restore failed; previous values were rolled back where browser storage allowed.");
+ }
+ return{restored:parsed.entries.length};
+}
