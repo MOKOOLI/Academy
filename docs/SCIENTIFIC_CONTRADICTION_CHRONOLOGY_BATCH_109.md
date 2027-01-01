@@ -22,4 +22,4 @@ This is a chronology consistency check, not proof that the review happened at th
 
 - Code commit: `d21c7df6b43b5eb7f691914eafd1318af8e26ba4`.
 - Regression-test commit: `3b594199ac3395b9a5f29d85ea0ef0ff4c78ec94`.
-- CI status must be checked on the exact latest branch head before this batch is described as verified.
+- CI run `53165377544` passed Node 20, Node 22, and Node 24 on the Batch 109 code/test head, including Chromium browser E2E, TypeScript, unit/regression tests, dependency audit, and production build. Documentation-only commits followed; exact latest documentation-head CI remains to be checked.
