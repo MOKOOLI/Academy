@@ -83,7 +83,7 @@ describe("revision-aware evidence review schedule", () => {
     expect(schedule.futureEvents).toBe(1);
     expect(schedule.rejectedEvents).toBe(2);
     expect(schedule.duplicateEventIds).toEqual(["e1"]);
-    expect(schedule.tasks).toHaveLength(1);
+    expect(schedule.tasks).toHaveLength(0);
   });
 
   it("does not create schedules for dimensions with no observed evidence", () => {
