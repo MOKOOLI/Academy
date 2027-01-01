@@ -281,6 +281,21 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
     if (contradictionEventTypes.has(event.type)) return contradictions.some((item) => item.contradictionId === event.entityId);
     return false;
   })) return false;
+  // Contradiction lifecycle state must be backed by its corresponding immutable events.
+  if (!contradictions.every((contradiction) => {
+    const opened = events.filter((event) => event.type === "contradiction-opened"
+      && event.eventId === "contradiction:" + contradiction.contradictionId
+      && event.entityId === contradiction.claimId);
+    const resolutions = events.filter((event) =>
+      (event.type === "contradiction-resolved" || event.type === "contradiction-acknowledged")
+      && event.entityId === contradiction.contradictionId);
+    if (opened.length !== 1) return false;
+    if (contradiction.state === "open") return resolutions.length === 0;
+    if (resolutions.length !== 1) return false;
+    return contradiction.state === "resolved"
+      ? resolutions[0].type === "contradiction-resolved"
+      : resolutions[0].type === "contradiction-acknowledged";
+  })) return false;
   return true;
 }
 export function isValidScientificProvenanceBatch(value: unknown): boolean {
