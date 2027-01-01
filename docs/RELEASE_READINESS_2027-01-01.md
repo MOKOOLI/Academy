@@ -186,3 +186,12 @@
 - The learning dashboard now exposes up to six most recent valid chapter assessments, ordered chronologically for reading and selected from validated per-chapter histories.
 - Score, confidence, status, and assessment date are shown as distinct fields; confidence is not converted into a score and no missing values are estimated.
 - Added bilingual responsive history cards and regression tests for ordering, bounded history, invalid records, and scale separation. Exact-head CI remains the verification gate.
+
+
+## Batch 118 — evidence-backed reasoning dimension profile
+- The learning dashboard now aggregates the five explicitly measured chapter-assessment dimensions: scientific accuracy, causal reasoning, mechanism reconstruction, transfer, and explanation clarity.
+- Each chapter contributes only its latest valid assessment. Per-dimension averages remain on the authored 0–4 rubric scale; the panel also reports how many observed chapters scored 2/4 or below.
+- No average is displayed when no valid assessment exists. Missing dimensions are not imputed, and no new dimensions or mastery thresholds are invented.
+- Added regression tests for latest-attempt-only aggregation, low-rating counts, and empty-data behavior; added bilingual responsive UI and styling.
+- This remains descriptive self-assessment evidence, not independent grading, psychometric calibration, or a generalized mastery verdict.
+- Exact-head CI is the verification gate; do not mark Batch 118 complete until all Node 20/22/24 jobs and browser E2E pass.
