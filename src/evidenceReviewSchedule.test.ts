@@ -50,9 +50,20 @@ describe("revision-aware evidence review schedule", () => {
       ["quantitative", "numeric"], ["data_interpretation", "data_case"],
       ["transfer", "transfer_case"], ["calibration", "teach_back"]
     ] as const;
-    const schedule = buildEvidenceReviewSchedule(dimensions.map(([dimension, mode], index) =>
-      event({ id: "e" + index, dimension, mode })
-    ));
+    const schedule = buildEvidenceReviewSchedule(dimensions.map(([dimension, mode], index) => {
+      if (dimension !== "calibration") return event({ id: "e" + index, dimension, mode });
+      const reviewedAt = "2026-12-31T10:00:00.000Z";
+      return event({
+        id: "e" + index, dimension, mode,
+        humanReview: {
+          reviewerReference: "reviewer-1", reviewedAt, rubricId: "calibration-rubric",
+          rubricVersion: "v1", rubricReviewReference: "review-1",
+          ratings: [{ criterionId: "confidence-match", score: 3, maxScore: 4, weight: 1 }]
+        },
+        sourceIds: ["lesson:enzyme-kinetics", "human-review:reviewer-1", "human-reviewed-at:" + reviewedAt,
+          "rubric:calibration-rubric@v1", "rubric-review:review-1", "rubric-rating:rating-1"]
+      });
+    }));
     for (const [dimension, mode] of dimensions) {
       expect(schedule.tasks.find(task => task.dimension === dimension)?.mode).toBe(mode);
     }
