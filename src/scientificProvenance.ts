@@ -203,7 +203,10 @@ export function openSourceContradiction(ledger: ScientificProvenanceLedger, cont
 }
 export function resolveSourceContradiction(ledger: ScientificProvenanceLedger, contradictionId: string, state: "resolved" | "acknowledged", actor: string, at: string, eventId: string, rationale: string): ScientificProvenanceLedger {
   const contradiction = ledger.contradictions.find((item) => item.contradictionId === contradictionId);
-  if (!contradiction || contradiction.state !== "open" || !nonEmpty(actor) || !dateOk(at) || !nonEmpty(rationale)) throw new Error("An open contradiction and documented reviewer rationale are required.");
+  if (!contradiction || contradiction.state !== "open" || !nonEmpty(actor) || !dateOk(at)
+    || Date.parse(at) < Date.parse(contradiction.openedAt) || !nonEmpty(rationale)) {
+    throw new Error("An open contradiction, non-earlier resolution timestamp, and documented reviewer rationale are required.");
+  }
   const next = { ...ledger, contradictions: ledger.contradictions.map((item) => item === contradiction ? { ...item, state, resolution: rationale.trim(), resolvedBy: actor.trim(), resolvedAt: at } : item) };
   return appendEvent(next, { eventId, type: state === "resolved" ? "contradiction-resolved" : "contradiction-acknowledged", at, actor, entityId: contradictionId, note: rationale });
 }
@@ -293,7 +296,8 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
       || opened[0].at !== contradiction.openedAt || opened[0].note !== contradiction.description.trim()) return false;
     if (contradiction.state === "open") return resolutions.length === 0;
     if (resolutions.length !== 1 || resolutions[0].actor !== contradiction.resolvedBy
-      || resolutions[0].at !== contradiction.resolvedAt || resolutions[0].note !== contradiction.resolution) return false;
+      || resolutions[0].at !== contradiction.resolvedAt || resolutions[0].note !== contradiction.resolution
+      || Date.parse(contradiction.resolvedAt ?? "") < Date.parse(contradiction.openedAt)) return false;
     return contradiction.state === "resolved"
       ? resolutions[0].type === "contradiction-resolved"
       : resolutions[0].type === "contradiction-acknowledged";
