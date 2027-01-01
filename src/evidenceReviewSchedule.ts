@@ -130,7 +130,7 @@ export function buildEvidenceReviewSchedule(
 
   return {
     tasks: tasks.slice(0, maxTasks),
-    eligibleDimensions: groups.size,
+    eligibleDimensions: tasks.length,
     observedEvents: eligible.length,
     excludedEvents: events.length - eligible.length,
     rejectedEvents: validated.rejected,

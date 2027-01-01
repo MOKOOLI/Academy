@@ -13,6 +13,7 @@ describe("revision-aware evidence review schedule", () => {
   it("schedules emerging evidence using the transparent one-day default", () => {
     const schedule = buildEvidenceReviewSchedule([event()], { now: new Date("2026-12-30T10:00:00.000Z") });
     expect(schedule.tasks).toHaveLength(1);
+    expect(schedule.eligibleDimensions).toBe(1);
     expect(schedule.tasks[0]).toMatchObject({ state: "emerging", intervalDays: 1, urgency: "upcoming", mode: "recall" });
     expect(schedule.tasks[0].dueAt).toBe("2026-12-31T10:00:00.000Z");
   });
