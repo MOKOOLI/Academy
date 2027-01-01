@@ -150,3 +150,18 @@
 - Regression coverage includes rejection of a backdated source verification, acceptance of equal timestamps, and detection of a backdated event in an imported ledger.
 - Source commit: `ce31a79e04e9eaa260a53ffd55cb796d24412443`; test implementation: `726b792b6914055310c3c5c24b9d1534ad8defdd`; import correction: `bc15e09c1f5a585c0e3314aa152ccd87c57021f2`.
 - Batches 111–113 are not CI-verified yet. The earlier run `53167106916` failed on a prior snapshot; exact-head CI evidence is still required.
+
+
+## Batch 114 — visual academy workspaces and bilingual navigation
+
+- Added a dedicated visual workspace header to the faculties catalogue, learning pathways, reference library, learning/mastery center, research radar, and scientific review/provenance area.
+- Each workspace header has a distinct visual identity, a concise purpose statement, and consistent shortcuts back to the dashboard, faculties, mastery, and scientific evidence spaces.
+- Added responsive dark navy/teal styling with RTL/LTR-safe layout, mobile two-column shortcut controls, and keyboard-visible focus states.
+- Reused the existing real learning, assessment, research, and scientific review components; this batch does not replace them with static mockups.
+- Added Playwright coverage for Persian/English workspace titles, cross-space navigation, and the research/library entry points. Updated two existing pathway heading assertions to disambiguate the new page title from the existing catalogue heading.
+- CI exposed a pre-existing error in Batch 113's chronology regression test: it attempted to register paper-b twice and then checked chronology on a source already verified by the base fixture. The test now registers a fresh paper-c source and checks the backdated/equal-time transitions on that exact unverified entity.
+- UI commits: f3f9ec983bf5ac0dde1a4d95ee085fba88f1f1f7 (workspace wrappers), 49a41bd8424194f91ca1cd00cda9498af468f1d1 (responsive visual system), 4ed302ed0bb8fbd6ca28d8f8385e07ad60c69586 (E2E coverage).
+- Verification corrections: a8e55ff7c7db68c6aa321c05fd5093524e6dca00, 4cd123f178511a8f05bd0ff5aaf46808628f284a, and 020b1dec0a5505af5d1682163cb70a45fd94ad0c.
+- Latest observed CI run 53172383952 for exact code/test head 020b1dec0a5505af5d1682163cb70a45fd94ad0c: Node 20 and Node 24 jobs passed; Node 22 Chromium E2E was still running at the time of this record. Full matrix verification is pending.
+- The failed earlier runs 53172002838, 53172079857, and 53172283483 are not passing verification; their logs exposed the duplicate-source test setup and the two old pathway-heading locator ambiguities, both corrected in later commits.
+- PR #61 remains open, Draft, and unmerged. No production deployment, public URL, scientific approval, or privacy/legal release approval is implied by this UI work.
