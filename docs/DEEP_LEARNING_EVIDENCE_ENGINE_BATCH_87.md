@@ -1,14 +1,21 @@
 # Deep Learning Evidence Engine — Batch 87
 
-## Local response capture with explicit unscored status
+## Human-reviewed teach-back scoring
 
-- Added a bounded optional response-text field to evidence events (maximum 20,000 characters).
-- Added a deterministic event factory for revision-bound practice responses; event ID, session ID, and clock are injected.
-- The command center now lets learners save a response against the selected lesson revision and elicitation mode.
-- Responses are stored only in the existing local evidence ledger. No network synchronization is introduced.
-- Captured responses are always `unscored`, carry no numeric score, and remain excluded from mastery summaries and scored study planning.
-- Added tests for persistence, validation, revision provenance, and the unscored boundary.
+This batch adds a pure, deterministic conversion from an existing unscored teach-back response to a scored evidence event. The learner's prose is never parsed, classified, or automatically graded.
 
-## Safety and interpretation
+### Scoring rule
 
-A saved response is an artifact of practice, not proof of correctness. The feature does not use an LLM, automatic grading, or self-reported confidence to create a score. Human review remains necessary for teach-back scoring.
+Each rubric criterion contributes its normalized score (score / maximum) multiplied by its positive weight. The event score is the sum of weighted normalized scores divided by total weight. Criterion IDs must be unique; ratings must be finite and within their declared maxima.
+
+### Provenance and safeguards
+
+- Requires reviewer reference, review timestamp, rubric ID and version, and a review-record reference.
+- Rejects a review timestamp earlier than the original response.
+- Preserves the original event identity, lesson/item revisions, session, attempt time, and original source references.
+- Adds criterion-level provenance references and a structured human-review record.
+- Limits a review to 1–20 criteria so event provenance remains bounded.
+- Does not authenticate the reviewer or host a rubric repository; those remain application/institution responsibilities.
+- The existing store replacement operation remains the persistence boundary and rejects repeated reviews.
+
+The weighted score is a transparent product calculation, not a validated psychometric model. Rubric quality, reviewer calibration, and reviewer authorization require separate governance.
