@@ -289,9 +289,11 @@ export function validateScientificProvenanceLedger(value: unknown): value is Sci
     const resolutions = events.filter((event) =>
       (event.type === "contradiction-resolved" || event.type === "contradiction-acknowledged")
       && event.entityId === contradiction.contradictionId);
-    if (opened.length !== 1) return false;
+    if (opened.length !== 1 || opened[0].actor !== contradiction.openedBy.trim()
+      || opened[0].at !== contradiction.openedAt || opened[0].note !== contradiction.description.trim()) return false;
     if (contradiction.state === "open") return resolutions.length === 0;
-    if (resolutions.length !== 1) return false;
+    if (resolutions.length !== 1 || resolutions[0].actor !== contradiction.resolvedBy
+      || resolutions[0].at !== contradiction.resolvedAt || resolutions[0].note !== contradiction.resolution) return false;
     return contradiction.state === "resolved"
       ? resolutions[0].type === "contradiction-resolved"
       : resolutions[0].type === "contradiction-acknowledged";
