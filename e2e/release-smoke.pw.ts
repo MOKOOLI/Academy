@@ -10,7 +10,7 @@ test("Persian dashboard navigates through faculties, learning paths, and library
   await expect(page.getByRole("heading", { name: "دانشکده‌های علوم زیستی" })).toBeVisible();
 
   await page.getByRole("button", { name: /مشاهده مسیرهای یادگیری/ }).click();
-  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری", exact: true })).toBeVisible();
   await expect(page.getByText("چارچوب آماده است؛ درس‌ها و ارزیابی‌های کامل هنوز منتشر نشده‌اند.", { exact: true })).toHaveCount(11);
   await page.getByText("مشاهده طرح اجرایی مسیر", { exact: true }).first().click();
   await expect(page.getByRole("heading", { name: "پیش‌نیازها" })).toBeVisible();
@@ -113,7 +113,7 @@ test("topic search provides a truthful empty state", async ({ page }) => {
 test("dashboard topic cards open the structured learning-path view", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /مسیر عمیق/ }).first().click();
-  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "مسیرهای یادگیری", exact: true })).toBeVisible();
 });
 
 test("Research Radar exposes a live search without triggering an automatic network request", async ({ page }) => {
