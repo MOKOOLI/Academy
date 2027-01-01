@@ -161,6 +161,32 @@ describe("scientific claim provenance ledger", () => {
     expect(validateScientificProvenanceLedger(acknowledged)).toBe(true);
   });
 
+  it("binds contradiction event actor, timestamp, and rationale to the stored record", () => {
+    const opened = openSourceContradiction(base(), {
+      contradictionId: "event-payload-conflict", claimId: "claim-1",
+      sourceRefs: [{ sourceId: "paper-a", sourceVersion: "v1" }, { sourceId: "paper-b", sourceVersion: "v1" }],
+      description: "  Conflicting results under different conditions.  ", openedBy: "  reviewer  ", openedAt: at,
+    });
+    expect(validateScientificProvenanceLedger(opened)).toBe(true);
+    expect(validateScientificProvenanceLedger({
+      ...opened, contradictions: opened.contradictions.map((item) => ({ ...item, description: "Edited after opening." })),
+    })).toBe(false);
+    expect(validateScientificProvenanceLedger({
+      ...opened, contradictions: opened.contradictions.map((item) => ({ ...item, openedBy: "another-reviewer" })),
+    })).toBe(false);
+    const resolved = resolveSourceContradiction(opened, "event-payload-conflict", "resolved", "reviewer-b", at, "resolve-payload", "  Experimental context explains the difference.  ");
+    expect(validateScientificProvenanceLedger(resolved)).toBe(true);
+    expect(validateScientificProvenanceLedger({
+      ...resolved, contradictions: resolved.contradictions.map((item) => ({ ...item, resolution: "Edited rationale." })),
+    })).toBe(false);
+    expect(validateScientificProvenanceLedger({
+      ...resolved, contradictions: resolved.contradictions.map((item) => ({ ...item, resolvedBy: "another-reviewer" })),
+    })).toBe(false);
+    expect(validateScientificProvenanceLedger({
+      ...resolved, contradictions: resolved.contradictions.map((item) => ({ ...item, resolvedAt: "2027-01-01T13:00:00.000Z" })),
+    })).toBe(false);
+  });
+
   it("uses collision-safe identities for source/version pairs and lifecycle events", () => {
     let ledger = createScientificProvenanceLedger();
     const left = { ...source("alpha@beta"), version: "gamma" };
