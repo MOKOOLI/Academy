@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { authoredLessonInventory } from "./lessons/authoredLessonInventory";
+import { createScientificSourceVersionEntityId } from "./scientificProvenance";
 import {
   buildScientificAuditLessonExport, buildScientificAuditReports, createScientificAuditCandidateId, extractScientificAuditCandidates, extractScientificAuditLanguageGaps, identifyAuditTriageFlags, validateScientificAuditCandidate,
 } from "./scientificContentAudit";
@@ -162,6 +163,35 @@ describe("per-lesson scientific audit export", () => {
       },
     );
     expect(reversedReport).toEqual(report);
+  });
+
+  it("does not cross-attach colliding legacy source keys to a lesson export", () => {
+    const candidate = extractScientificAuditCandidates()[0];
+    const linkedSource = { sourceId: "alpha@beta", version: "gamma", kind: "primary" as const,
+      title: "Linked source", authors: "A. Author", publicationYear: 2024, doi: null, pmid: null,
+      url: "https://example.org/linked", publisher: "Journal", sourceState: "unverified" as const,
+      verifiedBy: null, verifiedAt: null, verificationNote: null };
+    const collidingSource = { ...linkedSource, sourceId: "alpha", version: "beta@gamma",
+      title: "Unlinked colliding source", url: "https://example.org/unlinked" };
+    const claim = { claimId: "collision-claim", lessonId: candidate.lessonId,
+      lessonRevision: candidate.lessonRevision, claimFa: "ادعای علمی در انتظار بررسی.",
+      claimEn: "A scientific claim awaiting review.", domain: "biochemistry", assessment: "pending" as const,
+      links: [{ sourceId: linkedSource.sourceId, sourceVersion: linkedSource.version,
+        relation: "direct" as const, locator: "Figure 1", note: "Exact source locator." }],
+      reviewedBy: null, reviewedAt: null, reviewNote: null };
+    const report = buildScientificAuditLessonExport(candidate.lessonId, [candidate], [], "2026-12-31T14:00:00.000Z", {
+      claims: [claim], sources: [linkedSource, collidingSource], contradictions: [],
+      events: [
+        { eventId: "linked-source-event", type: "source-added", at: "2026-12-31T12:00:00.000Z",
+          actor: "editor", entityId: createScientificSourceVersionEntityId(linkedSource.sourceId, linkedSource.version), note: "Linked source." },
+        { eventId: "unlinked-source-event", type: "source-added", at: "2026-12-31T12:01:00.000Z",
+          actor: "editor", entityId: createScientificSourceVersionEntityId(collidingSource.sourceId, collidingSource.version), note: "Unlinked source." },
+        { eventId: "ambiguous-legacy-event", type: "source-added", at: "2026-12-31T12:02:00.000Z",
+          actor: "editor", entityId: "alpha@beta@gamma", note: "Legacy key is ambiguous." },
+      ],
+    });
+    expect(report.provenance.sources.map((item) => item.title)).toEqual(["Linked source"]);
+    expect(report.provenance.events.map((event) => event.eventId)).toEqual(["linked-source-event"]);
   });
 
   it("rejects unknown lessons and invalid export timestamps", () => {
