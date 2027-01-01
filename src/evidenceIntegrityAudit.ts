@@ -1,4 +1,4 @@
-import { validateEvidenceBatch, type EvidenceEvent } from "./learningEvidenceEngine";
+import { validateEvidenceBatch } from "./learningEvidenceEngine";
 import { isIndependentReasoningReview, type IndependentReasoningReview } from "./multiRaterReasoningReview";
 import { isReasoningAdjudication, type ReasoningAdjudication } from "./reasoningAdjudication";
 
