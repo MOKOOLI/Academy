@@ -25,6 +25,8 @@ export type EvidenceEvent = {
   transfer: boolean;
   sourceIds: string[];
   humanReview?: HumanReviewEvidence;
+  /** Learner-authored response, retained locally and never interpreted as a score. */
+  responseText?: string;
 };
 export type EvidenceState = "not_observed" | "emerging" | "provisional" | "strong_evidence" | "needs_recheck";
 export type DimensionSummary = {
@@ -67,6 +69,7 @@ export function isEvidenceEvent(value: unknown): value is EvidenceEvent {
     && STATUSES.includes(e.status as EvidenceStatus)
     && (e.status !== "scored" || (typeof e.score === "number" && Number.isFinite(e.score) && e.score >= 0 && e.score <= 1))
     && (e.score === undefined || (typeof e.score === "number" && Number.isFinite(e.score) && e.score >= 0 && e.score <= 1))
+    && (e.responseText === undefined || (typeof e.responseText === "string" && e.responseText.trim().length > 0 && e.responseText.length <= 20000))
     && typeof e.transfer === "boolean"
     && Array.isArray(e.sourceIds) && e.sourceIds.length <= 30
     && e.sourceIds.every(x => typeof x === "string" && x.trim().length > 0)
