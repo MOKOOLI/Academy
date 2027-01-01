@@ -6,7 +6,7 @@ const review=(reviewerReference:string,score:number,criterionId="mechanism"):Evi
  schemaVersion:1,id:"attempt-1",lessonId:"lesson-1",lessonRevision:"r1",itemId:"guided-practice:mechanism",itemRevision:"guide-v1",
  dimension:"mechanism",mode:"teach_back",sessionId:"s1",occurredAt:"2027-01-01T10:00:00.000Z",status:"scored",score,
  transfer:false,responseText:"My explanation",sourceIds:["human-review:"+reviewerReference],
- humanReview:{reviewerReference,reviewedAt:"2027-01-02T10:00:00.000Z",rubricId:"science",rubricVersion:"2",rubricReviewReference:"review-"+reviewerReference,ratings:[{criterionId,score,maxScore:4,weight:1}]}
+ humanReview:{reviewerReference,reviewedAt:"2027-01-02T10:00:00.000Z",rubricId:"science",rubricVersion:"2",rubricReviewReference:"review-"+reviewerReference,ratings:[{criterionId,score:score*4,maxScore:4,weight:1}]}
 });
 describe("human review agreement flags",()=>{
  it("flags criterion-level disagreement after normalizing different rating scales",()=>{
