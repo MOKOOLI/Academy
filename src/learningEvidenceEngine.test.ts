@@ -22,12 +22,15 @@ describe("revision-aware learning evidence engine", () => {
 
   it("validates criterion-level human review details against provenance markers", () => {
     const humanReview = { reviewerReference: "reviewer-1", reviewedAt: "2026-12-02T10:00:00.000Z", rubricId: "rubric-a", rubricVersion: "1", rubricReviewReference: "review-record-1", ratings: [{ criterionId: "mechanism", score: 3, maxScore: 4, weight: 2 }] };
-    const reviewed = event({ mode: "teach_back", humanReview, sourceIds: ["prompt:tutor", "rubric:rubric-a@1", "rubric-review:review-record-1", "human-review:reviewer-1", "human-reviewed-at:2026-12-02T10:00:00.000Z", "rubric-rating:fnv1a-12345678"] });
+    const reviewed = event({ mode: "teach_back", humanReview, sourceIds: ["prompt:tutor", "rubric:rubric-a@1", "rubric-review:review-record-1", "human-review:reviewer-1", "human-reviewed-at:2026-12-02T10:00:00.000Z", "rubric-rating:mechanism:3/4"] });
     expect(isEvidenceEvent(reviewed)).toBe(true);
     expect(isEvidenceEvent(event({ mode: "teach_back" }))).toBe(false);
     expect(isEvidenceEvent({ ...reviewed, sourceIds: ["prompt:tutor"] })).toBe(false);
     expect(isEvidenceEvent({ ...reviewed, humanReview: { ...humanReview, ratings: [{ criterionId: "mechanism", score: 5, maxScore: 4, weight: 2 }] } })).toBe(false);
     expect(isEvidenceEvent({ ...reviewed, mode: "recall" })).toBe(false);
+    expect(isEvidenceEvent({ ...reviewed, sourceIds: reviewed.sourceIds.filter(id => id !== "rubric-rating:mechanism:3/4") })).toBe(false);
+    expect(isEvidenceEvent({ ...reviewed, humanReview: { ...humanReview, ratings: Array.from({length:21},(_,i)=>({criterionId:"c"+i,score:1,maxScore:1,weight:1})) } })).toBe(false);
+    expect(isEvidenceEvent({ ...reviewed, humanReview: { ...humanReview, reviewedAt: "2026-12-01T00:00:00.000Z" } })).toBe(false);
   });
 
   it("deduplicates event IDs and reports rejected records", () => {

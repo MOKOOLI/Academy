@@ -84,7 +84,7 @@ describe("local learning evidence store", () => {
     const store = memoryStore();
     const pending: EvidenceEvent = { ...makeEvent("reasoning-1"), mode: "teach_back", status: "unscored", score: undefined, sourceIds: ["prompt:enzyme", "rubric:rubric@1", "rubric-review:review-ref"] };
     appendLearningEvidence(store, pending);
-    const reviewed: EvidenceEvent = { ...pending, status: "scored", score: 0.75, humanReview: { reviewerReference: "reviewer-1", reviewedAt: "2026-12-31T11:00:00.000Z", rubricId: "rubric", rubricVersion: "1", rubricReviewReference: "review-ref", ratings: [{ criterionId: "mechanism", score: 3, maxScore: 4, weight: 1 }] }, sourceIds: [...pending.sourceIds, "human-review:reviewer-1", "human-reviewed-at:2026-12-31T11:00:00.000Z", "rubric-rating:fnv1a-12345678"] };
+    const reviewed: EvidenceEvent = { ...pending, status: "scored", score: 0.75, humanReview: { reviewerReference: "reviewer-1", reviewedAt: "2026-12-31T11:00:00.000Z", rubricId: "rubric", rubricVersion: "1", rubricReviewReference: "review-ref", ratings: [{ criterionId: "mechanism", score: 3, maxScore: 4, weight: 1 }] }, sourceIds: [...pending.sourceIds, "human-review:reviewer-1", "human-reviewed-at:2026-12-31T11:00:00.000Z", "rubric-rating:mechanism:3/4"] };
     const result = replaceUnscoredReasoningEvidence(store, reviewed);
     expect(result.events).toHaveLength(1);
     expect(result.events[0]).toEqual(reviewed);

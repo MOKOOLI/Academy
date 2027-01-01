@@ -57,14 +57,17 @@ export function createHumanReviewedTeachBackEvent(
     rubricReviewReference: input.rubricReviewReference.trim(),
     ratings: input.ratings.map(rating => ({ ...rating, criterionId: rating.criterionId.trim() }))
   };
-  const sourceIds = [
+  const sourceIds = [...new Set([
     ...original.sourceIds,
     "human-review:" + humanReview.reviewerReference,
     "human-reviewed-at:" + humanReview.reviewedAt,
     "rubric:" + humanReview.rubricId + "@" + humanReview.rubricVersion,
     "rubric-review:" + humanReview.rubricReviewReference,
     ...humanReview.ratings.map(rating => "rubric-rating:" + rating.criterionId + ":" + rating.score + "/" + rating.maxScore)
-  ];
+  ])];
+  if (sourceIds.length > 30) {
+    throw new Error("The reviewed event would exceed the 30-reference provenance limit; reduce the original references or rubric criteria.");
+  }
   const reviewed: EvidenceEvent = {
     ...original,
     status: "scored",

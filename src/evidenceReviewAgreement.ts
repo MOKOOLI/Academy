@@ -1,4 +1,4 @@
-import type { EvidenceEvent, HumanReviewEvidence } from "./learningEvidenceEngine";
+import type { EvidenceEvent } from "./learningEvidenceEngine";
 
 export type ReviewDisagreement = {
   eventId: string;

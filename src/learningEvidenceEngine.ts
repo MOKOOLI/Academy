@@ -73,30 +73,36 @@ export function isEvidenceEvent(value: unknown): value is EvidenceEvent {
     && typeof e.transfer === "boolean"
     && Array.isArray(e.sourceIds) && e.sourceIds.length <= 30
     && e.sourceIds.every(x => typeof x === "string" && x.trim().length > 0)
+    && new Set(e.sourceIds).size === e.sourceIds.length
     && (e.mode !== "teach_back" || e.status !== "scored" || e.humanReview !== undefined)
-    && (e.humanReview === undefined || (isHumanReviewEvidence(e.humanReview, e.status, e.mode) && hasHumanReviewProvenance(e.sourceIds, e.humanReview)));
+    && (e.humanReview === undefined || (isHumanReviewEvidence(e.humanReview, e.status, e.mode, e.occurredAt) && hasHumanReviewProvenance(e.sourceIds, e.humanReview)));
 }
 
 
 function hasHumanReviewProvenance(sourceIds: unknown, value: unknown): boolean {
   if (!Array.isArray(sourceIds) || !value || typeof value !== "object") return false;
   const review = value as HumanReviewEvidence;
-  return sourceIds.includes("human-review:" + review.reviewerReference)
-    && sourceIds.includes("human-reviewed-at:" + review.reviewedAt)
-    && sourceIds.includes("rubric:" + review.rubricId + "@" + review.rubricVersion)
-    && sourceIds.includes("rubric-review:" + review.rubricReviewReference)
-    && sourceIds.some(source => typeof source === "string" && source.startsWith("rubric-rating:") && source.length > "rubric-rating:".length);
+  const required = [
+    "human-review:" + review.reviewerReference,
+    "human-reviewed-at:" + review.reviewedAt,
+    "rubric:" + review.rubricId + "@" + review.rubricVersion,
+    "rubric-review:" + review.rubricReviewReference,
+    ...review.ratings.map(rating => "rubric-rating:" + rating.criterionId + ":" + rating.score + "/" + rating.maxScore)
+  ];
+  return required.every(source => sourceIds.includes(source));
 }
 
-function isHumanReviewEvidence(value: unknown, status: unknown, mode: unknown): value is HumanReviewEvidence {
-  if (status !== "scored" || mode !== "teach_back" || !value || typeof value !== "object") return false;
+function isHumanReviewEvidence(value: unknown, status: unknown, mode: unknown, occurredAt: unknown): value is HumanReviewEvidence {
+  if (status !== "scored" || mode !== "teach_back" || !value || typeof value !== "object"
+    || typeof occurredAt !== "string" || !Number.isFinite(Date.parse(occurredAt))) return false;
   const review = value as Record<string, unknown>;
   if (typeof review.reviewerReference !== "string" || !review.reviewerReference.trim()
     || typeof review.reviewedAt !== "string" || !Number.isFinite(Date.parse(review.reviewedAt))
+    || Date.parse(review.reviewedAt) < Date.parse(occurredAt)
     || typeof review.rubricId !== "string" || !review.rubricId.trim()
     || typeof review.rubricVersion !== "string" || !review.rubricVersion.trim()
     || typeof review.rubricReviewReference !== "string" || !review.rubricReviewReference.trim()
-    || !Array.isArray(review.ratings) || review.ratings.length === 0) return false;
+    || !Array.isArray(review.ratings) || review.ratings.length === 0 || review.ratings.length > 20) return false;
   const seen = new Set<string>();
   for (const candidate of review.ratings) {
     if (!candidate || typeof candidate !== "object") return false;
