@@ -74,3 +74,13 @@
 - Added regression tests for both mutation paths.
 - Final code: `7f052f468e1d7f21ee9feca339e9a0fc80f542a3`; final tests: `bd97e96921623bb1ddc709f3d8bd09c872ac101d`.
 - Final exact-head CI run `53164398988` is queued; verification remains pending.
+
+
+## Batch 107 development update
+
+- Provenance validation now binds each contradiction's stored state to its immutable lifecycle history.
+- An opened contradiction must have exactly one matching opening event. Open contradictions cannot have terminal events; resolved and acknowledged contradictions must each have exactly one matching event of the correct type.
+- Regression coverage includes missing opening/resolution events and mismatched terminal event types.
+- Code commit: `aca1b4cc9de147362979298cbeaeb963941442ff`; test commit: `9521959228b047c9aeae2fd2c76f92283200deff`.
+- CI verification for Batch 107 is pending. Batch 106 exact code/test head passed Node 20/22/24 in run `53164398988`.
+- PR #61 remains open, Draft, and unmerged. Release gates and deployment status are unchanged.
