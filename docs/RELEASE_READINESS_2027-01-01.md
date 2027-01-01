@@ -114,3 +114,13 @@
 - Code commit: `5174f3306929194435a67a9c71fcf9d10a735182`; test commit: `5ea16f017dc8dc4230f9231c38dea02ff3d3127e`.
 - Batch 110 exact code/test head passed Node 20/22/24 in CI run `53165705393`, including Chromium browser E2E, TypeScript, unit/regression tests, dependency audit, and production build. The latest documentation head also passed CI run `53165900399` on Node 20/22/24, including Chromium browser E2E, TypeScript, unit/regression tests, dependency audit, and production build. Batch 109 exact code/test head passed all three Node versions in run `53165377544`.
 - PR #61 remains open, Draft, and unmerged.
+
+
+## Batch 111 — claim assessment snapshot integrity
+
+- The current claim assessment snapshot is now validated against its latest immutable `claim-assessed` or `claim-invalidated` event. Reviewer identity, timestamp, assessment, and rationale must match; an unreviewed claim cannot carry assessment events or non-pending state.
+- Source-state invalidation now records the invalidating actor, timestamp, and exact rationale in the claim snapshot as well as the corresponding event. Lesson-revision invalidation and contradiction-opening events use the same normalized projection.
+- Added regression coverage for forged reviewer, rationale, timestamp, stale-state mutation, and source-triggered invalidation metadata.
+- Code changes are on `feat/deep-learning-evidence-engine`; final source commit: `5c7828ab5a2f5017dc13c4c7a58cc6666783604e`; test commit: `74fd1354a8b162027d04b78af574925a01ed4195`.
+- CI run `53167106916` was started for an earlier PR head while the final normalization correction was still being committed. It does not verify the final source commit. A fresh exact-head CI run is required before Batch 111 can be marked verified.
+- PR #61 remains open, Draft, and unmerged. No scientific approvals or deployment status have changed.
