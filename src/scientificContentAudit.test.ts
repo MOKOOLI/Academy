@@ -148,6 +148,20 @@ describe("per-lesson scientific audit export", () => {
     expect(report.provenance.contradictions).toHaveLength(1);
     expect(report.provenance.events.map((event) => event.eventId)).toEqual(["event-source", "event-source-verified", "event-claim"]);
     expect(report.limitations.some((item) => item.includes("not scientific validation"))).toBe(true);
+
+    const reversedReport = buildScientificAuditLessonExport(
+      candidate.lessonId,
+      [...candidates].reverse(),
+      [...reviews].reverse(),
+      "2026-12-31T14:00:00.000Z",
+      {
+        claims: [...provenanceLedger.claims].reverse(),
+        sources: [...provenanceLedger.sources].reverse(),
+        contradictions: [...provenanceLedger.contradictions].reverse(),
+        events: [...provenanceLedger.events].reverse(),
+      },
+    );
+    expect(reversedReport).toEqual(report);
   });
 
   it("rejects unknown lessons and invalid export timestamps", () => {

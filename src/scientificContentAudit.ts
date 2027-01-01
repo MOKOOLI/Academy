@@ -294,22 +294,30 @@ export function buildScientificAuditLessonExport(
   if (!lesson) throw new Error("The requested authored lesson does not exist in the current inventory.");
   if (!Number.isFinite(Date.parse(generatedAt))) throw new Error("The audit export timestamp is invalid.");
   const currentCandidates = candidates.filter((candidate) => candidate.lessonId === lessonId
-    && candidate.lessonRevision === lesson.contentRevision);
+    && candidate.lessonRevision === lesson.contentRevision)
+    .slice().sort((a, b) => a.sourcePath.localeCompare(b.sourcePath) || a.candidateId.localeCompare(b.candidateId));
   const candidateIds = new Set(currentCandidates.map((candidate) => candidate.candidateId));
   const lessonReviews = reviews.filter((review) => review.lessonId === lessonId
-    && review.lessonRevision === lesson.contentRevision && candidateIds.has(review.candidateId));
+    && review.lessonRevision === lesson.contentRevision && candidateIds.has(review.candidateId))
+    .slice().sort((a, b) => Date.parse(a.reviewedAt) - Date.parse(b.reviewedAt)
+      || a.reviewedAt.localeCompare(b.reviewedAt) || a.reviewId.localeCompare(b.reviewId));
   const content = authoredLessonContent.find((item) => item.lessonId === lessonId)?.content;
-  const lessonClaims = provenanceLedger?.claims.filter((claim) => claim.lessonId === lessonId) ?? [];
+  const allClaims = (provenanceLedger?.claims ?? []).slice().sort((a, b) => a.claimId.localeCompare(b.claimId));
+  const lessonClaims = allClaims.filter((claim) => claim.lessonId === lessonId);
   const claimIds = new Set(lessonClaims.map((claim) => claim.claimId));
   const sourceRefs = new Set(lessonClaims.flatMap((claim) => claim.links.map((link) => link.sourceId + "@" + link.sourceVersion)));
-  const lessonSources = provenanceLedger?.sources.filter((source) => sourceRefs.has(source.sourceId + "@" + source.version)) ?? [];
-  const lessonContradictions = provenanceLedger?.contradictions.filter((item) => claimIds.has(item.claimId)) ?? [];
+  const lessonSources = (provenanceLedger?.sources ?? []).filter((source) => sourceRefs.has(source.sourceId + "@" + source.version))
+    .slice().sort((a, b) => a.sourceId.localeCompare(b.sourceId) || a.version.localeCompare(b.version));
+  const lessonContradictions = (provenanceLedger?.contradictions ?? []).filter((item) => claimIds.has(item.claimId))
+    .slice().sort((a, b) => a.contradictionId.localeCompare(b.contradictionId));
   const contradictionIds = new Set(lessonContradictions.map((item) => item.contradictionId));
   // Source lifecycle events use sourceId@version as entityId; sourceId alone
   // would both miss those events and include unrelated versions.
   const relatedEntities = new Set([...claimIds, ...sourceRefs, ...contradictionIds]);
-  const lessonEvents = provenanceLedger?.events.filter((event) => relatedEntities.has(event.entityId)) ?? [];
-  const provenanceCoverage = buildLessonProvenanceCoverage(provenanceLedger?.claims ?? []).find((item) => item.lessonId === lessonId);
+  const lessonEvents = (provenanceLedger?.events ?? []).filter((event) => relatedEntities.has(event.entityId))
+    .slice().sort((a, b) => Date.parse(a.at) - Date.parse(b.at)
+      || a.at.localeCompare(b.at) || a.eventId.localeCompare(b.eventId));
+  const provenanceCoverage = buildLessonProvenanceCoverage(allClaims).find((item) => item.lessonId === lessonId);
   return {
     schemaVersion: 1,
     generatedAt,
@@ -325,7 +333,8 @@ export function buildScientificAuditLessonExport(
       supportedClaimCount: provenanceCoverage?.supportedClaimCount ?? 0,
       staleClaimCount: provenanceCoverage?.staleClaimCount ?? 0,
       revisionMismatchCount: provenanceCoverage?.revisionMismatchCount ?? 0,
-      revisionMismatches: provenanceCoverage?.revisionMismatches ?? [],
+      revisionMismatches: (provenanceCoverage?.revisionMismatches ?? []).slice().sort((a, b) => a.claimId.localeCompare(b.claimId)
+        || a.previousRevision.localeCompare(b.previousRevision)),
     },
     reviewEvents: lessonReviews,
     limitations: [
