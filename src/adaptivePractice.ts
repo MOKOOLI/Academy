@@ -49,8 +49,14 @@ export function buildAdaptivePracticeSequence(
   const pool=eligible.length?eligible:remaining;
   const domainCounts=new Map<string,number>();
   for(const item of remaining)domainCounts.set(item.card.domain,(domainCounts.get(item.card.domain)||0)+1);
-  pool.sort((a,b)=>b.priority-a.priority||(domainCounts.get(b.card.domain)||0)-(domainCounts.get(a.card.domain)||0)||a.index-b.index);
-  const next=pool[0];
+  const highestPriority=Math.max(...pool.map(item=>item.priority));
+  const priorityBand=pool.filter(item=>item.priority>=highestPriority-diversityWindow);
+  const recent=sequence.slice(-2);
+  priorityBand.sort((a,b)=>{
+   const novelty=(item:{card:PracticeCard})=>recent.length?Math.max(...recent.map(previous=>similarity(item.card,previous))):0;
+   return novelty(a)-novelty(b)||b.priority-a.priority||(domainCounts.get(b.card.domain)||0)-(domainCounts.get(a.card.domain)||0)||a.index-b.index;
+  });
+  const next=priorityBand[0];
   remaining.splice(remaining.findIndex(item=>item.card.id===next.card.id),1);
   sequence.push(next.card);
   sameDomainRun=next.card.domain===previousDomain?sameDomainRun+1:1;
