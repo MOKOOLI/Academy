@@ -1,0 +1,98 @@
+import { describe, expect, it } from "vitest";
+import { auditLearningEvidenceIntegrity } from "./evidenceIntegrityAudit";
+import type { EvidenceEvent } from "./learningEvidenceEngine";
+import type { IndependentReasoningReview } from "./multiRaterReasoningReview";
+import type { ReasoningAdjudication } from "./reasoningAdjudication";
+
+const event: EvidenceEvent = {
+  schemaVersion: 1, id: "attempt-1", lessonId: "enzyme", lessonRevision: "r2",
+  itemId: "teach-back-1", itemRevision: "v1", dimension: "mechanism", mode: "teach_back",
+  sessionId: "session-1", occurredAt: "2027-01-01T10:00:00.000Z", status: "scored",
+  score: 0.75, transfer: false,
+  sourceIds: ["rubric:science@2", "rubric-review:rubric-review-1",
+    "human-review:reviewer-a", "human-reviewed-at:2027-01-01T11:00:00.000Z",
+    "rubric-rating:mechanism:3/4", "rubric-rating:evidence:1/2"],
+  humanReview: {
+    reviewerReference: "reviewer-a", reviewedAt: "2027-01-01T11:00:00.000Z",
+    rubricId: "science", rubricVersion: "2", rubricReviewReference: "rubric-review-1",
+    ratings: [
+      { criterionId: "mechanism", score: 3, maxScore: 4, weight: 2 },
+      { criterionId: "evidence", score: 1, maxScore: 2, weight: 1 }
+    ]
+  }
+};
+const sidecar: IndependentReasoningReview = {
+  schemaVersion: 1, reviewId: "sidecar-1", eventId: event.id, reviewerReference: "reviewer-b",
+  reviewedAt: "2027-01-01T12:00:00.000Z", rubricId: "science", rubricVersion: "2",
+  rubricReviewReference: "rubric-review-1", blindnessAttestation: "self_declared",
+  ratings: [
+    { criterionId: "mechanism", score: 4, maxScore: 4, weight: 2 },
+    { criterionId: "evidence", score: 1, maxScore: 2, weight: 1 }
+  ]
+};
+const adjudication: ReasoningAdjudication = {
+  schemaVersion: 1, adjudicationId: "adj-1", eventId: event.id,
+  adjudicatorReference: "reviewer-c", adjudicatedAt: "2027-01-01T13:00:00.000Z",
+  rubricId: "science", rubricVersion: "2", rubricReviewReference: "rubric-review-1",
+  comparedReviewRefs: ["original:reviewer-a", "sidecar:sidecar-1"],
+  outcome: "resolved", rationaleReference: "decision-1",
+  decisions: [
+    { criterionId: "mechanism", score: 3, maxScore: 4, rationaleReference: "decision-1#mechanism" },
+    { criterionId: "evidence", score: 1, maxScore: 2, rationaleReference: "decision-1#evidence" }
+  ]
+};
+
+describe("read-only evidence integrity audit", () => {
+  it("recognizes a consistent event, independent review, and adjudication chain", () => {
+    const report = auditLearningEvidenceIntegrity([event], [sidecar], [adjudication]);
+    expect(report).toMatchObject({
+      eventCount: 1, validEventCount: 1, rejectedEventCount: 0,
+      independentReviewCount: 1, rejectedIndependentReviewCount: 0,
+      adjudicationCount: 1, rejectedAdjudicationCount: 0,
+      structurallyClean: true, bySeverity: { error: 0, warning: 0, info: 0 }
+    });
+    expect(report.findings).toEqual([]);
+  });
+
+  it("flags missing criterion provenance and weighted-score tampering without rewriting data", () => {
+    const altered = { ...event, score: 1,
+      sourceIds: event.sourceIds.filter(id => id !== "rubric-rating:evidence:1/2") };
+    const before = JSON.stringify(altered);
+    const report = auditLearningEvidenceIntegrity([altered]);
+    expect(report.findings.map(f => f.code)).toEqual(["REVIEW_SCORE_MISMATCH", "MISSING_CRITERION_PROVENANCE"]);
+    expect(report.structurallyClean).toBe(false);
+    expect(JSON.stringify(altered)).toBe(before);
+  });
+
+  it("detects orphan independent reviews and adjudications", () => {
+    const orphanReview = { ...sidecar, eventId: "missing-event" };
+    const orphanAdjudication = { ...adjudication, eventId: "missing-event" };
+    const report = auditLearningEvidenceIntegrity([event], [orphanReview], [orphanAdjudication]);
+    expect(report.findings.map(f => f.code)).toContain("ORPHAN_INDEPENDENT_REVIEW");
+    expect(report.findings.map(f => f.code)).toContain("ORPHAN_ADJUDICATION");
+  });
+
+  it("detects missing review references and adjudicator identity collisions", () => {
+    const broken = { ...adjudication, adjudicatorReference: "reviewer-a",
+      comparedReviewRefs: ["original:reviewer-a", "sidecar:unknown-review"] };
+    const report = auditLearningEvidenceIntegrity([event], [sidecar], [broken]);
+    expect(report.findings.map(f => f.code)).toContain("ADJUDICATION_REVIEW_REFERENCE_MISSING");
+    expect(report.findings.map(f => f.code)).toContain("ADJUDICATOR_IDENTITY_COLLISION");
+  });
+
+  it("counts malformed events, duplicate IDs, malformed sidecars and malformed adjudications", () => {
+    const report = auditLearningEvidenceIntegrity(
+      [event, { ...event, id: "attempt-1" }, { broken: true }],
+      [{ nope: true }],
+      [{ nope: true }]
+    );
+    expect(report.rejectedEventCount).toBe(2);
+    expect(report.duplicateEventIds).toEqual(["attempt-1"]);
+    expect(report.rejectedIndependentReviewCount).toBe(1);
+    expect(report.rejectedAdjudicationCount).toBe(1);
+  });
+
+  it("rejects non-array input rather than returning a misleading clean report", () => {
+    expect(() => auditLearningEvidenceIntegrity(null as unknown as unknown[])).toThrow(/arrays/);
+  });
+});
